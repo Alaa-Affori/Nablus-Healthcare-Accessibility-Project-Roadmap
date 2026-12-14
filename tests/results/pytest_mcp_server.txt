@@ -1,0 +1,45 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\hp\Desktop\nablus-health-access\.venv\Scripts\python.exe
+rootdir: C:\Users\hp\Desktop\nablus-health-access
+plugins: anyio-4.16.0
+collecting ... collected 37 items
+
+tests/test_mcp_server.py::test_tool_inventory_read_only_and_typed PASSED [  2%]
+tests/test_mcp_server.py::test_every_response_has_envelope_and_valid_geojson PASSED [  5%]
+tests/test_mcp_server.py::test_q1_nearest_hospital_ranked_with_routes PASSED [  8%]
+tests/test_mcp_server.py::test_q2_q15_follow_up_500_to_800 PASSED        [ 10%]
+tests/test_mcp_server.py::test_q2_counts_match_independent_computation PASSED [ 13%]
+tests/test_mcp_server.py::test_q3_polygon_counts PASSED                  [ 16%]
+tests/test_mcp_server.py::test_q4_service_area_is_network_lines_matching_validated_layer PASSED [ 18%]
+tests/test_mcp_server.py::test_q6_gap_classes_partition_population PASSED [ 21%]
+tests/test_mcp_server.py::test_robustness_no_invented_answers[Q10-year_not_available] PASSED [ 24%]
+tests/test_mcp_server.py::test_robustness_no_invented_answers[Q12-unsupported_indicator] PASSED [ 27%]
+tests/test_mcp_server.py::test_robustness_no_invented_answers[Q13-year_not_available] PASSED [ 29%]
+tests/test_mcp_server.py::test_robustness_no_invented_answers[Q16-outside_coverage] PASSED [ 32%]
+tests/test_mcp_server.py::test_robustness_no_invented_answers[Q17-unsupported_category] PASSED [ 35%]
+tests/test_mcp_server.py::test_robustness_no_invented_answers[Q18-unknown_locality] PASSED [ 37%]
+tests/test_mcp_server.py::test_robustness_no_invented_answers[E1-unsnapped_location] PASSED [ 40%]
+tests/test_mcp_server.py::test_robustness_no_invented_answers[E2-no_reachable_facility] PASSED [ 43%]
+tests/test_mcp_server.py::test_robustness_no_invented_answers[E3-invalid_geometry] PASSED [ 45%]
+tests/test_mcp_server.py::test_robustness_no_invented_answers[E4-invalid_parameters] PASSED [ 48%]
+tests/test_mcp_server.py::test_robustness_no_invented_answers[E5-invalid_parameters] PASSED [ 51%]
+tests/test_mcp_server.py::test_schema_validation_rejects_bad_input PASSED [ 54%]
+tests/test_mcp_server.py::test_pcbs_values PASSED                        [ 56%]
+tests/test_mcp_server.py::test_q11_per_10k_ranking PASSED                [ 59%]
+tests/test_mcp_server.py::test_a4_matches_validated_coverage PASSED      [ 62%]
+tests/test_mcp_server.py::test_a5_pct_within_matches_validated PASSED    [ 64%]
+tests/test_mcp_server.py::test_dynamic_engine_reproduces_validated_m1_m3[hospital-strict-s] PASSED [ 67%]
+tests/test_mcp_server.py::test_dynamic_engine_reproduces_validated_m1_m3[hospital-inclusive-i] PASSED [ 70%]
+tests/test_mcp_server.py::test_dynamic_engine_reproduces_validated_m1_m3[primary_care-strict-s] PASSED [ 72%]
+tests/test_mcp_server.py::test_dynamic_engine_reproduces_validated_m1_m3[primary_care-inclusive-i] PASSED [ 75%]
+tests/test_mcp_server.py::test_dynamic_engine_reproduces_validated_m1_m3[pharmacy-strict-s] PASSED [ 78%]
+tests/test_mcp_server.py::test_dynamic_engine_reproduces_validated_m1_m3[pharmacy-inclusive-i] PASSED [ 81%]
+tests/test_mcp_server.py::test_dynamic_engine_reproduces_validated_m1_m3[dentist-strict-s] PASSED [ 83%]
+tests/test_mcp_server.py::test_dynamic_engine_reproduces_validated_m1_m3[dentist-inclusive-i] PASSED [ 86%]
+tests/test_mcp_server.py::test_arbitrary_point_equals_validated_origin PASSED [ 89%]
+tests/test_mcp_server.py::test_service_area_lengths_all_thresholds[strict] PASSED [ 91%]
+tests/test_mcp_server.py::test_service_area_lengths_all_thresholds[inclusive] PASSED [ 94%]
+tests/test_mcp_server.py::test_speed_parameter_scales_constant_time PASSED [ 97%]
+tests/test_mcp_server.py::test_pcbs_import_outputs PASSED                [100%]
+
+============================= 37 passed in 28.54s =============================

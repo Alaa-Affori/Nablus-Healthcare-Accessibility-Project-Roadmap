@@ -1,0 +1,23 @@
+# Nablus Healthcare Accessibility - project Python environment (.venv, Python 3.12)
+# Top-level packages for the road-network work (Step 5). Full, pinned dependency set: requirements.txt
+#   compile:  uv pip compile requirements.in --python-version 3.12 -o requirements.txt
+#   install:  uv pip sync requirements.txt --python .venv\Scripts\python.exe
+osmnx==2.2.0
+geopandas==1.2.1
+shapely==2.2.0
+pyproj==3.8.0
+pyogrio==0.13.0
+networkx==3.7
+pandas==3.1.2
+numpy==2.5.5
+scipy==1.18.1        # needed by OSMnx for nearest-node search on projected graphs
+requests==2.34.2
+
+# Phase 4.1 - project MCP server (official MCP Python SDK incl. FastMCP) and tests
+mcp==1.*
+pytest==8.*
+# Phase 4.2-4.3 - RAG (PDF text extraction) and Arabic chat-and-map application
+pymupdf==1.*
+streamlit==1.*
+streamlit-folium==0.*
+folium==0.*

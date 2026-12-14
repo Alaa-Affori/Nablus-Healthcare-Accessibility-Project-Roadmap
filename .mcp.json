@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "nablus-health-access": {
+      "command": ".venv\\Scripts\\python.exe",
+      "args": ["-m", "mcp_server.server"],
+      "cwd": "C:\\Users\\hp\\Desktop\\nablus-health-access"
+    }
+  }
+}

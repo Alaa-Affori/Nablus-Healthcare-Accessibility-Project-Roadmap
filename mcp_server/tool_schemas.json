@@ -1,0 +1,1816 @@
+{
+ "server": "nablus-health-access",
+ "generated": "2026-12-14",
+ "tools": [
+  {
+   "name": "list_layers",
+   "description": "List the datasets the server uses (layer, file, feature count, CRS, date/source) and the spatial coverage.",
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "inputSchema": {
+    "properties": {},
+    "title": "list_layersArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "description": "Common envelope for every tool.",
+    "properties": {
+     "tool": {
+      "title": "Tool",
+      "type": "string"
+     },
+     "status": {
+      "description": "'ok', 'no_results', 'unsnapped_location' or an error code (e.g. outside_coverage, invalid_geometry, year_not_available, unsupported_indicator, unsupported_category)",
+      "title": "Status",
+      "type": "string"
+     },
+     "query": {
+      "additionalProperties": true,
+      "description": "Normalised query actually evaluated",
+      "title": "Query",
+      "type": "object"
+     },
+     "results": {
+      "additionalProperties": true,
+      "description": "Tool-specific results (see README)",
+      "title": "Results",
+      "type": "object"
+     },
+     "units": {
+      "additionalProperties": true,
+      "title": "Units",
+      "type": "object"
+     },
+     "model": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Model / method description",
+      "title": "Model"
+     },
+     "network_version": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Network Version"
+     },
+     "data_sources": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Data Sources",
+      "type": "array"
+     },
+     "reference_dates": {
+      "additionalProperties": true,
+      "description": "Population 2020 (PCBS); network/facilities 2026-12-13 (OSM)",
+      "title": "Reference Dates",
+      "type": "object"
+     },
+     "assumptions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+     },
+     "limitations": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Error"
+     },
+     "geojson": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "GeoJSON FeatureCollection, EPSG:4326 lon/lat",
+      "title": "Geojson"
+     }
+    },
+    "required": [
+     "tool",
+     "status",
+     "query",
+     "results"
+    ],
+    "title": "ToolResponse",
+    "type": "object"
+   }
+  },
+  {
+   "name": "find_facilities",
+   "description": "Find mapped health facilities in an area: point + radius, a drawn polygon, or a locality. Returns counts by category,\n    facility list (name AR/EN, category, operator - 'unknown' when not tagged, locality, distances) and GeoJSON.",
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "inputSchema": {
+    "$defs": {
+     "LonLat": {
+      "properties": {
+       "lon": {
+        "description": "Longitude, WGS84 (EPSG:4326)",
+        "maximum": 180,
+        "minimum": -180,
+        "title": "Lon",
+        "type": "number"
+       },
+       "lat": {
+        "description": "Latitude, WGS84 (EPSG:4326)",
+        "maximum": 90,
+        "minimum": -90,
+        "title": "Lat",
+        "type": "number"
+       }
+      },
+      "required": [
+       "lon",
+       "lat"
+      ],
+      "title": "LonLat",
+      "type": "object"
+     }
+    },
+    "properties": {
+     "categories": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Categories to include (default all four)",
+      "title": "Categories"
+     },
+     "point": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/LonLat"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Centre point (use with radius_m)"
+     },
+     "radius_m": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "maximum": 20000,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Search radius in metres",
+      "title": "Radius M"
+     },
+     "polygon": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "GeoJSON Polygon/MultiPolygon geometry in EPSG:4326",
+      "title": "Polygon"
+     },
+     "locality": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Locality name (EN/AR) or PCBS code (6 digits) / LOCCODE (8 digits)",
+      "title": "Locality"
+     },
+     "distance_method": {
+      "default": "straight",
+      "description": "Radius measured straight or along the walking network",
+      "enum": [
+       "straight",
+       "network_distance"
+      ],
+      "title": "Distance Method",
+      "type": "string"
+     },
+     "network_version": {
+      "default": "inclusive",
+      "description": "Walking network version (default inclusive)",
+      "enum": [
+       "strict",
+       "inclusive"
+      ],
+      "title": "Network Version",
+      "type": "string"
+     },
+     "eligibility": {
+      "default": "baseline",
+      "description": "baseline = verified classes (default); all_tagged = OSM tags as-is (sensitivity)",
+      "enum": [
+       "baseline",
+       "all_tagged"
+      ],
+      "title": "Eligibility",
+      "type": "string"
+     }
+    },
+    "title": "find_facilitiesArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "description": "Common envelope for every tool.",
+    "properties": {
+     "tool": {
+      "title": "Tool",
+      "type": "string"
+     },
+     "status": {
+      "description": "'ok', 'no_results', 'unsnapped_location' or an error code (e.g. outside_coverage, invalid_geometry, year_not_available, unsupported_indicator, unsupported_category)",
+      "title": "Status",
+      "type": "string"
+     },
+     "query": {
+      "additionalProperties": true,
+      "description": "Normalised query actually evaluated",
+      "title": "Query",
+      "type": "object"
+     },
+     "results": {
+      "additionalProperties": true,
+      "description": "Tool-specific results (see README)",
+      "title": "Results",
+      "type": "object"
+     },
+     "units": {
+      "additionalProperties": true,
+      "title": "Units",
+      "type": "object"
+     },
+     "model": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Model / method description",
+      "title": "Model"
+     },
+     "network_version": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Network Version"
+     },
+     "data_sources": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Data Sources",
+      "type": "array"
+     },
+     "reference_dates": {
+      "additionalProperties": true,
+      "description": "Population 2020 (PCBS); network/facilities 2026-12-13 (OSM)",
+      "title": "Reference Dates",
+      "type": "object"
+     },
+     "assumptions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+     },
+     "limitations": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Error"
+     },
+     "geojson": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "GeoJSON FeatureCollection, EPSG:4326 lon/lat",
+      "title": "Geojson"
+     }
+    },
+    "required": [
+     "tool",
+     "status",
+     "query",
+     "results"
+    ],
+    "title": "ToolResponse",
+    "type": "object"
+   }
+  },
+  {
+   "name": "nearest_facility",
+   "description": "Rank the k nearest facilities of a category from a location by straight-line distance, network distance, constant-speed\n    walking time or terrain-adjusted (directional Tobler/FABDEM) walking time, with route geometries along the network.",
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "inputSchema": {
+    "$defs": {
+     "LonLat": {
+      "properties": {
+       "lon": {
+        "description": "Longitude, WGS84 (EPSG:4326)",
+        "maximum": 180,
+        "minimum": -180,
+        "title": "Lon",
+        "type": "number"
+       },
+       "lat": {
+        "description": "Latitude, WGS84 (EPSG:4326)",
+        "maximum": 90,
+        "minimum": -90,
+        "title": "Lat",
+        "type": "number"
+       }
+      },
+      "required": [
+       "lon",
+       "lat"
+      ],
+      "title": "LonLat",
+      "type": "object"
+     }
+    },
+    "properties": {
+     "point": {
+      "$ref": "#/$defs/LonLat",
+      "description": "Query location"
+     },
+     "category": {
+      "description": "hospital | primary_care | pharmacy | dentist (Arabic e.g. مستشفى، عيادة، صيدلية، طبيب أسنان)",
+      "title": "Category",
+      "type": "string"
+     },
+     "method": {
+      "default": "network_distance",
+      "description": "Ranking measure",
+      "enum": [
+       "straight",
+       "network_distance",
+       "walk_constant",
+       "walk_terrain"
+      ],
+      "title": "Method",
+      "type": "string"
+     },
+     "network_version": {
+      "default": "inclusive",
+      "description": "Walking network version (default inclusive)",
+      "enum": [
+       "strict",
+       "inclusive"
+      ],
+      "title": "Network Version",
+      "type": "string"
+     },
+     "k": {
+      "default": 3,
+      "description": "Number of ranked facilities",
+      "maximum": 20,
+      "minimum": 1,
+      "title": "K",
+      "type": "integer"
+     },
+     "speed_m_s": {
+      "anyOf": [
+       {
+        "maximum": 2.5,
+        "minimum": 0.3,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Flat walking speed m/s (default 1.35; slower reference 0.94)",
+      "title": "Speed M S"
+     },
+     "eligibility": {
+      "default": "baseline",
+      "description": "baseline = verified classes (default); all_tagged = OSM tags as-is (sensitivity)",
+      "enum": [
+       "baseline",
+       "all_tagged"
+      ],
+      "title": "Eligibility",
+      "type": "string"
+     },
+     "include_routes": {
+      "default": true,
+      "title": "Include Routes",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "point",
+     "category"
+    ],
+    "title": "nearest_facilityArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "description": "Common envelope for every tool.",
+    "properties": {
+     "tool": {
+      "title": "Tool",
+      "type": "string"
+     },
+     "status": {
+      "description": "'ok', 'no_results', 'unsnapped_location' or an error code (e.g. outside_coverage, invalid_geometry, year_not_available, unsupported_indicator, unsupported_category)",
+      "title": "Status",
+      "type": "string"
+     },
+     "query": {
+      "additionalProperties": true,
+      "description": "Normalised query actually evaluated",
+      "title": "Query",
+      "type": "object"
+     },
+     "results": {
+      "additionalProperties": true,
+      "description": "Tool-specific results (see README)",
+      "title": "Results",
+      "type": "object"
+     },
+     "units": {
+      "additionalProperties": true,
+      "title": "Units",
+      "type": "object"
+     },
+     "model": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Model / method description",
+      "title": "Model"
+     },
+     "network_version": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Network Version"
+     },
+     "data_sources": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Data Sources",
+      "type": "array"
+     },
+     "reference_dates": {
+      "additionalProperties": true,
+      "description": "Population 2020 (PCBS); network/facilities 2026-12-13 (OSM)",
+      "title": "Reference Dates",
+      "type": "object"
+     },
+     "assumptions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+     },
+     "limitations": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Error"
+     },
+     "geojson": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "GeoJSON FeatureCollection, EPSG:4326 lon/lat",
+      "title": "Geojson"
+     }
+    },
+    "required": [
+     "tool",
+     "status",
+     "query",
+     "results"
+    ],
+    "title": "ToolResponse",
+    "type": "object"
+   }
+  },
+  {
+   "name": "service_area",
+   "description": "Network service area: the actual walking-network lines from which the nearest facility of a category is within the\n    threshold (partial edges interpolated), plus covered/uncovered population (PCBS 2020). Not an approximate polygon.",
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "inputSchema": {
+    "properties": {
+     "category": {
+      "description": "hospital | primary_care | pharmacy | dentist (Arabic e.g. مستشفى، عيادة، صيدلية، طبيب أسنان)",
+      "title": "Category",
+      "type": "string"
+     },
+     "threshold": {
+      "description": "Threshold value (minutes or metres, see unit)",
+      "exclusiveMinimum": 0,
+      "title": "Threshold",
+      "type": "number"
+     },
+     "unit": {
+      "default": "min",
+      "description": "'min' for walk_constant/walk_terrain, 'm' for network_distance",
+      "enum": [
+       "min",
+       "m"
+      ],
+      "title": "Unit",
+      "type": "string"
+     },
+     "method": {
+      "default": "walk_terrain",
+      "description": "Network measure",
+      "enum": [
+       "network_distance",
+       "walk_constant",
+       "walk_terrain"
+      ],
+      "title": "Method",
+      "type": "string"
+     },
+     "network_version": {
+      "default": "inclusive",
+      "description": "Walking network version (default inclusive)",
+      "enum": [
+       "strict",
+       "inclusive"
+      ],
+      "title": "Network Version",
+      "type": "string"
+     },
+     "speed_m_s": {
+      "anyOf": [
+       {
+        "maximum": 2.5,
+        "minimum": 0.3,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Flat walking speed m/s (default 1.35; slower reference 0.94)",
+      "title": "Speed M S"
+     },
+     "eligibility": {
+      "default": "baseline",
+      "description": "baseline = verified classes (default); all_tagged = OSM tags as-is (sensitivity)",
+      "enum": [
+       "baseline",
+       "all_tagged"
+      ],
+      "title": "Eligibility",
+      "type": "string"
+     },
+     "locality": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Locality name (EN/AR) or PCBS code (6 digits) / LOCCODE (8 digits)",
+      "title": "Locality"
+     },
+     "polygon": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "GeoJSON Polygon/MultiPolygon geometry in EPSG:4326",
+      "title": "Polygon"
+     },
+     "include_geometry": {
+      "default": true,
+      "title": "Include Geometry",
+      "type": "boolean"
+     },
+     "simplify_m": {
+      "default": 0.0,
+      "description": "Display-only line simplification tolerance (m)",
+      "maximum": 20,
+      "minimum": 0,
+      "title": "Simplify M",
+      "type": "number"
+     }
+    },
+    "required": [
+     "category",
+     "threshold"
+    ],
+    "title": "service_areaArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "description": "Common envelope for every tool.",
+    "properties": {
+     "tool": {
+      "title": "Tool",
+      "type": "string"
+     },
+     "status": {
+      "description": "'ok', 'no_results', 'unsnapped_location' or an error code (e.g. outside_coverage, invalid_geometry, year_not_available, unsupported_indicator, unsupported_category)",
+      "title": "Status",
+      "type": "string"
+     },
+     "query": {
+      "additionalProperties": true,
+      "description": "Normalised query actually evaluated",
+      "title": "Query",
+      "type": "object"
+     },
+     "results": {
+      "additionalProperties": true,
+      "description": "Tool-specific results (see README)",
+      "title": "Results",
+      "type": "object"
+     },
+     "units": {
+      "additionalProperties": true,
+      "title": "Units",
+      "type": "object"
+     },
+     "model": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Model / method description",
+      "title": "Model"
+     },
+     "network_version": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Network Version"
+     },
+     "data_sources": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Data Sources",
+      "type": "array"
+     },
+     "reference_dates": {
+      "additionalProperties": true,
+      "description": "Population 2020 (PCBS); network/facilities 2026-12-13 (OSM)",
+      "title": "Reference Dates",
+      "type": "object"
+     },
+     "assumptions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+     },
+     "limitations": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Error"
+     },
+     "geojson": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "GeoJSON FeatureCollection, EPSG:4326 lon/lat",
+      "title": "Geojson"
+     }
+    },
+    "required": [
+     "tool",
+     "status",
+     "query",
+     "results"
+    ],
+    "title": "ToolResponse",
+    "type": "object"
+   }
+  },
+  {
+   "name": "coverage_gaps",
+   "description": "Coverage gaps: population (PCBS 2020) and population origins beyond the threshold or without a network path, by\n    locality. Residential-area dunams are NOT computed (no residential/planning polygons acquired).",
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "inputSchema": {
+    "properties": {
+     "category": {
+      "description": "hospital | primary_care | pharmacy | dentist (Arabic e.g. مستشفى، عيادة، صيدلية، طبيب أسنان)",
+      "title": "Category",
+      "type": "string"
+     },
+     "threshold": {
+      "description": "Threshold (metres or minutes, see unit)",
+      "exclusiveMinimum": 0,
+      "title": "Threshold",
+      "type": "number"
+     },
+     "unit": {
+      "default": "m",
+      "description": "'m' for straight/network_distance, 'min' for walk models",
+      "enum": [
+       "m",
+       "min"
+      ],
+      "title": "Unit",
+      "type": "string"
+     },
+     "method": {
+      "default": "straight",
+      "description": "Measure",
+      "enum": [
+       "straight",
+       "network_distance",
+       "walk_constant",
+       "walk_terrain"
+      ],
+      "title": "Method",
+      "type": "string"
+     },
+     "network_version": {
+      "default": "inclusive",
+      "description": "Walking network version (default inclusive)",
+      "enum": [
+       "strict",
+       "inclusive"
+      ],
+      "title": "Network Version",
+      "type": "string"
+     },
+     "speed_m_s": {
+      "anyOf": [
+       {
+        "maximum": 2.5,
+        "minimum": 0.3,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Flat walking speed m/s (default 1.35; slower reference 0.94)",
+      "title": "Speed M S"
+     },
+     "eligibility": {
+      "default": "baseline",
+      "description": "baseline = verified classes (default); all_tagged = OSM tags as-is (sensitivity)",
+      "enum": [
+       "baseline",
+       "all_tagged"
+      ],
+      "title": "Eligibility",
+      "type": "string"
+     },
+     "locality": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Locality name (EN/AR) or PCBS code (6 digits) / LOCCODE (8 digits)",
+      "title": "Locality"
+     },
+     "polygon": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "GeoJSON Polygon/MultiPolygon geometry in EPSG:4326",
+      "title": "Polygon"
+     },
+     "include_geometry": {
+      "default": true,
+      "title": "Include Geometry",
+      "type": "boolean"
+     },
+     "max_features": {
+      "default": 500,
+      "description": "Max gap origins returned as GeoJSON (largest population first)",
+      "maximum": 5000,
+      "minimum": 0,
+      "title": "Max Features",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "category",
+     "threshold"
+    ],
+    "title": "coverage_gapsArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "description": "Common envelope for every tool.",
+    "properties": {
+     "tool": {
+      "title": "Tool",
+      "type": "string"
+     },
+     "status": {
+      "description": "'ok', 'no_results', 'unsnapped_location' or an error code (e.g. outside_coverage, invalid_geometry, year_not_available, unsupported_indicator, unsupported_category)",
+      "title": "Status",
+      "type": "string"
+     },
+     "query": {
+      "additionalProperties": true,
+      "description": "Normalised query actually evaluated",
+      "title": "Query",
+      "type": "object"
+     },
+     "results": {
+      "additionalProperties": true,
+      "description": "Tool-specific results (see README)",
+      "title": "Results",
+      "type": "object"
+     },
+     "units": {
+      "additionalProperties": true,
+      "title": "Units",
+      "type": "object"
+     },
+     "model": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Model / method description",
+      "title": "Model"
+     },
+     "network_version": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Network Version"
+     },
+     "data_sources": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Data Sources",
+      "type": "array"
+     },
+     "reference_dates": {
+      "additionalProperties": true,
+      "description": "Population 2020 (PCBS); network/facilities 2026-12-13 (OSM)",
+      "title": "Reference Dates",
+      "type": "object"
+     },
+     "assumptions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+     },
+     "limitations": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Error"
+     },
+     "geojson": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "GeoJSON FeatureCollection, EPSG:4326 lon/lat",
+      "title": "Geojson"
+     }
+    },
+    "required": [
+     "tool",
+     "status",
+     "query",
+     "results"
+    ],
+    "title": "ToolResponse",
+    "type": "object"
+   }
+  },
+  {
+   "name": "pcbs_indicator",
+   "description": "PCBS locality indicators from the acquired 2017-2021 projection table (all 62 Nablus-governorate localities), with\n    value type and source link. Years outside 2017-2021 are reported as not available (never extrapolated). A polygon\n    returns a clearly-labelled 2020 grid-based estimate (not a PCBS figure).",
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "inputSchema": {
+    "properties": {
+     "indicator": {
+      "description": "population | population_change | population_growth_pct",
+      "title": "Indicator",
+      "type": "string"
+     },
+     "locality": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Locality name (EN/AR) or PCBS code (6 digits) / LOCCODE (8 digits)",
+      "title": "Locality"
+     },
+     "year": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Year for 'population' (available 2017-2021; default 2020)",
+      "title": "Year"
+     },
+     "year_from": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Start year for change/growth",
+      "title": "Year From"
+     },
+     "year_to": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "End year for change/growth",
+      "title": "Year To"
+     },
+     "polygon": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "GeoJSON Polygon/MultiPolygon geometry in EPSG:4326",
+      "title": "Polygon"
+     }
+    },
+    "required": [
+     "indicator"
+    ],
+    "title": "pcbs_indicatorArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "description": "Common envelope for every tool.",
+    "properties": {
+     "tool": {
+      "title": "Tool",
+      "type": "string"
+     },
+     "status": {
+      "description": "'ok', 'no_results', 'unsnapped_location' or an error code (e.g. outside_coverage, invalid_geometry, year_not_available, unsupported_indicator, unsupported_category)",
+      "title": "Status",
+      "type": "string"
+     },
+     "query": {
+      "additionalProperties": true,
+      "description": "Normalised query actually evaluated",
+      "title": "Query",
+      "type": "object"
+     },
+     "results": {
+      "additionalProperties": true,
+      "description": "Tool-specific results (see README)",
+      "title": "Results",
+      "type": "object"
+     },
+     "units": {
+      "additionalProperties": true,
+      "title": "Units",
+      "type": "object"
+     },
+     "model": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Model / method description",
+      "title": "Model"
+     },
+     "network_version": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Network Version"
+     },
+     "data_sources": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Data Sources",
+      "type": "array"
+     },
+     "reference_dates": {
+      "additionalProperties": true,
+      "description": "Population 2020 (PCBS); network/facilities 2026-12-13 (OSM)",
+      "title": "Reference Dates",
+      "type": "object"
+     },
+     "assumptions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+     },
+     "limitations": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Error"
+     },
+     "geojson": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "GeoJSON FeatureCollection, EPSG:4326 lon/lat",
+      "title": "Geojson"
+     }
+    },
+    "required": [
+     "tool",
+     "status",
+     "query",
+     "results"
+    ],
+    "title": "ToolResponse",
+    "type": "object"
+   }
+  },
+  {
+   "name": "summarize_by",
+   "description": "Ranked comparison of the 7 study localities (e.g. facilities per 10,000 residents, % population within a threshold).",
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "inputSchema": {
+    "properties": {
+     "metric": {
+      "description": "Metric to rank localities by",
+      "enum": [
+       "facilities_per_10k",
+       "facility_count",
+       "population_2020",
+       "pct_population_within",
+       "median_value",
+       "gap_population"
+      ],
+      "title": "Metric",
+      "type": "string"
+     },
+     "category": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Category (default all four for counts)",
+      "title": "Category"
+     },
+     "threshold": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Threshold for pct_population_within/gap_population",
+      "title": "Threshold"
+     },
+     "unit": {
+      "default": "min",
+      "description": "Unit of threshold / median",
+      "enum": [
+       "min",
+       "m"
+      ],
+      "title": "Unit",
+      "type": "string"
+     },
+     "method": {
+      "default": "walk_terrain",
+      "description": "Measure",
+      "enum": [
+       "straight",
+       "network_distance",
+       "walk_constant",
+       "walk_terrain"
+      ],
+      "title": "Method",
+      "type": "string"
+     },
+     "network_version": {
+      "default": "inclusive",
+      "description": "Walking network version (default inclusive)",
+      "enum": [
+       "strict",
+       "inclusive"
+      ],
+      "title": "Network Version",
+      "type": "string"
+     },
+     "speed_m_s": {
+      "anyOf": [
+       {
+        "maximum": 2.5,
+        "minimum": 0.3,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Flat walking speed m/s (default 1.35; slower reference 0.94)",
+      "title": "Speed M S"
+     },
+     "eligibility": {
+      "default": "baseline",
+      "description": "baseline = verified classes (default); all_tagged = OSM tags as-is (sensitivity)",
+      "enum": [
+       "baseline",
+       "all_tagged"
+      ],
+      "title": "Eligibility",
+      "type": "string"
+     },
+     "ascending": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Sort order (default: worst first)",
+      "title": "Ascending"
+     }
+    },
+    "required": [
+     "metric"
+    ],
+    "title": "summarize_byArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "description": "Common envelope for every tool.",
+    "properties": {
+     "tool": {
+      "title": "Tool",
+      "type": "string"
+     },
+     "status": {
+      "description": "'ok', 'no_results', 'unsnapped_location' or an error code (e.g. outside_coverage, invalid_geometry, year_not_available, unsupported_indicator, unsupported_category)",
+      "title": "Status",
+      "type": "string"
+     },
+     "query": {
+      "additionalProperties": true,
+      "description": "Normalised query actually evaluated",
+      "title": "Query",
+      "type": "object"
+     },
+     "results": {
+      "additionalProperties": true,
+      "description": "Tool-specific results (see README)",
+      "title": "Results",
+      "type": "object"
+     },
+     "units": {
+      "additionalProperties": true,
+      "title": "Units",
+      "type": "object"
+     },
+     "model": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Model / method description",
+      "title": "Model"
+     },
+     "network_version": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Network Version"
+     },
+     "data_sources": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Data Sources",
+      "type": "array"
+     },
+     "reference_dates": {
+      "additionalProperties": true,
+      "description": "Population 2020 (PCBS); network/facilities 2026-12-13 (OSM)",
+      "title": "Reference Dates",
+      "type": "object"
+     },
+     "assumptions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+     },
+     "limitations": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Error"
+     },
+     "geojson": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "GeoJSON FeatureCollection, EPSG:4326 lon/lat",
+      "title": "Geojson"
+     }
+    },
+    "required": [
+     "tool",
+     "status",
+     "query",
+     "results"
+    ],
+    "title": "ToolResponse",
+    "type": "object"
+   }
+  },
+  {
+   "name": "search_documents",
+   "description": "Search the indexed official Ministry of Health documents and return verbatim passages with document title,\n        exact PDF page reference, source URL and relevance scores. Returns status 'no_results' when evidence is insufficient.",
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "inputSchema": {
+    "properties": {
+     "query": {
+      "description": "Question or keywords, Arabic or English",
+      "title": "Query",
+      "type": "string"
+     },
+     "k": {
+      "default": 5,
+      "description": "Number of passages",
+      "maximum": 10,
+      "minimum": 1,
+      "title": "K",
+      "type": "integer"
+     },
+     "doc_ids": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Restrict to doc_ids (moh_annual_2021, moh_strategy_2021_2025)",
+      "title": "Doc Ids"
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "title": "search_documentsArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "description": "Common envelope for every tool.",
+    "properties": {
+     "tool": {
+      "title": "Tool",
+      "type": "string"
+     },
+     "status": {
+      "description": "'ok', 'no_results', 'unsnapped_location' or an error code (e.g. outside_coverage, invalid_geometry, year_not_available, unsupported_indicator, unsupported_category)",
+      "title": "Status",
+      "type": "string"
+     },
+     "query": {
+      "additionalProperties": true,
+      "description": "Normalised query actually evaluated",
+      "title": "Query",
+      "type": "object"
+     },
+     "results": {
+      "additionalProperties": true,
+      "description": "Tool-specific results (see README)",
+      "title": "Results",
+      "type": "object"
+     },
+     "units": {
+      "additionalProperties": true,
+      "title": "Units",
+      "type": "object"
+     },
+     "model": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Model / method description",
+      "title": "Model"
+     },
+     "network_version": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Network Version"
+     },
+     "data_sources": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Data Sources",
+      "type": "array"
+     },
+     "reference_dates": {
+      "additionalProperties": true,
+      "description": "Population 2020 (PCBS); network/facilities 2026-12-13 (OSM)",
+      "title": "Reference Dates",
+      "type": "object"
+     },
+     "assumptions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+     },
+     "limitations": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Error"
+     },
+     "geojson": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "GeoJSON FeatureCollection, EPSG:4326 lon/lat",
+      "title": "Geojson"
+     }
+    },
+    "required": [
+     "tool",
+     "status",
+     "query",
+     "results"
+    ],
+    "title": "ToolResponse",
+    "type": "object"
+   }
+  }
+ ]
+}

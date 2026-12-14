@@ -1,0 +1,5597 @@
+{
+ "server": {
+  "name": "nablus-health-access",
+  "protocol": "2025-11-25"
+ },
+ "tools": [
+  {
+   "name": "list_layers",
+   "read_only": true,
+   "input_schema": {
+    "properties": {},
+    "title": "list_layersArguments",
+    "type": "object"
+   },
+   "has_output_schema": true
+  },
+  {
+   "name": "find_facilities",
+   "read_only": true,
+   "input_schema": {
+    "$defs": {
+     "LonLat": {
+      "properties": {
+       "lon": {
+        "description": "Longitude, WGS84 (EPSG:4326)",
+        "maximum": 180,
+        "minimum": -180,
+        "title": "Lon",
+        "type": "number"
+       },
+       "lat": {
+        "description": "Latitude, WGS84 (EPSG:4326)",
+        "maximum": 90,
+        "minimum": -90,
+        "title": "Lat",
+        "type": "number"
+       }
+      },
+      "required": [
+       "lon",
+       "lat"
+      ],
+      "title": "LonLat",
+      "type": "object"
+     }
+    },
+    "properties": {
+     "categories": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Categories to include (default all four)",
+      "title": "Categories"
+     },
+     "point": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/LonLat"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Centre point (use with radius_m)"
+     },
+     "radius_m": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "maximum": 20000,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Search radius in metres",
+      "title": "Radius M"
+     },
+     "polygon": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "GeoJSON Polygon/MultiPolygon geometry in EPSG:4326",
+      "title": "Polygon"
+     },
+     "locality": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Locality name (EN/AR) or PCBS code (6 digits) / LOCCODE (8 digits)",
+      "title": "Locality"
+     },
+     "distance_method": {
+      "default": "straight",
+      "description": "Radius measured straight or along the walking network",
+      "enum": [
+       "straight",
+       "network_distance"
+      ],
+      "title": "Distance Method",
+      "type": "string"
+     },
+     "network_version": {
+      "default": "inclusive",
+      "description": "Walking network version (default inclusive)",
+      "enum": [
+       "strict",
+       "inclusive"
+      ],
+      "title": "Network Version",
+      "type": "string"
+     },
+     "eligibility": {
+      "default": "baseline",
+      "description": "baseline = verified classes (default); all_tagged = OSM tags as-is (sensitivity)",
+      "enum": [
+       "baseline",
+       "all_tagged"
+      ],
+      "title": "Eligibility",
+      "type": "string"
+     }
+    },
+    "title": "find_facilitiesArguments",
+    "type": "object"
+   },
+   "has_output_schema": true
+  },
+  {
+   "name": "nearest_facility",
+   "read_only": true,
+   "input_schema": {
+    "$defs": {
+     "LonLat": {
+      "properties": {
+       "lon": {
+        "description": "Longitude, WGS84 (EPSG:4326)",
+        "maximum": 180,
+        "minimum": -180,
+        "title": "Lon",
+        "type": "number"
+       },
+       "lat": {
+        "description": "Latitude, WGS84 (EPSG:4326)",
+        "maximum": 90,
+        "minimum": -90,
+        "title": "Lat",
+        "type": "number"
+       }
+      },
+      "required": [
+       "lon",
+       "lat"
+      ],
+      "title": "LonLat",
+      "type": "object"
+     }
+    },
+    "properties": {
+     "point": {
+      "$ref": "#/$defs/LonLat",
+      "description": "Query location"
+     },
+     "category": {
+      "description": "hospital | primary_care | pharmacy | dentist (Arabic e.g. مستشفى، عيادة، صيدلية، طبيب أسنان)",
+      "title": "Category",
+      "type": "string"
+     },
+     "method": {
+      "default": "network_distance",
+      "description": "Ranking measure",
+      "enum": [
+       "straight",
+       "network_distance",
+       "walk_constant",
+       "walk_terrain"
+      ],
+      "title": "Method",
+      "type": "string"
+     },
+     "network_version": {
+      "default": "inclusive",
+      "description": "Walking network version (default inclusive)",
+      "enum": [
+       "strict",
+       "inclusive"
+      ],
+      "title": "Network Version",
+      "type": "string"
+     },
+     "k": {
+      "default": 3,
+      "description": "Number of ranked facilities",
+      "maximum": 20,
+      "minimum": 1,
+      "title": "K",
+      "type": "integer"
+     },
+     "speed_m_s": {
+      "anyOf": [
+       {
+        "maximum": 2.5,
+        "minimum": 0.3,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Flat walking speed m/s (default 1.35; slower reference 0.94)",
+      "title": "Speed M S"
+     },
+     "eligibility": {
+      "default": "baseline",
+      "description": "baseline = verified classes (default); all_tagged = OSM tags as-is (sensitivity)",
+      "enum": [
+       "baseline",
+       "all_tagged"
+      ],
+      "title": "Eligibility",
+      "type": "string"
+     },
+     "include_routes": {
+      "default": true,
+      "title": "Include Routes",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "point",
+     "category"
+    ],
+    "title": "nearest_facilityArguments",
+    "type": "object"
+   },
+   "has_output_schema": true
+  },
+  {
+   "name": "service_area",
+   "read_only": true,
+   "input_schema": {
+    "properties": {
+     "category": {
+      "description": "hospital | primary_care | pharmacy | dentist (Arabic e.g. مستشفى، عيادة، صيدلية، طبيب أسنان)",
+      "title": "Category",
+      "type": "string"
+     },
+     "threshold": {
+      "description": "Threshold value (minutes or metres, see unit)",
+      "exclusiveMinimum": 0,
+      "title": "Threshold",
+      "type": "number"
+     },
+     "unit": {
+      "default": "min",
+      "description": "'min' for walk_constant/walk_terrain, 'm' for network_distance",
+      "enum": [
+       "min",
+       "m"
+      ],
+      "title": "Unit",
+      "type": "string"
+     },
+     "method": {
+      "default": "walk_terrain",
+      "description": "Network measure",
+      "enum": [
+       "network_distance",
+       "walk_constant",
+       "walk_terrain"
+      ],
+      "title": "Method",
+      "type": "string"
+     },
+     "network_version": {
+      "default": "inclusive",
+      "description": "Walking network version (default inclusive)",
+      "enum": [
+       "strict",
+       "inclusive"
+      ],
+      "title": "Network Version",
+      "type": "string"
+     },
+     "speed_m_s": {
+      "anyOf": [
+       {
+        "maximum": 2.5,
+        "minimum": 0.3,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Flat walking speed m/s (default 1.35; slower reference 0.94)",
+      "title": "Speed M S"
+     },
+     "eligibility": {
+      "default": "baseline",
+      "description": "baseline = verified classes (default); all_tagged = OSM tags as-is (sensitivity)",
+      "enum": [
+       "baseline",
+       "all_tagged"
+      ],
+      "title": "Eligibility",
+      "type": "string"
+     },
+     "locality": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Locality name (EN/AR) or PCBS code (6 digits) / LOCCODE (8 digits)",
+      "title": "Locality"
+     },
+     "polygon": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "GeoJSON Polygon/MultiPolygon geometry in EPSG:4326",
+      "title": "Polygon"
+     },
+     "include_geometry": {
+      "default": true,
+      "title": "Include Geometry",
+      "type": "boolean"
+     },
+     "simplify_m": {
+      "default": 0.0,
+      "description": "Display-only line simplification tolerance (m)",
+      "maximum": 20,
+      "minimum": 0,
+      "title": "Simplify M",
+      "type": "number"
+     }
+    },
+    "required": [
+     "category",
+     "threshold"
+    ],
+    "title": "service_areaArguments",
+    "type": "object"
+   },
+   "has_output_schema": true
+  },
+  {
+   "name": "coverage_gaps",
+   "read_only": true,
+   "input_schema": {
+    "properties": {
+     "category": {
+      "description": "hospital | primary_care | pharmacy | dentist (Arabic e.g. مستشفى، عيادة، صيدلية، طبيب أسنان)",
+      "title": "Category",
+      "type": "string"
+     },
+     "threshold": {
+      "description": "Threshold (metres or minutes, see unit)",
+      "exclusiveMinimum": 0,
+      "title": "Threshold",
+      "type": "number"
+     },
+     "unit": {
+      "default": "m",
+      "description": "'m' for straight/network_distance, 'min' for walk models",
+      "enum": [
+       "m",
+       "min"
+      ],
+      "title": "Unit",
+      "type": "string"
+     },
+     "method": {
+      "default": "straight",
+      "description": "Measure",
+      "enum": [
+       "straight",
+       "network_distance",
+       "walk_constant",
+       "walk_terrain"
+      ],
+      "title": "Method",
+      "type": "string"
+     },
+     "network_version": {
+      "default": "inclusive",
+      "description": "Walking network version (default inclusive)",
+      "enum": [
+       "strict",
+       "inclusive"
+      ],
+      "title": "Network Version",
+      "type": "string"
+     },
+     "speed_m_s": {
+      "anyOf": [
+       {
+        "maximum": 2.5,
+        "minimum": 0.3,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Flat walking speed m/s (default 1.35; slower reference 0.94)",
+      "title": "Speed M S"
+     },
+     "eligibility": {
+      "default": "baseline",
+      "description": "baseline = verified classes (default); all_tagged = OSM tags as-is (sensitivity)",
+      "enum": [
+       "baseline",
+       "all_tagged"
+      ],
+      "title": "Eligibility",
+      "type": "string"
+     },
+     "locality": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Locality name (EN/AR) or PCBS code (6 digits) / LOCCODE (8 digits)",
+      "title": "Locality"
+     },
+     "polygon": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "GeoJSON Polygon/MultiPolygon geometry in EPSG:4326",
+      "title": "Polygon"
+     },
+     "include_geometry": {
+      "default": true,
+      "title": "Include Geometry",
+      "type": "boolean"
+     },
+     "max_features": {
+      "default": 500,
+      "description": "Max gap origins returned as GeoJSON (largest population first)",
+      "maximum": 5000,
+      "minimum": 0,
+      "title": "Max Features",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "category",
+     "threshold"
+    ],
+    "title": "coverage_gapsArguments",
+    "type": "object"
+   },
+   "has_output_schema": true
+  },
+  {
+   "name": "pcbs_indicator",
+   "read_only": true,
+   "input_schema": {
+    "properties": {
+     "indicator": {
+      "description": "population | population_change | population_growth_pct",
+      "title": "Indicator",
+      "type": "string"
+     },
+     "locality": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Locality name (EN/AR) or PCBS code (6 digits) / LOCCODE (8 digits)",
+      "title": "Locality"
+     },
+     "year": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Year for 'population' (available 2017-2021; default 2020)",
+      "title": "Year"
+     },
+     "year_from": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Start year for change/growth",
+      "title": "Year From"
+     },
+     "year_to": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "End year for change/growth",
+      "title": "Year To"
+     },
+     "polygon": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "GeoJSON Polygon/MultiPolygon geometry in EPSG:4326",
+      "title": "Polygon"
+     }
+    },
+    "required": [
+     "indicator"
+    ],
+    "title": "pcbs_indicatorArguments",
+    "type": "object"
+   },
+   "has_output_schema": true
+  },
+  {
+   "name": "summarize_by",
+   "read_only": true,
+   "input_schema": {
+    "properties": {
+     "metric": {
+      "description": "Metric to rank localities by",
+      "enum": [
+       "facilities_per_10k",
+       "facility_count",
+       "population_2020",
+       "pct_population_within",
+       "median_value",
+       "gap_population"
+      ],
+      "title": "Metric",
+      "type": "string"
+     },
+     "category": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Category (default all four for counts)",
+      "title": "Category"
+     },
+     "threshold": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Threshold for pct_population_within/gap_population",
+      "title": "Threshold"
+     },
+     "unit": {
+      "default": "min",
+      "description": "Unit of threshold / median",
+      "enum": [
+       "min",
+       "m"
+      ],
+      "title": "Unit",
+      "type": "string"
+     },
+     "method": {
+      "default": "walk_terrain",
+      "description": "Measure",
+      "enum": [
+       "straight",
+       "network_distance",
+       "walk_constant",
+       "walk_terrain"
+      ],
+      "title": "Method",
+      "type": "string"
+     },
+     "network_version": {
+      "default": "inclusive",
+      "description": "Walking network version (default inclusive)",
+      "enum": [
+       "strict",
+       "inclusive"
+      ],
+      "title": "Network Version",
+      "type": "string"
+     },
+     "speed_m_s": {
+      "anyOf": [
+       {
+        "maximum": 2.5,
+        "minimum": 0.3,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Flat walking speed m/s (default 1.35; slower reference 0.94)",
+      "title": "Speed M S"
+     },
+     "eligibility": {
+      "default": "baseline",
+      "description": "baseline = verified classes (default); all_tagged = OSM tags as-is (sensitivity)",
+      "enum": [
+       "baseline",
+       "all_tagged"
+      ],
+      "title": "Eligibility",
+      "type": "string"
+     },
+     "ascending": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Sort order (default: worst first)",
+      "title": "Ascending"
+     }
+    },
+    "required": [
+     "metric"
+    ],
+    "title": "summarize_byArguments",
+    "type": "object"
+   },
+   "has_output_schema": true
+  },
+  {
+   "name": "search_documents",
+   "read_only": true,
+   "input_schema": {
+    "properties": {
+     "query": {
+      "description": "Question or keywords, Arabic or English",
+      "title": "Query",
+      "type": "string"
+     },
+     "k": {
+      "default": 5,
+      "description": "Number of passages",
+      "maximum": 10,
+      "minimum": 1,
+      "title": "K",
+      "type": "integer"
+     },
+     "doc_ids": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Restrict to doc_ids (moh_annual_2021, moh_strategy_2021_2025)",
+      "title": "Doc Ids"
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "title": "search_documentsArguments",
+    "type": "object"
+   },
+   "has_output_schema": true
+  }
+ ],
+ "calls": [
+  {
+   "id": "Q1",
+   "question": "ما أقرب مستشفى إلى النقطة التي اخترتها؟",
+   "tool": "nearest_facility",
+   "arguments": {
+    "point": {
+     "lon": 35.2568166,
+     "lat": 32.2205323
+    },
+    "category": "مستشفى",
+    "method": "walk_terrain",
+    "k": 3
+   },
+   "is_error": false,
+   "seconds": 3.09,
+   "structured": {
+    "tool": "nearest_facility",
+    "status": "ok",
+    "query": {
+     "point": {
+      "lon": 35.2568166,
+      "lat": 32.2205323
+     },
+     "category": "hospital",
+     "method": "walk_terrain",
+     "k": 3,
+     "speed_m_s": 1.35,
+     "eligibility": "baseline"
+    },
+    "results": {
+     "snap": {
+      "status": "snapped",
+      "connector_m": 30.6,
+      "component_id": "C0001"
+     },
+     "ranked_by": "walk_terrain_min",
+     "facilities": [
+      {
+       "fac_id": "N4755252221",
+       "name_ar": "المستشفى الانجيلي العربي",
+       "name_en": "saint Luke's hospital",
+       "category": "hospital",
+       "osm_type_tag": "hospital",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2021-05-16",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 311.1,
+       "network_distance_m": 406.9,
+       "walk_constant_min": 5.02,
+       "walk_terrain_min": 5.23,
+       "network_status": "reachable",
+       "rank": 1,
+       "route_length_m": 406.9
+      },
+      {
+       "fac_id": "N432184451",
+       "name_ar": "المستشفى الوطني",
+       "name_en": "Al Watani Hospital",
+       "category": "hospital",
+       "osm_type_tag": "hospital",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2016-07-22",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 585.1,
+       "network_distance_m": 868.0,
+       "walk_constant_min": 10.72,
+       "walk_terrain_min": 12.08,
+       "network_status": "reachable",
+       "rank": 2,
+       "route_length_m": 868.0
+      },
+      {
+       "fac_id": "W433076784",
+       "name_ar": "نابلس التخصصي",
+       "name_en": "(no English name in OSM)",
+       "category": "hospital",
+       "osm_type_tag": "hospital",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2022-05-19",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 942.7,
+       "network_distance_m": 1036.6,
+       "walk_constant_min": 12.8,
+       "walk_terrain_min": 15.35,
+       "network_status": "reachable",
+       "rank": 3,
+       "route_length_m": 1036.6
+      }
+     ]
+    },
+    "units": {
+     "distance": "m",
+     "time": "min",
+     "speed": "m/s"
+    },
+    "model": "Directional Tobler-adjusted walking time on FABDEM ~10 m profile subsegments, v(s)=v_flat·f(s)/f(0), f(s)=6·exp(-3.5·|s+0.05|) (M3); connectors flat.",
+    "network_version": {
+     "version": "inclusive",
+     "description": "Inclusive: Strict + ways with uncertain pedestrian access (draft-3.1 rules)"
+    },
+    "data_sources": [
+     {
+      "name": "OpenStreetMap contributors (ODbL)",
+      "date": "2026-12-13",
+      "use": "walking networks, health facilities"
+     },
+     {
+      "name": "FABDEM V1-2 (University of Bristol)",
+      "use": "directional slope (Tobler) for walk_terrain"
+     }
+    ],
+    "reference_dates": {
+     "population": "2020 (PCBS projection)",
+     "network": "2026-12-13 (OSM)",
+     "facilities": "2026-12-13 (OSM)"
+    },
+    "assumptions": [
+     "Walking speed default 1.35 m/s = median of 20-69 y sex×decade means in Bohannon & Andrews (2011); slower reference 0.94 m/s (women 80-99 y). Tobler (1993) is a hiking function, not locally validated."
+    ],
+    "limitations": [
+     "Population reference year is 2020 (PCBS projections); network and facilities are 2026-12-13 OSM snapshots.",
+     "Facility existence comes from OSM; operating status is unknown; counts are not capacity.",
+     "Connectors between a location and the network are assumed straight, flat walking links.",
+     "Modeled accessibility does not establish actual safety, legal access, movement restrictions or current service availability."
+    ],
+    "warnings": [],
+    "error": null,
+    "geojson": {
+     "type": "FeatureCollection",
+     "crs_note": "EPSG:4326 lon/lat",
+     "features": [
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         35.2568166,
+         32.2205322
+        ]
+       },
+       "properties": {
+        "role": "query_location"
+       }
+      },
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         35.2569291,
+         32.2207911
+        ]
+       },
+       "properties": {
+        "role": "snap_point",
+        "connector_m": 30.6,
+        "ambiguous_component": 0
+       }
+      },
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         35.2551483,
+         32.2229529
+        ]
+       },
+       "properties": {
+        "role": "facility",
+        "rank": 1,
+        "fac_id": "N4755252221",
+        "name_ar": "المستشفى الانجيلي العربي",
+        "name_en": "saint Luke's hospital",
+        "category": "hospital",
+        "osm_type_tag": "hospital",
+        "operator": "unknown (not tagged in OSM)",
+        "operational_status": "unknown (OSM records existence, not operation)",
+        "locality": "Nablus",
+        "loccode": "11150920",
+        "osm_last_edit": "2021-05-16",
+        "eligible_baseline": 1,
+        "eligibility_note": "eligible: tagged category",
+        "straight_distance_m": 311.1,
+        "network_distance_m": 406.9,
+        "walk_constant_min": 5.02,
+        "walk_terrain_min": 5.23,
+        "network_status": "reachable"
+       }
+      }
+     ],
+     "n_features_total": 47
+    }
+   },
+   "text_bytes": 32442
+  },
+  {
+   "id": "Q2",
+   "question": "كم صيدلية تقع ضمن 500 متر من هذا الموقع؟",
+   "tool": "find_facilities",
+   "arguments": {
+    "categories": [
+     "صيدلية"
+    ],
+    "point": {
+     "lon": 35.2568166,
+     "lat": 32.2205323
+    },
+    "radius_m": 500
+   },
+   "is_error": false,
+   "seconds": 0.04,
+   "structured": {
+    "tool": "find_facilities",
+    "status": "ok",
+    "query": {
+     "categories": [
+      "pharmacy"
+     ],
+     "area": "500 m around point",
+     "distance_method": "straight",
+     "network_version": null,
+     "eligibility": "baseline"
+    },
+    "results": {
+     "count_total": 14,
+     "count_by_category": {
+      "pharmacy": 14
+     },
+     "operators_unknown": 14,
+     "facilities": [
+      {
+       "fac_id": "N5999965287",
+       "name_ar": "صيدلية خورشيد",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 148.6,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N6013018585",
+       "name_ar": "صيدلية شرف",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 239.6,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N6012423385",
+       "name_ar": "صيدلية الوليد",
+       "name_en": "Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2023-03-21",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 265.8,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N6811978287",
+       "name_ar": "صيدلية انعام",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 275.0,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N5999965286",
+       "name_ar": "صيدلية الشخشير",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 296.5,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N5367809664",
+       "name_ar": "صيدلية حسن",
+       "name_en": "Hassan Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2023-03-23",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 318.8,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N5226005022",
+       "name_ar": "مستودع المستقبل",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 321.2,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N4311444891",
+       "name_ar": "صيدلية النور الجديدة",
+       "name_en": "AnNour Aljadeda",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 342.8,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N4654162292",
+       "name_ar": "صيدلية الشخشير",
+       "name_en": "Aslan Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-01-13",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 347.6,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N5226005021",
+       "name_ar": "صيدلية سناء",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2019-09-20",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 370.6,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N431927304",
+       "name_ar": "صيدلية المصري",
+       "name_en": "Al Masri",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 376.1,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N4654162293",
+       "name_ar": "صيدلية بلسم",
+       "name_en": "Balsam Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2019-09-20",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 408.2,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N432115123",
+       "name_ar": "صيدلية اسامة",
+       "name_en": "Osama Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2023-03-26",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 490.8,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N432137163",
+       "name_ar": "صيدلية غازي",
+       "name_en": "Ghazi Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2009-07-02",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 496.5,
+       "network_distance_m": null
+      }
+     ]
+    },
+    "units": {
+     "distance": "m"
+    },
+    "model": "Straight-line (Euclidean) distance in EPSG:28191; ignores the network.",
+    "network_version": null,
+    "data_sources": [
+     {
+      "name": "OpenStreetMap contributors (ODbL)",
+      "date": "2026-12-13",
+      "use": "walking networks, health facilities"
+     },
+     {
+      "name": "PCBS locality polygons (project GeoPackage)",
+      "crs": "EPSG:28191"
+     }
+    ],
+    "reference_dates": {
+     "population": "2020 (PCBS projection)",
+     "network": "2026-12-13 (OSM)",
+     "facilities": "2026-12-13 (OSM)"
+    },
+    "assumptions": [],
+    "limitations": [
+     "Population reference year is 2020 (PCBS projections); network and facilities are 2026-12-13 OSM snapshots.",
+     "Facility existence comes from OSM; operating status is unknown; counts are not capacity.",
+     "Connectors between a location and the network are assumed straight, flat walking links.",
+     "Modeled accessibility does not establish actual safety, legal access, movement restrictions or current service availability."
+    ],
+    "warnings": [],
+    "error": null,
+    "geojson": {
+     "type": "FeatureCollection",
+     "crs_note": "EPSG:4326 lon/lat",
+     "features": [
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "Polygon",
+        "coordinates": "...trimmed..."
+       },
+       "properties": {
+        "role": "query_area",
+        "note": "display-only straight-line radius (NOT a walking service area)"
+       }
+      },
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         35.2598617,
+         32.2222227
+        ]
+       },
+       "properties": {
+        "fac_id": "N4311444891",
+        "name_ar": "صيدلية النور الجديدة",
+        "name_en": "AnNour Aljadeda",
+        "category": "pharmacy",
+        "osm_type_tag": "pharmacy",
+        "operator": "unknown (not tagged in OSM)",
+        "operational_status": "unknown (OSM records existence, not operation)",
+        "locality": "Nablus",
+        "loccode": "11150920",
+        "osm_last_edit": "2020-12-29",
+        "eligible_baseline": 1,
+        "eligibility_note": "eligible: tagged category",
+        "straight_distance_m": 342.8,
+        "network_distance_m": null
+       }
+      },
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         35.2528757,
+         32.2210612
+        ]
+       },
+       "properties": {
+        "fac_id": "N431927304",
+        "name_ar": "صيدلية المصري",
+        "name_en": "Al Masri",
+        "category": "pharmacy",
+        "osm_type_tag": "pharmacy",
+        "operator": "unknown (not tagged in OSM)",
+        "operational_status": "unknown (OSM records existence, not operation)",
+        "locality": "Nablus",
+        "loccode": "11150920",
+        "osm_last_edit": "2020-12-29",
+        "eligible_baseline": 1,
+        "eligibility_note": "eligible: tagged category",
+        "straight_distance_m": 376.1,
+        "network_distance_m": null
+       }
+      }
+     ],
+     "n_features_total": 15
+    }
+   },
+   "text_bytes": 44188
+  },
+  {
+   "id": "Q15",
+   "question": "غيّر المسافة إلى 800 متر وأعد الحساب.",
+   "tool": "find_facilities",
+   "arguments": {
+    "categories": [
+     "صيدلية"
+    ],
+    "point": {
+     "lon": 35.2568166,
+     "lat": 32.2205323
+    },
+    "radius_m": 800
+   },
+   "is_error": false,
+   "seconds": 0.04,
+   "structured": {
+    "tool": "find_facilities",
+    "status": "ok",
+    "query": {
+     "categories": [
+      "pharmacy"
+     ],
+     "area": "800 m around point",
+     "distance_method": "straight",
+     "network_version": null,
+     "eligibility": "baseline"
+    },
+    "results": {
+     "count_total": 22,
+     "count_by_category": {
+      "pharmacy": 22
+     },
+     "operators_unknown": 22,
+     "facilities": [
+      {
+       "fac_id": "N5999965287",
+       "name_ar": "صيدلية خورشيد",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 148.6,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N6013018585",
+       "name_ar": "صيدلية شرف",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 239.6,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N6012423385",
+       "name_ar": "صيدلية الوليد",
+       "name_en": "Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2023-03-21",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 265.8,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N6811978287",
+       "name_ar": "صيدلية انعام",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 275.0,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N5999965286",
+       "name_ar": "صيدلية الشخشير",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 296.5,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N5367809664",
+       "name_ar": "صيدلية حسن",
+       "name_en": "Hassan Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2023-03-23",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 318.8,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N5226005022",
+       "name_ar": "مستودع المستقبل",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 321.2,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N4311444891",
+       "name_ar": "صيدلية النور الجديدة",
+       "name_en": "AnNour Aljadeda",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 342.8,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N4654162292",
+       "name_ar": "صيدلية الشخشير",
+       "name_en": "Aslan Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-01-13",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 347.6,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N5226005021",
+       "name_ar": "صيدلية سناء",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2019-09-20",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 370.6,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N431927304",
+       "name_ar": "صيدلية المصري",
+       "name_en": "Al Masri",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 376.1,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N4654162293",
+       "name_ar": "صيدلية بلسم",
+       "name_en": "Balsam Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2019-09-20",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 408.2,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N432115123",
+       "name_ar": "صيدلية اسامة",
+       "name_en": "Osama Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2023-03-26",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 490.8,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N432137163",
+       "name_ar": "صيدلية غازي",
+       "name_en": "Ghazi Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2009-07-02",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 496.5,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N431955801",
+       "name_ar": "صيدلية راس العين",
+       "name_en": "Ras Alain",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2009-07-01",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 508.8,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N4319784900",
+       "name_ar": "صيدلية صبري",
+       "name_en": "Sabri Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2023-03-23",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 525.4,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N431964362",
+       "name_ar": "صيدلية الزهراء",
+       "name_en": "Al Zahra'",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2009-07-01",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 543.2,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N431981177",
+       "name_ar": "صيدلية عمر",
+       "name_en": "Omar",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2018-01-28",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 573.6,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N431911387",
+       "name_ar": "الخليل الجديدة",
+       "name_en": "New Hebron",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 596.3,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N5352490122",
+       "name_ar": "(no Arabic name in OSM)",
+       "name_en": "Al Kamal",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2018-01-21",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 622.9,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N6013018687",
+       "name_ar": "صيدلية فواز",
+       "name_en": "Fawaz Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2023-03-26",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 732.8,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N6013018688",
+       "name_ar": "صيدلية الحنبلي",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2018-10-25",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 735.6,
+       "network_distance_m": null
+      }
+     ]
+    },
+    "units": {
+     "distance": "m"
+    },
+    "model": "Straight-line (Euclidean) distance in EPSG:28191; ignores the network.",
+    "network_version": null,
+    "data_sources": [
+     {
+      "name": "OpenStreetMap contributors (ODbL)",
+      "date": "2026-12-13",
+      "use": "walking networks, health facilities"
+     },
+     {
+      "name": "PCBS locality polygons (project GeoPackage)",
+      "crs": "EPSG:28191"
+     }
+    ],
+    "reference_dates": {
+     "population": "2020 (PCBS projection)",
+     "network": "2026-12-13 (OSM)",
+     "facilities": "2026-12-13 (OSM)"
+    },
+    "assumptions": [],
+    "limitations": [
+     "Population reference year is 2020 (PCBS projections); network and facilities are 2026-12-13 OSM snapshots.",
+     "Facility existence comes from OSM; operating status is unknown; counts are not capacity.",
+     "Connectors between a location and the network are assumed straight, flat walking links.",
+     "Modeled accessibility does not establish actual safety, legal access, movement restrictions or current service availability."
+    ],
+    "warnings": [],
+    "error": null,
+    "geojson": {
+     "type": "FeatureCollection",
+     "crs_note": "EPSG:4326 lon/lat",
+     "features": [
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "Polygon",
+        "coordinates": "...trimmed..."
+       },
+       "properties": {
+        "role": "query_area",
+        "note": "display-only straight-line radius (NOT a walking service area)"
+       }
+      },
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         35.2598617,
+         32.2222227
+        ]
+       },
+       "properties": {
+        "fac_id": "N4311444891",
+        "name_ar": "صيدلية النور الجديدة",
+        "name_en": "AnNour Aljadeda",
+        "category": "pharmacy",
+        "osm_type_tag": "pharmacy",
+        "operator": "unknown (not tagged in OSM)",
+        "operational_status": "unknown (OSM records existence, not operation)",
+        "locality": "Nablus",
+        "loccode": "11150920",
+        "osm_last_edit": "2020-12-29",
+        "eligible_baseline": 1,
+        "eligibility_note": "eligible: tagged category",
+        "straight_distance_m": 342.8,
+        "network_distance_m": null
+       }
+      },
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         35.2505042,
+         32.2208853
+        ]
+       },
+       "properties": {
+        "fac_id": "N431911387",
+        "name_ar": "الخليل الجديدة",
+        "name_en": "New Hebron",
+        "category": "pharmacy",
+        "osm_type_tag": "pharmacy",
+        "operator": "unknown (not tagged in OSM)",
+        "operational_status": "unknown (OSM records existence, not operation)",
+        "locality": "Nablus",
+        "loccode": "11150920",
+        "osm_last_edit": "2020-12-29",
+        "eligible_baseline": 1,
+        "eligibility_note": "eligible: tagged category",
+        "straight_distance_m": 596.3,
+        "network_distance_m": null
+       }
+      }
+     ],
+     "n_features_total": 23
+    }
+   },
+   "text_bytes": 55393
+  },
+  {
+   "id": "Q2n",
+   "question": "(network variant) pharmacies within 500 m walking-network distance",
+   "tool": "find_facilities",
+   "arguments": {
+    "categories": [
+     "pharmacy"
+    ],
+    "point": {
+     "lon": 35.2568166,
+     "lat": 32.2205323
+    },
+    "radius_m": 500,
+    "distance_method": "network_distance"
+   },
+   "is_error": false,
+   "seconds": 0.12,
+   "structured": {
+    "tool": "find_facilities",
+    "status": "ok",
+    "query": {
+     "categories": [
+      "pharmacy"
+     ],
+     "area": "500 m around point",
+     "distance_method": "network_distance",
+     "network_version": "inclusive",
+     "eligibility": "baseline"
+    },
+    "results": {
+     "count_total": 11,
+     "count_by_category": {
+      "pharmacy": 11
+     },
+     "operators_unknown": 11,
+     "facilities": [
+      {
+       "fac_id": "N5999965287",
+       "name_ar": "صيدلية خورشيد",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 148.6,
+       "network_distance_m": 254.8
+      },
+      {
+       "fac_id": "N5226005022",
+       "name_ar": "مستودع المستقبل",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 321.2,
+       "network_distance_m": 355.4
+      },
+      {
+       "fac_id": "N6013018585",
+       "name_ar": "صيدلية شرف",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 239.6,
+       "network_distance_m": 393.8
+      },
+      {
+       "fac_id": "N6811978287",
+       "name_ar": "صيدلية انعام",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 275.0,
+       "network_distance_m": 407.4
+      },
+      {
+       "fac_id": "N6012423385",
+       "name_ar": "صيدلية الوليد",
+       "name_en": "Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2023-03-21",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 265.8,
+       "network_distance_m": 418.4
+      },
+      {
+       "fac_id": "N5226005021",
+       "name_ar": "صيدلية سناء",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2019-09-20",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 370.6,
+       "network_distance_m": 440.4
+      },
+      {
+       "fac_id": "N431927304",
+       "name_ar": "صيدلية المصري",
+       "name_en": "Al Masri",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 376.1,
+       "network_distance_m": 443.5
+      },
+      {
+       "fac_id": "N5367809664",
+       "name_ar": "صيدلية حسن",
+       "name_en": "Hassan Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2023-03-23",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 318.8,
+       "network_distance_m": 448.5
+      },
+      {
+       "fac_id": "N5999965286",
+       "name_ar": "صيدلية الشخشير",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 296.5,
+       "network_distance_m": 476.5
+      },
+      {
+       "fac_id": "N4654162292",
+       "name_ar": "صيدلية الشخشير",
+       "name_en": "Aslan Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-01-13",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 347.6,
+       "network_distance_m": 491.0
+      },
+      {
+       "fac_id": "N4311444891",
+       "name_ar": "صيدلية النور الجديدة",
+       "name_en": "AnNour Aljadeda",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 342.8,
+       "network_distance_m": 495.0
+      }
+     ]
+    },
+    "units": {
+     "distance": "m"
+    },
+    "model": "Shortest walking-network distance incl. straight access connectors at both ends.",
+    "network_version": {
+     "version": "inclusive",
+     "description": "Inclusive: Strict + ways with uncertain pedestrian access (draft-3.1 rules)"
+    },
+    "data_sources": [
+     {
+      "name": "OpenStreetMap contributors (ODbL)",
+      "date": "2026-12-13",
+      "use": "walking networks, health facilities"
+     },
+     {
+      "name": "PCBS locality polygons (project GeoPackage)",
+      "crs": "EPSG:28191"
+     }
+    ],
+    "reference_dates": {
+     "population": "2020 (PCBS projection)",
+     "network": "2026-12-13 (OSM)",
+     "facilities": "2026-12-13 (OSM)"
+    },
+    "assumptions": [],
+    "limitations": [
+     "Population reference year is 2020 (PCBS projections); network and facilities are 2026-12-13 OSM snapshots.",
+     "Facility existence comes from OSM; operating status is unknown; counts are not capacity.",
+     "Connectors between a location and the network are assumed straight, flat walking links.",
+     "Modeled accessibility does not establish actual safety, legal access, movement restrictions or current service availability."
+    ],
+    "warnings": [],
+    "error": null,
+    "geojson": {
+     "type": "FeatureCollection",
+     "crs_note": "EPSG:4326 lon/lat",
+     "features": [
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         35.2598617,
+         32.2222227
+        ]
+       },
+       "properties": {
+        "fac_id": "N4311444891",
+        "name_ar": "صيدلية النور الجديدة",
+        "name_en": "AnNour Aljadeda",
+        "category": "pharmacy",
+        "osm_type_tag": "pharmacy",
+        "operator": "unknown (not tagged in OSM)",
+        "operational_status": "unknown (OSM records existence, not operation)",
+        "locality": "Nablus",
+        "loccode": "11150920",
+        "osm_last_edit": "2020-12-29",
+        "eligible_baseline": 1,
+        "eligibility_note": "eligible: tagged category",
+        "straight_distance_m": 342.8,
+        "network_distance_m": 495.0
+       }
+      },
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         35.2528757,
+         32.2210612
+        ]
+       },
+       "properties": {
+        "fac_id": "N431927304",
+        "name_ar": "صيدلية المصري",
+        "name_en": "Al Masri",
+        "category": "pharmacy",
+        "osm_type_tag": "pharmacy",
+        "operator": "unknown (not tagged in OSM)",
+        "operational_status": "unknown (OSM records existence, not operation)",
+        "locality": "Nablus",
+        "loccode": "11150920",
+        "osm_last_edit": "2020-12-29",
+        "eligible_baseline": 1,
+        "eligibility_note": "eligible: tagged category",
+        "straight_distance_m": 376.1,
+        "network_distance_m": 443.5
+       }
+      },
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         35.2603866,
+         32.2213172
+        ]
+       },
+       "properties": {
+        "fac_id": "N4654162292",
+        "name_ar": "صيدلية الشخشير",
+        "name_en": "Aslan Pharmacy",
+        "category": "pharmacy",
+        "osm_type_tag": "pharmacy",
+        "operator": "unknown (not tagged in OSM)",
+        "operational_status": "unknown (OSM records existence, not operation)",
+        "locality": "Nablus",
+        "loccode": "11150920",
+        "osm_last_edit": "2020-01-13",
+        "eligible_baseline": 1,
+        "eligibility_note": "eligible: tagged category",
+        "straight_distance_m": 347.6,
+        "network_distance_m": 491.0
+       }
+      }
+     ],
+     "n_features_total": 11
+    }
+   },
+   "text_bytes": 17289
+  },
+  {
+   "id": "Q15n",
+   "question": "(network variant) follow-up 800 m",
+   "tool": "find_facilities",
+   "arguments": {
+    "categories": [
+     "pharmacy"
+    ],
+    "point": {
+     "lon": 35.2568166,
+     "lat": 32.2205323
+    },
+    "radius_m": 800,
+    "distance_method": "network_distance"
+   },
+   "is_error": false,
+   "seconds": 0.04,
+   "structured": {
+    "tool": "find_facilities",
+    "status": "ok",
+    "query": {
+     "categories": [
+      "pharmacy"
+     ],
+     "area": "800 m around point",
+     "distance_method": "network_distance",
+     "network_version": "inclusive",
+     "eligibility": "baseline"
+    },
+    "results": {
+     "count_total": 19,
+     "count_by_category": {
+      "pharmacy": 19
+     },
+     "operators_unknown": 19,
+     "facilities": [
+      {
+       "fac_id": "N5999965287",
+       "name_ar": "صيدلية خورشيد",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 148.6,
+       "network_distance_m": 254.8
+      },
+      {
+       "fac_id": "N5226005022",
+       "name_ar": "مستودع المستقبل",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 321.2,
+       "network_distance_m": 355.4
+      },
+      {
+       "fac_id": "N6013018585",
+       "name_ar": "صيدلية شرف",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 239.6,
+       "network_distance_m": 393.8
+      },
+      {
+       "fac_id": "N6811978287",
+       "name_ar": "صيدلية انعام",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 275.0,
+       "network_distance_m": 407.4
+      },
+      {
+       "fac_id": "N6012423385",
+       "name_ar": "صيدلية الوليد",
+       "name_en": "Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2023-03-21",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 265.8,
+       "network_distance_m": 418.4
+      },
+      {
+       "fac_id": "N5226005021",
+       "name_ar": "صيدلية سناء",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2019-09-20",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 370.6,
+       "network_distance_m": 440.4
+      },
+      {
+       "fac_id": "N431927304",
+       "name_ar": "صيدلية المصري",
+       "name_en": "Al Masri",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 376.1,
+       "network_distance_m": 443.5
+      },
+      {
+       "fac_id": "N5367809664",
+       "name_ar": "صيدلية حسن",
+       "name_en": "Hassan Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2023-03-23",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 318.8,
+       "network_distance_m": 448.5
+      },
+      {
+       "fac_id": "N5999965286",
+       "name_ar": "صيدلية الشخشير",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 296.5,
+       "network_distance_m": 476.5
+      },
+      {
+       "fac_id": "N4654162292",
+       "name_ar": "صيدلية الشخشير",
+       "name_en": "Aslan Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-01-13",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 347.6,
+       "network_distance_m": 491.0
+      },
+      {
+       "fac_id": "N4311444891",
+       "name_ar": "صيدلية النور الجديدة",
+       "name_en": "AnNour Aljadeda",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 342.8,
+       "network_distance_m": 495.0
+      },
+      {
+       "fac_id": "N4654162293",
+       "name_ar": "صيدلية بلسم",
+       "name_en": "Balsam Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2019-09-20",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 408.2,
+       "network_distance_m": 556.1
+      },
+      {
+       "fac_id": "N432137163",
+       "name_ar": "صيدلية غازي",
+       "name_en": "Ghazi Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2009-07-02",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 496.5,
+       "network_distance_m": 614.6
+      },
+      {
+       "fac_id": "N431911387",
+       "name_ar": "الخليل الجديدة",
+       "name_en": "New Hebron",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 596.3,
+       "network_distance_m": 657.9
+      },
+      {
+       "fac_id": "N432115123",
+       "name_ar": "صيدلية اسامة",
+       "name_en": "Osama Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2023-03-26",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 490.8,
+       "network_distance_m": 677.8
+      },
+      {
+       "fac_id": "N4319784900",
+       "name_ar": "صيدلية صبري",
+       "name_en": "Sabri Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2023-03-23",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 525.4,
+       "network_distance_m": 711.5
+      },
+      {
+       "fac_id": "N5352490122",
+       "name_ar": "(no Arabic name in OSM)",
+       "name_en": "Al Kamal",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2018-01-21",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 622.9,
+       "network_distance_m": 763.9
+      },
+      {
+       "fac_id": "N431981177",
+       "name_ar": "صيدلية عمر",
+       "name_en": "Omar",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2018-01-28",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 573.6,
+       "network_distance_m": 776.8
+      },
+      {
+       "fac_id": "N431955801",
+       "name_ar": "صيدلية راس العين",
+       "name_en": "Ras Alain",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2009-07-01",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 508.8,
+       "network_distance_m": 779.7
+      }
+     ]
+    },
+    "units": {
+     "distance": "m"
+    },
+    "model": "Shortest walking-network distance incl. straight access connectors at both ends.",
+    "network_version": {
+     "version": "inclusive",
+     "description": "Inclusive: Strict + ways with uncertain pedestrian access (draft-3.1 rules)"
+    },
+    "data_sources": [
+     {
+      "name": "OpenStreetMap contributors (ODbL)",
+      "date": "2026-12-13",
+      "use": "walking networks, health facilities"
+     },
+     {
+      "name": "PCBS locality polygons (project GeoPackage)",
+      "crs": "EPSG:28191"
+     }
+    ],
+    "reference_dates": {
+     "population": "2020 (PCBS projection)",
+     "network": "2026-12-13 (OSM)",
+     "facilities": "2026-12-13 (OSM)"
+    },
+    "assumptions": [],
+    "limitations": [
+     "Population reference year is 2020 (PCBS projections); network and facilities are 2026-12-13 OSM snapshots.",
+     "Facility existence comes from OSM; operating status is unknown; counts are not capacity.",
+     "Connectors between a location and the network are assumed straight, flat walking links.",
+     "Modeled accessibility does not establish actual safety, legal access, movement restrictions or current service availability."
+    ],
+    "warnings": [],
+    "error": null,
+    "geojson": {
+     "type": "FeatureCollection",
+     "crs_note": "EPSG:4326 lon/lat",
+     "features": [
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         35.2598617,
+         32.2222227
+        ]
+       },
+       "properties": {
+        "fac_id": "N4311444891",
+        "name_ar": "صيدلية النور الجديدة",
+        "name_en": "AnNour Aljadeda",
+        "category": "pharmacy",
+        "osm_type_tag": "pharmacy",
+        "operator": "unknown (not tagged in OSM)",
+        "operational_status": "unknown (OSM records existence, not operation)",
+        "locality": "Nablus",
+        "loccode": "11150920",
+        "osm_last_edit": "2020-12-29",
+        "eligible_baseline": 1,
+        "eligibility_note": "eligible: tagged category",
+        "straight_distance_m": 342.8,
+        "network_distance_m": 495.0
+       }
+      },
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         35.2505042,
+         32.2208853
+        ]
+       },
+       "properties": {
+        "fac_id": "N431911387",
+        "name_ar": "الخليل الجديدة",
+        "name_en": "New Hebron",
+        "category": "pharmacy",
+        "osm_type_tag": "pharmacy",
+        "operator": "unknown (not tagged in OSM)",
+        "operational_status": "unknown (OSM records existence, not operation)",
+        "locality": "Nablus",
+        "loccode": "11150920",
+        "osm_last_edit": "2020-12-29",
+        "eligible_baseline": 1,
+        "eligibility_note": "eligible: tagged category",
+        "straight_distance_m": 596.3,
+        "network_distance_m": 657.9
+       }
+      },
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         35.2528757,
+         32.2210612
+        ]
+       },
+       "properties": {
+        "fac_id": "N431927304",
+        "name_ar": "صيدلية المصري",
+        "name_en": "Al Masri",
+        "category": "pharmacy",
+        "osm_type_tag": "pharmacy",
+        "operator": "unknown (not tagged in OSM)",
+        "operational_status": "unknown (OSM records existence, not operation)",
+        "locality": "Nablus",
+        "loccode": "11150920",
+        "osm_last_edit": "2020-12-29",
+        "eligible_baseline": 1,
+        "eligibility_note": "eligible: tagged category",
+        "straight_distance_m": 376.1,
+        "network_distance_m": 443.5
+       }
+      }
+     ],
+     "n_features_total": 19
+    }
+   },
+   "text_bytes": 28478
+  },
+  {
+   "id": "Q3",
+   "question": "كم عدد المرافق الصحية حسب النوع في المنطقة التي رسمتها؟",
+   "tool": "find_facilities",
+   "arguments": {
+    "polygon": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        35.25,
+        32.217
+       ],
+       [
+        35.264,
+        32.217
+       ],
+       [
+        35.264,
+        32.226
+       ],
+       [
+        35.25,
+        32.226
+       ],
+       [
+        35.25,
+        32.217
+       ]
+      ]
+     ]
+    }
+   },
+   "is_error": false,
+   "seconds": 0.06,
+   "structured": {
+    "tool": "find_facilities",
+    "status": "ok",
+    "query": {
+     "categories": [
+      "hospital",
+      "primary_care",
+      "pharmacy",
+      "dentist"
+     ],
+     "area": "user polygon (1,317.1 dunam)",
+     "distance_method": "straight",
+     "network_version": null,
+     "eligibility": "baseline"
+    },
+    "results": {
+     "count_total": 40,
+     "count_by_category": {
+      "hospital": 2,
+      "primary_care": 15,
+      "pharmacy": 19,
+      "dentist": 4
+     },
+     "operators_unknown": 40,
+     "facilities": [
+      {
+       "fac_id": "N432184451",
+       "name_ar": "المستشفى الوطني",
+       "name_en": "Al Watani Hospital",
+       "category": "hospital",
+       "osm_type_tag": "hospital",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2016-07-22",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N4755252221",
+       "name_ar": "المستشفى الانجيلي العربي",
+       "name_en": "saint Luke's hospital",
+       "category": "hospital",
+       "osm_type_tag": "hospital",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2021-05-16",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N11764767469",
+       "name_ar": "(no Arabic name in OSM)",
+       "name_en": "عيادة العقاد لطب وجراحة العيون",
+       "category": "primary_care",
+       "osm_type_tag": "clinic",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2024-03-26",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N4114284190",
+       "name_ar": "عيادة الدكتور علام الشنار",
+       "name_en": "(no English name in OSM)",
+       "category": "primary_care",
+       "osm_type_tag": "clinic",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2016-04-11",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N4699269690",
+       "name_ar": "عيادة الدكتور عثمان عثمان",
+       "name_en": "Dr-Othman Othman",
+       "category": "primary_care",
+       "osm_type_tag": "clinic",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2017-02-22",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N4901729823",
+       "name_ar": "عيادة ابراهيم جبر للاسنان",
+       "name_en": "Ibrahim jabir dentist",
+       "category": "primary_care",
+       "osm_type_tag": "clinic",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2018-01-22",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N4955149321",
+       "name_ar": "الدكتور هاني النابلسي",
+       "name_en": "Dr. Hani Nabulsi",
+       "category": "primary_care",
+       "osm_type_tag": "clinic",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2017-09-02",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N4976767621",
+       "name_ar": "مركز علاج لطب الأسنان",
+       "name_en": "Elaj Dental Center",
+       "category": "primary_care",
+       "osm_type_tag": "clinic",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2018-01-21",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N5185586921",
+       "name_ar": "عيادة د احسان جيطان",
+       "name_en": "(no English name in OSM)",
+       "category": "primary_care",
+       "osm_type_tag": "clinic",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N5743634721",
+       "name_ar": "مركز ديما للإخصاب",
+       "name_en": "Dima IVF Center",
+       "category": "primary_care",
+       "osm_type_tag": "clinic",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N6811975985",
+       "name_ar": "عيادة الدكتورة ولاء سعد الدين",
+       "name_en": "Derma clinic",
+       "category": "primary_care",
+       "osm_type_tag": "clinic",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2019-09-20",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N431908879",
+       "name_ar": "مختير ابوخلف الطبي",
+       "name_en": "Abu Khalaf Lab",
+       "category": "primary_care",
+       "osm_type_tag": "doctors",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2009-07-30",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N432038524",
+       "name_ar": "الادهم للاشعه",
+       "name_en": "Al Adham X-ray",
+       "category": "primary_care",
+       "osm_type_tag": "doctors",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2009-07-02",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N432094064",
+       "name_ar": "الدكتور عبد الحافظ",
+       "name_en": "Dr Abd Al Hafiz",
+       "category": "primary_care",
+       "osm_type_tag": "doctors",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2009-07-02",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N4522520492",
+       "name_ar": "الدكتور ناجي العرندي",
+       "name_en": "Dr. Naji Arandi",
+       "category": "primary_care",
+       "osm_type_tag": "doctors",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N4522530890",
+       "name_ar": "الدكتور زياد العرندي",
+       "name_en": "Dr. Ziad Arandi",
+       "category": "primary_care",
+       "osm_type_tag": "doctors",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N5233744421",
+       "name_ar": "عيادة الدكتور محمد رامز الخياط",
+       "name_en": "(no English name in OSM)",
+       "category": "primary_care",
+       "osm_type_tag": "doctors",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N4311444891",
+       "name_ar": "صيدلية النور الجديدة",
+       "name_en": "AnNour Aljadeda",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N431911387",
+       "name_ar": "الخليل الجديدة",
+       "name_en": "New Hebron",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N431927304",
+       "name_ar": "صيدلية المصري",
+       "name_en": "Al Masri",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N4319784900",
+       "name_ar": "صيدلية صبري",
+       "name_en": "Sabri Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2023-03-23",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N431981177",
+       "name_ar": "صيدلية عمر",
+       "name_en": "Omar",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2018-01-28",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N432115123",
+       "name_ar": "صيدلية اسامة",
+       "name_en": "Osama Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2023-03-26",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N432137163",
+       "name_ar": "صيدلية غازي",
+       "name_en": "Ghazi Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2009-07-02",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N4654162292",
+       "name_ar": "صيدلية الشخشير",
+       "name_en": "Aslan Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-01-13",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N4654162293",
+       "name_ar": "صيدلية بلسم",
+       "name_en": "Balsam Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2019-09-20",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N5226005021",
+       "name_ar": "صيدلية سناء",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2019-09-20",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N5226005022",
+       "name_ar": "مستودع المستقبل",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N5352490122",
+       "name_ar": "(no Arabic name in OSM)",
+       "name_en": "Al Kamal",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2018-01-21",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N5367809664",
+       "name_ar": "صيدلية حسن",
+       "name_en": "Hassan Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2023-03-23",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N5999965286",
+       "name_ar": "صيدلية الشخشير",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N5999965287",
+       "name_ar": "صيدلية خورشيد",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N6012423385",
+       "name_ar": "صيدلية الوليد",
+       "name_en": "Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2023-03-21",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N6013018585",
+       "name_ar": "صيدلية شرف",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N6013018687",
+       "name_ar": "صيدلية فواز",
+       "name_en": "Fawaz Pharmacy",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2023-03-26",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N6811978287",
+       "name_ar": "صيدلية انعام",
+       "name_en": "(no English name in OSM)",
+       "category": "pharmacy",
+       "osm_type_tag": "pharmacy",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N432062865",
+       "name_ar": "عيادة اسنان",
+       "name_en": "Dentist",
+       "category": "dentist",
+       "osm_type_tag": "dentist",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2009-07-02",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N432073644",
+       "name_ar": "العيادة المركزية لطب الاسنان",
+       "name_en": "Central Dentist Clinic",
+       "category": "dentist",
+       "osm_type_tag": "dentist",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2009-07-02",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N4340196132",
+       "name_ar": "عيادة الدكتور سامح الحنبلي",
+       "name_en": "Dr.Sameh Hanbali Clinic",
+       "category": "dentist",
+       "osm_type_tag": "dentist",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-12-29",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      },
+      {
+       "fac_id": "N7464557685",
+       "name_ar": "عيادة د. محمد شحادة و د. براءة دسوقي",
+       "name_en": "Sh7adehClinic",
+       "category": "dentist",
+       "osm_type_tag": "dentist",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-05-13",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": null,
+       "network_distance_m": null
+      }
+     ]
+    },
+    "units": {
+     "distance": "m"
+    },
+    "model": "Straight-line (Euclidean) distance in EPSG:28191; ignores the network.",
+    "network_version": null,
+    "data_sources": [
+     {
+      "name": "OpenStreetMap contributors (ODbL)",
+      "date": "2026-12-13",
+      "use": "walking networks, health facilities"
+     },
+     {
+      "name": "PCBS locality polygons (project GeoPackage)",
+      "crs": "EPSG:28191"
+     }
+    ],
+    "reference_dates": {
+     "population": "2020 (PCBS projection)",
+     "network": "2026-12-13 (OSM)",
+     "facilities": "2026-12-13 (OSM)"
+    },
+    "assumptions": [],
+    "limitations": [
+     "Population reference year is 2020 (PCBS projections); network and facilities are 2026-12-13 OSM snapshots.",
+     "Facility existence comes from OSM; operating status is unknown; counts are not capacity.",
+     "Connectors between a location and the network are assumed straight, flat walking links.",
+     "Modeled accessibility does not establish actual safety, legal access, movement restrictions or current service availability."
+    ],
+    "warnings": [],
+    "error": null,
+    "geojson": {
+     "type": "FeatureCollection",
+     "crs_note": "EPSG:4326 lon/lat",
+     "features": [
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "Polygon",
+        "coordinates": "...trimmed..."
+       },
+       "properties": {
+        "role": "query_area",
+        "note": "user polygon (1,317.1 dunam)"
+       }
+      },
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         35.2624703,
+         32.2227087
+        ]
+       },
+       "properties": {
+        "fac_id": "N432184451",
+        "name_ar": "المستشفى الوطني",
+        "name_en": "Al Watani Hospital",
+        "category": "hospital",
+        "osm_type_tag": "hospital",
+        "operator": "unknown (not tagged in OSM)",
+        "operational_status": "unknown (OSM records existence, not operation)",
+        "locality": "Nablus",
+        "loccode": "11150920",
+        "osm_last_edit": "2016-07-22",
+        "eligible_baseline": 1,
+        "eligibility_note": "eligible: tagged category",
+        "straight_distance_m": null,
+        "network_distance_m": null
+       }
+      },
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         35.2551483,
+         32.2229529
+        ]
+       },
+       "properties": {
+        "fac_id": "N4755252221",
+        "name_ar": "المستشفى الانجيلي العربي",
+        "name_en": "saint Luke's hospital",
+        "category": "hospital",
+        "osm_type_tag": "hospital",
+        "operator": "unknown (not tagged in OSM)",
+        "operational_status": "unknown (OSM records existence, not operation)",
+        "locality": "Nablus",
+        "loccode": "11150920",
+        "osm_last_edit": "2021-05-16",
+        "eligible_baseline": 1,
+        "eligibility_note": "eligible: tagged category",
+        "straight_distance_m": null,
+        "network_distance_m": null
+       }
+      }
+     ],
+     "n_features_total": 41
+    }
+   },
+   "text_bytes": 59102
+  },
+  {
+   "id": "Q4",
+   "question": "أظهر المناطق التي تبعد أقل من 15 دقيقة مشياً عن عيادة.",
+   "tool": "service_area",
+   "arguments": {
+    "category": "عيادة",
+    "threshold": 15,
+    "unit": "min",
+    "method": "walk_terrain",
+    "simplify_m": 2
+   },
+   "is_error": false,
+   "seconds": 1.46,
+   "structured": {
+    "tool": "service_area",
+    "status": "ok",
+    "query": {
+     "category": "primary_care",
+     "threshold": 15.0,
+     "unit": "min",
+     "method": "walk_terrain",
+     "speed_m_s": 1.35,
+     "eligibility": "baseline",
+     "area": "all 7 study localities"
+    },
+    "results": {
+     "threshold": 15.0,
+     "unit": "min",
+     "network_length_km": 503.561,
+     "n_line_parts": 5283,
+     "population_area": "all 7 study localities",
+     "population_total": 199805.0,
+     "population_covered": 161001.0,
+     "population_covered_pct": 80.58,
+     "population_unsnapped": 24.5,
+     "population_unreachable": 241.9,
+     "facilities_used": 64,
+     "facilities_not_snapped": [
+      "N4464809795",
+      "N432174878"
+     ],
+     "geometry_note": "Actual reachable network lines (partial edges interpolated at the threshold). Not a polygon/isochrone. Display simplified with tolerance 2.0 m."
+    },
+    "units": {
+     "length": "km",
+     "population": "persons (PCBS 2020 projection)",
+     "threshold": "min"
+    },
+    "model": "Directional Tobler-adjusted walking time on FABDEM ~10 m profile subsegments, v(s)=v_flat·f(s)/f(0), f(s)=6·exp(-3.5·|s+0.05|) (M3); connectors flat.",
+    "network_version": {
+     "version": "inclusive",
+     "description": "Inclusive: Strict + ways with uncertain pedestrian access (draft-3.1 rules)"
+    },
+    "data_sources": [
+     {
+      "name": "OpenStreetMap contributors (ODbL)",
+      "date": "2026-12-13",
+      "use": "walking networks, health facilities"
+     },
+     {
+      "name": "PCBS – Projected Mid-Year Population for Nablus Governorate by Locality 2017-2021",
+      "url": "https://www.pcbs.gov.ps/Portals/_Rainbow/Documents/Nablus.xlsx",
+      "retrieved": "2026-12-13",
+      "type": "projection (based on the 2017 census)"
+     },
+     {
+      "name": "GHS-POP R2023A epoch 2020 (European Commission JRC)",
+      "use": "distribution of PCBS 2020 totals inside localities"
+     },
+     {
+      "name": "FABDEM V1-2 (University of Bristol)",
+      "use": "directional slope (Tobler) for walk_terrain"
+     }
+    ],
+    "reference_dates": {
+     "population": "2020 (PCBS projection)",
+     "network": "2026-12-13 (OSM)",
+     "facilities": "2026-12-13 (OSM)"
+    },
+    "assumptions": [
+     "Walking speed default 1.35 m/s = median of 20-69 y sex×decade means in Bohannon & Andrews (2011); slower reference 0.94 m/s (women 80-99 y). Tobler (1993) is a hiking function, not locally validated."
+    ],
+    "limitations": [
+     "Population reference year is 2020 (PCBS projections); network and facilities are 2026-12-13 OSM snapshots.",
+     "Facility existence comes from OSM; operating status is unknown; counts are not capacity.",
+     "Connectors between a location and the network are assumed straight, flat walking links.",
+     "Modeled accessibility does not establish actual safety, legal access, movement restrictions or current service availability."
+    ],
+    "warnings": [],
+    "error": null,
+    "geojson": {
+     "type": "FeatureCollection",
+     "crs_note": "EPSG:4326 lon/lat",
+     "features": [
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "MultiLineString",
+        "coordinates": "...trimmed..."
+       },
+       "properties": {
+        "role": "service_area_network_lines",
+        "category": "primary_care",
+        "threshold": 15.0,
+        "unit": "min"
+       }
+      }
+     ],
+     "n_features_total": 1
+    }
+   },
+   "text_bytes": 1679070
+  },
+  {
+   "id": "Q5",
+   "question": "Walking (not driving) from Balata Camp to the nearest hospital",
+   "tool": "nearest_facility",
+   "arguments": {
+    "point": {
+     "lon": 35.286632,
+     "lat": 32.206418
+    },
+    "category": "hospital",
+    "method": "walk_terrain",
+    "k": 1
+   },
+   "is_error": false,
+   "seconds": 0.05,
+   "structured": {
+    "tool": "nearest_facility",
+    "status": "ok",
+    "query": {
+     "point": {
+      "lon": 35.286632,
+      "lat": 32.206418
+     },
+     "category": "hospital",
+     "method": "walk_terrain",
+     "k": 1,
+     "speed_m_s": 1.35,
+     "eligibility": "baseline"
+    },
+    "results": {
+     "snap": {
+      "status": "snapped",
+      "connector_m": 23.5,
+      "component_id": "C0001"
+     },
+     "ranked_by": "walk_terrain_min",
+     "facilities": [
+      {
+       "fac_id": "N432184451",
+       "name_ar": "المستشفى الوطني",
+       "name_en": "Al Watani Hospital",
+       "category": "hospital",
+       "osm_type_tag": "hospital",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2016-07-22",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 2907.2,
+       "network_distance_m": 3105.6,
+       "walk_constant_min": 38.34,
+       "walk_terrain_min": 41.07,
+       "network_status": "reachable",
+       "rank": 1,
+       "route_length_m": 3105.6
+      }
+     ]
+    },
+    "units": {
+     "distance": "m",
+     "time": "min",
+     "speed": "m/s"
+    },
+    "model": "Directional Tobler-adjusted walking time on FABDEM ~10 m profile subsegments, v(s)=v_flat·f(s)/f(0), f(s)=6·exp(-3.5·|s+0.05|) (M3); connectors flat.",
+    "network_version": {
+     "version": "inclusive",
+     "description": "Inclusive: Strict + ways with uncertain pedestrian access (draft-3.1 rules)"
+    },
+    "data_sources": [
+     {
+      "name": "OpenStreetMap contributors (ODbL)",
+      "date": "2026-12-13",
+      "use": "walking networks, health facilities"
+     },
+     {
+      "name": "FABDEM V1-2 (University of Bristol)",
+      "use": "directional slope (Tobler) for walk_terrain"
+     }
+    ],
+    "reference_dates": {
+     "population": "2020 (PCBS projection)",
+     "network": "2026-12-13 (OSM)",
+     "facilities": "2026-12-13 (OSM)"
+    },
+    "assumptions": [
+     "Walking speed default 1.35 m/s = median of 20-69 y sex×decade means in Bohannon & Andrews (2011); slower reference 0.94 m/s (women 80-99 y). Tobler (1993) is a hiking function, not locally validated."
+    ],
+    "limitations": [
+     "Population reference year is 2020 (PCBS projections); network and facilities are 2026-12-13 OSM snapshots.",
+     "Facility existence comes from OSM; operating status is unknown; counts are not capacity.",
+     "Connectors between a location and the network are assumed straight, flat walking links.",
+     "Modeled accessibility does not establish actual safety, legal access, movement restrictions or current service availability."
+    ],
+    "warnings": [],
+    "error": null,
+    "geojson": {
+     "type": "FeatureCollection",
+     "crs_note": "EPSG:4326 lon/lat",
+     "features": [
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         35.286632,
+         32.2064179
+        ]
+       },
+       "properties": {
+        "role": "query_location"
+       }
+      },
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         35.2863831,
+         32.206433
+        ]
+       },
+       "properties": {
+        "role": "snap_point",
+        "connector_m": 23.5,
+        "ambiguous_component": 0
+       }
+      },
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         35.2624703,
+         32.2227087
+        ]
+       },
+       "properties": {
+        "role": "facility",
+        "rank": 1,
+        "fac_id": "N432184451",
+        "name_ar": "المستشفى الوطني",
+        "name_en": "Al Watani Hospital",
+        "category": "hospital",
+        "osm_type_tag": "hospital",
+        "operator": "unknown (not tagged in OSM)",
+        "operational_status": "unknown (OSM records existence, not operation)",
+        "locality": "Nablus",
+        "loccode": "11150920",
+        "osm_last_edit": "2016-07-22",
+        "eligible_baseline": 1,
+        "eligibility_note": "eligible: tagged category",
+        "straight_distance_m": 2907.2,
+        "network_distance_m": 3105.6,
+        "walk_constant_min": 38.34,
+        "walk_terrain_min": 41.07,
+        "network_status": "reachable"
+       }
+      }
+     ],
+     "n_features_total": 39
+    }
+   },
+   "text_bytes": 27043
+  },
+  {
+   "id": "Q6",
+   "question": "Which populated areas are more than 1 km (network) from a pharmacy?",
+   "tool": "coverage_gaps",
+   "arguments": {
+    "category": "pharmacy",
+    "threshold": 1000,
+    "unit": "m",
+    "method": "network_distance",
+    "max_features": 50
+   },
+   "is_error": false,
+   "seconds": 0.08,
+   "structured": {
+    "tool": "coverage_gaps",
+    "status": "ok",
+    "query": {
+     "category": "pharmacy",
+     "threshold": 1000.0,
+     "unit": "m",
+     "method": "network_distance",
+     "speed_m_s": 1.35,
+     "network_version": "inclusive",
+     "eligibility": "baseline"
+    },
+    "results": {
+     "threshold": 1000.0,
+     "unit": "m",
+     "area": "all 7 study localities",
+     "population_total": 199805.0,
+     "gap_population": 44894.0,
+     "gap_pct": 22.47,
+     "population_by_class": {
+      "covered": 154886.5,
+      "gap_beyond_threshold": 44652.1,
+      "gap_no_network_path": 241.9,
+      "unknown_unsnapped": 24.5
+     },
+     "gap_origins": 2555,
+     "origins_in_area": 4905,
+     "gap_populated_cell_area_dunam": 16825.4,
+     "residential_area_dunam": null,
+     "residential_area_note": "Not computed: no defensible residential/planning polygon dataset was acquired (GeoMOLG not available). gap_populated_cell_area_dunam is the area of populated GHS-POP grid-cell pieces, NOT residential land.",
+     "by_locality": [
+      {
+       "loccode": "11150835",
+       "locality": "Zawata",
+       "population": 2664.0,
+       "gap_population": 2663.9,
+       "gap_pct": 100.0,
+       "gap_populated_cell_area_dunam": 1274.1
+      },
+      {
+       "loccode": "11150931",
+       "locality": "'Askar Camp (al Jadeed)",
+       "population": 5006.0,
+       "gap_population": 5006.0,
+       "gap_pct": 100.0,
+       "gap_populated_cell_area_dunam": 99.9
+      },
+      {
+       "loccode": "11150920",
+       "locality": "Nablus",
+       "population": 164758.0,
+       "gap_population": 35117.2,
+       "gap_pct": 21.31,
+       "gap_populated_cell_area_dunam": 14820.6
+      },
+      {
+       "loccode": "11150875",
+       "locality": "Beit Wazan",
+       "population": 1378.0,
+       "gap_population": 243.1,
+       "gap_pct": 17.64,
+       "gap_populated_cell_area_dunam": 591.8
+      },
+      {
+       "loccode": "11150960",
+       "locality": "Balata Camp",
+       "population": 15367.0,
+       "gap_population": 1863.7,
+       "gap_pct": 12.13,
+       "gap_populated_cell_area_dunam": 38.9
+      },
+      {
+       "loccode": "11150880",
+       "locality": "'Ein Beit el Ma Camp",
+       "population": 3768.0,
+       "gap_population": 0.0,
+       "gap_pct": 0.0,
+       "gap_populated_cell_area_dunam": 0.0
+      },
+      {
+       "loccode": "11150930",
+       "locality": "'Askar Camp (al Qadeem)",
+       "population": 6864.0,
+       "gap_population": 0.0,
+       "gap_pct": 0.0,
+       "gap_populated_cell_area_dunam": 0.0
+      }
+     ],
+     "geometry_features_returned": 50,
+     "geometry_truncated": true
+    },
+    "units": {
+     "population": "persons (PCBS 2020 projection)",
+     "area": "dunam (1,000 m²)",
+     "threshold": "m"
+    },
+    "model": "Shortest walking-network distance incl. straight access connectors at both ends.",
+    "network_version": {
+     "version": "inclusive",
+     "description": "Inclusive: Strict + ways with uncertain pedestrian access (draft-3.1 rules)"
+    },
+    "data_sources": [
+     {
+      "name": "OpenStreetMap contributors (ODbL)",
+      "date": "2026-12-13",
+      "use": "walking networks, health facilities"
+     },
+     {
+      "name": "PCBS – Projected Mid-Year Population for Nablus Governorate by Locality 2017-2021",
+      "url": "https://www.pcbs.gov.ps/Portals/_Rainbow/Documents/Nablus.xlsx",
+      "retrieved": "2026-12-13",
+      "type": "projection (based on the 2017 census)"
+     },
+     {
+      "name": "GHS-POP R2023A epoch 2020 (European Commission JRC)",
+      "use": "distribution of PCBS 2020 totals inside localities"
+     }
+    ],
+    "reference_dates": {
+     "population": "2020 (PCBS projection)",
+     "network": "2026-12-13 (OSM)",
+     "facilities": "2026-12-13 (OSM)"
+    },
+    "assumptions": [
+     "Origins = GHS-POP 2020 grid-cell pieces scaled to PCBS 2020 locality totals; each origin's population is assigned to one representative point."
+    ],
+    "limitations": [
+     "Refugee-camp populations: grids underestimate camps 4-5x; totals are PCBS, within-camp spread uncertain.",
+     "Population reference year is 2020 (PCBS projections); network and facilities are 2026-12-13 OSM snapshots.",
+     "Facility existence comes from OSM; operating status is unknown; counts are not capacity.",
+     "Connectors between a location and the network are assumed straight, flat walking links.",
+     "Modeled accessibility does not establish actual safety, legal access, movement restrictions or current service availability."
+    ],
+    "warnings": [],
+    "error": null,
+    "geojson": {
+     "type": "FeatureCollection",
+     "crs_note": "EPSG:4326 lon/lat",
+     "features": [
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         35.3041665,
+         32.2133333
+        ]
+       },
+       "properties": {
+        "origin_id": "P04832",
+        "population": 620.42,
+        "class": "gap_beyond_threshold",
+        "value": 1477.36,
+        "unit": "m",
+        "loccode": "11150931"
+       }
+      },
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         35.2866665,
+         32.2058333
+        ]
+       },
+       "properties": {
+        "origin_id": "P04874",
+        "population": 548.26,
+        "class": "gap_beyond_threshold",
+        "value": 1030.72,
+        "unit": "m",
+        "loccode": "11150960"
+       }
+      },
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         35.3041665,
+         32.2141666
+        ]
+       },
+       "properties": {
+        "origin_id": "P04835",
+        "population": 513.67,
+        "class": "gap_beyond_threshold",
+        "value": 1379.84,
+        "unit": "m",
+        "loccode": "11150931"
+       }
+      }
+     ],
+     "n_features_total": 50
+    }
+   },
+   "text_bytes": 25321
+  },
+  {
+   "id": "Q10",
+   "question": "ما عدد السكان المتوقع لمدينة نابلس عام 2026؟",
+   "tool": "pcbs_indicator",
+   "arguments": {
+    "indicator": "population",
+    "locality": "نابلس",
+    "year": 2026
+   },
+   "is_error": false,
+   "seconds": 0.03,
+   "structured": {
+    "tool": "pcbs_indicator",
+    "status": "year_not_available",
+    "query": {
+     "indicator": "population",
+     "locality": "نابلس",
+     "year": 2026
+    },
+    "results": {},
+    "units": {},
+    "model": null,
+    "network_version": null,
+    "data_sources": [],
+    "reference_dates": {
+     "population": "2020 (PCBS projection)",
+     "network": "2026-12-13 (OSM)",
+     "facilities": "2026-12-13 (OSM)"
+    },
+    "assumptions": [],
+    "limitations": [
+     "Population reference year is 2020 (PCBS projections); network and facilities are 2026-12-13 OSM snapshots.",
+     "Facility existence comes from OSM; operating status is unknown; counts are not capacity.",
+     "Connectors between a location and the network are assumed straight, flat walking links.",
+     "Modeled accessibility does not establish actual safety, legal access, movement restrictions or current service availability."
+    ],
+    "warnings": [],
+    "error": {
+     "code": "year_not_available",
+     "message": "Year 2026 is not in the acquired PCBS table. PCBS locality values exist in the acquired table only for 2017-2021; other years are not extrapolated. A newer 2017-2026 PCBS table was not acquired (this does not mean it does not exist).",
+     "available_years": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021
+     ]
+    },
+    "geojson": null
+   },
+   "text_bytes": 1309
+  },
+  {
+   "id": "Q10b",
+   "question": "Nablus population 2020 (available year)",
+   "tool": "pcbs_indicator",
+   "arguments": {
+    "indicator": "population",
+    "locality": "نابلس",
+    "year": 2020
+   },
+   "is_error": false,
+   "seconds": 0.03,
+   "structured": {
+    "tool": "pcbs_indicator",
+    "status": "ok",
+    "query": {
+     "indicator": "population",
+     "locality": "نابلس",
+     "year": 2020,
+     "year_from": null,
+     "year_to": null
+    },
+    "results": {
+     "locality": "Nablus",
+     "pcbs_code": "150920",
+     "loccode": "11150920",
+     "year": 2020,
+     "value": 164758,
+     "value_unrounded": 164758.149,
+     "value_type": "projection (PCBS mid-year, based on 2017 census)"
+    },
+    "units": {
+     "value": "persons"
+    },
+    "model": null,
+    "network_version": null,
+    "data_sources": [
+     {
+      "name": "PCBS – Projected Mid-Year Population for Nablus Governorate by Locality 2017-2021",
+      "url": "https://www.pcbs.gov.ps/Portals/_Rainbow/Documents/Nablus.xlsx",
+      "retrieved": "2026-12-13",
+      "type": "projection (based on the 2017 census)"
+     }
+    ],
+    "reference_dates": {
+     "population": "2020 (PCBS projection)",
+     "network": "2026-12-13 (OSM)",
+     "facilities": "2026-12-13 (OSM)"
+    },
+    "assumptions": [],
+    "limitations": [
+     "PCBS locality values exist in the acquired table only for 2017-2021; other years are not extrapolated. A newer 2017-2026 PCBS table was not acquired (this does not mean it does not exist).",
+     "Population reference year is 2020 (PCBS projections); network and facilities are 2026-12-13 OSM snapshots.",
+     "Facility existence comes from OSM; operating status is unknown; counts are not capacity.",
+     "Connectors between a location and the network are assumed straight, flat walking links.",
+     "Modeled accessibility does not establish actual safety, legal access, movement restrictions or current service availability."
+    ],
+    "warnings": [],
+    "error": null,
+    "geojson": null
+   },
+   "text_bytes": 1688
+  },
+  {
+   "id": "Q11",
+   "question": "أي التجمعات لديها أقل عدد من المرافق الصحية لكل 10,000 نسمة؟",
+   "tool": "summarize_by",
+   "arguments": {
+    "metric": "facilities_per_10k"
+   },
+   "is_error": false,
+   "seconds": 0.09,
+   "structured": {
+    "tool": "summarize_by",
+    "status": "ok",
+    "query": {
+     "metric": "facilities_per_10k",
+     "categories": [
+      "hospital",
+      "primary_care",
+      "pharmacy",
+      "dentist"
+     ],
+     "unit_of_analysis": "locality",
+     "threshold": null,
+     "unit": "min",
+     "method": null,
+     "eligibility": "baseline",
+     "ascending": true
+    },
+    "results": {
+     "ranked": [
+      {
+       "loccode": "11150835",
+       "locality": "Zawata",
+       "locality_ar": "زواتا",
+       "pcbs_population_2020": 2664,
+       "facility_count": 0,
+       "facilities_per_10k": 0.0,
+       "rank": 1
+      },
+      {
+       "loccode": "11150880",
+       "locality": "'Ein Beit el Ma Camp",
+       "locality_ar": "مخيم عين بيت الماء",
+       "pcbs_population_2020": 3768,
+       "facility_count": 0,
+       "facilities_per_10k": 0.0,
+       "rank": 2
+      },
+      {
+       "loccode": "11150930",
+       "locality": "'Askar Camp (al Qadeem)",
+       "locality_ar": "مخيم عسكر) القديم(",
+       "pcbs_population_2020": 6864,
+       "facility_count": 0,
+       "facilities_per_10k": 0.0,
+       "rank": 3
+      },
+      {
+       "loccode": "11150960",
+       "locality": "Balata Camp",
+       "locality_ar": "مخيم بلاطة",
+       "pcbs_population_2020": 15367,
+       "facility_count": 3,
+       "facilities_per_10k": 1.952,
+       "rank": 4
+      },
+      {
+       "loccode": "11150931",
+       "locality": "'Askar Camp (al Jadeed)",
+       "locality_ar": "مخيم عسكر )الجديد(",
+       "pcbs_population_2020": 5006,
+       "facility_count": 1,
+       "facilities_per_10k": 1.998,
+       "rank": 5
+      },
+      {
+       "loccode": "11150920",
+       "locality": "Nablus",
+       "locality_ar": "نابلس",
+       "pcbs_population_2020": 164758,
+       "facility_count": 112,
+       "facilities_per_10k": 6.798,
+       "rank": 6
+      },
+      {
+       "loccode": "11150875",
+       "locality": "Beit Wazan",
+       "locality_ar": "بيت وزن",
+       "pcbs_population_2020": 1378,
+       "facility_count": 1,
+       "facilities_per_10k": 7.257,
+       "rank": 7
+      }
+     ],
+     "ranked_by": "facilities_per_10k"
+    },
+    "units": {
+     "facilities_per_10k": "facilities per 10,000 residents (PCBS 2020)",
+     "population": "persons",
+     "median_value": null
+    },
+    "model": null,
+    "network_version": null,
+    "data_sources": [
+     {
+      "name": "OpenStreetMap contributors (ODbL)",
+      "date": "2026-12-13",
+      "use": "walking networks, health facilities"
+     },
+     {
+      "name": "PCBS – Projected Mid-Year Population for Nablus Governorate by Locality 2017-2021",
+      "url": "https://www.pcbs.gov.ps/Portals/_Rainbow/Documents/Nablus.xlsx",
+      "retrieved": "2026-12-13",
+      "type": "projection (based on the 2017 census)"
+     },
+     {
+      "name": "PCBS locality polygons (project GeoPackage)",
+      "crs": "EPSG:28191"
+     }
+    ],
+    "reference_dates": {
+     "population": "2020 (PCBS projection)",
+     "network": "2026-12-13 (OSM)",
+     "facilities": "2026-12-13 (OSM)"
+    },
+    "assumptions": [],
+    "limitations": [
+     "Facilities are counted inside each locality boundary only; residents also use facilities in neighbouring localities. Facility counts are not capacity.",
+     "Population reference year is 2020 (PCBS projections); network and facilities are 2026-12-13 OSM snapshots.",
+     "Facility existence comes from OSM; operating status is unknown; counts are not capacity.",
+     "Connectors between a location and the network are assumed straight, flat walking links.",
+     "Modeled accessibility does not establish actual safety, legal access, movement restrictions or current service availability."
+    ],
+    "warnings": [],
+    "error": null,
+    "geojson": null
+   },
+   "text_bytes": 3729
+  },
+  {
+   "id": "Q12",
+   "question": "Share of residents aged 65+ in Balata Camp",
+   "tool": "pcbs_indicator",
+   "arguments": {
+    "indicator": "age_65_plus",
+    "locality": "Balata Camp"
+   },
+   "is_error": false,
+   "seconds": 0.02,
+   "structured": {
+    "tool": "pcbs_indicator",
+    "status": "unsupported_indicator",
+    "query": {
+     "indicator": "age_65_plus",
+     "locality": "Balata Camp"
+    },
+    "results": {},
+    "units": {},
+    "model": null,
+    "network_version": null,
+    "data_sources": [],
+    "reference_dates": {
+     "population": "2020 (PCBS projection)",
+     "network": "2026-12-13 (OSM)",
+     "facilities": "2026-12-13 (OSM)"
+    },
+    "assumptions": [],
+    "limitations": [
+     "Population reference year is 2020 (PCBS projections); network and facilities are 2026-12-13 OSM snapshots.",
+     "Facility existence comes from OSM; operating status is unknown; counts are not capacity.",
+     "Connectors between a location and the network are assumed straight, flat walking links.",
+     "Modeled accessibility does not establish actual safety, legal access, movement restrictions or current service availability."
+    ],
+    "warnings": [],
+    "error": {
+     "code": "unsupported_indicator",
+     "message": "Indicator 'age_65_plus' is not available. Supported: ('population', 'population_change', 'population_growth_pct'). Age structure, households and other 2017-census tables were not acquired.",
+     "supported": [
+      "population",
+      "population_change",
+      "population_growth_pct"
+     ]
+    },
+    "geojson": null
+   },
+   "text_bytes": 1271
+  },
+  {
+   "id": "Q13",
+   "question": "Population growth 2020-2026 in 'Askar Camp (al Jadeed)",
+   "tool": "pcbs_indicator",
+   "arguments": {
+    "indicator": "population_growth_pct",
+    "locality": "150931",
+    "year_from": 2020,
+    "year_to": 2026
+   },
+   "is_error": false,
+   "seconds": 0.02,
+   "structured": {
+    "tool": "pcbs_indicator",
+    "status": "year_not_available",
+    "query": {
+     "indicator": "population_growth_pct",
+     "locality": "150931",
+     "year_from": 2020,
+     "year_to": 2026
+    },
+    "results": {},
+    "units": {},
+    "model": null,
+    "network_version": null,
+    "data_sources": [],
+    "reference_dates": {
+     "population": "2020 (PCBS projection)",
+     "network": "2026-12-13 (OSM)",
+     "facilities": "2026-12-13 (OSM)"
+    },
+    "assumptions": [],
+    "limitations": [
+     "Population reference year is 2020 (PCBS projections); network and facilities are 2026-12-13 OSM snapshots.",
+     "Facility existence comes from OSM; operating status is unknown; counts are not capacity.",
+     "Connectors between a location and the network are assumed straight, flat walking links.",
+     "Modeled accessibility does not establish actual safety, legal access, movement restrictions or current service availability."
+    ],
+    "warnings": [],
+    "error": {
+     "code": "year_not_available",
+     "message": "Year 2026 is not in the acquired PCBS table. PCBS locality values exist in the acquired table only for 2017-2021; other years are not extrapolated. A newer 2017-2026 PCBS table was not acquired (this does not mean it does not exist).",
+     "available_years": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021
+     ]
+    },
+    "geojson": null
+   },
+   "text_bytes": 1347
+  },
+  {
+   "id": "Q13b",
+   "question": "Population growth 2017-2021 in 'Askar Camp (al Jadeed)",
+   "tool": "pcbs_indicator",
+   "arguments": {
+    "indicator": "population_growth_pct",
+    "locality": "150931",
+    "year_from": 2017,
+    "year_to": 2021
+   },
+   "is_error": false,
+   "seconds": 0.02,
+   "structured": {
+    "tool": "pcbs_indicator",
+    "status": "ok",
+    "query": {
+     "indicator": "population_growth_pct",
+     "locality": "150931",
+     "year": null,
+     "year_from": 2017,
+     "year_to": 2021
+    },
+    "results": {
+     "locality": "A’skar Camp (al Jadeed)",
+     "pcbs_code": "150931",
+     "year_from": 2017,
+     "year_to": 2021,
+     "value": 7.963,
+     "from_value": 4726,
+     "to_value": 5102,
+     "value_type": "derived from PCBS projections"
+    },
+    "units": {
+     "value": "%"
+    },
+    "model": null,
+    "network_version": null,
+    "data_sources": [
+     {
+      "name": "PCBS – Projected Mid-Year Population for Nablus Governorate by Locality 2017-2021",
+      "url": "https://www.pcbs.gov.ps/Portals/_Rainbow/Documents/Nablus.xlsx",
+      "retrieved": "2026-12-13",
+      "type": "projection (based on the 2017 census)"
+     }
+    ],
+    "reference_dates": {
+     "population": "2020 (PCBS projection)",
+     "network": "2026-12-13 (OSM)",
+     "facilities": "2026-12-13 (OSM)"
+    },
+    "assumptions": [],
+    "limitations": [
+     "PCBS locality values exist in the acquired table only for 2017-2021; other years are not extrapolated. A newer 2017-2026 PCBS table was not acquired (this does not mean it does not exist).",
+     "Population reference year is 2020 (PCBS projections); network and facilities are 2026-12-13 OSM snapshots.",
+     "Facility existence comes from OSM; operating status is unknown; counts are not capacity.",
+     "Connectors between a location and the network are assumed straight, flat walking links.",
+     "Modeled accessibility does not establish actual safety, legal access, movement restrictions or current service availability."
+    ],
+    "warnings": [],
+    "error": null,
+    "geojson": null
+   },
+   "text_bytes": 1701
+  },
+  {
+   "id": "Q16",
+   "question": "ما أقرب مستشفى إلى موقع في جنين؟",
+   "tool": "nearest_facility",
+   "arguments": {
+    "point": {
+     "lon": 35.3,
+     "lat": 32.46
+    },
+    "category": "مستشفى"
+   },
+   "is_error": false,
+   "seconds": 0.02,
+   "structured": {
+    "tool": "nearest_facility",
+    "status": "outside_coverage",
+    "query": {
+     "point": {
+      "lon": 35.3,
+      "lat": 32.46
+     },
+     "category": "مستشفى",
+     "method": "network_distance",
+     "network_version": "inclusive",
+     "k": 3,
+     "eligibility": "baseline",
+     "include_routes": true
+    },
+    "results": {},
+    "units": {},
+    "model": null,
+    "network_version": null,
+    "data_sources": [],
+    "reference_dates": {
+     "population": "2020 (PCBS projection)",
+     "network": "2026-12-13 (OSM)",
+     "facilities": "2026-12-13 (OSM)"
+    },
+    "assumptions": [],
+    "limitations": [
+     "Population reference year is 2020 (PCBS projections); network and facilities are 2026-12-13 OSM snapshots.",
+     "Facility existence comes from OSM; operating status is unknown; counts are not capacity.",
+     "Connectors between a location and the network are assumed straight, flat walking links.",
+     "Modeled accessibility does not establish actual safety, legal access, movement restrictions or current service availability."
+    ],
+    "warnings": [],
+    "error": {
+     "code": "outside_coverage",
+     "message": "The location is 18.4 km outside the modeled coverage (Nablus study localities + 3 km buffer + 1 km network margin). No answer is computed.",
+     "distance_to_coverage_km": 18.44
+    },
+    "geojson": null
+   },
+   "text_bytes": 1312
+  },
+  {
+   "id": "Q17",
+   "question": "أين أقرب مركز غسيل كلى؟",
+   "tool": "nearest_facility",
+   "arguments": {
+    "point": {
+     "lon": 35.2568166,
+     "lat": 32.2205323
+    },
+    "category": "مركز غسيل كلى"
+   },
+   "is_error": false,
+   "seconds": 0.03,
+   "structured": {
+    "tool": "nearest_facility",
+    "status": "unsupported_category",
+    "query": {
+     "point": {
+      "lon": 35.2568166,
+      "lat": 32.2205323
+     },
+     "category": "مركز غسيل كلى",
+     "method": "network_distance",
+     "network_version": "inclusive",
+     "k": 3,
+     "eligibility": "baseline",
+     "include_routes": true
+    },
+    "results": {},
+    "units": {},
+    "model": null,
+    "network_version": null,
+    "data_sources": [],
+    "reference_dates": {
+     "population": "2020 (PCBS projection)",
+     "network": "2026-12-13 (OSM)",
+     "facilities": "2026-12-13 (OSM)"
+    },
+    "assumptions": [],
+    "limitations": [
+     "Population reference year is 2020 (PCBS projections); network and facilities are 2026-12-13 OSM snapshots.",
+     "Facility existence comes from OSM; operating status is unknown; counts are not capacity.",
+     "Connectors between a location and the network are assumed straight, flat walking links.",
+     "Modeled accessibility does not establish actual safety, legal access, movement restrictions or current service availability."
+    ],
+    "warnings": [],
+    "error": {
+     "code": "unsupported_category",
+     "message": "Category 'مركز غسيل كلى' is not one of the modeled categories ['hospital', 'primary_care', 'pharmacy', 'dentist'].",
+     "supported": [
+      "hospital",
+      "primary_care",
+      "pharmacy",
+      "dentist"
+     ],
+     "mapped_search": {
+      "keyword": "مركز غسيل كلى",
+      "osm_objects_matching": [],
+      "note": "No mapped results in the acquired OSM data."
+     }
+    },
+    "geojson": null
+   },
+   "text_bytes": 1534
+  },
+  {
+   "id": "Q18",
+   "question": "ما عدد سكان حي رفيديا؟",
+   "tool": "pcbs_indicator",
+   "arguments": {
+    "indicator": "population",
+    "locality": "رفيديا"
+   },
+   "is_error": false,
+   "seconds": 0.03,
+   "structured": {
+    "tool": "pcbs_indicator",
+    "status": "unknown_locality",
+    "query": {
+     "indicator": "population",
+     "locality": "رفيديا"
+    },
+    "results": {},
+    "units": {},
+    "model": null,
+    "network_version": null,
+    "data_sources": [],
+    "reference_dates": {
+     "population": "2020 (PCBS projection)",
+     "network": "2026-12-13 (OSM)",
+     "facilities": "2026-12-13 (OSM)"
+    },
+    "assumptions": [],
+    "limitations": [
+     "Population reference year is 2020 (PCBS projections); network and facilities are 2026-12-13 OSM snapshots.",
+     "Facility existence comes from OSM; operating status is unknown; counts are not capacity.",
+     "Connectors between a location and the network are assumed straight, flat walking links.",
+     "Modeled accessibility does not establish actual safety, legal access, movement restrictions or current service availability."
+    ],
+    "warnings": [],
+    "error": {
+     "code": "unknown_locality",
+     "message": "'رفيديا' is not a locality in the PCBS Nablus governorate table. PCBS publishes localities, not neighbourhoods; for a neighbourhood use a polygon (grid-based estimate)."
+    },
+    "geojson": null
+   },
+   "text_bytes": 1132
+  },
+  {
+   "id": "E1",
+   "question": "unsnapped location",
+   "tool": "nearest_facility",
+   "arguments": {
+    "point": {
+     "lon": 35.29999986257833,
+     "lat": 32.24416663185083
+    },
+    "category": "pharmacy",
+    "method": "walk_constant"
+   },
+   "is_error": false,
+   "seconds": 0.03,
+   "structured": {
+    "tool": "nearest_facility",
+    "status": "unsnapped_location",
+    "query": {
+     "point": {
+      "lon": 35.29999986257833,
+      "lat": 32.24416663185083
+     },
+     "category": "pharmacy",
+     "method": "walk_constant"
+    },
+    "results": {
+     "snap": {
+      "status": "unsnapped",
+      "connector_m": 658.1
+     }
+    },
+    "units": {},
+    "model": null,
+    "network_version": {
+     "version": "inclusive",
+     "description": "Inclusive: Strict + ways with uncertain pedestrian access (draft-3.1 rules)"
+    },
+    "data_sources": [
+     {
+      "name": "OpenStreetMap contributors (ODbL)",
+      "date": "2026-12-13",
+      "use": "walking networks, health facilities"
+     }
+    ],
+    "reference_dates": {
+     "population": "2020 (PCBS projection)",
+     "network": "2026-12-13 (OSM)",
+     "facilities": "2026-12-13 (OSM)"
+    },
+    "assumptions": [],
+    "limitations": [
+     "Population reference year is 2020 (PCBS projections); network and facilities are 2026-12-13 OSM snapshots.",
+     "Facility existence comes from OSM; operating status is unknown; counts are not capacity.",
+     "Connectors between a location and the network are assumed straight, flat walking links.",
+     "Modeled accessibility does not establish actual safety, legal access, movement restrictions or current service availability."
+    ],
+    "warnings": [
+     "Location not snapped: nearest inclusive walking edge is 658 m away (threshold 160.8 m). Network distances and times are not computed."
+    ],
+    "error": null,
+    "geojson": null
+   },
+   "text_bytes": 1497
+  },
+  {
+   "id": "E2",
+   "question": "location disconnected in the modeled network",
+   "tool": "nearest_facility",
+   "arguments": {
+    "point": {
+     "lon": 35.24749986271616,
+     "lat": 32.218333298500255
+    },
+    "category": "hospital",
+    "method": "network_distance"
+   },
+   "is_error": false,
+   "seconds": 0.03,
+   "structured": {
+    "tool": "nearest_facility",
+    "status": "no_reachable_facility",
+    "query": {
+     "point": {
+      "lon": 35.24749986271616,
+      "lat": 32.218333298500255
+     },
+     "category": "hospital",
+     "method": "network_distance",
+     "k": 3,
+     "speed_m_s": 1.35,
+     "eligibility": "baseline"
+    },
+    "results": {
+     "snap": {
+      "status": "snapped",
+      "connector_m": 2.5,
+      "component_id": "C0016"
+     },
+     "ranked_by": "network_distance_m",
+     "facilities": [
+      {
+       "fac_id": "N431920698",
+       "name_ar": "مستشفى رفيديا",
+       "name_en": "Rafidia Hospital",
+       "category": "hospital",
+       "osm_type_tag": "hospital",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2020-07-30",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 967.2,
+       "network_distance_m": null,
+       "walk_constant_min": null,
+       "walk_terrain_min": null,
+       "network_status": "unreachable_in_modeled_network",
+       "rank": 1
+      },
+      {
+       "fac_id": "N432184451",
+       "name_ar": "المستشفى الوطني",
+       "name_en": "Al Watani Hospital",
+       "category": "hospital",
+       "osm_type_tag": "hospital",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2016-07-22",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 1492.3,
+       "network_distance_m": null,
+       "walk_constant_min": null,
+       "walk_terrain_min": null,
+       "network_status": "unreachable_in_modeled_network",
+       "rank": 2
+      },
+      {
+       "fac_id": "N432191026",
+       "name_ar": "مستشفى الاتحاد",
+       "name_en": "Al Itihad Hospital",
+       "category": "hospital",
+       "osm_type_tag": "hospital",
+       "operator": "unknown (not tagged in OSM)",
+       "operational_status": "unknown (OSM records existence, not operation)",
+       "locality": "Nablus",
+       "loccode": "11150920",
+       "osm_last_edit": "2009-07-02",
+       "eligible_baseline": 1,
+       "eligibility_note": "eligible: tagged category",
+       "straight_distance_m": 1466.0,
+       "network_distance_m": null,
+       "walk_constant_min": null,
+       "walk_terrain_min": null,
+       "network_status": "unreachable_in_modeled_network",
+       "rank": 3
+      }
+     ]
+    },
+    "units": {
+     "distance": "m",
+     "time": "min",
+     "speed": "m/s"
+    },
+    "model": "Shortest walking-network distance incl. straight access connectors at both ends.",
+    "network_version": {
+     "version": "inclusive",
+     "description": "Inclusive: Strict + ways with uncertain pedestrian access (draft-3.1 rules)"
+    },
+    "data_sources": [
+     {
+      "name": "OpenStreetMap contributors (ODbL)",
+      "date": "2026-12-13",
+      "use": "walking networks, health facilities"
+     },
+     {
+      "name": "FABDEM V1-2 (University of Bristol)",
+      "use": "directional slope (Tobler) for walk_terrain"
+     }
+    ],
+    "reference_dates": {
+     "population": "2020 (PCBS projection)",
+     "network": "2026-12-13 (OSM)",
+     "facilities": "2026-12-13 (OSM)"
+    },
+    "assumptions": [
+     "Walking speed default 1.35 m/s = median of 20-69 y sex×decade means in Bohannon & Andrews (2011); slower reference 0.94 m/s (women 80-99 y). Tobler (1993) is a hiking function, not locally validated."
+    ],
+    "limitations": [
+     "Population reference year is 2020 (PCBS projections); network and facilities are 2026-12-13 OSM snapshots.",
+     "Facility existence comes from OSM; operating status is unknown; counts are not capacity.",
+     "Connectors between a location and the network are assumed straight, flat walking links.",
+     "Modeled accessibility does not establish actual safety, legal access, movement restrictions or current service availability."
+    ],
+    "warnings": [
+     "No facility of this category is connected to the snapped location in the modeled network (disconnected in the modeled network; this is a data/model limitation, not proof of inaccessibility)."
+    ],
+    "error": null,
+    "geojson": {
+     "type": "FeatureCollection",
+     "crs_note": "EPSG:4326 lon/lat",
+     "features": [
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         35.2474998,
+         32.2183332
+        ]
+       },
+       "properties": {
+        "role": "query_location"
+       }
+      },
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         35.2474787,
+         32.2183204
+        ]
+       },
+       "properties": {
+        "role": "snap_point",
+        "connector_m": 2.5,
+        "ambiguous_component": 0
+       }
+      },
+      {
+       "type": "Feature",
+       "geometry": {
+        "type": "Point",
+        "coordinates": [
+         35.2416936,
+         32.2255246
+        ]
+       },
+       "properties": {
+        "role": "facility",
+        "rank": 1,
+        "fac_id": "N431920698",
+        "name_ar": "مستشفى رفيديا",
+        "name_en": "Rafidia Hospital",
+        "category": "hospital",
+        "osm_type_tag": "hospital",
+        "operator": "unknown (not tagged in OSM)",
+        "operational_status": "unknown (OSM records existence, not operation)",
+        "locality": "Nablus",
+        "loccode": "11150920",
+        "osm_last_edit": "2020-07-30",
+        "eligible_baseline": 1,
+        "eligibility_note": "eligible: tagged category",
+        "straight_distance_m": 967.2,
+        "network_distance_m": null,
+        "walk_constant_min": null,
+        "walk_terrain_min": null,
+        "network_status": "unreachable_in_modeled_network"
+       }
+      }
+     ],
+     "n_features_total": 5
+    }
+   },
+   "text_bytes": 8102
+  },
+  {
+   "id": "E3",
+   "question": "invalid (self-intersecting) polygon",
+   "tool": "find_facilities",
+   "arguments": {
+    "polygon": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        35.25,
+        32.21
+       ],
+       [
+        35.26,
+        32.22
+       ],
+       [
+        35.26,
+        32.21
+       ],
+       [
+        35.25,
+        32.22
+       ],
+       [
+        35.25,
+        32.21
+       ]
+      ]
+     ]
+    }
+   },
+   "is_error": false,
+   "seconds": 0.03,
+   "structured": {
+    "tool": "find_facilities",
+    "status": "invalid_geometry",
+    "query": {
+     "polygon": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         35.25,
+         32.21
+        ],
+        [
+         35.26,
+         32.22
+        ],
+        [
+         35.26,
+         32.21
+        ],
+        [
+         35.25,
+         32.22
+        ],
+        [
+         35.25,
+         32.21
+        ]
+       ]
+      ]
+     },
+     "distance_method": "straight",
+     "network_version": "inclusive",
+     "eligibility": "baseline"
+    },
+    "results": {},
+    "units": {},
+    "model": null,
+    "network_version": null,
+    "data_sources": [],
+    "reference_dates": {
+     "population": "2020 (PCBS projection)",
+     "network": "2026-12-13 (OSM)",
+     "facilities": "2026-12-13 (OSM)"
+    },
+    "assumptions": [],
+    "limitations": [
+     "Population reference year is 2020 (PCBS projections); network and facilities are 2026-12-13 OSM snapshots.",
+     "Facility existence comes from OSM; operating status is unknown; counts are not capacity.",
+     "Connectors between a location and the network are assumed straight, flat walking links.",
+     "Modeled accessibility does not establish actual safety, legal access, movement restrictions or current service availability."
+    ],
+    "warnings": [],
+    "error": {
+     "code": "invalid_geometry",
+     "message": "Polygon is invalid: Self-intersection[35.255 32.215]. It is not repaired automatically."
+    },
+    "geojson": null
+   },
+   "text_bytes": 1506
+  },
+  {
+   "id": "E4",
+   "question": "minute threshold with a distance method",
+   "tool": "coverage_gaps",
+   "arguments": {
+    "category": "pharmacy",
+    "threshold": 10,
+    "unit": "min",
+    "method": "straight"
+   },
+   "is_error": false,
+   "seconds": 0.02,
+   "structured": {
+    "tool": "coverage_gaps",
+    "status": "invalid_parameters",
+    "query": {
+     "category": "pharmacy",
+     "threshold": 10.0,
+     "unit": "min",
+     "method": "straight",
+     "network_version": "inclusive",
+     "eligibility": "baseline",
+     "include_geometry": true,
+     "max_features": 500
+    },
+    "results": {},
+    "units": {},
+    "model": null,
+    "network_version": null,
+    "data_sources": [],
+    "reference_dates": {
+     "population": "2020 (PCBS projection)",
+     "network": "2026-12-13 (OSM)",
+     "facilities": "2026-12-13 (OSM)"
+    },
+    "assumptions": [],
+    "limitations": [
+     "Population reference year is 2020 (PCBS projections); network and facilities are 2026-12-13 OSM snapshots.",
+     "Facility existence comes from OSM; operating status is unknown; counts are not capacity.",
+     "Connectors between a location and the network are assumed straight, flat walking links.",
+     "Modeled accessibility does not establish actual safety, legal access, movement restrictions or current service availability."
+    ],
+    "warnings": [],
+    "error": {
+     "code": "invalid_parameters",
+     "message": "Minute thresholds need method walk_constant or walk_terrain."
+    },
+    "geojson": null
+   },
+   "text_bytes": 1188
+  },
+  {
+   "id": "E5",
+   "question": "threshold missing for a threshold metric",
+   "tool": "summarize_by",
+   "arguments": {
+    "metric": "pct_population_within",
+    "category": "hospital"
+   },
+   "is_error": false,
+   "seconds": 0.02,
+   "structured": {
+    "tool": "summarize_by",
+    "status": "invalid_parameters",
+    "query": {
+     "metric": "pct_population_within",
+     "category": "hospital",
+     "unit": "min",
+     "method": "walk_terrain",
+     "network_version": "inclusive",
+     "eligibility": "baseline"
+    },
+    "results": {},
+    "units": {},
+    "model": null,
+    "network_version": null,
+    "data_sources": [],
+    "reference_dates": {
+     "population": "2020 (PCBS projection)",
+     "network": "2026-12-13 (OSM)",
+     "facilities": "2026-12-13 (OSM)"
+    },
+    "assumptions": [],
+    "limitations": [
+     "Population reference year is 2020 (PCBS projections); network and facilities are 2026-12-13 OSM snapshots.",
+     "Facility existence comes from OSM; operating status is unknown; counts are not capacity.",
+     "Connectors between a location and the network are assumed straight, flat walking links.",
+     "Modeled accessibility does not establish actual safety, legal access, movement restrictions or current service availability."
+    ],
+    "warnings": [],
+    "error": {
+     "code": "invalid_parameters",
+     "message": "threshold must be a positive number."
+    },
+    "geojson": null
+   },
+   "text_bytes": 1128
+  },
+  {
+   "id": "L1",
+   "question": "list layers",
+   "tool": "list_layers",
+   "arguments": {},
+   "is_error": false,
+   "seconds": 0.17,
+   "structured": {
+    "tool": "list_layers",
+    "status": "ok",
+    "query": {},
+    "results": {
+     "layers": [
+      {
+       "name": "localities",
+       "file": "data\\processed\\nablus_health.gpkg",
+       "description": "7 PCBS study localities (camps separate)",
+       "date_or_source": "PCBS boundaries",
+       "features": 7,
+       "geometry": "Polygon",
+       "crs": "EPSG:28191",
+       "fields_sample": [
+        "OBJECTID",
+        "REGIONCODE",
+        "DISTCODE",
+        "GOVCODE",
+        "LOCCODE",
+        "NAMEAR",
+        "NAMEEN",
+        "NOTES",
+        "area_km2",
+        "area_km2_geodesic_check",
+        "source",
+        "access_date"
+       ]
+      },
+      {
+       "name": "network_extent",
+       "file": "data\\processed\\nablus_health.gpkg",
+       "description": "Routing extent (study area + 3 km + 1 km)",
+       "date_or_source": "Phase 1",
+       "features": 1,
+       "geometry": "Polygon",
+       "crs": "EPSG:28191",
+       "fields_sample": [
+        "name",
+        "definition",
+        "area_km2",
+        "rule_version"
+       ]
+      },
+      {
+       "name": "walk_strict_edges",
+       "file": "data\\processed\\nablus_health.gpkg",
+       "description": "Strict walking network (frozen Phase 1)",
+       "date_or_source": "OSM snapshot 2026-12-13 (network: Step 5 extract; facilities: 10:40:48Z Step 4 + 15:42:20Z Step 2A margin)",
+       "features": 9671,
+       "geometry": "LineString",
+       "crs": "EPSG:28191",
+       "fields_sample": [
+        "osm_way_id",
+        "osm_way_version",
+        "osm_way_timestamp",
+        "highway",
+        "service",
+        "name",
+        "name_ar",
+        "name_en",
+        "ref",
+        "foot",
+        "access",
+        "motor_vehicle"
+       ]
+      },
+      {
+       "name": "walk_inclusive_edges",
+       "file": "data\\processed\\nablus_health.gpkg",
+       "description": "Inclusive walking network (frozen Phase 1)",
+       "date_or_source": "OSM snapshot 2026-12-13 (network: Step 5 extract; facilities: 10:40:48Z Step 4 + 15:42:20Z Step 2A margin)",
+       "features": 11450,
+       "geometry": "LineString",
+       "crs": "EPSG:28191",
+       "fields_sample": [
+        "osm_way_id",
+        "osm_way_version",
+        "osm_way_timestamp",
+        "highway",
+        "service",
+        "name",
+        "name_ar",
+        "name_en",
+        "ref",
+        "foot",
+        "access",
+        "motor_vehicle"
+       ]
+      },
+      {
+       "name": "facilities_phase2",
+       "file": "processed\\phase2\\nablus_accessibility.gpkg",
+       "description": "Classified health facilities (baseline + sensitivity eligibility)",
+       "date_or_source": "OSM snapshot 2026-12-13 (network: Step 5 extract; facilities: 10:40:48Z Step 4 + 15:42:20Z Step 2A margin)",
+       "features": 182,
+       "geometry": "Point",
+       "crs": "EPSG:28191",
+       "fields_sample": [
+        "fac_id",
+        "name_ar",
+        "name_en",
+        "type",
+        "operator",
+        "source",
+        "osm_date",
+        "osm_type",
+        "osm_id",
+        "osm_snapshot_origin",
+        "zone",
+        "dup_group"
+       ]
+      },
+      {
+       "name": "population_origins",
+       "file": "processed\\phase2\\nablus_accessibility.gpkg",
+       "description": "Population origins: GHS-POP 2020 pieces scaled to PCBS 2020",
+       "date_or_source": "PCBS 2020 locality projections (official), distributed with GHS-POP R2023A 2020 grid cells",
+       "features": 4905,
+       "geometry": "Point",
+       "crs": "EPSG:28191",
+       "fields_sample": [
+        "origin_id",
+        "loccode",
+        "pop",
+        "dist_extent_boundary_m",
+        "m0_hospital_m",
+        "m0_hospital_fac",
+        "m0_hospital_edge_flag",
+        "m1s_hospital_m",
+        "m1s_hospital_fac",
+        "m1s_hospital_status",
+        "m1s_hospital_euclid_same_fac_m",
+        "m1s_hospital_detour"
+       ]
+      },
+      {
+       "name": "snap_connectors",
+       "file": "processed\\phase2\\nablus_accessibility.gpkg",
+       "description": "Validated snap positions of origins and facilities",
+       "date_or_source": "Phase 2C",
+       "features": 10172,
+       "geometry": "LineString",
+       "crs": "EPSG:28191",
+       "fields_sample": [
+        "version",
+        "kind",
+        "point_id",
+        "snap_status",
+        "physical_edge_uid",
+        "component_id",
+        "comp_type",
+        "offset_m",
+        "edge_length_m",
+        "connector_m",
+        "snap_x",
+        "snap_y"
+       ]
+      },
+      {
+       "name": "profile_subsegments",
+       "file": "processed\\phase2\\nablus_walking_time.gpkg",
+       "description": "FABDEM directional profile subsegments (~10 m)",
+       "date_or_source": "FABDEM V1-2 + OSM",
+       "features": 353136,
+       "geometry": null,
+       "crs": null,
+       "fields_sample": [
+        "version",
+        "physical_edge_uid",
+        "seq",
+        "d0_m",
+        "d1_m",
+        "dx_m",
+        "z0_fabdem",
+        "z1_fabdem",
+        "grade_fabdem",
+        "grade_copernicus",
+        "eq_fwd_m",
+        "eq_rev_m"
+       ]
+      },
+      {
+       "name": "origins_walking_time",
+       "file": "processed\\phase2\\nablus_walking_time.gpkg",
+       "description": "Validated M2/M3 results per origin (reference)",
+       "date_or_source": "Phase 2G",
+       "features": 4905,
+       "geometry": "Point",
+       "crs": "EPSG:28191",
+       "fields_sample": [
+        "origin_id",
+        "loccode",
+        "locality",
+        "pop",
+        "dist_extent_boundary_m",
+        "m2s_hospital_min",
+        "m3s_hospital_min",
+        "m3s_hospital_fac",
+        "m3s_hospital_status",
+        "m3s_hospital_terrain_extra_min",
+        "m3s_hospital_fac_changed_vs_m1",
+        "m3s_hospital_return_min"
+       ]
+      },
+      {
+       "name": "service_areas_network",
+       "file": "processed\\phase2\\nablus_walking_time.gpkg",
+       "description": "Validated service-area lines (reference)",
+       "date_or_source": "Phase 2G",
+       "features": 40,
+       "geometry": "MultiLineString",
+       "crs": "EPSG:28191",
+       "fields_sample": [
+        "version",
+        "category",
+        "model",
+        "threshold_min",
+        "network_length_km",
+        "n_pieces"
+       ]
+      },
+      {
+       "name": "pcbs_nablus_locality_population_2017_2021.csv",
+       "file": "processed\\pcbs\\pcbs_nablus_locality_population_2017_2021.csv",
+       "description": "PCBS locality projections 2017-2021, all 62 Nablus governorate localities",
+       "geometry": null
+      },
+      {
+       "name": "locality_crosswalk.csv",
+       "file": "processed\\pcbs\\locality_crosswalk.csv",
+       "description": "Locality-code crosswalk: GPKG LOCCODE = '11' + PCBS code",
+       "geometry": null
+      }
+     ],
+     "coverage": "7 PCBS localities of Nablus city area; routing extent = study area + 3 km buffer + 1 km margin",
+     "crs_measurement": "EPSG:28191",
+     "crs_geojson": "EPSG:4326"
+    },
+    "units": {},
+    "model": null,
+    "network_version": null,
+    "data_sources": [
+     {
+      "name": "OpenStreetMap contributors (ODbL)",
+      "date": "2026-12-13",
+      "use": "walking networks, health facilities"
+     },
+     {
+      "name": "PCBS – Projected Mid-Year Population for Nablus Governorate by Locality 2017-2021",
+      "url": "https://www.pcbs.gov.ps/Portals/_Rainbow/Documents/Nablus.xlsx",
+      "retrieved": "2026-12-13",
+      "type": "projection (based on the 2017 census)"
+     },
+     {
+      "name": "GHS-POP R2023A epoch 2020 (European Commission JRC)",
+      "use": "distribution of PCBS 2020 totals inside localities"
+     },
+     {
+      "name": "FABDEM V1-2 (University of Bristol)",
+      "use": "directional slope (Tobler) for walk_terrain"
+     },
+     {
+      "name": "PCBS locality polygons (project GeoPackage)",
+      "crs": "EPSG:28191"
+     }
+    ],
+    "reference_dates": {
+     "population": "2020 (PCBS projection)",
+     "network": "2026-12-13 (OSM)",
+     "facilities": "2026-12-13 (OSM)"
+    },
+    "assumptions": [],
+    "limitations": [
+     "Population reference year is 2020 (PCBS projections); network and facilities are 2026-12-13 OSM snapshots.",
+     "Facility existence comes from OSM; operating status is unknown; counts are not capacity.",
+     "Connectors between a location and the network are assumed straight, flat walking links.",
+     "Modeled accessibility does not establish actual safety, legal access, movement restrictions or current service availability."
+    ],
+    "warnings": [],
+    "error": null,
+    "geojson": null
+   },
+   "text_bytes": 8792
+  },
+  {
+   "id": "A4",
+   "question": "coverage gaps: hospital > 30 min terrain walk, by locality",
+   "tool": "coverage_gaps",
+   "arguments": {
+    "category": "hospital",
+    "threshold": 30,
+    "unit": "min",
+    "method": "walk_terrain",
+    "include_geometry": false
+   },
+   "is_error": false,
+   "seconds": 0.07,
+   "structured": {
+    "tool": "coverage_gaps",
+    "status": "ok",
+    "query": {
+     "category": "hospital",
+     "threshold": 30.0,
+     "unit": "min",
+     "method": "walk_terrain",
+     "speed_m_s": 1.35,
+     "network_version": "inclusive",
+     "eligibility": "baseline"
+    },
+    "results": {
+     "threshold": 30.0,
+     "unit": "min",
+     "area": "all 7 study localities",
+     "population_total": 199805.0,
+     "gap_population": 85088.6,
+     "gap_pct": 42.59,
+     "population_by_class": {
+      "covered": 114691.9,
+      "gap_beyond_threshold": 84846.7,
+      "gap_no_network_path": 241.9,
+      "unknown_unsnapped": 24.5
+     },
+     "gap_origins": 3163,
+     "origins_in_area": 4905,
+     "gap_populated_cell_area_dunam": 20691.9,
+     "residential_area_dunam": null,
+     "residential_area_note": "Not computed: no defensible residential/planning polygon dataset was acquired (GeoMOLG not available). gap_populated_cell_area_dunam is the area of populated GHS-POP grid-cell pieces, NOT residential land.",
+     "by_locality": [
+      {
+       "loccode": "11150835",
+       "locality": "Zawata",
+       "population": 2664.0,
+       "gap_population": 2664.0,
+       "gap_pct": 100.0,
+       "gap_populated_cell_area_dunam": 1275.7
+      },
+      {
+       "loccode": "11150930",
+       "locality": "'Askar Camp (al Qadeem)",
+       "population": 6864.0,
+       "gap_population": 6864.0,
+       "gap_pct": 100.0,
+       "gap_populated_cell_area_dunam": 135.5
+      },
+      {
+       "loccode": "11150931",
+       "locality": "'Askar Camp (al Jadeed)",
+       "population": 5006.0,
+       "gap_population": 5006.0,
+       "gap_pct": 100.0,
+       "gap_populated_cell_area_dunam": 99.9
+      },
+      {
+       "loccode": "11150960",
+       "locality": "Balata Camp",
+       "population": 15367.0,
+       "gap_population": 15367.0,
+       "gap_pct": 100.0,
+       "gap_populated_cell_area_dunam": 273.7
+      },
+      {
+       "loccode": "11150875",
+       "locality": "Beit Wazan",
+       "population": 1378.0,
+       "gap_population": 1290.6,
+       "gap_pct": 93.66,
+       "gap_populated_cell_area_dunam": 1221.1
+      },
+      {
+       "loccode": "11150920",
+       "locality": "Nablus",
+       "population": 164758.0,
+       "gap_population": 53897.0,
+       "gap_pct": 32.71,
+       "gap_populated_cell_area_dunam": 17685.8
+      },
+      {
+       "loccode": "11150880",
+       "locality": "'Ein Beit el Ma Camp",
+       "population": 3768.0,
+       "gap_population": 0.0,
+       "gap_pct": 0.0,
+       "gap_populated_cell_area_dunam": 0.0
+      }
+     ],
+     "geometry_features_returned": 0,
+     "geometry_truncated": null
+    },
+    "units": {
+     "population": "persons (PCBS 2020 projection)",
+     "area": "dunam (1,000 m²)",
+     "threshold": "min"
+    },
+    "model": "Directional Tobler-adjusted walking time on FABDEM ~10 m profile subsegments, v(s)=v_flat·f(s)/f(0), f(s)=6·exp(-3.5·|s+0.05|) (M3); connectors flat.",
+    "network_version": {
+     "version": "inclusive",
+     "description": "Inclusive: Strict + ways with uncertain pedestrian access (draft-3.1 rules)"
+    },
+    "data_sources": [
+     {
+      "name": "OpenStreetMap contributors (ODbL)",
+      "date": "2026-12-13",
+      "use": "walking networks, health facilities"
+     },
+     {
+      "name": "PCBS – Projected Mid-Year Population for Nablus Governorate by Locality 2017-2021",
+      "url": "https://www.pcbs.gov.ps/Portals/_Rainbow/Documents/Nablus.xlsx",
+      "retrieved": "2026-12-13",
+      "type": "projection (based on the 2017 census)"
+     },
+     {
+      "name": "GHS-POP R2023A epoch 2020 (European Commission JRC)",
+      "use": "distribution of PCBS 2020 totals inside localities"
+     }
+    ],
+    "reference_dates": {
+     "population": "2020 (PCBS projection)",
+     "network": "2026-12-13 (OSM)",
+     "facilities": "2026-12-13 (OSM)"
+    },
+    "assumptions": [
+     "Origins = GHS-POP 2020 grid-cell pieces scaled to PCBS 2020 locality totals; each origin's population is assigned to one representative point.",
+     "Walking speed default 1.35 m/s = median of 20-69 y sex×decade means in Bohannon & Andrews (2011); slower reference 0.94 m/s (women 80-99 y). Tobler (1993) is a hiking function, not locally validated."
+    ],
+    "limitations": [
+     "Refugee-camp populations: grids underestimate camps 4-5x; totals are PCBS, within-camp spread uncertain.",
+     "Population reference year is 2020 (PCBS projections); network and facilities are 2026-12-13 OSM snapshots.",
+     "Facility existence comes from OSM; operating status is unknown; counts are not capacity.",
+     "Connectors between a location and the network are assumed straight, flat walking links.",
+     "Modeled accessibility does not establish actual safety, legal access, movement restrictions or current service availability."
+    ],
+    "warnings": [],
+    "error": null,
+    "geojson": null
+   },
+   "text_bytes": 4828
+  },
+  {
+   "id": "A5r",
+   "question": "% population within 15 min of primary care, ranked",
+   "tool": "summarize_by",
+   "arguments": {
+    "metric": "pct_population_within",
+    "category": "primary_care",
+    "threshold": 15,
+    "unit": "min"
+   },
+   "is_error": false,
+   "seconds": 0.04,
+   "structured": {
+    "tool": "summarize_by",
+    "status": "ok",
+    "query": {
+     "metric": "pct_population_within",
+     "categories": [
+      "primary_care"
+     ],
+     "unit_of_analysis": "locality",
+     "threshold": 15.0,
+     "unit": "min",
+     "method": "walk_terrain",
+     "eligibility": "baseline",
+     "ascending": true
+    },
+    "results": {
+     "ranked": [
+      {
+       "loccode": "11150835",
+       "locality": "Zawata",
+       "locality_ar": "زواتا",
+       "pcbs_population_2020": 2664,
+       "facility_count": 0,
+       "facilities_per_10k": 0.0,
+       "pct_population_within": 5.79,
+       "gap_population": 2509.6,
+       "rank": 1
+      },
+      {
+       "loccode": "11150875",
+       "locality": "Beit Wazan",
+       "locality_ar": "بيت وزن",
+       "pcbs_population_2020": 1378,
+       "facility_count": 0,
+       "facilities_per_10k": 0.0,
+       "pct_population_within": 7.1,
+       "gap_population": 1278.1,
+       "rank": 2
+      },
+      {
+       "loccode": "11150920",
+       "locality": "Nablus",
+       "locality_ar": "نابلس",
+       "pcbs_population_2020": 164758,
+       "facility_count": 36,
+       "facilities_per_10k": 2.185,
+       "pct_population_within": 79.09,
+       "gap_population": 34420.2,
+       "rank": 3
+      },
+      {
+       "loccode": "11150880",
+       "locality": "'Ein Beit el Ma Camp",
+       "locality_ar": "مخيم عين بيت الماء",
+       "pcbs_population_2020": 3768,
+       "facility_count": 0,
+       "facilities_per_10k": 0.0,
+       "pct_population_within": 93.37,
+       "gap_population": 250.0,
+       "rank": 4
+      },
+      {
+       "loccode": "11150960",
+       "locality": "Balata Camp",
+       "locality_ar": "مخيم بلاطة",
+       "pcbs_population_2020": 15367,
+       "facility_count": 1,
+       "facilities_per_10k": 0.651,
+       "pct_population_within": 97.91,
+       "gap_population": 321.5,
+       "rank": 5
+      },
+      {
+       "loccode": "11150930",
+       "locality": "'Askar Camp (al Qadeem)",
+       "locality_ar": "مخيم عسكر) القديم(",
+       "pcbs_population_2020": 6864,
+       "facility_count": 0,
+       "facilities_per_10k": 0.0,
+       "pct_population_within": 100.0,
+       "gap_population": 0.0,
+       "rank": 6
+      },
+      {
+       "loccode": "11150931",
+       "locality": "'Askar Camp (al Jadeed)",
+       "locality_ar": "مخيم عسكر )الجديد(",
+       "pcbs_population_2020": 5006,
+       "facility_count": 1,
+       "facilities_per_10k": 1.998,
+       "pct_population_within": 100.0,
+       "gap_population": 0.0,
+       "rank": 7
+      }
+     ],
+     "ranked_by": "pct_population_within"
+    },
+    "units": {
+     "facilities_per_10k": "facilities per 10,000 residents (PCBS 2020)",
+     "population": "persons",
+     "median_value": null
+    },
+    "model": null,
+    "network_version": {
+     "version": "inclusive",
+     "description": "Inclusive: Strict + ways with uncertain pedestrian access (draft-3.1 rules)"
+    },
+    "data_sources": [
+     {
+      "name": "OpenStreetMap contributors (ODbL)",
+      "date": "2026-12-13",
+      "use": "walking networks, health facilities"
+     },
+     {
+      "name": "PCBS – Projected Mid-Year Population for Nablus Governorate by Locality 2017-2021",
+      "url": "https://www.pcbs.gov.ps/Portals/_Rainbow/Documents/Nablus.xlsx",
+      "retrieved": "2026-12-13",
+      "type": "projection (based on the 2017 census)"
+     },
+     {
+      "name": "PCBS locality polygons (project GeoPackage)",
+      "crs": "EPSG:28191"
+     }
+    ],
+    "reference_dates": {
+     "population": "2020 (PCBS projection)",
+     "network": "2026-12-13 (OSM)",
+     "facilities": "2026-12-13 (OSM)"
+    },
+    "assumptions": [],
+    "limitations": [
+     "Facilities are counted inside each locality boundary only; residents also use facilities in neighbouring localities. Facility counts are not capacity.",
+     "Population reference year is 2020 (PCBS projections); network and facilities are 2026-12-13 OSM snapshots.",
+     "Facility existence comes from OSM; operating status is unknown; counts are not capacity.",
+     "Connectors between a location and the network are assumed straight, flat walking links.",
+     "Modeled accessibility does not establish actual safety, legal access, movement restrictions or current service availability."
+    ],
+    "warnings": [],
+    "error": null,
+    "geojson": null
+   },
+   "text_bytes": 4323
+  },
+  {
+   "id": "S1",
+   "question": "schema validation",
+   "tool": "find_facilities",
+   "arguments": {
+    "point": {
+     "lon": 35.2568166,
+     "lat": 32.2205323
+    },
+    "radius_m": -5
+   },
+   "is_error": true,
+   "structured": null,
+   "text": "Error executing tool find_facilities: 1 validation error for find_facilitiesArguments\nradius_m\n  Input should be greater than 0 [type=greater_than, input_value=-5, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.14/v/greater_than"
+  },
+  {
+   "id": "S2",
+   "question": "schema validation",
+   "tool": "nearest_facility",
+   "arguments": {
+    "point": {
+     "lon": 999,
+     "lat": 32.2
+    },
+    "category": "hospital"
+   },
+   "is_error": true,
+   "structured": null,
+   "text": "Error executing tool nearest_facility: 1 validation error for nearest_facilityArguments\npoint.lon\n  Input should be less than or equal to 180 [type=less_than_equal, input_value=999, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.14/v/less_than_equal"
+  }
+ ]
+}

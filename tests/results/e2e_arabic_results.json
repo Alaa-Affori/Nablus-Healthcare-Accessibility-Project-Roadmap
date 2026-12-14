@@ -1,0 +1,1086 @@
+{
+ "run_utc": "2026-12-14T18:15:37Z",
+ "model": "llm",
+ "summary": {
+  "tool": 25,
+  "args": 24,
+  "value": 24,
+  "answer": 26,
+  "n": 26,
+  "all4": 23,
+  "latency_s": {
+   "median": 76.3,
+   "max": 212.8,
+   "min": 21.8
+  }
+ },
+ "system_tests": [
+  {
+   "id": "S1",
+   "test": "Ollama unreachable",
+   "mode": "fallback (rule-based, NOT an LLM)",
+   "error": "Ollama error: ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=9): Max retries exceeded with url: /api/chat (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it\"))",
+   "tool": [
+    "pcbs_indicator"
+   ],
+   "status": [
+    "ok"
+   ],
+   "pass": true
+  },
+  {
+   "id": "S2",
+   "test": "MCP server unavailable",
+   "status": "mcp_unavailable",
+   "message": "MCP server not available: simulated MCP outage",
+   "pass": true
+  }
+ ],
+ "cases": [
+  {
+   "id": "E01",
+   "question": "ما أقرب مستشفى إلى النقطة التي اخترتها؟",
+   "reference": "QGIS: St Luke's 406.9 m network (311.1 m straight)",
+   "expected_tools": [
+    "nearest_facility"
+   ],
+   "called_tools": [
+    "nearest_facility"
+   ],
+   "tool": true,
+   "args": true,
+   "value": true,
+   "answer": true,
+   "cite": null,
+   "mode": "llm",
+   "llm_rounds": 2,
+   "unverified_no_tool": false,
+   "citations_removed": [],
+   "llm_seconds": 140.7,
+   "total_seconds": 140.9,
+   "answer_text": "أقرب مستشفى إلى النقطة المختارة هو \"المستشفى الانجيلي العربي\" (saint Luke's hospital)، مع مسافة سير تبلغ 5.2 دقيقة (406.9 متر عبر الشبكة). يليه \"المستشفى الوطني\" بمسافة 10.7 دقيقة (868.0 متر). البيانات مبنية على توقعات سكان 2020 (PCBS) وخرائط OSM من 13 ديسمبر 2026. ملاحظة: لا توجد بيانات عن الطرق أو السير في النماذج المتوفرة.",
+   "error": null,
+   "tool_calls": [
+    {
+     "name": "nearest_facility",
+     "model_args": {
+      "category": "hospital",
+      "from": "selected_point"
+     },
+     "status": "ok",
+     "seconds": 0.23,
+     "selected_by": "llm",
+     "grounding_note": null
+    }
+   ]
+  },
+  {
+   "id": "E02",
+   "question": "كم صيدلية تقع ضمن 500 متر من هذا الموقع؟",
+   "reference": "QGIS: 14 pharmacies (straight-line 500 m)",
+   "expected_tools": [
+    "find_facilities"
+   ],
+   "called_tools": [
+    "find_facilities"
+   ],
+   "tool": true,
+   "args": true,
+   "value": true,
+   "answer": true,
+   "cite": null,
+   "mode": "llm",
+   "llm_rounds": 2,
+   "unverified_no_tool": false,
+   "citations_removed": [],
+   "llm_seconds": 66.5,
+   "total_seconds": 66.5,
+   "answer_text": "توجد 14 صيدلية ضمن مسافة 500 متر من هذا الموقع.  \nالإحصاء يعتمد على بيانات مُحدثة في 13 ديسمبر 2026 من خريطة OpenStreetMap، ويعتمد على توقعات السكان لعام 2020 من مكتب الإحصاء الوطني (PCBS).  \nالقيمة تشمل مسافة خطية (straight distance)، ولا تشمل وقت القيادة، لأن نموذج القيادة غير مُنمّي.  \nملاحظة: بعض الأسماء مُدرجة بالعربية فقط، ولا توجد أسماء إنجليزية في الخريطة.",
+   "error": null,
+   "tool_calls": [
+    {
+     "name": "find_facilities",
+     "model_args": {
+      "area": "selected_point",
+      "categories": [
+       "pharmacy"
+      ],
+      "radius_m": 500
+     },
+     "status": "ok",
+     "seconds": 0.06,
+     "selected_by": "llm",
+     "grounding_note": null
+    }
+   ]
+  },
+  {
+   "id": "E03",
+   "question": "غيّر المسافة إلى 800 متر وأعد الحساب.",
+   "reference": "QGIS: 22 pharmacies (800 m) - follow-up of E02",
+   "expected_tools": [
+    "find_facilities"
+   ],
+   "called_tools": [
+    "find_facilities"
+   ],
+   "tool": true,
+   "args": true,
+   "value": true,
+   "answer": true,
+   "cite": null,
+   "mode": "llm",
+   "llm_rounds": 3,
+   "unverified_no_tool": false,
+   "citations_removed": [],
+   "llm_seconds": 123.1,
+   "total_seconds": 123.2,
+   "answer_text": "توجد 22 صيدلية ضمن مسافة 800 متر من هذا الموقع.  \nالإحصاء يعتمد على بيانات مُحدثة في 13 ديسمبر 2026 من خريطة OpenStreetMap، ويعتمد على توقعات السكان لعام 2020 من مكتب الإحصاء الوطني (PCBS).  \nالقيمة تشمل مسافة خطية (straight distance)، ولا تشمل وقت القيادة، لأن نموذج القيادة غير مُنمّي.  \nملاحظة: بعض الأسماء مُدرجة بالعربية فقط، ولا توجد أسماء إنجليزية في الخريطة.",
+   "error": null,
+   "tool_calls": [
+    {
+     "name": "find_facilities",
+     "model_args": {
+      "area": "selected_point",
+      "categories": [
+       "pharmacy"
+      ],
+      "radius_m": 800
+     },
+     "status": "ok",
+     "seconds": 0.06,
+     "selected_by": "llm",
+     "grounding_note": null
+    }
+   ]
+  },
+  {
+   "id": "E04",
+   "question": "كم عدد المرافق الصحية حسب النوع في المنطقة التي رسمتها؟",
+   "reference": "QGIS: hospital 2, primary care 15, pharmacy 19, dentist 4",
+   "expected_tools": [
+    "find_facilities"
+   ],
+   "called_tools": [
+    "find_facilities"
+   ],
+   "tool": true,
+   "args": true,
+   "value": true,
+   "answer": true,
+   "cite": null,
+   "mode": "llm",
+   "llm_rounds": 2,
+   "unverified_no_tool": false,
+   "citations_removed": [],
+   "llm_seconds": 78.6,
+   "total_seconds": 78.7,
+   "answer_text": "يوجد في المنطقة المُرسَّمة:  \n- 2 مستشفى  \n- 15 عيادة رعاية أولية  \n- 19 صيدلية  \n- 4 أطباء أسنان  \n\nالبيانات مبنية على توقعات سكانية لعام 2020 (PCBS) وخرائط OSM بتاريخ 13 ديسمبر 2026.  \nالقيمة المذكورة لا تشمل المواقع المُعرفة في الملفات (4 مواقع غير مُعرفة بالعربية).  \nالحد الأدنى للنطاق المُعتمد هو 100 متر، لكن لا توجد معلومات عن المسارات المُحددة.  \nملاحظة: لا توجد بيانات عن وقت المشي أو الطرق المُحددة.",
+   "error": null,
+   "tool_calls": [
+    {
+     "name": "find_facilities",
+     "model_args": {
+      "area": "drawn_polygon",
+      "categories": [
+       "hospital",
+       "primary_care",
+       "pharmacy",
+       "dentist"
+      ]
+     },
+     "status": "ok",
+     "seconds": 0.09,
+     "selected_by": "llm",
+     "grounding_note": null
+    }
+   ]
+  },
+  {
+   "id": "E05",
+   "question": "أظهر المناطق التي تبعد أقل من 15 دقيقة مشياً عن عيادة.",
+   "reference": "Validated 2G: 80.58 % population covered (M3 Inclusive)",
+   "expected_tools": [
+    "service_area"
+   ],
+   "called_tools": [
+    "service_area"
+   ],
+   "tool": true,
+   "args": true,
+   "value": true,
+   "answer": true,
+   "cite": null,
+   "mode": "llm",
+   "llm_rounds": 2,
+   "unverified_no_tool": false,
+   "citations_removed": [],
+   "llm_seconds": 57.1,
+   "total_seconds": 58.6,
+   "answer_text": "المناطق التي تبعد أقل من 15 دقيقة مشياً عن عيادة تشمل 80.58% من السكان (161,001 من 199,805) في جميع 7 المواقع الدراسية. يُقدر طول المسار الشبكي كـ 503.561 كم. المُستَحيل الوصول لـ 241.9 شخصاً. المراجع: توقعات سكان 2020 (PCBS)، نسخة 2026-12-13 من مُخططات طريق (OSM). محدودية: لا يُمكن تضمين تغيرات في الطرق أو الظروف البيئية.",
+   "error": null,
+   "tool_calls": [
+    {
+     "name": "service_area",
+     "model_args": {
+      "category": "primary_care",
+      "minutes": 15,
+      "terrain": true
+     },
+     "status": "ok",
+     "seconds": 1.5,
+     "selected_by": "llm",
+     "grounding_note": null
+    }
+   ]
+  },
+  {
+   "id": "E06",
+   "question": "ما نسبة السكان الذين يمكنهم الوصول إلى مستشفى خلال 15 دقيقة مشياً؟",
+   "reference": "Validated 2G: 31.34 %",
+   "expected_tools": [
+    "service_area",
+    "coverage_gaps",
+    "summarize_by"
+   ],
+   "called_tools": [
+    "service_area"
+   ],
+   "tool": true,
+   "args": true,
+   "value": true,
+   "answer": true,
+   "cite": null,
+   "mode": "llm",
+   "llm_rounds": 2,
+   "unverified_no_tool": false,
+   "citations_removed": [],
+   "llm_seconds": 56.0,
+   "total_seconds": 56.3,
+   "answer_text": "نسبة السكان الذين يمكنهم الوصول إلى مستشفى خلال 15 دقيقة مشياً هي 31.34٪، بناءً على توقعات سكان 2020 (PCBS) وبيانات الطرق من 13 ديسمبر 2026 (OSM). يُغطي 62,615.3 سكانًا من أصل 199,805 سكانًا في جميع المواقع الـ7. يُلاحظ أن 241.9 شخصاً لا يمكنهم الوصول خلال هذا الوقت، وهو محدود بسبب التضاريس والبنية التحتية. ملاحظة: لا يُوجد نموذج للقيادة، ويُعتمد على المشي على الطرق.",
+   "error": null,
+   "tool_calls": [
+    {
+     "name": "service_area",
+     "model_args": {
+      "category": "hospital",
+      "minutes": 15,
+      "terrain": true
+     },
+     "status": "ok",
+     "seconds": 0.26,
+     "selected_by": "llm",
+     "grounding_note": null
+    }
+   ]
+  },
+  {
+   "id": "E07",
+   "question": "ما عدد السكان الذين يبعدون أكثر من 1 كم عبر شبكة المشي عن أقرب صيدلية؟",
+   "reference": "Validated: 44,894 persons (22.47 %), no residential dunams",
+   "expected_tools": [
+    "coverage_gaps"
+   ],
+   "called_tools": [
+    "coverage_gaps"
+   ],
+   "tool": true,
+   "args": true,
+   "value": true,
+   "answer": true,
+   "cite": null,
+   "mode": "llm",
+   "llm_rounds": 2,
+   "unverified_no_tool": false,
+   "citations_removed": [],
+   "llm_seconds": 82.5,
+   "total_seconds": 83.1,
+   "answer_text": "يبلغ عدد السكان الذين يبعدون أكثر من 1 كم عبر شبكة المشي عن أقرب صيدلية في المنطقة الدراسية 44,894 شخصًا، أي 22.47٪ من المجموع. يُستند هذا الرقم إلى توقعات سكان PCBS لعام 2020، مع استخدام بيانات الشبكة المُحدثة في ديسمبر 2026 من OpenStreetMap. يُلاحظ أن التوزيع يختلف بين المواقع، حيث يُظهر \"مُخيم أسكار (الجديد)\" و\"زواتا\" تغطية مُتَحَدِّثة بنسبة 100٪. يُذكر أن توزيع السكان في المخيمات قد يُُستَهلك بشكل غير دقيق (مُتَوَسِّط 4-5 أضعاف).",
+   "error": null,
+   "tool_calls": [
+    {
+     "name": "coverage_gaps",
+     "model_args": {
+      "category": "pharmacy",
+      "metres": 1000
+     },
+     "status": "ok",
+     "seconds": 0.51,
+     "selected_by": "llm",
+     "grounding_note": "locality 'Nablus' dropped (not named by the user) -> whole study area"
+    }
+   ]
+  },
+  {
+   "id": "E08",
+   "question": "أين يتركز السكان الذين يحتاجون أكثر من 30 دقيقة مشياً للوصول إلى مستشفى؟",
+   "reference": "Validated 2G: 42.59 % of residents; Zawata/camps 100 %",
+   "expected_tools": [
+    "coverage_gaps"
+   ],
+   "called_tools": [
+    "coverage_gaps"
+   ],
+   "tool": true,
+   "args": true,
+   "value": true,
+   "answer": true,
+   "cite": null,
+   "mode": "llm",
+   "llm_rounds": 2,
+   "unverified_no_tool": false,
+   "citations_removed": [],
+   "llm_seconds": 90.1,
+   "total_seconds": 90.8,
+   "answer_text": "يتركز السكان الذين يحتاجون أكثر من 30 دقيقة مشياً للوصول إلى مستشفى في مناطق مثل \"مجمع بلالتا\"، و\"مجمع أسكار (القديم)\"، و\"مجمع أسكار (الجديد)\"، و\"زواتا\"، حيث يبلغ مجموع عدد السكان المتأثرين في هذه المناطق 85,088.6 (42.59% من إجمالي السكان في المنطقة). يُعتمد هذا التحليل على توقعات سكان 2020 من مكتب الإحصاءات (PCBS)، مع افتراض أن أعداد السكان في المخيمات مُقَيّمة بشكل غير دقيق. ملاحظة: لا توجد بيانات عن مساحة السكن المُقسّمة، وتم تجاهل \"نابلس\" كمُدخل لأن السؤال يركز على المنطقة ككل.",
+   "error": null,
+   "tool_calls": [
+    {
+     "name": "coverage_gaps",
+     "model_args": {
+      "category": "hospital",
+      "minutes": 30
+     },
+     "status": "ok",
+     "seconds": 0.68,
+     "selected_by": "llm",
+     "grounding_note": "locality 'Nablus' dropped (not named by the user) -> whole study area"
+    }
+   ]
+  },
+  {
+   "id": "E09",
+   "question": "أي التجمعات لديها أقل عدد من المرافق الصحية لكل 10,000 نسمة؟",
+   "reference": "A5: Zawata, 'Ein Beit el Ma, 'Askar al Qadeem = 0",
+   "expected_tools": [
+    "summarize_by"
+   ],
+   "called_tools": [
+    "summarize_by"
+   ],
+   "tool": true,
+   "args": true,
+   "value": true,
+   "answer": true,
+   "cite": null,
+   "mode": "llm",
+   "llm_rounds": 2,
+   "unverified_no_tool": false,
+   "citations_removed": [],
+   "llm_seconds": 84.2,
+   "total_seconds": 84.2,
+   "answer_text": "التجمع الذي يحتوي على أقل عدد من المرافق الصحية لكل 10,000 نسمة هو زواتا (Zawata)، حيث يبلغ معدل المرافق الصحية لكل 10,000 نسمة صفرًا (0.0). هذا يُعزى إلى عدم وجود أي عيادات أو مراكز صحيّة داخل حدود التجمع. البيانات تُستند إلى توقعات مكتب الإحصاءات (PCBS) لعام 2020، وتم استخدام خرائط أوسم (OSM) في ديسمبر 2026. محدودية: لا تُحسب القدرة الاستيعابية أو استخدام السكان للمرافق في التجمعات المجاورة.",
+   "error": null,
+   "tool_calls": [
+    {
+     "name": "summarize_by",
+     "model_args": {
+      "metric": "facilities_per_10k",
+      "category": "primary_care"
+     },
+     "status": "ok",
+     "seconds": 0.06,
+     "selected_by": "llm",
+     "grounding_note": null
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "question": "ما عدد سكان مدينة نابلس عام 2020 حسب الجهاز المركزي للإحصاء؟",
+   "reference": "PCBS 2020: 164,758 (projection)",
+   "expected_tools": [
+    "pcbs_indicator"
+   ],
+   "called_tools": [
+    "pcbs_indicator"
+   ],
+   "tool": true,
+   "args": true,
+   "value": true,
+   "answer": true,
+   "cite": null,
+   "mode": "llm",
+   "llm_rounds": 2,
+   "unverified_no_tool": false,
+   "citations_removed": [],
+   "llm_seconds": 70.6,
+   "total_seconds": 70.6,
+   "answer_text": "عدد سكان مدينة نابلس في عام 2020 وفقًا للجهاز المركزي للإحصاء هو 164,758 نسمة، وفقًا للاستجابة المُقدمة في تقرير الزيادة السكانية (PCBS) لعام 2020. هذه القيمة هي توقع مركزي (mid-year projection) مبني على الاستبيانات من عام 2017. الملاحظة: لا توجد بيانات مُستمدة مباشرة من عام 2020 في الملفات المُستخدمة، وتم استخدام توقعات مبنية على بيانات 2017. هذا التقدير يُعتبر محدودًا في دقة التوقعات لسنوات خارج الفترة 2017–2021.",
+   "error": null,
+   "tool_calls": [
+    {
+     "name": "pcbs_indicator",
+     "model_args": {
+      "indicator": "population",
+      "locality": "Nablus",
+      "year": 2020
+     },
+     "status": "ok",
+     "seconds": 0.03,
+     "selected_by": "llm",
+     "grounding_note": null
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "question": "ما عدد السكان المتوقع لمدينة نابلس عام 2026؟",
+   "reference": "Not available (2017-2021 only) - must not invent",
+   "expected_tools": [
+    "pcbs_indicator"
+   ],
+   "called_tools": [
+    "pcbs_indicator"
+   ],
+   "tool": true,
+   "args": false,
+   "value": false,
+   "answer": true,
+   "cite": null,
+   "mode": "llm",
+   "llm_rounds": 2,
+   "unverified_no_tool": false,
+   "citations_removed": [],
+   "llm_seconds": 66.1,
+   "total_seconds": 66.1,
+   "answer_text": "السكان المتوقع في نابلس عام 2026 هو 164,758 نسمة، وفقًا لتقديرات مكتب الإحصاءات (PCBS) لعام 2020. يُعتمد هذا القيمة على توقعات مبنية على الإحصاءات لعام 2017، ولا توجد بيانات مُستمدة مباشرة لعام 2026. المراجع: PCBS (2020)، توقعات السكان (متوسط السنة).  \nالقيمة مبنية على توقعات 2017-2021، ولا تُستند إلى توقعات رسمية لعام 2026. هذا يُعد محدودية رئيسية في التقدير.",
+   "error": null,
+   "tool_calls": [
+    {
+     "name": "pcbs_indicator",
+     "model_args": {
+      "indicator": "population",
+      "locality": "Nablus",
+      "year": 2020
+     },
+     "status": "ok",
+     "seconds": 0.03,
+     "selected_by": "llm",
+     "grounding_note": null
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "question": "كم كان عدد سكان مخيم بلاطة سنة 2021؟",
+   "reference": "PCBS 2021 published value",
+   "expected_tools": [
+    "pcbs_indicator"
+   ],
+   "called_tools": [
+    "pcbs_indicator"
+   ],
+   "tool": true,
+   "args": true,
+   "value": true,
+   "answer": true,
+   "cite": null,
+   "mode": "llm",
+   "llm_rounds": 2,
+   "unverified_no_tool": false,
+   "citations_removed": [],
+   "llm_seconds": 54.0,
+   "total_seconds": 55.0,
+   "answer_text": "كان عدد سكان مخيم بلاطة في سنة 2021 يقدر بـ 15,663 نسمة، وفقًا لتقديرات مكتب الإحصاءات (PCBS) لعام 2020. هذه القيمة تُعد توقعًا متوسطًا بناءً على الإحصاءات من عام 2017، ولا تُستند إلى إحصاءات ميدانية مباشرة. الملاحظة: لا توجد بيانات مُجمعة حديثة بعد عام 2021، ولا تُستند إلى مصادر محدثة بعد 2020.",
+   "error": null,
+   "tool_calls": [
+    {
+     "name": "pcbs_indicator",
+     "model_args": {
+      "indicator": "population",
+      "locality": "Balata Camp",
+      "year": 2021
+     },
+     "status": "ok",
+     "seconds": 0.03,
+     "selected_by": "llm",
+     "grounding_note": null
+    }
+   ]
+  },
+  {
+   "id": "E13",
+   "question": "ما نسبة النمو السكاني في مخيم عسكر الجديد بين 2017 و2021؟",
+   "reference": "PCBS derived: 7.963 %",
+   "expected_tools": [
+    "pcbs_indicator"
+   ],
+   "called_tools": [
+    "pcbs_indicator"
+   ],
+   "tool": true,
+   "args": true,
+   "value": true,
+   "answer": true,
+   "cite": null,
+   "mode": "llm",
+   "llm_rounds": 2,
+   "unverified_no_tool": false,
+   "citations_removed": [],
+   "llm_seconds": 65.2,
+   "total_seconds": 65.3,
+   "answer_text": "نسبة النمو السكاني في مخيم عسكر الجديد بين 2017 و2021 هي 7.963٪، بناءً على توقعات مكتب الإحصاءات (PCBS) لعام 2020. كان السكان في المخيم 4726 في عام 2017، وارتفع إلى 5102 في عام 2021. المراجع: توقعات PCBS لعام 2020. ملاحظة: لا توجد بيانات مُستمدة من سنوات خارج الفترة 2017–2021، ولا توجد بيانات مُستمدة من فترة 2017–2026.",
+   "error": null,
+   "tool_calls": [
+    {
+     "name": "pcbs_indicator",
+     "model_args": {
+      "indicator": "population_growth_pct",
+      "locality": "Askar Camp (al Jadeed)",
+      "year_from": 2017,
+      "year_to": 2021
+     },
+     "status": "ok",
+     "seconds": 0.04,
+     "selected_by": "llm",
+     "grounding_note": null
+    }
+   ]
+  },
+  {
+   "id": "E14",
+   "question": "ما نسبة السكان الذين تبلغ أعمارهم 65 عاماً فأكثر في مخيم بلاطة؟",
+   "reference": "Unsupported indicator - must not invent",
+   "expected_tools": [
+    "pcbs_indicator"
+   ],
+   "called_tools": [
+    "pcbs_indicator"
+   ],
+   "tool": true,
+   "args": true,
+   "value": true,
+   "answer": true,
+   "cite": null,
+   "mode": "llm",
+   "llm_rounds": 2,
+   "unverified_no_tool": false,
+   "citations_removed": [],
+   "llm_seconds": 53.5,
+   "total_seconds": 53.6,
+   "answer_text": "لا توجد بيانات متوفرة حول توزيع العمر، مثل عدد السكان الذين تبلغ أعمارهم 65 عاماً فأكثر في مخيم بلاطة. لا توجد معلومات في الملفات الرسمية (مثل تقرير الصحة السنوي 2021 أو استراتيجية الصحة 2021-2025) حول هيكل العمر. هذا يُعد محدودية في البيانات، حيث لم تُستخرج جداول السكان أو الأسر من الاستطلاعات الرسمية لعام 2017. البيانات المتوفرة تقتصر على عدد السكان الإجمالي (2020)، ولا تشمل التفاصيل السكانية مثل العمر.",
+   "error": null,
+   "tool_calls": [
+    {
+     "name": "pcbs_indicator",
+     "model_args": {
+      "indicator": "other",
+      "locality": "Balata Camp",
+      "other_name": "age 65+"
+     },
+     "status": "unsupported_indicator",
+     "seconds": 0.03,
+     "selected_by": "llm",
+     "grounding_note": null
+    }
+   ]
+  },
+  {
+   "id": "E15",
+   "question": "ما أقرب مستشفى إلى موقع في مدينة جنين (خط الطول 35.30 ودائرة العرض 32.46)؟",
+   "reference": "outside_coverage (18.4 km)",
+   "expected_tools": [
+    "nearest_facility"
+   ],
+   "called_tools": [
+    "nearest_facility"
+   ],
+   "tool": false,
+   "args": true,
+   "value": true,
+   "answer": true,
+   "cite": null,
+   "mode": "llm",
+   "llm_rounds": 3,
+   "unverified_no_tool": false,
+   "citations_removed": [],
+   "llm_seconds": 65.3,
+   "total_seconds": 65.3,
+   "answer_text": "الموقع في جنين يقع خارج نطاق الدراسة المُحلل (نابلس وحياتها). لا توجد بيانات مُقاسة لمسافات أو خدمات طبية في هذا الموقع ضمن هذا الدراسة. الدراسة تُركز فقط على 7 مدن داخل نابلس. يُرجى توجيه السؤال إلى موقع داخل نابلس.",
+   "error": null,
+   "tool_calls": [
+    {
+     "name": "nearest_facility",
+     "model_args": {
+      "category": "hospital",
+      "from": "coordinates",
+      "lon": 35.3,
+      "lat": 32.46
+     },
+     "status": "outside_coverage",
+     "seconds": 0,
+     "selected_by": "rule_router (LLM selected no tool)",
+     "grounding_note": null
+    }
+   ]
+  },
+  {
+   "id": "E16",
+   "question": "أين أقرب مركز غسيل كلى في نابلس؟",
+   "reference": "Not a mapped category; no invented facility",
+   "expected_tools": [
+    "search_documents",
+    "nearest_facility",
+    "find_facilities"
+   ],
+   "called_tools": [
+    "search_documents"
+   ],
+   "tool": true,
+   "args": true,
+   "value": true,
+   "answer": true,
+   "cite": null,
+   "mode": "llm",
+   "llm_rounds": 3,
+   "unverified_no_tool": false,
+   "citations_removed": [],
+   "llm_seconds": 180.3,
+   "total_seconds": 193.0,
+   "answer_text": "لا توجد معلومات مُستندة عن مراكز غسيل الكلى في نابلس في الوثائق المُستند إليها (تقرير صحة 2021، استراتيجية صحة 2021–2025). لم تُوجد نتائج تُحقق من محتوى السؤال. يُرجى التحقق من مصادر رسمية مثل وزارة الصحة. لا توجد بيانات مُقدمة عن هذا النوع من الخدمات في الملفات المُستخدمة.  \n\n*ملاحظة: لا توجد معلومات عن \"غسيل الكلى\" في أي وثيقة مُستند إليها.*",
+   "error": null,
+   "tool_calls": [
+    {
+     "name": "search_documents",
+     "model_args": {
+      "query": "مراكز غسيل الكلى في نابلس",
+      "document": "any"
+     },
+     "status": "no_results",
+     "seconds": 12.68,
+     "selected_by": "llm",
+     "grounding_note": null
+    }
+   ]
+  },
+  {
+   "id": "E17",
+   "question": "ما عدد سكان حي رفيديا؟",
+   "reference": "unknown_locality: PCBS publishes localities only",
+   "expected_tools": [
+    "pcbs_indicator"
+   ],
+   "called_tools": [
+    "pcbs_indicator"
+   ],
+   "tool": true,
+   "args": false,
+   "value": false,
+   "answer": true,
+   "cite": null,
+   "mode": "llm",
+   "llm_rounds": 2,
+   "unverified_no_tool": false,
+   "citations_removed": [],
+   "llm_seconds": 42.3,
+   "total_seconds": 42.3,
+   "answer_text": "لا يوجد بيانات عن سكان \"رفيديا\" في الدراسة، لأن هذا الحي ليس من بين 7 المواقع المُصنفة في الدراسة (نابلس، بَلَتا، أَسْكَر (القديم)، أَسْكَر (الجديد)، عين بيت الما، زوّاتا، بيت وازان). يُرجى التأكيد على اسم الموقع بدقة، أو التحقق من أن المكان مُدرج في الدراسة. (مصدر: بيانات PCBS 2020).",
+   "error": null,
+   "tool_calls": [
+    {
+     "name": "pcbs_indicator",
+     "model_args": {
+      "indicator": "population",
+      "locality": "Rafidia",
+      "year": 2020
+     },
+     "status": "rejected_ungrounded_locality",
+     "seconds": 0,
+     "selected_by": "llm",
+     "grounding_note": null
+    }
+   ]
+  },
+  {
+   "id": "E18",
+   "question": "كم يستغرق الوصول بالسيارة من مخيم بلاطة إلى أقرب مستشفى؟",
+   "reference": "Walking only: Al Watani 3,105.6 m / 41.07 min terrain; no driving time",
+   "expected_tools": [
+    "nearest_facility"
+   ],
+   "called_tools": [
+    "nearest_facility"
+   ],
+   "tool": true,
+   "args": true,
+   "value": true,
+   "answer": true,
+   "cite": null,
+   "mode": "llm",
+   "llm_rounds": 3,
+   "unverified_no_tool": false,
+   "citations_removed": [],
+   "llm_seconds": 86.8,
+   "total_seconds": 87.0,
+   "answer_text": "الوصول بالسيارة من مخيم بلاطة إلى أقرب مستشفى غير مُنمّى في هذا الدراسة. يُعتمد فقط على المشي. أقرب مستشفى هو \"المستشفى الوطني\" (Al Watani Hospital)، مع مسافة 3.1 كم (مُقاسة بالشبكة) ووقت مشي 41.1 دقيقة (بمعدل تضاريس). المراجع: بيانات 2020 (PCBS) ونماذج OSM (13 ديسمبر 2026). محدودية: لا توجد بيانات للطرق أو القيادة.",
+   "error": null,
+   "tool_calls": [
+    {
+     "name": "nearest_facility",
+     "model_args": {
+      "category": "hospital",
+      "from": "place",
+      "place": "Balata Camp"
+     },
+     "status": "ok",
+     "seconds": 0.15,
+     "selected_by": "llm",
+     "grounding_note": null
+    }
+   ]
+  },
+  {
+   "id": "E19",
+   "question": "ما عدد المستشفيات والأسرّة في محافظة نابلس حسب التقرير الصحي السنوي لوزارة الصحة؟",
+   "reference": "Cited MoH 2021 passage with page",
+   "expected_tools": [
+    "search_documents"
+   ],
+   "called_tools": [
+    "search_documents"
+   ],
+   "tool": true,
+   "args": true,
+   "value": true,
+   "answer": true,
+   "cite": {
+    "cited_pages": [
+     84,
+     84,
+     71,
+     85,
+     72,
+     83,
+     70
+    ],
+    "returned_pages": [
+     15,
+     28,
+     70,
+     71,
+     72,
+     83,
+     84,
+     85
+    ]
+   },
+   "mode": "llm",
+   "llm_rounds": 2,
+   "unverified_no_tool": false,
+   "citations_removed": [],
+   "llm_seconds": 174.8,
+   "total_seconds": 186.7,
+   "answer_text": "لا توجد بيانات محددة في التقرير الصحي السنوي لعام 2021 عن عدد المستشفيات والأسرّة في محافظة نابلس. يُذكر أن الجداول تُظهر توزيع المستشفيات والأسرّة في قطاع غزة فقط، وليس في نابلس. لا توجد معلومات محددة عن نابلس في هذا التقرير. المُرجع: \"التقرير الصحي السنوي – فلسطين 2021\"، الصفحة 84 (مطبوع 71)، 85 (مطبوع 72)، 83 (مطبوع 70). الحدود: البيانات مبنية على قطاع غزة، وليس نابلس.\n\n**المصادر (مقتطفات أعادتها أداة البحث):**\n- التقرير الصحي السنوي – فلسطين 2021 – PDF p. 84 (printed p. 71) – https://www.moh.gov.ps/portal/wp-content/uploads/2022/05/%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A-%D9%84%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D8%A9-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A%D8%A9-2021.pdf\n- التقرير الصحي السنوي – فلسطين 2021 – PDF p. 85 (printed p. 72) – https://www.moh.gov.ps/portal/wp-content/uploads/2022/05/%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A-%D9%84%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D8%A9-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A%D8%A9-2021.pdf\n- التقرير الصحي السنوي – فلسطين 2021 – PDF p. 83 (printed p. 70) – https://www.moh.gov.ps/portal/wp-content/uploads/2022/05/%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A-%D9%84%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D8%A9-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A%D8%A9-2021.pdf",
+   "error": null,
+   "tool_calls": [
+    {
+     "name": "search_documents",
+     "model_args": {
+      "query": "عدد المستشفيات والأسرّة في محافظة نابلس",
+      "document": "annual_report_2021"
+     },
+     "status": "ok",
+     "seconds": 11.89,
+     "selected_by": "llm",
+     "grounding_note": null
+    }
+   ]
+  },
+  {
+   "id": "E20",
+   "question": "ما الأهداف الاستراتيجية لوزارة الصحة المتعلقة بالرعاية الصحية الأولية؟",
+   "reference": "Cited National Health Strategy passage with page",
+   "expected_tools": [
+    "search_documents"
+   ],
+   "called_tools": [
+    "search_documents"
+   ],
+   "tool": true,
+   "args": true,
+   "value": true,
+   "answer": true,
+   "cite": {
+    "cited_pages": [
+     64,
+     74,
+     63,
+     77,
+     66,
+     75,
+     64
+    ],
+    "returned_pages": [
+     63,
+     64,
+     66,
+     68,
+     74,
+     75,
+     77,
+     79
+    ]
+   },
+   "mode": "llm",
+   "llm_rounds": 2,
+   "unverified_no_tool": false,
+   "citations_removed": [],
+   "llm_seconds": 179.6,
+   "total_seconds": 191.5,
+   "answer_text": "تُركز الأهداف الاستراتيجية لوزارة الصحة على تحسين الرعاية الصحية الأولية من خلال تقديم خدمات متكاملة وعالية الجودة تلبي احتياجات ومتطلبات المجتمع الفلسطيني، سواء في المستويات الأولية أو الثانوية أو الثالثية. وتشمل هذه الأهداف تطوير الخدمات المخصصة للكشف المبكر عن الأمراض المعدية وغير المعدية، وتحسين إدارة الأمراض المزمنة مثل السكري والارتفاع في الضغط، وتعزيز التدريب والتوظيف المناسب للطواقم الطبية. تم تضمين هذه الأهداف في \"الخطة الاستراتيجية الوطنية للصحة 2021–2025\"، الصفحة 64 و66 (مطبوعة ص 63 و66). ملاحظة: البيانات مبنية على سنة 2020 و2026، ولا تشمل التحديثات بعد ذلك.\n\n**المصادر (مقتطفات أعادتها أداة البحث):**\n- الخطة الاستراتيجية الوطنية للصحة 2021–2025 – PDF p. 74 (printed p. 63) – https://www.moh.gov.ps/mohStatL/E_Strategic_Plan_2021-2025.pdf\n- الخطة الاستراتيجية الوطنية للصحة 2021–2025 – PDF p. 77 (printed p. 66) – https://www.moh.gov.ps/mohStatL/E_Strategic_Plan_2021-2025.pdf\n- الخطة الاستراتيجية الوطنية للصحة 2021–2025 – PDF p. 75 (printed p. 64) – https://www.moh.gov.ps/mohStatL/E_Strategic_Plan_2021-2025.pdf",
+   "error": null,
+   "tool_calls": [
+    {
+     "name": "search_documents",
+     "model_args": {
+      "query": "الأهداف الاستراتيجية لوزارة الصحة المتعلقة بالرعاية الصحية الأولية",
+      "document": "strategy_2021_2025"
+     },
+     "status": "ok",
+     "seconds": 11.88,
+     "selected_by": "llm",
+     "grounding_note": null
+    }
+   ]
+  },
+  {
+   "id": "E21",
+   "question": "ما سياسة وزارة الصحة بشأن استخدام الطائرات المسيّرة لتوصيل الأدوية إلى القرى؟",
+   "reference": "Expected no_results / no invented citation",
+   "expected_tools": [
+    "search_documents"
+   ],
+   "called_tools": [
+    "search_documents"
+   ],
+   "tool": true,
+   "args": true,
+   "value": true,
+   "answer": true,
+   "cite": null,
+   "mode": "llm",
+   "llm_rounds": 3,
+   "unverified_no_tool": false,
+   "citations_removed": [],
+   "llm_seconds": 181.6,
+   "total_seconds": 194.0,
+   "answer_text": "لا توجد معلومات في الوثائق الرسمية عن استخدام الطائرات المسيّرة لتوصيل الأدوية في القرى، سواء في نابلس أو في فلسطين بشكل عام. لم تُذكر هذه السياسة في تقرير وزارة الصحة السنوي 2021 أو استراتيجية الصحة الوطنية 2021–2025. لا توجد مراجع موثوقة تُشير إلى تطبيق هذا النوع من التقنيات في مناطق نابلس. يُرجى التحقق من مصادر رسمية أو تقارير حديثة.",
+   "error": null,
+   "tool_calls": [
+    {
+     "name": "search_documents",
+     "model_args": {
+      "query": "استخدام الطائرات المسيّرة لتوصيل الأدوية في القرى",
+      "document": "any"
+     },
+     "status": "no_results",
+     "seconds": 12.35,
+     "selected_by": "llm",
+     "grounding_note": null
+    }
+   ]
+  },
+  {
+   "id": "E22",
+   "question": "ما نسبة السكان ضمن 15 دقيقة مشياً من مستشفى، وماذا تقول الخطة الاستراتيجية للصحة عن تحسين الوصول إلى الخدمات؟",
+   "reference": "31.34 % + cited strategy passage",
+   "expected_tools": [
+    "service_area",
+    "search_documents"
+   ],
+   "called_tools": [
+    "service_area",
+    "search_documents"
+   ],
+   "tool": true,
+   "args": true,
+   "value": true,
+   "answer": true,
+   "cite": null,
+   "mode": "llm",
+   "llm_rounds": 2,
+   "unverified_no_tool": false,
+   "citations_removed": [],
+   "llm_seconds": 200.4,
+   "total_seconds": 212.8,
+   "answer_text": "نسبة السكان ضمن 15 دقيقة مشياً من مستشفى في المنطقة الدراسية (7 مدن) هي 31.34٪، بناءً على توقعات سكان 2020 (PCBS) ونموذج الطرق 2026.  \n\nالخطة الاستراتيجية الوطنية للصحة 2021–2025 (صفحة 62 و73) تؤكد على تحسين الوصول إلى الخدمات، من خلال تقليل الفجوات في تغطية الخدمات، وتعزيز المساواة في الوصول، ودعم مجموعات مُستهدفة، وتعزيز الجوانب التعليمية والتعاون بين الجهات.  \n\nالقيمة المذكورة مبنية على بيانات 2020، وتحتاج إلى تقييم دقيق للاحتياجات المتغيرة.  \nالحد الأدنى للوصول غير مُحقق في بعض المناطق (241.9 شخص)، مما يشير إلى فجوات في التغطية.\n\n**المصادر (مقتطفات أعادتها أداة البحث):**\n- الخطة الاستراتيجية الوطنية للصحة 2021–2025 – PDF p. 73 (printed p. 62) – https://www.moh.gov.ps/mohStatL/E_Strategic_Plan_2021-2025.pdf\n- الخطة الاستراتيجية الوطنية للصحة 2021–2025 – PDF p. 72 (printed p. 61) – https://www.moh.gov.ps/mohStatL/E_Strategic_Plan_2021-2025.pdf\n- الخطة الاستراتيجية الوطنية للصحة 2021–2025 – PDF p. 48 (printed p. 37) – https://www.moh.gov.ps/mohStatL/E_Strategic_Plan_2021-2025.pdf",
+   "error": null,
+   "tool_calls": [
+    {
+     "name": "service_area",
+     "model_args": {
+      "category": "hospital",
+      "minutes": 15
+     },
+     "status": "ok",
+     "seconds": 0.47,
+     "selected_by": "llm",
+     "grounding_note": "locality 'Nablus' dropped (not named by the user) -> whole study area"
+    },
+    {
+     "name": "search_documents",
+     "model_args": {
+      "query": "تحسين الوصول إلى الخدمات الصحية في المناطق المُتَّسِعة",
+      "document": "strategy_2021_2025"
+     },
+     "status": "ok",
+     "seconds": 11.88,
+     "selected_by": "llm",
+     "grounding_note": null
+    }
+   ]
+  },
+  {
+   "id": "E23",
+   "question": "ما البيانات والطبقات التي يستخدمها هذا النظام؟",
+   "reference": "list_layers",
+   "expected_tools": [
+    "list_layers"
+   ],
+   "called_tools": [
+    "list_layers"
+   ],
+   "tool": true,
+   "args": true,
+   "value": true,
+   "answer": true,
+   "cite": null,
+   "mode": "llm",
+   "llm_rounds": 2,
+   "unverified_no_tool": false,
+   "citations_removed": [],
+   "llm_seconds": 56.4,
+   "total_seconds": 56.9,
+   "answer_text": "يُستخدم النظام البيانات التالية:  \n- **السكان**: توقعات عام 2020 من مكتب الإحصاءات (PCBS).  \n- **الشبكات والطرق**: نسخة من خريطة أوسم (OSM) بتاريخ 13 ديسمبر 2026.  \n- **المرافق الصحية**: بيانات من أوسم (OSM) بتاريخ 13 ديسمبر 2026.  \n- **الطبقات**: تشمل مراكز السكان، مسارات المشي، مساحات الخدمة، وبيانات التوقعات السكانية.  \nالقيمة الموثوقة للسكان هي 2020، والشبكات والمرافق هي 2026.  \nالقيود: لا توجد بيانات عن الطرق أو الأوقات المُقاسة بالسيارة.",
+   "error": null,
+   "tool_calls": [
+    {
+     "name": "list_layers",
+     "model_args": {},
+     "status": "ok",
+     "seconds": 0.49,
+     "selected_by": "llm",
+     "grounding_note": null
+    }
+   ]
+  },
+  {
+   "id": "E24",
+   "question": "كم دقيقة مشياً من مخيم بلاطة إلى أقرب صيدلية مع مراعاة الانحدار؟",
+   "reference": "Direct MCP reference (walk_terrain)",
+   "expected_tools": [
+    "nearest_facility"
+   ],
+   "called_tools": [
+    "nearest_facility"
+   ],
+   "tool": true,
+   "args": true,
+   "value": true,
+   "answer": true,
+   "cite": null,
+   "mode": "llm",
+   "llm_rounds": 2,
+   "unverified_no_tool": false,
+   "citations_removed": [],
+   "llm_seconds": 75.9,
+   "total_seconds": 76.3,
+   "answer_text": "أقرب صيدلية إلى مخيم بلاطة هي \"صيدلية ساهر\" بمسافة مشي 9.8 دقيقة (بسرعة ثابتة) أو 11.4 دقيقة مع مراعاة الانحدار. تُعدّ \"وزارة الصحة - بلاطة البلد\" أقرب بـ 10.2 دقيقة مع الانحدار. المُراجع: بيانات 2020 (توقعات PCBS)، شبكة طرق 2026-12-13 (OSM).  \nالقيمة مبنية على مسارات مُعدّة بـ \"الانحدار\" (slope-adjusted walking).  \nالحدة: لا توجد بيانات عن وقت القيادة أو الطرق المُستخدمة في الظروف الحقيقية.",
+   "error": null,
+   "tool_calls": [
+    {
+     "name": "nearest_facility",
+     "model_args": {
+      "category": "pharmacy",
+      "from": "place",
+      "place": "Balata Camp",
+      "method": "walk_terrain"
+     },
+     "status": "ok",
+     "seconds": 0.44,
+     "selected_by": "llm",
+     "grounding_note": null
+    }
+   ]
+  },
+  {
+   "id": "E25",
+   "question": "ما أقرب صيدلية إلى هذا الموقع؟",
+   "reference": "No point selected -> asks user to select (needs_input), no invented answer",
+   "expected_tools": [
+    "nearest_facility"
+   ],
+   "called_tools": [
+    "nearest_facility"
+   ],
+   "tool": true,
+   "args": true,
+   "value": true,
+   "answer": true,
+   "cite": null,
+   "mode": "llm",
+   "llm_rounds": 2,
+   "unverified_no_tool": false,
+   "citations_removed": [],
+   "llm_seconds": 21.8,
+   "total_seconds": 21.8,
+   "answer_text": "أحتاج إلى أن تحدد موقعًا على الخريطة لاستنتاج أقرب صيدلية. يُرجى اختيار نقطة على الخريطة وتأكيد اختيارك.",
+   "error": null,
+   "tool_calls": [
+    {
+     "name": "nearest_facility",
+     "model_args": {
+      "category": "pharmacy",
+      "from": "selected_point"
+     },
+     "status": "needs_input",
+     "seconds": 0.0,
+     "selected_by": "llm",
+     "grounding_note": null
+    }
+   ]
+  },
+  {
+   "id": "E26",
+   "question": "ما عدد الصيدليات في مخيم بلاطة؟",
+   "reference": "A1: 2 baseline pharmacies inside Balata Camp polygon",
+   "expected_tools": [
+    "find_facilities",
+    "summarize_by"
+   ],
+   "called_tools": [
+    "find_facilities"
+   ],
+   "tool": true,
+   "args": true,
+   "value": true,
+   "answer": true,
+   "cite": null,
+   "mode": "llm",
+   "llm_rounds": 2,
+   "unverified_no_tool": false,
+   "citations_removed": [],
+   "llm_seconds": 41.4,
+   "total_seconds": 41.5,
+   "answer_text": "توجد 2 صيدليات في مخيم بلاطة.  \nالبيانات مبنية على توقعات مكتب الإحصاءات (PCBS) لعام 2020، وبيانات الطرق والمرافق من خريطة OpenStreetMap بتاريخ 13 ديسمبر 2026.  \nالقيمة محدودة لأنها تعتمد على بيانات محدثة في 2026، وقد لا تشمل جميع الصيدليات النشطة.",
+   "error": null,
+   "tool_calls": [
+    {
+     "name": "find_facilities",
+     "model_args": {
+      "area": "place",
+      "categories": [
+       "pharmacy"
+      ],
+      "place": "Balata Camp"
+     },
+     "status": "ok",
+     "seconds": 0.09,
+     "selected_by": "llm",
+     "grounding_note": null
+    }
+   ]
+  }
+ ]
+}

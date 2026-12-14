@@ -1,0 +1,265 @@
+{
+ "positive": [
+  {
+   "q": "كم عدد أسرّة المستشفيات في فلسطين عام 2021؟",
+   "doc_filter": null,
+   "status": "ok",
+   "best": 0.6587,
+   "returned": [
+    [
+     "moh_annual_2021",
+     28
+    ],
+    [
+     "moh_annual_2021",
+     83
+    ],
+    [
+     "moh_annual_2021",
+     84
+    ],
+    [
+     "moh_annual_2021",
+     85
+    ],
+    [
+     "moh_annual_2021",
+     28
+    ]
+   ],
+   "ground_truth_n": 21,
+   "hit@5": true
+  },
+  {
+   "q": "ما معدل إشغال الأسرّة في مستشفيات وزارة الصحة؟",
+   "doc_filter": null,
+   "status": "ok",
+   "best": 0.6262,
+   "returned": [
+    [
+     "moh_annual_2021",
+     28
+    ],
+    [
+     "moh_annual_2021",
+     29
+    ],
+    [
+     "moh_annual_2021",
+     27
+    ],
+    [
+     "moh_annual_2021",
+     86
+    ],
+    [
+     "moh_annual_2021",
+     27
+    ]
+   ],
+   "ground_truth_n": 12,
+   "hit@5": true
+  },
+  {
+   "q": "ما هي خدمات غسيل الكلى المقدمة في المستشفيات؟",
+   "doc_filter": null,
+   "status": "ok",
+   "best": 0.5568,
+   "returned": [
+    [
+     "moh_annual_2021",
+     33
+    ],
+    [
+     "moh_annual_2021",
+     32
+    ],
+    [
+     "moh_annual_2021",
+     4
+    ],
+    [
+     "moh_annual_2021",
+     27
+    ],
+    [
+     "moh_annual_2021",
+     78
+    ]
+   ],
+   "ground_truth_n": 3,
+   "hit@5": true
+  },
+  {
+   "q": "ما عدد الصيدليات والصيادلة المرخصين؟",
+   "doc_filter": null,
+   "status": "ok",
+   "best": 0.6186,
+   "returned": [
+    [
+     "moh_annual_2021",
+     51
+    ],
+    [
+     "moh_annual_2021",
+     52
+    ],
+    [
+     "moh_annual_2021",
+     51
+    ],
+    [
+     "moh_annual_2021",
+     35
+    ],
+    [
+     "moh_annual_2021",
+     12
+    ]
+   ],
+   "ground_truth_n": 8,
+   "hit@5": true
+  },
+  {
+   "q": "ما معدل وفيات الأطفال الرضع في فلسطين؟",
+   "doc_filter": null,
+   "status": "ok",
+   "best": 0.6589,
+   "returned": [
+    [
+     "moh_annual_2021",
+     72
+    ],
+    [
+     "moh_annual_2021",
+     69
+    ],
+    [
+     "moh_annual_2021",
+     71
+    ],
+    [
+     "moh_annual_2021",
+     67
+    ],
+    [
+     "moh_annual_2021",
+     68
+    ]
+   ],
+   "ground_truth_n": 5,
+   "hit@5": true
+  },
+  {
+   "q": "ما الأهداف الاستراتيجية لتطوير الرعاية الصحية الأولية؟",
+   "doc_filter": [
+    "moh_strategy_2021_2025"
+   ],
+   "status": "ok",
+   "best": 0.6185,
+   "returned": [
+    [
+     "moh_strategy_2021_2025",
+     74
+    ],
+    [
+     "moh_strategy_2021_2025",
+     75
+    ],
+    [
+     "moh_strategy_2021_2025",
+     73
+    ],
+    [
+     "moh_strategy_2021_2025",
+     78
+    ],
+    [
+     "moh_strategy_2021_2025",
+     75
+    ]
+   ],
+   "ground_truth_n": 19,
+   "hit@5": true
+  },
+  {
+   "q": "كيف يمكن تحسين وصول المواطنين إلى الخدمات الصحية حسب الخطة الاستراتيجية؟",
+   "doc_filter": [
+    "moh_strategy_2021_2025"
+   ],
+   "status": "ok",
+   "best": 0.5972,
+   "returned": [
+    [
+     "moh_strategy_2021_2025",
+     72
+    ],
+    [
+     "moh_strategy_2021_2025",
+     74
+    ],
+    [
+     "moh_strategy_2021_2025",
+     32
+    ],
+    [
+     "moh_strategy_2021_2025",
+     74
+    ],
+    [
+     "moh_strategy_2021_2025",
+     72
+    ]
+   ],
+   "ground_truth_n": 15,
+   "hit@5": false
+  },
+  {
+   "q": "What are the human resources needs in medical specialties by 2030?",
+   "doc_filter": null,
+   "status": "ok",
+   "best": 0.7066,
+   "returned": [
+    [
+     "moh_strategy_2021_2025",
+     60
+    ],
+    [
+     "moh_strategy_2021_2025",
+     9
+    ],
+    [
+     "moh_strategy_2021_2025",
+     30
+    ],
+    [
+     "moh_strategy_2021_2025",
+     77
+    ],
+    [
+     "moh_strategy_2021_2025",
+     71
+    ]
+   ],
+   "ground_truth_n": 3,
+   "hit@5": true
+  }
+ ],
+ "negative": [
+  {
+   "q": "ما سياسة وزارة الصحة بشأن استخدام الطائرات المسيّرة لتوصيل الأدوية؟",
+   "status": "no_results",
+   "best": 0.4818
+  },
+  {
+   "q": "ما نتيجة مباراة كرة القدم بين برشلونة وريال مدريد؟",
+   "status": "no_results",
+   "best": 0.3754
+  },
+  {
+   "q": "كم سعر تذكرة الحافلة من نابلس إلى رام الله؟",
+   "status": "no_results",
+   "best": 0.4269
+  }
+ ]
+}

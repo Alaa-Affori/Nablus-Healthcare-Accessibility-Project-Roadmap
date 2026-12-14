@@ -221,3 +221,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---- Nablus project additions ----
+# Python environment and caches (rebuild with: uv pip install -r requirements.txt)
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Large data: re-create with the analysis/ scripts (see docs/data_sources.md)
+data/raw/
+data/processed/
+
+# Local / temporary
+tests/results/e2e_partial.json
+*.log
+*.qgz~
+.qgs~
