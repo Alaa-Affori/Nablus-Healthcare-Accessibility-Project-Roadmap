@@ -1,0 +1,57 @@
+﻿category,threshold,unit,method,loccode,locality,population,gap_population,gap_pct,no_network_path_population,unsnapped_population,gap_origins,gap_populated_cell_area_dunam,residential_area_dunam
+pharmacy,1000,m,network_distance,ALL,Study area,199805.0,44894.0,22.47,241.9,24.5,2555.0,16825.4,not computed - no residential/planning polygons
+pharmacy,1000,m,network_distance,11150835,Zawata,2664.0,2663.9,100.0,,,,1274.1,not computed - no residential/planning polygons
+pharmacy,1000,m,network_distance,11150931,'Askar Camp (al Jadeed),5006.0,5006.0,100.0,,,,99.9,not computed - no residential/planning polygons
+pharmacy,1000,m,network_distance,11150920,Nablus,164758.0,35117.2,21.31,,,,14820.6,not computed - no residential/planning polygons
+pharmacy,1000,m,network_distance,11150875,Beit Wazan,1378.0,243.1,17.64,,,,591.8,not computed - no residential/planning polygons
+pharmacy,1000,m,network_distance,11150960,Balata Camp,15367.0,1863.7,12.13,,,,38.9,not computed - no residential/planning polygons
+pharmacy,1000,m,network_distance,11150880,'Ein Beit el Ma Camp,3768.0,0.0,0.0,,,,0.0,not computed - no residential/planning polygons
+pharmacy,1000,m,network_distance,11150930,'Askar Camp (al Qadeem),6864.0,0.0,0.0,,,,0.0,not computed - no residential/planning polygons
+primary_care,1000,m,network_distance,ALL,Study area,199805.0,48960.3,24.5,241.9,24.5,2798.0,18551.9,not computed - no residential/planning polygons
+primary_care,1000,m,network_distance,11150835,Zawata,2664.0,2664.0,100.0,,,,1275.7,not computed - no residential/planning polygons
+primary_care,1000,m,network_distance,11150875,Beit Wazan,1378.0,1360.6,98.74,,,,1247.9,not computed - no residential/planning polygons
+primary_care,1000,m,network_distance,11150920,Nablus,164758.0,42685.9,25.91,,,,15988.6,not computed - no residential/planning polygons
+primary_care,1000,m,network_distance,11150880,'Ein Beit el Ma Camp,3768.0,643.6,17.08,,,,12.5,not computed - no residential/planning polygons
+primary_care,1000,m,network_distance,11150960,Balata Camp,15367.0,1606.2,10.45,,,,27.2,not computed - no residential/planning polygons
+primary_care,1000,m,network_distance,11150930,'Askar Camp (al Qadeem),6864.0,0.0,0.0,,,,0.0,not computed - no residential/planning polygons
+primary_care,1000,m,network_distance,11150931,'Askar Camp (al Jadeed),5006.0,0.0,0.0,,,,0.0,not computed - no residential/planning polygons
+hospital,15,min,walk_terrain,ALL,Study area,199805.0,137165.2,68.65,241.9,24.5,4069.0,27020.4,not computed - no residential/planning polygons
+hospital,15,min,walk_terrain,11150835,Zawata,2664.0,2664.0,100.0,,,,1275.7,not computed - no residential/planning polygons
+hospital,15,min,walk_terrain,11150880,'Ein Beit el Ma Camp,3768.0,3768.0,100.0,,,,57.3,not computed - no residential/planning polygons
+hospital,15,min,walk_terrain,11150930,'Askar Camp (al Qadeem),6864.0,6864.0,100.0,,,,135.5,not computed - no residential/planning polygons
+hospital,15,min,walk_terrain,11150931,'Askar Camp (al Jadeed),5006.0,5006.0,100.0,,,,99.9,not computed - no residential/planning polygons
+hospital,15,min,walk_terrain,11150960,Balata Camp,15367.0,15367.0,100.0,,,,273.7,not computed - no residential/planning polygons
+hospital,15,min,walk_terrain,11150875,Beit Wazan,1378.0,1375.9,99.85,,,,1250.8,not computed - no residential/planning polygons
+hospital,15,min,walk_terrain,11150920,Nablus,164758.0,102120.3,61.98,,,,23927.5,not computed - no residential/planning polygons
+hospital,30,min,walk_terrain,ALL,Study area,199805.0,85088.6,42.59,241.9,24.5,3163.0,20691.9,not computed - no residential/planning polygons
+hospital,30,min,walk_terrain,11150835,Zawata,2664.0,2664.0,100.0,,,,1275.7,not computed - no residential/planning polygons
+hospital,30,min,walk_terrain,11150930,'Askar Camp (al Qadeem),6864.0,6864.0,100.0,,,,135.5,not computed - no residential/planning polygons
+hospital,30,min,walk_terrain,11150931,'Askar Camp (al Jadeed),5006.0,5006.0,100.0,,,,99.9,not computed - no residential/planning polygons
+hospital,30,min,walk_terrain,11150960,Balata Camp,15367.0,15367.0,100.0,,,,273.7,not computed - no residential/planning polygons
+hospital,30,min,walk_terrain,11150875,Beit Wazan,1378.0,1290.6,93.66,,,,1221.1,not computed - no residential/planning polygons
+hospital,30,min,walk_terrain,11150920,Nablus,164758.0,53897.0,32.71,,,,17685.8,not computed - no residential/planning polygons
+hospital,30,min,walk_terrain,11150880,'Ein Beit el Ma Camp,3768.0,0.0,0.0,,,,0.0,not computed - no residential/planning polygons
+primary_care,15,min,walk_terrain,ALL,Study area,199805.0,38779.5,19.41,241.9,24.5,2530.0,16796.2,not computed - no residential/planning polygons
+primary_care,15,min,walk_terrain,11150835,Zawata,2664.0,2509.6,94.21,,,,1252.8,not computed - no residential/planning polygons
+primary_care,15,min,walk_terrain,11150875,Beit Wazan,1378.0,1278.1,92.75,,,,1173.3,not computed - no residential/planning polygons
+primary_care,15,min,walk_terrain,11150920,Nablus,164758.0,34420.2,20.89,,,,14356.2,not computed - no residential/planning polygons
+primary_care,15,min,walk_terrain,11150880,'Ein Beit el Ma Camp,3768.0,250.0,6.63,,,,7.0,not computed - no residential/planning polygons
+primary_care,15,min,walk_terrain,11150960,Balata Camp,15367.0,321.5,2.09,,,,6.8,not computed - no residential/planning polygons
+primary_care,15,min,walk_terrain,11150930,'Askar Camp (al Qadeem),6864.0,0.0,0.0,,,,0.0,not computed - no residential/planning polygons
+primary_care,15,min,walk_terrain,11150931,'Askar Camp (al Jadeed),5006.0,0.0,0.0,,,,0.0,not computed - no residential/planning polygons
+pharmacy,10,min,walk_terrain,ALL,Study area,199805.0,73068.1,36.57,241.9,24.5,3174.0,21184.0,not computed - no residential/planning polygons
+pharmacy,10,min,walk_terrain,11150835,Zawata,2664.0,2664.0,100.0,,,,1275.7,not computed - no residential/planning polygons
+pharmacy,10,min,walk_terrain,11150931,'Askar Camp (al Jadeed),5006.0,5006.0,100.0,,,,99.9,not computed - no residential/planning polygons
+pharmacy,10,min,walk_terrain,11150960,Balata Camp,15367.0,8121.8,52.85,,,,154.9,not computed - no residential/planning polygons
+pharmacy,10,min,walk_terrain,11150875,Beit Wazan,1378.0,637.9,46.29,,,,815.7,not computed - no residential/planning polygons
+pharmacy,10,min,walk_terrain,11150920,Nablus,164758.0,56503.1,34.29,,,,18832.8,not computed - no residential/planning polygons
+pharmacy,10,min,walk_terrain,11150930,'Askar Camp (al Qadeem),6864.0,135.3,1.97,,,,4.9,not computed - no residential/planning polygons
+pharmacy,10,min,walk_terrain,11150880,'Ein Beit el Ma Camp,3768.0,0.0,0.0,,,,0.0,not computed - no residential/planning polygons
+dentist,15,min,walk_terrain,ALL,Study area,199805.0,113978.3,57.04,241.9,24.5,3849.0,25634.5,not computed - no residential/planning polygons
+dentist,15,min,walk_terrain,11150835,Zawata,2664.0,2664.0,100.0,,,,1275.7,not computed - no residential/planning polygons
+dentist,15,min,walk_terrain,11150930,'Askar Camp (al Qadeem),6864.0,6864.0,100.0,,,,135.5,not computed - no residential/planning polygons
+dentist,15,min,walk_terrain,11150931,'Askar Camp (al Jadeed),5006.0,5006.0,100.0,,,,99.9,not computed - no residential/planning polygons
+dentist,15,min,walk_terrain,11150875,Beit Wazan,1378.0,1358.4,98.58,,,,1246.9,not computed - no residential/planning polygons
+dentist,15,min,walk_terrain,11150880,'Ein Beit el Ma Camp,3768.0,3696.2,98.1,,,,56.0,not computed - no residential/planning polygons
+dentist,15,min,walk_terrain,11150920,Nablus,164758.0,93238.3,56.59,,,,22803.8,not computed - no residential/planning polygons
+dentist,15,min,walk_terrain,11150960,Balata Camp,15367.0,1151.5,7.49,,,,16.6,not computed - no residential/planning polygons

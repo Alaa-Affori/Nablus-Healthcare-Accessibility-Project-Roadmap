@@ -1,0 +1,161 @@
+{
+  "build_id": "20261213T163852",
+  "rule_version": "draft-3.1 (2026-12-13; exact zone clipping)",
+  "rules_sha256": "2fd83fc93c9de156b061ea02e2818da4b1839528c7674581ef4f837e4ff70111",
+  "osm_snapshot": "2026-12-13T11:24:21Z",
+  "disclaimer": "Neither network proves pedestrian safety, legal access or current real-world accessibility. Missing OSM access tags mean uncertainty; 'inferred' access is a road-class assumption needing local verification. Checkpoints, settlements and barriers do not modify connectivity.",
+  "length_accounting": "All km figures are PHYSICAL road length (each segment counted once). Directed graphs store two edges per physical segment; directed length = 2 x physical and is never reported as road length.",
+  "network_stats": {
+    "strict": {
+      "physical_segments": 62992,
+      "physical_edges_simplified": 9671,
+      "directed_edges_simplified": 19342,
+      "directed_edges_segment_graph": 125984,
+      "nodes_simplified": 7776,
+      "nodes_segment_graph": 61097,
+      "physical_length_km": 1232.976074115091,
+      "physical_length_geodesic_km": 1232.9562039292528,
+      "directed_edge_length_km_NOT_road_length": 2465.952148230182,
+      "len_in_buffer3km_km": 1031.7616516030903,
+      "len_in_study_area_km": 418.9958165367987,
+      "settlement_overlap_km_descriptive": 77.01089786618586,
+      "components": 105,
+      "components_by_type": {
+        "other_interior": 70,
+        "other_touches_extent_boundary": 34,
+        "largest": 1
+      },
+      "length_km_by_component_type": {
+        "largest": 957.937,
+        "other_interior": 92.497,
+        "other_touches_extent_boundary": 182.542
+      },
+      "largest_component_km": 957.9366479314989,
+      "largest_component_share_pct": 77.693044337377,
+      "study_area_km_in_largest_component": 412.1652386032733,
+      "buffer3km_km_in_largest_component": 870.1594644065751,
+      "boundary_nodes": 120,
+      "keep_reasons": {
+        "dead_end": 1994,
+        "way_endpoint": 7404,
+        "extent_boundary": 120,
+        "attribute_change": 365,
+        "junction": 5318,
+        "tagged_osm_node": 105
+      },
+      "access_status_km": {
+        "explicit_permitted": 3.262,
+        "inferred": 1229.715
+      },
+      "access_status_km_study_area": {
+        "explicit_permitted": 0.575,
+        "inferred": 418.421
+      },
+      "walk_class_km": {
+        "collector_road": 221.971,
+        "local_street": 894.702,
+        "pedestrian_way": 43.268,
+        "service_alley": 6.198,
+        "service_general": 62.43,
+        "steps": 2.868,
+        "track": 1.54
+      },
+      "self_loops": 5,
+      "physical_edges_with_parallel": 116,
+      "flags_km": {
+        "ped_caution": 0.0,
+        "access_uncertain": 0.0,
+        "surface_caution": 177.561,
+        "review_flag": 17.282,
+        "topology_review": 3.015,
+        "is_steps": 2.868
+      }
+    },
+    "inclusive": {
+      "physical_segments": 77655,
+      "physical_edges_simplified": 11450,
+      "directed_edges_simplified": 22900,
+      "directed_edges_segment_graph": 155310,
+      "nodes_simplified": 8988,
+      "nodes_segment_graph": 75193,
+      "physical_length_km": 1592.6255917902758,
+      "physical_length_geodesic_km": 1592.599837550736,
+      "directed_edge_length_km_NOT_road_length": 3185.2511835805517,
+      "len_in_buffer3km_km": 1273.729007275291,
+      "len_in_study_area_km": 453.69487657597494,
+      "settlement_overlap_km_descriptive": 81.35450494915445,
+      "components": 36,
+      "components_by_type": {
+        "other_touches_extent_boundary": 27,
+        "other_interior": 8,
+        "largest": 1
+      },
+      "length_km_by_component_type": {
+        "largest": 1582.732,
+        "other_interior": 1.234,
+        "other_touches_extent_boundary": 8.659
+      },
+      "largest_component_km": 1582.7319627722452,
+      "largest_component_share_pct": 99.37878500326522,
+      "study_area_km_in_largest_component": 453.42799648053915,
+      "buffer3km_km_in_largest_component": 1272.4762829825693,
+      "boundary_nodes": 186,
+      "keep_reasons": {
+        "junction": 6404,
+        "way_endpoint": 8500,
+        "dead_end": 2032,
+        "extent_boundary": 186,
+        "attribute_change": 438,
+        "tagged_osm_node": 126
+      },
+      "access_status_km": {
+        "explicit_permitted": 3.262,
+        "inferred": 1501.226,
+        "uncertain": 88.139
+      },
+      "access_status_km_study_area": {
+        "explicit_permitted": 0.575,
+        "inferred": 430.399,
+        "uncertain": 22.721
+      },
+      "walk_class_km": {
+        "collector_road": 221.971,
+        "local_street": 894.702,
+        "major_road": 77.734,
+        "pedestrian_way": 43.268,
+        "service_alley": 6.198,
+        "service_general": 62.43,
+        "service_private_type": 8.148,
+        "steps": 2.868,
+        "track": 273.051,
+        "unknown_road": 2.256
+      },
+      "self_loops": 12,
+      "physical_edges_with_parallel": 130,
+      "flags_km": {
+        "ped_caution": 77.734,
+        "access_uncertain": 10.405,
+        "surface_caution": 450.729,
+        "review_flag": 22.706,
+        "topology_review": 7.717,
+        "is_steps": 2.868
+      }
+    }
+  },
+  "boundary_nodes_total": 186,
+  "geometric_crossings_review": {
+    "grade_separated_tagged": 9,
+    "touch_without_shared_node": 4,
+    "crossing_without_shared_node": 3
+  },
+  "context": {
+    "road_barriers": 32,
+    "road_checkpoints": 5
+  },
+  "validation_summary": {
+    "total": 40,
+    "passed": 40,
+    "mandatory_failed": []
+  },
+  "zone_vs_routing_note": "Zone statistics in step5_rule_assessment_DRAFT.json clip the network at the study-area or buffer edge; routing uses the full-extent graph, where pieces cut at those zone edges can connect through the surrounding area. Use the full-extent components (component_id) for routing; zone figures are descriptive only."
+}

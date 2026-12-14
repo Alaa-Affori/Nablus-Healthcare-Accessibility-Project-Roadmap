@@ -1,0 +1,33 @@
+{
+  "purpose": "Healthcare facilities, ambulance stations, hospital/clinic buildings, excluded categories",
+  "server": "https://overpass-api.de/api/interpreter",
+  "request_time_utc": "2026-12-13T10:41:49+00:00",
+  "download_date": "2026-12-13",
+  "http_status": 200,
+  "osm_snapshot_timestamp": "2026-12-13T10:40:48Z",
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "bbox_S_W_N_E": "32.143,35.161,32.294,35.361",
+  "element_counts_by_type": {
+    "node": 187,
+    "way": 4
+  },
+  "element_count_total": 191,
+  "tag_group_counts": {
+    "amenity=pharmacy": 91,
+    "amenity=doctors": 43,
+    "amenity=hospital": 17,
+    "amenity=dentist": 11,
+    "has healthcare=*": 16,
+    "amenity=nursing_home": 1,
+    "amenity=social_facility": 1,
+    "amenity=clinic": 23,
+    "building=hospital": 3
+  },
+  "response_bytes": 75088,
+  "sha256": {
+    "response_raw.json": "b6abeb403995d0eac91dfd460dd41b165d7430b485dcf433076afc57806b100d",
+    "query.overpassql": "8b32cb26dd5bd7dde6377ca5403a9fba27cbd587156f8a720596e86ebc52d434"
+  },
+  "licence": "OpenStreetMap data (c) OpenStreetMap contributors, available under the Open Database Licence (ODbL) 1.0 - https://www.openstreetmap.org/copyright",
+  "attribution": "(c) OpenStreetMap contributors"
+}

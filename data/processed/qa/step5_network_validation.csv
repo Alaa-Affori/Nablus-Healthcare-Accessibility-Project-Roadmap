@@ -1,0 +1,41 @@
+﻿id,check,expected,actual,passed,mandatory
+V0,EPSG:28191 clipping synthetic tests,all pass,5/5,True,True
+V1,Strict segments subset of Inclusive (seg_uid),0 Strict-only,0,True,True
+V2,No excluded / foot-prohibited way in any network,0,0,True,True
+V3,Special cases (E1/E2/E3/P2 absent; R1 + track S6a present where inside extent),"16 absent, 4 present",ok,True,True
+V4,"R11 ways in both versions, flagged",14 total / 14 in extent,ok,True,True
+V5,R7 closed ways retained with topology_review=1 (no ring removed),26 total / 25 in extent,ok,True,True
+V6,"Valid geometries, positive lengths (segments + simplified edges)",0,0,True,True
+V6b,"Raw repeated-node segments skipped (a==b, no topological meaning)",reported,0,True,False
+V7,Graph nodes = original OSM nodes + boundary nodes only; listed geometric crossings share no node,"0 invented, nodes = 75193","invented=0, nodes=75193, crossings listed=16, crossings sharing a node=0",True,True
+V8,Each boundary node has exactly one incident segment (no joins at the boundary),0,0,True,True
+V10-strict,strict: physical length conserved by simplification (segments = edges = geometry),1232.976074 km,"edges 1232.976074, geometry 1232.976074",True,True
+V10b-strict,strict: directed edge length = 2 x physical length,2465.952 km,2465.952 km,True,True
+V10c-strict,strict: length conserved per component,all,True,True,True
+V9-strict,strict: components identical before/after simplification; all retained,105,"segment graph 105, simplified 105",True,True
+V16-strict,strict: directed edge_uid unique; exactly 2 directed edges per physical edge,9671 physical x 2,"19342 directed, 19342 unique, pairs!=2: 0",True,True
+V17-strict,strict: every segment appears exactly once in the simplified edges,62992,"62992 distinct, max multiplicity 1",True,True
+V16b-strict,"strict: node_path, seg_uids and geometry follow each directed edge's direction",True,True,True,True
+V18-strict,strict: routing equivalence simplified vs unsimplified (40 sources x all kept nodes),"reachability identical, max diff < 1e-6 m","mismatches 0, max diff 6.18e-11 m",True,True
+V21-strict,"strict: OSMnx simplify_graph cross-check (same kept nodes, same length, same edge count)","7776 nodes, 9671 physical edges","7776 nodes, 9671 physical edges, length diff 0.000e+00 m",True,True
+V10-inclusive,inclusive: physical length conserved by simplification (segments = edges = geometry),1592.625592 km,"edges 1592.625592, geometry 1592.625592",True,True
+V10b-inclusive,inclusive: directed edge length = 2 x physical length,3185.251 km,3185.251 km,True,True
+V10c-inclusive,inclusive: length conserved per component,all,True,True,True
+V9-inclusive,inclusive: components identical before/after simplification; all retained,36,"segment graph 36, simplified 36",True,True
+V16-inclusive,inclusive: directed edge_uid unique; exactly 2 directed edges per physical edge,11450 physical x 2,"22900 directed, 22900 unique, pairs!=2: 0",True,True
+V17-inclusive,inclusive: every segment appears exactly once in the simplified edges,77655,"77655 distinct, max multiplicity 1",True,True
+V16b-inclusive,"inclusive: node_path, seg_uids and geometry follow each directed edge's direction",True,True,True,True
+V18-inclusive,inclusive: routing equivalence simplified vs unsimplified (40 sources x all kept nodes),"reachability identical, max diff < 1e-6 m","mismatches 0, max diff 8.37e-11 m",True,True
+V21-inclusive,"inclusive: OSMnx simplify_graph cross-check (same kept nodes, same length, same edge count)","8988 nodes, 11450 physical edges","8988 nodes, 11450 physical edges, length diff 0.000e+00 m",True,True
+V11-strict,strict: EPSG:28191 build vs approved WGS84 exact-clipping assessment (extent),"105 components, 1232.96 km","components 105 vs WGS84-recomputed 105; geodesic km 1232.956 vs 1232.957; planar km 1232.976; boundary endpoints 120 vs 120; partition split 0, merged 0",True,True
+V12-strict,strict: planar EPSG:28191 vs geodesic length,reported,"planar 1232.976 km, geodesic 1232.956 km, diff +0.0016%",True,False
+V11-inclusive,inclusive: EPSG:28191 build vs approved WGS84 exact-clipping assessment (extent),"36 components, 1592.6 km","components 36 vs WGS84-recomputed 36; geodesic km 1592.600 vs 1592.600; planar km 1592.626; boundary endpoints 186 vs 186; partition split 0, merged 0",True,True
+V12-inclusive,inclusive: planar EPSG:28191 vs geodesic length,reported,"planar 1592.626 km, geodesic 1592.600 km, diff +0.0016%",True,False
+V15,Every eligible way with positive length inside the extent is present,0,0,True,True
+V22,settlement_overlap_m from the UNION of settlement polygons (no double count); descriptive only,<= piece length everywhere,total 81.355 km,True,True
+V13,Reproducibility: two independent builds from the same snapshot are identical,identical,identical,True,True
+V19-strict,"strict: GraphML save/reload identical (IDs, types, geometry, direction, connectivity)",True,"7776 nodes, 19342 directed edges identical",True,True
+V20-strict,strict: unsimplified segment graph reconstructed losslessly from the audit GeoPackage,True,"61097 nodes, 125984 directed segment edges identical",True,True
+V19-inclusive,"inclusive: GraphML save/reload identical (IDs, types, geometry, direction, connectivity)",True,"8988 nodes, 22900 directed edges identical",True,True
+V20-inclusive,inclusive: unsimplified segment graph reconstructed losslessly from the audit GeoPackage,True,"75193 nodes, 155310 directed segment edges identical",True,True
+V14a,Raw files unchanged,identical,True,True,True

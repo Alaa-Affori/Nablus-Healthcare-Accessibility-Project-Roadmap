@@ -1,0 +1,66 @@
+{
+  "dataset": "WorldPop Global2 R2025A v1 - State of Palestine, constrained, 100 m (3 arc-sec) population counts",
+  "reference_years": [
+    2017,
+    2020,
+    2025,
+    2026
+  ],
+  "licence": "CC BY 4.0. WorldPop, University of Southampton. Global2 R2025A v1 (alpha release; may change). DOI 10.5258/SOTON/WP00839.",
+  "download_date": "2026-12-13",
+  "files": [
+    {
+      "file": "pse_pop_2017_CN_100m_R2025A_v1.tif",
+      "url": "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2017/PSE/v1/100m/constrained/pse_pop_2017_CN_100m_R2025A_v1.tif",
+      "bytes": 1624153,
+      "sha256": "29dc3b2850db5b4f09c284f04067e1848fc6f0a9b326236cbdba53dc339a2157",
+      "http_last_modified": "Mon, 04 Aug 2025 22:25:28 GMT",
+      "http_etag": "\"18c859-63b9195b68f44\"",
+      "retrieved_utc": "2026-12-13T15:37:41+00:00"
+    },
+    {
+      "file": "pse_pop_2020_CN_100m_R2025A_v1.tif",
+      "url": "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2020/PSE/v1/100m/constrained/pse_pop_2020_CN_100m_R2025A_v1.tif",
+      "bytes": 1633007,
+      "sha256": "deabad822fdfb708c46b88ec184c3c24f3104f698a4a8fbb0c643185199f5dc7",
+      "http_last_modified": "Mon, 04 Aug 2025 22:42:12 GMT",
+      "http_etag": "\"18eaef-63b91d1952b9a\"",
+      "retrieved_utc": "2026-12-13T15:37:42+00:00"
+    },
+    {
+      "file": "pse_pop_2025_CN_100m_R2025A_v1.tif",
+      "url": "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2025/PSE/v1/100m/constrained/pse_pop_2025_CN_100m_R2025A_v1.tif",
+      "bytes": 1653013,
+      "sha256": "8700af200456efd5b0256442304ac7233421d1cff73ab3734fcb650f7bfb2b6c",
+      "http_last_modified": "Mon, 04 Aug 2025 23:10:08 GMT",
+      "http_etag": "\"193915-63b923578b5dd\"",
+      "retrieved_utc": "2026-12-13T15:37:43+00:00"
+    },
+    {
+      "file": "pse_pop_2026_CN_100m_R2025A_v1.tif",
+      "url": "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2026/PSE/v1/100m/constrained/pse_pop_2026_CN_100m_R2025A_v1.tif",
+      "bytes": 1659993,
+      "sha256": "08c4df1d27a5261170ccdeb854e4234548dde41c28496478fba28acccd8eae1c",
+      "http_last_modified": "Mon, 04 Aug 2025 23:15:43 GMT",
+      "http_etag": "\"195459-63b9249678f22\"",
+      "retrieved_utc": "2026-12-13T15:37:44+00:00"
+    },
+    {
+      "file": "Global2_Release_Statement_R2025A_v1.pdf",
+      "url": "https://data.worldpop.org/repo/prj/Global_2015_2030/R2025A/doc/Global2_Release_Statement_R2025A_v1.pdf",
+      "bytes": 568633,
+      "sha256": "1a23e31f49102b599026f29a8a36d62b5507d36131bd37b66ba834b5ad24f243",
+      "http_last_modified": "Thu, 04 Sep 2025 08:57:08 GMT",
+      "http_etag": "\"8ad39-63df5e7f41d03\"",
+      "retrieved_utc": "2026-12-13T15:37:45+00:00"
+    }
+  ],
+  "sha256": {
+    "pse_pop_2017_CN_100m_R2025A_v1.tif": "29dc3b2850db5b4f09c284f04067e1848fc6f0a9b326236cbdba53dc339a2157",
+    "pse_pop_2020_CN_100m_R2025A_v1.tif": "deabad822fdfb708c46b88ec184c3c24f3104f698a4a8fbb0c643185199f5dc7",
+    "pse_pop_2025_CN_100m_R2025A_v1.tif": "8700af200456efd5b0256442304ac7233421d1cff73ab3734fcb650f7bfb2b6c",
+    "pse_pop_2026_CN_100m_R2025A_v1.tif": "08c4df1d27a5261170ccdeb854e4234548dde41c28496478fba28acccd8eae1c",
+    "Global2_Release_Statement_R2025A_v1.pdf": "1a23e31f49102b599026f29a8a36d62b5507d36131bd37b66ba834b5ad24f243"
+  },
+  "script": "analysis/07_phase2a_acquire_data.py"
+}

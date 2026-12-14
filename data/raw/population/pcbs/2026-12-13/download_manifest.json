@@ -1,0 +1,33 @@
+{
+  "dataset": "PCBS - Projected Mid-Year Population for Nablus Governorate by Locality 2017-2021",
+  "reference_years": "2017-2021 (projections based on the 2017 census)",
+  "unit": "PCBS locality (LOCCODE)",
+  "licence": "No licence stated on the PCBS page; used for academic, non-commercial analysis with attribution to PCBS.",
+  "known_gap": "PCBS yearbooks list a newer 'by Locality 2017-2026' table; it could not be located on the redesigned PCBS website on the download date and was NOT acquired.",
+  "download_date": "2026-12-13",
+  "files": [
+    {
+      "file": "Nablus.xlsx",
+      "url": "https://www.pcbs.gov.ps/Portals/_Rainbow/Documents/Nablus.xlsx",
+      "bytes": 19223,
+      "sha256": "1b2f470bc2f1bf6565667c9fb2df35e5268279385f25a9879577d53acb901f62",
+      "http_last_modified": "Sun, 13 Jan 2019 07:18:18 GMT",
+      "http_etag": null,
+      "retrieved_utc": "2026-12-13T15:37:40+00:00"
+    },
+    {
+      "file": "NablusE.html",
+      "url": "https://www.pcbs.gov.ps/Portals/_Rainbow/Documents/NablusE.html",
+      "bytes": 127283,
+      "sha256": "188ecc768dd1b6faeedc17b4fe58e1ff7dbfdf545b4f92f7e0809b6e5ff9789d",
+      "http_last_modified": "Tue, 10 Jan 2023 07:19:53 GMT",
+      "http_etag": null,
+      "retrieved_utc": "2026-12-13T15:37:40+00:00"
+    }
+  ],
+  "sha256": {
+    "Nablus.xlsx": "1b2f470bc2f1bf6565667c9fb2df35e5268279385f25a9879577d53acb901f62",
+    "NablusE.html": "188ecc768dd1b6faeedc17b4fe58e1ff7dbfdf545b4f92f7e0809b6e5ff9789d"
+  },
+  "script": "analysis/07_phase2a_acquire_data.py"
+}

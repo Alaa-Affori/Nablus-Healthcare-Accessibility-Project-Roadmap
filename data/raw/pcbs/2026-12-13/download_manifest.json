@@ -1,0 +1,37 @@
+{
+  "source": "Palestinian Central Bureau of Statistics (PCBS) - 'تجمعات فلسطين _ Localities Palestine' ArcGIS feature service",
+  "arcgis_item_id": "409614954a094c43ab5074ffa37bee3d",
+  "item_owner": "ishuaibi_PCBS",
+  "item_modified_utc": "2023-09-05T09:05:05+00:00",
+  "layer_url": "https://services8.arcgis.com/x3OYmfTujNHGdoex/arcgis/rest/services/Localities_Palestine/FeatureServer/36",
+  "license_info": "NONE STATED",
+  "access_datetime_utc": "2026-12-13T10:15:47+00:00",
+  "where_clause": "LOCCODE IN ('11150920','11150960','11150930','11150931','11150875','11150835','11150880')",
+  "selected_loccodes": {
+    "11150920": "Nablus",
+    "11150960": "Balata Camp",
+    "11150930": "Askar Camp (al Qadeem / Old)",
+    "11150931": "Askar Camp (al Jadeed / New)",
+    "11150875": "Beit Wazan",
+    "11150835": "Zawata",
+    "11150880": "Ein Beit el Ma Camp"
+  },
+  "requests": {
+    "native_3857_esrijson": "https://services8.arcgis.com/x3OYmfTujNHGdoex/arcgis/rest/services/Localities_Palestine/FeatureServer/36/query?where=LOCCODE+IN+%28%2711150920%27%2C%2711150960%27%2C%2711150930%27%2C%2711150931%27%2C%2711150875%27%2C%2711150835%27%2C%2711150880%27%29&outFields=%2A&returnGeometry=true&orderByFields=LOCCODE&outSR=102100&f=json",
+    "wgs84_geojson": "https://services8.arcgis.com/x3OYmfTujNHGdoex/arcgis/rest/services/Localities_Palestine/FeatureServer/36/query?where=LOCCODE+IN+%28%2711150920%27%2C%2711150960%27%2C%2711150930%27%2C%2711150931%27%2C%2711150875%27%2C%2711150835%27%2C%2711150880%27%29&outFields=%2A&returnGeometry=true&orderByFields=LOCCODE&outSR=4326&f=geojson"
+  },
+  "native_spatial_reference": {
+    "wkid": 102100,
+    "latestWkid": 3857
+  },
+  "feature_count": {
+    "native": 7,
+    "geojson": 7
+  },
+  "sha256": {
+    "localities_selected_native_3857.esrijson": "e23f9a33e71c859983e5de47f18d3a764b5a5f319449fce0b87392ebe3e50eef",
+    "localities_selected_wgs84.geojson": "2868aa4a2a4b0250684777ce411ddc0e8d9dc5abad2cc6bcea10e59d60c3962d",
+    "layer_metadata.json": "8b9dc74db7be446f50466ad9287aa27cbab663be08ce10cc4b9ae72fb5788301",
+    "item_metadata.json": "83e09abed65642d1ed06d05615ae8435b7d2a1e389dbdfa70e121b3226599f9c"
+  }
+}

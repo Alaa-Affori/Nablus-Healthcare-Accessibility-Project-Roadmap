@@ -1,0 +1,80 @@
+{
+  "build_id": "20261213T163852",
+  "rule_version": "draft-3.1 (2026-12-13; exact zone clipping)",
+  "rules_sha256": "2fd83fc93c9de156b061ea02e2818da4b1839528c7674581ef4f837e4ff70111",
+  "inputs": {
+    "highways_raw.osm": "3f111f02475d643ba544938cb65ad1555ce2bc3e02ef96ec65a9459614cf5394",
+    "response_raw.json": "961600257e2234105f9215d5a695e46058f1892215f5147999087e0faff4a945"
+  },
+  "existing_layer_fingerprints_before_and_after": {
+    "localities": "33b0dc74d720b485a30e8fd6a6de528a8941a733c3e9912ac93abb43c451fe8d",
+    "study_area": "848f8db4ca39fb207c2c0152f64cb52740415ab44f9fb7ed41052e53ff7a7ac0",
+    "study_area_buffer_3km": "290e81aded634affcff09e0f3335e3c850ae8c32fc26121c24ec2584c7a02640",
+    "health_facilities": "f8a0e48a5301344c443c5cf99b96166b2b1307c0d1851eed305e32dd9027d360",
+    "health_facility_footprints": "ce005eeb8812db1e794e5d3ce7fb534acb2bde5d9dec565e0bc2feccc9b39c60",
+    "context_health_buildings": "c4e9e478eca17999a51501780ccd8d9c8d86a7e50418a92327fe56047057699f",
+    "context_settlements": "6830340dbd6855b8b3bbcb367ade71c519c87e6814ba3a1b842d30f28dd39e63",
+    "health_excluded": "5204a5585374978415b8ad02ec224b4de580be35dc039678f3c0b4f15fdf1112",
+    "emergency_ambulance_stations": "375c35d20b57f288fec6d0777ab3c28af219e0ad825fa64b3e02f64f87605c77",
+    "health_dedup_log": "439c4a4407fa74036965131dc06129fe9e9c4ad4a1cea82ad7a5380e90435888"
+  },
+  "existing_layers_unchanged": true,
+  "qgis_project_unchanged_by_build": true,
+  "new_main_gpkg_layers": {
+    "network_extent": {
+      "features": 1,
+      "fingerprint": "7ba3cf3027f6a629a799f2a10ad0d0b40038940fdfdc2a4197c2c1eea33b7c20"
+    },
+    "walk_strict_edges": {
+      "features": 9671,
+      "fingerprint": "5a1932830e4879f756d2616f6b8b68e44e8e3e07bd02a3753e7fd3f453de57f3"
+    },
+    "walk_strict_nodes": {
+      "features": 7776,
+      "fingerprint": "b6da1828a38d441766b93b43c97c2cfff6aef452ebf7c79bf1070cab79de1a1e"
+    },
+    "walk_inclusive_edges": {
+      "features": 11450,
+      "fingerprint": "db90a2a9a01b73265f5095e044a3381e81a77551c200ca364f454e3621dbd7b9"
+    },
+    "walk_inclusive_nodes": {
+      "features": 8988,
+      "fingerprint": "5cf2a935628ce9d09b1b6af56f407b9ea3b72b7e67bd1ac8051fbe1c6690da8c"
+    },
+    "walk_components": {
+      "features": 141,
+      "fingerprint": "632da0b6714fb935468fa8bbf8d3b37504467e9026f10ff5b1098dbb00e40018"
+    },
+    "road_barriers": {
+      "features": 32,
+      "fingerprint": "5a8e52173a1bd46ee61f17a2f122f429adc48f33db5a855b4334b2bbacf3ed5e"
+    },
+    "road_checkpoints": {
+      "features": 5,
+      "fingerprint": "3fe5f5b4a7ea440cb60fd3a0f119597e650e11643922356655925e02b0c5d5a8"
+    }
+  },
+  "outputs_sha256": {
+    "data\\processed\\networks\\walk_strict_28191.graphml": "1b6a5f357233cac898986e1ceaa6dc9759296d276a736d90344bfca60ee10630",
+    "data\\processed\\networks\\walk_inclusive_28191.graphml": "e07c6a67b4f93d8a3ea2469f77fca99c8c21efd2a73ae7740cae4b2438cb0cf8",
+    "data\\processed\\networks\\walk_network_audit.gpkg": "0ca90b2f34d425021c5484b74c364456e4303450bc1bbf01fae1f195fa1cd39f",
+    "data\\processed\\qa\\step5_network_qa.json": "f4e534a54c7fe4cccdaf1453e513e8330837da6c675f24be4777e60ffe36b80d",
+    "data\\processed\\qa\\step5_network_validation.csv": "33b9e5845a5c4c0ebc23a36f2a6b638aeaaa0f5a525c6c76d84800c7b51ef0c7"
+  },
+  "environment": {
+    "python": "3.12.13",
+    "osmnx": "2.2.0",
+    "networkx": "3.7",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "proj": "9.8.1",
+    "geopandas": "1.2.1",
+    "pyogrio": "0.13.0",
+    "gdal": "3.12.4"
+  },
+  "transformations": [
+    "Inverse of Palestine 1923 to WGS 84 (1) + Palestine Grid (with axis order normalized for visualization)",
+    "Inverse of Palestine Grid + Palestine 1923 to WGS 84 (1) (with axis order normalized for visualization)"
+  ],
+  "runtime_s": 215.8
+}

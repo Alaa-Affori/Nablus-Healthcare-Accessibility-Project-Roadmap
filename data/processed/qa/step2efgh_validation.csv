@@ -1,0 +1,71 @@
+﻿id,check,expected,actual,passed
+F1,"Normalised Tobler multiplier f(0)/f(s): 1 on flat, fastest at -5 %, uphill/downhill asymmetric","{'s=0': 1.0, 's=-0.05': np.float64(0.839457), 's=+0.10': np.float64(1.419068), 's=-0.10': 1.0}","{'s=0': 1.0, 's=-0.05': 0.839457, 's=+0.10': 1.419068, 's=-0.10': 1.0}",True
+E1-strict,strict: every profile sample has FABDEM and GLO-30 elevation (no missing values),0,0,True
+E2-strict,"strict: profile length = edge length_m (vertices preserved, horizontal distance)",< 1e-6 m,max 3.16e-09,True
+F2-strict-w,strict: routing weights 'w' positive and finite,all > 0,min 9.000e-06,True
+F2-strict-eq_fab,strict: routing weights 'eq_fab' positive and finite,all > 0,min 1.010e-05,True
+F2-strict-eq_cop,strict: routing weights 'eq_cop' positive and finite,all > 0,min 1.031e-05,True
+F2-strict-eq_flat,strict: routing weights 'eq_flat' positive and finite,all > 0,min 9.000e-06,True
+F3-strict,strict: virtual-node splitting conserves distance and directional time on every edge,< 1e-6,"length 2.3e-13 m, eq fwd 4.2e-09, eq rev 3.0e-09",True
+F4-strict,strict: flat terrain gives M3 weights identical to M2 (distance) weights,< 1e-6,3.2e-09,True
+G1-s_hospital,strict/hospital: recomputed M1 reproduces the approved 2D distances and statuses,< 1e-6 m,"max 4.5e-12 m, statuses identical True",True
+G2-s_hospital,strict/hospital: M3 with flat terrain = M2 (identical routing),< 1e-6 m,4.6e-09,True
+G3-s_hospital,strict/hospital: cumulative counts consistent with nearest-facility time (n15>=1 iff M3<=15),0,0,True
+G4-s_hospital,strict/hospital: full population accounted (reachable + unreachable + unsnapped),199805.000,199805.000,True
+G1-s_primary_care,strict/primary_care: recomputed M1 reproduces the approved 2D distances and statuses,< 1e-6 m,"max 3.6e-12 m, statuses identical True",True
+G2-s_primary_care,strict/primary_care: M3 with flat terrain = M2 (identical routing),< 1e-6 m,3.1e-09,True
+G3-s_primary_care,strict/primary_care: cumulative counts consistent with nearest-facility time (n15>=1 iff M3<=15),0,0,True
+G4-s_primary_care,strict/primary_care: full population accounted (reachable + unreachable + unsnapped),199805.000,199805.000,True
+G1-s_pharmacy,strict/pharmacy: recomputed M1 reproduces the approved 2D distances and statuses,< 1e-6 m,"max 3.6e-12 m, statuses identical True",True
+G2-s_pharmacy,strict/pharmacy: M3 with flat terrain = M2 (identical routing),< 1e-6 m,3.5e-09,True
+G3-s_pharmacy,strict/pharmacy: cumulative counts consistent with nearest-facility time (n15>=1 iff M3<=15),0,0,True
+G4-s_pharmacy,strict/pharmacy: full population accounted (reachable + unreachable + unsnapped),199805.000,199805.000,True
+G1-s_dentist,strict/dentist: recomputed M1 reproduces the approved 2D distances and statuses,< 1e-6 m,"max 7.3e-12 m, statuses identical True",True
+G2-s_dentist,strict/dentist: M3 with flat terrain = M2 (identical routing),< 1e-6 m,3.7e-09,True
+G3-s_dentist,strict/dentist: cumulative counts consistent with nearest-facility time (n15>=1 iff M3<=15),0,0,True
+G4-s_dentist,strict/dentist: full population accounted (reachable + unreachable + unsnapped),199805.000,199805.000,True
+G5-strict,strict: directed M3 routing equals an independent networkx computation on the unsplit network,0 mismatches (tolerance 1e-5 m-eq; cumulative sums up to ~2e6 carry ~1e-6 rounding),"0/60, max diff 1.4e-06 m-eq",True
+G6-strict-hospital,strict/hospital: service-area partial edges end exactly at the threshold time; lengths monotonic,< 1e-6 m-eq,max boundary error 4.9e-10,True
+G6-strict-primary_care,strict/primary_care: service-area partial edges end exactly at the threshold time; lengths monotonic,< 1e-6 m-eq,max boundary error 3.5e-10,True
+G6-strict-pharmacy,strict/pharmacy: service-area partial edges end exactly at the threshold time; lengths monotonic,< 1e-6 m-eq,max boundary error 3.5e-10,True
+G6-strict-dentist,strict/dentist: service-area partial edges end exactly at the threshold time; lengths monotonic,< 1e-6 m-eq,max boundary error 3.4e-10,True
+E1-inclusive,inclusive: every profile sample has FABDEM and GLO-30 elevation (no missing values),0,0,True
+E2-inclusive,"inclusive: profile length = edge length_m (vertices preserved, horizontal distance)",< 1e-6 m,max 4.23e-09,True
+F2-inclusive-w,inclusive: routing weights 'w' positive and finite,all > 0,min 9.000e-06,True
+F2-inclusive-eq_fab,inclusive: routing weights 'eq_fab' positive and finite,all > 0,min 1.010e-05,True
+F2-inclusive-eq_cop,inclusive: routing weights 'eq_cop' positive and finite,all > 0,min 1.031e-05,True
+F2-inclusive-eq_flat,inclusive: routing weights 'eq_flat' positive and finite,all > 0,min 9.000e-06,True
+F3-inclusive,inclusive: virtual-node splitting conserves distance and directional time on every edge,< 1e-6,"length 4.5e-13 m, eq fwd 5.8e-09, eq rev 4.7e-09",True
+F4-inclusive,inclusive: flat terrain gives M3 weights identical to M2 (distance) weights,< 1e-6,4.2e-09,True
+G1-i_hospital,inclusive/hospital: recomputed M1 reproduces the approved 2D distances and statuses,< 1e-6 m,"max 8.2e-12 m, statuses identical True",True
+G2-i_hospital,inclusive/hospital: M3 with flat terrain = M2 (identical routing),< 1e-6 m,6.7e-09,True
+G3-i_hospital,inclusive/hospital: cumulative counts consistent with nearest-facility time (n15>=1 iff M3<=15),0,0,True
+G4-i_hospital,inclusive/hospital: full population accounted (reachable + unreachable + unsnapped),199805.000,199805.000,True
+G1-i_primary_care,inclusive/primary_care: recomputed M1 reproduces the approved 2D distances and statuses,< 1e-6 m,"max 3.2e-12 m, statuses identical True",True
+G2-i_primary_care,inclusive/primary_care: M3 with flat terrain = M2 (identical routing),< 1e-6 m,4.3e-09,True
+G3-i_primary_care,inclusive/primary_care: cumulative counts consistent with nearest-facility time (n15>=1 iff M3<=15),0,0,True
+G4-i_primary_care,inclusive/primary_care: full population accounted (reachable + unreachable + unsnapped),199805.000,199805.000,True
+G1-i_pharmacy,inclusive/pharmacy: recomputed M1 reproduces the approved 2D distances and statuses,< 1e-6 m,"max 2.3e-12 m, statuses identical True",True
+G2-i_pharmacy,inclusive/pharmacy: M3 with flat terrain = M2 (identical routing),< 1e-6 m,4.3e-09,True
+G3-i_pharmacy,inclusive/pharmacy: cumulative counts consistent with nearest-facility time (n15>=1 iff M3<=15),0,0,True
+G4-i_pharmacy,inclusive/pharmacy: full population accounted (reachable + unreachable + unsnapped),199805.000,199805.000,True
+G1-i_dentist,inclusive/dentist: recomputed M1 reproduces the approved 2D distances and statuses,< 1e-6 m,"max 7.3e-12 m, statuses identical True",True
+G2-i_dentist,inclusive/dentist: M3 with flat terrain = M2 (identical routing),< 1e-6 m,6.1e-09,True
+G3-i_dentist,inclusive/dentist: cumulative counts consistent with nearest-facility time (n15>=1 iff M3<=15),0,0,True
+G4-i_dentist,inclusive/dentist: full population accounted (reachable + unreachable + unsnapped),199805.000,199805.000,True
+G5-inclusive,inclusive: directed M3 routing equals an independent networkx computation on the unsplit network,0 mismatches (tolerance 1e-5 m-eq; cumulative sums up to ~2e6 carry ~1e-6 rounding),"0/60, max diff 1.3e-06 m-eq",True
+G6-inclusive-hospital,inclusive/hospital: service-area partial edges end exactly at the threshold time; lengths monotonic,< 1e-6 m-eq,max boundary error 6.2e-10,True
+G6-inclusive-primary_care,inclusive/primary_care: service-area partial edges end exactly at the threshold time; lengths monotonic,< 1e-6 m-eq,max boundary error 3.5e-10,True
+G6-inclusive-pharmacy,inclusive/pharmacy: service-area partial edges end exactly at the threshold time; lengths monotonic,< 1e-6 m-eq,max boundary error 5.1e-10,True
+G6-inclusive-dentist,inclusive/dentist: service-area partial edges end exactly at the threshold time; lengths monotonic,< 1e-6 m-eq,max boundary error 5.9e-10,True
+G8,"Population coverage is monotonic across 5/10/15/30/60 min in every scenario, version and category (checked per row; any violation aborts)",monotonic,80 scenario rows,True
+G7,Strict vs Inclusive (M3): identical snaps and facilities -> Inclusive never slower,"0 violations (> 1e-6 min = 0.06 ms; edges are partitioned differently in the two versions, so sums differ by rounding)",0 in 17319 comparable pairs (max Inclusive-Strict 1.10e-06 s); 1253 pairs differ in snap position,True
+W-origins_walking_time,staged layer origins_walking_time complete,4905,4905,True
+W-origins_alternative_worldpop_walking_time,staged layer origins_alternative_worldpop_walking_time complete,5318,5318,True
+W-edge_terrain_strict,staged layer edge_terrain_strict complete,9671,9671,True
+W-edge_terrain_inclusive,staged layer edge_terrain_inclusive complete,11450,11450,True
+W-service_areas_network,staged layer service_areas_network complete,40,40,True
+P1,Phase 1 frozen files unchanged,True,True,True
+P2,Raw data unchanged,46,46,True
+P3,Main GeoPackage layers unchanged,18,18,True
+P4,Step 2B-2D GeoPackage content unchanged,True,True,True

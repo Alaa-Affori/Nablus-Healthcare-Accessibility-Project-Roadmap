@@ -1,0 +1,1220 @@
+[
+ {
+  "member": "N30E030_FABDEM_V1-2.tif",
+  "file_size": 17111361,
+  "compress_size": 17111361,
+  "crc32": "241be06a",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   17,
+   28
+  ]
+ },
+ {
+  "member": "N30E031_FABDEM_V1-2.tif",
+  "file_size": 16075425,
+  "compress_size": 16075425,
+  "crc32": "39f71fa3",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   17,
+   28
+  ]
+ },
+ {
+  "member": "N30E032_FABDEM_V1-2.tif",
+  "file_size": 20987829,
+  "compress_size": 20987829,
+  "crc32": "8b0c24e5",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   17,
+   28
+  ]
+ },
+ {
+  "member": "N30E033_FABDEM_V1-2.tif",
+  "file_size": 21810442,
+  "compress_size": 21810442,
+  "crc32": "97c883ec",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   17,
+   28
+  ]
+ },
+ {
+  "member": "N30E034_FABDEM_V1-2.tif",
+  "file_size": 24279169,
+  "compress_size": 24279169,
+  "crc32": "a86da9fa",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   17,
+   28
+  ]
+ },
+ {
+  "member": "N30E035_FABDEM_V1-2.tif",
+  "file_size": 24991053,
+  "compress_size": 24991053,
+  "crc32": "b13d7019",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   17,
+   28
+  ]
+ },
+ {
+  "member": "N30E036_FABDEM_V1-2.tif",
+  "file_size": 17190558,
+  "compress_size": 17190558,
+  "crc32": "045e45f5",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   17,
+   28
+  ]
+ },
+ {
+  "member": "N30E037_FABDEM_V1-2.tif",
+  "file_size": 18585734,
+  "compress_size": 18585734,
+  "crc32": "3002e04c",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   17,
+   28
+  ]
+ },
+ {
+  "member": "N30E038_FABDEM_V1-2.tif",
+  "file_size": 16381114,
+  "compress_size": 16381114,
+  "crc32": "0e4be9e0",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   17,
+   30
+  ]
+ },
+ {
+  "member": "N30E039_FABDEM_V1-2.tif",
+  "file_size": 17370215,
+  "compress_size": 17370215,
+  "crc32": "4eb86e87",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   17,
+   30
+  ]
+ },
+ {
+  "member": "N31E030_FABDEM_V1-2.tif",
+  "file_size": 5403302,
+  "compress_size": 5403302,
+  "crc32": "b17dec63",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   17,
+   56
+  ]
+ },
+ {
+  "member": "N31E031_FABDEM_V1-2.tif",
+  "file_size": 6192114,
+  "compress_size": 6192114,
+  "crc32": "b150a65f",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   17,
+   56
+  ]
+ },
+ {
+  "member": "N31E032_FABDEM_V1-2.tif",
+  "file_size": 2106274,
+  "compress_size": 2106274,
+  "crc32": "f7dc5ea2",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   17,
+   56
+  ]
+ },
+ {
+  "member": "N31E033_FABDEM_V1-2.tif",
+  "file_size": 3043986,
+  "compress_size": 3043986,
+  "crc32": "6a2dfc57",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   17,
+   56
+  ]
+ },
+ {
+  "member": "N31E034_FABDEM_V1-2.tif",
+  "file_size": 14730678,
+  "compress_size": 14730678,
+  "crc32": "b3c05ed2",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   17,
+   56
+  ]
+ },
+ {
+  "member": "N31E035_FABDEM_V1-2.tif",
+  "file_size": 25798478,
+  "compress_size": 25798478,
+  "crc32": "40f2916c",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   17,
+   56
+  ]
+ },
+ {
+  "member": "N31E036_FABDEM_V1-2.tif",
+  "file_size": 20378418,
+  "compress_size": 20378418,
+  "crc32": "ffea56e9",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   17,
+   58
+  ]
+ },
+ {
+  "member": "N31E037_FABDEM_V1-2.tif",
+  "file_size": 19615346,
+  "compress_size": 19615346,
+  "crc32": "7309065c",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   17,
+   58
+  ]
+ },
+ {
+  "member": "N31E038_FABDEM_V1-2.tif",
+  "file_size": 18313538,
+  "compress_size": 18313538,
+  "crc32": "1b2b96a1",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   17,
+   58
+  ]
+ },
+ {
+  "member": "N31E039_FABDEM_V1-2.tif",
+  "file_size": 14680641,
+  "compress_size": 14680641,
+  "crc32": "1625adca",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   17,
+   58
+  ]
+ },
+ {
+  "member": "N32E034_FABDEM_V1-2.tif",
+  "file_size": 2795990,
+  "compress_size": 2795990,
+  "crc32": "c1cba7ba",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   18,
+   22
+  ]
+ },
+ {
+  "member": "N32E035_FABDEM_V1-2.tif",
+  "file_size": 26373018,
+  "compress_size": 26373018,
+  "crc32": "1d8fdf9c",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   18,
+   22
+  ]
+ },
+ {
+  "member": "N32E036_FABDEM_V1-2.tif",
+  "file_size": 21468141,
+  "compress_size": 21468141,
+  "crc32": "73b1967f",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   18,
+   22
+  ]
+ },
+ {
+  "member": "N32E037_FABDEM_V1-2.tif",
+  "file_size": 18956494,
+  "compress_size": 18956494,
+  "crc32": "4780e7d4",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   18,
+   22
+  ]
+ },
+ {
+  "member": "N32E038_FABDEM_V1-2.tif",
+  "file_size": 15382039,
+  "compress_size": 15382039,
+  "crc32": "fa3d4d6c",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   18,
+   22
+  ]
+ },
+ {
+  "member": "N32E039_FABDEM_V1-2.tif",
+  "file_size": 15438625,
+  "compress_size": 15438625,
+  "crc32": "b58100de",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   18,
+   22
+  ]
+ },
+ {
+  "member": "N33E035_FABDEM_V1-2.tif",
+  "file_size": 18252112,
+  "compress_size": 18252112,
+  "crc32": "2ca1d769",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   18,
+   48
+  ]
+ },
+ {
+  "member": "N33E036_FABDEM_V1-2.tif",
+  "file_size": 22103329,
+  "compress_size": 22103329,
+  "crc32": "adcb7d74",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   18,
+   48
+  ]
+ },
+ {
+  "member": "N33E037_FABDEM_V1-2.tif",
+  "file_size": 18513434,
+  "compress_size": 18513434,
+  "crc32": "f3eb297a",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   18,
+   48
+  ]
+ },
+ {
+  "member": "N33E038_FABDEM_V1-2.tif",
+  "file_size": 15586000,
+  "compress_size": 15586000,
+  "crc32": "f74ed9fd",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   18,
+   48
+  ]
+ },
+ {
+  "member": "N33E039_FABDEM_V1-2.tif",
+  "file_size": 15128278,
+  "compress_size": 15128278,
+  "crc32": "d5576ca9",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   18,
+   48
+  ]
+ },
+ {
+  "member": "N34E032_FABDEM_V1-2.tif",
+  "file_size": 6236301,
+  "compress_size": 6236301,
+  "crc32": "0430c17d",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   19,
+   14
+  ]
+ },
+ {
+  "member": "N34E033_FABDEM_V1-2.tif",
+  "file_size": 5029610,
+  "compress_size": 5029610,
+  "crc32": "159476f0",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   19,
+   14
+  ]
+ },
+ {
+  "member": "N34E034_FABDEM_V1-2.tif",
+  "file_size": 126413,
+  "compress_size": 126413,
+  "crc32": "55822dde",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   19,
+   14
+  ]
+ },
+ {
+  "member": "N34E035_FABDEM_V1-2.tif",
+  "file_size": 5365251,
+  "compress_size": 5365251,
+  "crc32": "6d5c23f8",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   19,
+   14
+  ]
+ },
+ {
+  "member": "N34E036_FABDEM_V1-2.tif",
+  "file_size": 24333371,
+  "compress_size": 24333371,
+  "crc32": "33e0f704",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   19,
+   14
+  ]
+ },
+ {
+  "member": "N34E037_FABDEM_V1-2.tif",
+  "file_size": 22083485,
+  "compress_size": 22083485,
+  "crc32": "8e3a5360",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   19,
+   14
+  ]
+ },
+ {
+  "member": "N34E038_FABDEM_V1-2.tif",
+  "file_size": 20056307,
+  "compress_size": 20056307,
+  "crc32": "423277bf",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   19,
+   14
+  ]
+ },
+ {
+  "member": "N34E039_FABDEM_V1-2.tif",
+  "file_size": 17692362,
+  "compress_size": 17692362,
+  "crc32": "ad7b903e",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   19,
+   14
+  ]
+ },
+ {
+  "member": "N35E032_FABDEM_V1-2.tif",
+  "file_size": 3419483,
+  "compress_size": 3419483,
+  "crc32": "342c49e0",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   19,
+   40
+  ]
+ },
+ {
+  "member": "N35E033_FABDEM_V1-2.tif",
+  "file_size": 8367711,
+  "compress_size": 8367711,
+  "crc32": "b3139d24",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   19,
+   40
+  ]
+ },
+ {
+  "member": "N35E034_FABDEM_V1-2.tif",
+  "file_size": 1595856,
+  "compress_size": 1595856,
+  "crc32": "b3068dbe",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   19,
+   40
+  ]
+ },
+ {
+  "member": "N35E035_FABDEM_V1-2.tif",
+  "file_size": 3795958,
+  "compress_size": 3795958,
+  "crc32": "a3acc319",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   19,
+   40
+  ]
+ },
+ {
+  "member": "N35E036_FABDEM_V1-2.tif",
+  "file_size": 24185026,
+  "compress_size": 24185026,
+  "crc32": "389a22e0",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   19,
+   42
+  ]
+ },
+ {
+  "member": "N35E037_FABDEM_V1-2.tif",
+  "file_size": 19448080,
+  "compress_size": 19448080,
+  "crc32": "a1c27090",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   19,
+   42
+  ]
+ },
+ {
+  "member": "N35E038_FABDEM_V1-2.tif",
+  "file_size": 18755895,
+  "compress_size": 18755895,
+  "crc32": "20b46bc5",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   19,
+   42
+  ]
+ },
+ {
+  "member": "N35E039_FABDEM_V1-2.tif",
+  "file_size": 19932027,
+  "compress_size": 19932027,
+  "crc32": "75088436",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   19,
+   42
+  ]
+ },
+ {
+  "member": "N36E030_FABDEM_V1-2.tif",
+  "file_size": 12974761,
+  "compress_size": 12974761,
+  "crc32": "2c9c262b",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   20,
+   10
+  ]
+ },
+ {
+  "member": "N36E031_FABDEM_V1-2.tif",
+  "file_size": 7972034,
+  "compress_size": 7972034,
+  "crc32": "80e180cc",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   20,
+   10
+  ]
+ },
+ {
+  "member": "N36E032_FABDEM_V1-2.tif",
+  "file_size": 23763548,
+  "compress_size": 23763548,
+  "crc32": "4a1384d6",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   20,
+   10
+  ]
+ },
+ {
+  "member": "N36E033_FABDEM_V1-2.tif",
+  "file_size": 23471858,
+  "compress_size": 23471858,
+  "crc32": "96054c7a",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   20,
+   10
+  ]
+ },
+ {
+  "member": "N36E034_FABDEM_V1-2.tif",
+  "file_size": 9198535,
+  "compress_size": 9198535,
+  "crc32": "9a57d095",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   20,
+   10
+  ]
+ },
+ {
+  "member": "N36E035_FABDEM_V1-2.tif",
+  "file_size": 6867374,
+  "compress_size": 6867374,
+  "crc32": "933d24cb",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   20,
+   10
+  ]
+ },
+ {
+  "member": "N36E036_FABDEM_V1-2.tif",
+  "file_size": 23654612,
+  "compress_size": 23654612,
+  "crc32": "7efec7d2",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   20,
+   12
+  ]
+ },
+ {
+  "member": "N36E037_FABDEM_V1-2.tif",
+  "file_size": 20451302,
+  "compress_size": 20451302,
+  "crc32": "fa823fe8",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   20,
+   12
+  ]
+ },
+ {
+  "member": "N36E038_FABDEM_V1-2.tif",
+  "file_size": 19928925,
+  "compress_size": 19928925,
+  "crc32": "45ab7e51",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   20,
+   12
+  ]
+ },
+ {
+  "member": "N36E039_FABDEM_V1-2.tif",
+  "file_size": 17970690,
+  "compress_size": 17970690,
+  "crc32": "6e08e447",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   20,
+   12
+  ]
+ },
+ {
+  "member": "N37E030_FABDEM_V1-2.tif",
+  "file_size": 25897329,
+  "compress_size": 25897329,
+  "crc32": "77d9f986",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   20,
+   40
+  ]
+ },
+ {
+  "member": "N37E031_FABDEM_V1-2.tif",
+  "file_size": 25962876,
+  "compress_size": 25962876,
+  "crc32": "055ca01c",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   20,
+   40
+  ]
+ },
+ {
+  "member": "N37E032_FABDEM_V1-2.tif",
+  "file_size": 21619188,
+  "compress_size": 21619188,
+  "crc32": "13551dcd",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   20,
+   40
+  ]
+ },
+ {
+  "member": "N37E033_FABDEM_V1-2.tif",
+  "file_size": 19814649,
+  "compress_size": 19814649,
+  "crc32": "28a06b26",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   20,
+   40
+  ]
+ },
+ {
+  "member": "N37E034_FABDEM_V1-2.tif",
+  "file_size": 25394118,
+  "compress_size": 25394118,
+  "crc32": "be98bf3a",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   20,
+   40
+  ]
+ },
+ {
+  "member": "N37E035_FABDEM_V1-2.tif",
+  "file_size": 26484506,
+  "compress_size": 26484506,
+  "crc32": "f3570d82",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   20,
+   40
+  ]
+ },
+ {
+  "member": "N37E036_FABDEM_V1-2.tif",
+  "file_size": 27400969,
+  "compress_size": 27400969,
+  "crc32": "8db110c4",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   20,
+   40
+  ]
+ },
+ {
+  "member": "N37E037_FABDEM_V1-2.tif",
+  "file_size": 26489817,
+  "compress_size": 26489817,
+  "crc32": "9bd2f218",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   20,
+   40
+  ]
+ },
+ {
+  "member": "N37E038_FABDEM_V1-2.tif",
+  "file_size": 23527131,
+  "compress_size": 23527131,
+  "crc32": "3cbbf71b",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   20,
+   40
+  ]
+ },
+ {
+  "member": "N37E039_FABDEM_V1-2.tif",
+  "file_size": 21919299,
+  "compress_size": 21919299,
+  "crc32": "2a27f712",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   20,
+   40
+  ]
+ },
+ {
+  "member": "N38E030_FABDEM_V1-2.tif",
+  "file_size": 24037028,
+  "compress_size": 24037028,
+  "crc32": "237eeba7",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   21,
+   8
+  ]
+ },
+ {
+  "member": "N38E031_FABDEM_V1-2.tif",
+  "file_size": 23371282,
+  "compress_size": 23371282,
+  "crc32": "e909757a",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   21,
+   8
+  ]
+ },
+ {
+  "member": "N38E032_FABDEM_V1-2.tif",
+  "file_size": 20556640,
+  "compress_size": 20556640,
+  "crc32": "8e734fe2",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   21,
+   8
+  ]
+ },
+ {
+  "member": "N38E033_FABDEM_V1-2.tif",
+  "file_size": 15607696,
+  "compress_size": 15607696,
+  "crc32": "a5098b9d",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   21,
+   8
+  ]
+ },
+ {
+  "member": "N38E034_FABDEM_V1-2.tif",
+  "file_size": 24221312,
+  "compress_size": 24221312,
+  "crc32": "fbe72390",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   21,
+   8
+  ]
+ },
+ {
+  "member": "N38E035_FABDEM_V1-2.tif",
+  "file_size": 24255555,
+  "compress_size": 24255555,
+  "crc32": "f2aba434",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   21,
+   8
+  ]
+ },
+ {
+  "member": "N38E036_FABDEM_V1-2.tif",
+  "file_size": 26589479,
+  "compress_size": 26589479,
+  "crc32": "f4ecd3a0",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   21,
+   10
+  ]
+ },
+ {
+  "member": "N38E037_FABDEM_V1-2.tif",
+  "file_size": 26595218,
+  "compress_size": 26595218,
+  "crc32": "68840bc7",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   21,
+   10
+  ]
+ },
+ {
+  "member": "N38E038_FABDEM_V1-2.tif",
+  "file_size": 26313602,
+  "compress_size": 26313602,
+  "crc32": "138161c8",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   21,
+   10
+  ]
+ },
+ {
+  "member": "N38E039_FABDEM_V1-2.tif",
+  "file_size": 25469137,
+  "compress_size": 25469137,
+  "crc32": "ea035155",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   21,
+   10
+  ]
+ },
+ {
+  "member": "N39E030_FABDEM_V1-2.tif",
+  "file_size": 24671452,
+  "compress_size": 24671452,
+  "crc32": "eb8f875e",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   21,
+   36
+  ]
+ },
+ {
+  "member": "N39E031_FABDEM_V1-2.tif",
+  "file_size": 24319292,
+  "compress_size": 24319292,
+  "crc32": "05c828d6",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   21,
+   36
+  ]
+ },
+ {
+  "member": "N39E032_FABDEM_V1-2.tif",
+  "file_size": 25001440,
+  "compress_size": 25001440,
+  "crc32": "1e188fbe",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   21,
+   36
+  ]
+ },
+ {
+  "member": "N39E033_FABDEM_V1-2.tif",
+  "file_size": 24758968,
+  "compress_size": 24758968,
+  "crc32": "f17677ff",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   21,
+   36
+  ]
+ },
+ {
+  "member": "N39E034_FABDEM_V1-2.tif",
+  "file_size": 24268329,
+  "compress_size": 24268329,
+  "crc32": "02f5560d",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   21,
+   36
+  ]
+ },
+ {
+  "member": "N39E035_FABDEM_V1-2.tif",
+  "file_size": 25071948,
+  "compress_size": 25071948,
+  "crc32": "a471c5f8",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   21,
+   36
+  ]
+ },
+ {
+  "member": "N39E036_FABDEM_V1-2.tif",
+  "file_size": 25851597,
+  "compress_size": 25851597,
+  "crc32": "056d1509",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   21,
+   36
+  ]
+ },
+ {
+  "member": "N39E037_FABDEM_V1-2.tif",
+  "file_size": 26444467,
+  "compress_size": 26444467,
+  "crc32": "3bab5afe",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   21,
+   36
+  ]
+ },
+ {
+  "member": "N39E038_FABDEM_V1-2.tif",
+  "file_size": 28455409,
+  "compress_size": 28455409,
+  "crc32": "27a579d9",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   21,
+   36
+  ]
+ },
+ {
+  "member": "N39E039_FABDEM_V1-2.tif",
+  "file_size": 28271015,
+  "compress_size": 28271015,
+  "crc32": "d4f45575",
+  "date_time": [
+   2022,
+   11,
+   17,
+   8,
+   21,
+   38
+  ]
+ }
+]

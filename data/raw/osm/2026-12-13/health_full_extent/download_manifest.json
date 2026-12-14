@@ -1,0 +1,24 @@
+{
+  "purpose": "Healthcare facilities etc. (IDENTICAL query to Step 4 health download) for the FULL network extent",
+  "server": "https://overpass-api.de/api/interpreter",
+  "request_time_utc": "2026-12-13T15:43:35+00:00",
+  "download_date": "2026-12-13",
+  "http_status": 200,
+  "osm_snapshot_timestamp": "2026-12-13T15:42:20Z",
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "bbox_S_W_N_E": "32.133,35.149,32.304,35.373",
+  "previous_bbox_S_W_N_E": "32.143,35.161,32.294,35.361",
+  "query_identical_to_step4_except_bbox": true,
+  "element_counts_by_type": {
+    "node": 200,
+    "way": 4
+  },
+  "element_count_total": 204,
+  "response_bytes": 79602,
+  "sha256": {
+    "response_raw.json": "0f393a691a16b3a0aadd270376e12abbb60be9b7830a0581e5d380034f25bb00",
+    "query.overpassql": "81f8dec4b7f8ef1b27ff72397784c4d543f31aa6dc1113ff0c36a41f1706f9c7"
+  },
+  "licence": "OpenStreetMap data (c) OpenStreetMap contributors, ODbL 1.0 - https://www.openstreetmap.org/copyright",
+  "attribution": "(c) OpenStreetMap contributors"
+}

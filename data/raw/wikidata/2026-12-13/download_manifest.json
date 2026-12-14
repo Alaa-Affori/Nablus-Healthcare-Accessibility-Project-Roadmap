@@ -1,0 +1,26 @@
+{
+  "purpose": "Wikidata 'instance of' (P31) for wikidata IDs tagged on OSM settlement-context candidates",
+  "api": "https://www.wikidata.org/w/api.php (wbgetentities)",
+  "request_time_utc": "2026-12-13T10:41:18+00:00",
+  "download_date": "2026-12-13",
+  "n_entities_requested": 51,
+  "n_p31_classes": 17,
+  "files": [
+    {
+      "file": "entities_00.json",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q12219954%7CQ12238167%7CQ128982691%7CQ135482417%7CQ1675212%7CQ17050317%7CQ20050793%7CQ20395636%7CQ214178%7CQ2160189%7CQ2304906%7CQ2423990%7CQ246369%7CQ2880573%7CQ2889503%7CQ2890437%7CQ2896649%7CQ2896697%7CQ2896711%7CQ2896916%7CQ2896925%7CQ2896973%7CQ2898928%7CQ2903268%7CQ2903582%7CQ2905293%7CQ2918480%7CQ325455%7CQ325876%7CQ33534679%7CQ36678%7CQ4302319%7CQ4702255%7CQ4807028%7CQ4832794%7CQ4881450%7CQ5252533%7CQ5349605%7CQ5434474%7CQ5565573%7CQ5995206%7CQ6203219%7CQ6346198%7CQ6811409%7CQ7040229%7CQ7077258%7CQ7273003%7CQ7378828%7CQ7697359%7CQ7900601&props=claims%7Clabels&languages=en&format=json",
+      "sha256": "994750a9b1445c2e11256d288bb377c533cf4db49f448558b8e6d9f26f5d922b"
+    },
+    {
+      "file": "entities_01.json",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q8048992&props=claims%7Clabels&languages=en&format=json",
+      "sha256": "c3a5662953d2a6ff7958c809f00dae77c2f9eb3cf3d2e29afd23f32e9e1325ec"
+    },
+    {
+      "file": "p31_labels_00.json",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q1022469%7CQ124571059%7CQ136721998%7CQ15239622%7CQ1962175%7CQ2577883%7CQ2908791%7CQ3957%7CQ45220060%7CQ486972%7CQ515%7CQ532%7CQ56061%7CQ582706%7CQ622499%7CQ7930989%7CQ82794&props=labels&languages=en&format=json",
+      "sha256": "b694b04e9a9d7234819b906c3551b60ca004f267dc22ccb8a62ec2254f1e0c98"
+    }
+  ],
+  "licence": "Wikidata structured data is available under CC0 1.0 - https://www.wikidata.org/wiki/Wikidata:Licensing"
+}

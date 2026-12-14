@@ -1,0 +1,101 @@
+{
+ "build_id": "20261214T163132",
+ "speeds_m_s": {
+  "primary": 1.35,
+  "slow": 0.94
+ },
+ "sample_m": 10.0,
+ "snap_thresholds_m": {
+  "base": [
+   160.8022523186782,
+   41.819223731072086
+  ],
+  "tight": [
+   104.41247252590966,
+   27.47811847002962
+  ],
+  "none": [
+   Infinity,
+   Infinity
+  ]
+ },
+ "profiles": {
+  "strict": {
+   "subsegments": 154939,
+   "median_dx_m": 8.489424348392014,
+   "len_flag_dem_diff_km": 54.80565480065531,
+   "len_flag_grade_gt30_km": 8.15455686122605,
+   "len_bridge_tunnel_interp_km": 0.26196231998357045,
+   "len_steps_km": 2.8678629658909918,
+   "grade_abs_p50": 0.055438818229699184,
+   "grade_abs_p95": 0.2014558953475036,
+   "grade_abs_max": 0.8102560610675126
+  },
+  "inclusive": {
+   "subsegments": 198197,
+   "median_dx_m": 8.568734959545555,
+   "len_flag_dem_diff_km": 55.950125757763786,
+   "len_flag_grade_gt30_km": 9.85289930515846,
+   "len_bridge_tunnel_interp_km": 0.3214239331956801,
+   "len_steps_km": 2.8678629658909918,
+   "grade_abs_p50": 0.05506472052439621,
+   "grade_abs_p95": 0.20178347699212976,
+   "grade_abs_max": 0.8102560610675126
+  }
+ },
+ "uncertainty": {
+  "s_hospital": {
+   "dem_uncertain_pop": 5338.886800474556,
+   "ambiguous_snap_pop": 51.979450495696696,
+   "edge_flag_pop": 20068.48909603103,
+   "fac_changed_by_terrain_pop": 9907.434255180819
+  },
+  "s_primary_care": {
+   "dem_uncertain_pop": 11874.34179112995,
+   "ambiguous_snap_pop": 51.979450495696696,
+   "edge_flag_pop": 10.163133951378308,
+   "fac_changed_by_terrain_pop": 14275.81672636082
+  },
+  "s_pharmacy": {
+   "dem_uncertain_pop": 17124.11088342336,
+   "ambiguous_snap_pop": 51.979450495696696,
+   "edge_flag_pop": 24.998427085534814,
+   "fac_changed_by_terrain_pop": 30120.42249890772
+  },
+  "s_dentist": {
+   "dem_uncertain_pop": 7686.216694977817,
+   "ambiguous_snap_pop": 51.979450495696696,
+   "edge_flag_pop": 2709.7371213916686,
+   "fac_changed_by_terrain_pop": 12720.946672005684
+  },
+  "i_hospital": {
+   "dem_uncertain_pop": 5268.680832033991,
+   "ambiguous_snap_pop": 74.97658039722081,
+   "edge_flag_pop": 21233.905107198123,
+   "fac_changed_by_terrain_pop": 10920.263664116736
+  },
+  "i_primary_care": {
+   "dem_uncertain_pop": 11794.991678921304,
+   "ambiguous_snap_pop": 74.97658039722081,
+   "edge_flag_pop": 13.19792166214126,
+   "fac_changed_by_terrain_pop": 14268.2316558196
+  },
+  "i_pharmacy": {
+   "dem_uncertain_pop": 18582.535877358212,
+   "ambiguous_snap_pop": 74.97658039722081,
+   "edge_flag_pop": 12.610789703174206,
+   "fac_changed_by_terrain_pop": 29904.72787942657
+  },
+  "i_dentist": {
+   "dem_uncertain_pop": 7534.926641518899,
+   "ambiguous_snap_pop": 74.97658039722081,
+   "edge_flag_pop": 2118.6847097897867,
+   "fac_changed_by_terrain_pop": 10659.27901669832
+  }
+ },
+ "validation": {
+  "total": 70,
+  "passed": 70,
+  "failed": []
+ }
+}

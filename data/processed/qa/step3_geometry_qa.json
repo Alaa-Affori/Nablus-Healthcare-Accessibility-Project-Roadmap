@@ -1,0 +1,181 @@
+{
+  "input": "data\\raw\\pcbs\\2026-12-13\\localities_selected_native_3857.esrijson",
+  "input_crs": "EPSG:3857",
+  "run_utc": "2026-12-13T10:16:30+00:00",
+  "feature_count": 7,
+  "missing_codes": [],
+  "unexpected_codes": [],
+  "duplicate_loccode": [],
+  "duplicate_objectid": [],
+  "duplicate_geometries": [],
+  "validity_raw_3857": {
+    "11150835": "Valid Geometry",
+    "11150875": "Valid Geometry",
+    "11150880": "Valid Geometry",
+    "11150930": "Valid Geometry",
+    "11150931": "Valid Geometry",
+    "11150960": "Valid Geometry",
+    "11150920": "Valid Geometry"
+  },
+  "transformation": {
+    "description": "Inverse of Popular Visualisation Pseudo-Mercator + Inverse of Palestine 1923 to WGS 84 (1) + Palestine Grid",
+    "accuracy_m": 2.0
+  },
+  "validity_28191": {
+    "11150835": "Valid Geometry",
+    "11150875": "Valid Geometry",
+    "11150880": "Valid Geometry",
+    "11150930": "Valid Geometry",
+    "11150931": "Valid Geometry",
+    "11150960": "Valid Geometry",
+    "11150920": "Valid Geometry"
+  },
+  "structure": {
+    "11150835": {
+      "type": "Polygon",
+      "parts": 1,
+      "holes": 0,
+      "vertices": 742,
+      "hole_areas_m2": []
+    },
+    "11150875": {
+      "type": "Polygon",
+      "parts": 1,
+      "holes": 0,
+      "vertices": 1400,
+      "hole_areas_m2": []
+    },
+    "11150880": {
+      "type": "Polygon",
+      "parts": 1,
+      "holes": 0,
+      "vertices": 377,
+      "hole_areas_m2": []
+    },
+    "11150930": {
+      "type": "Polygon",
+      "parts": 1,
+      "holes": 0,
+      "vertices": 312,
+      "hole_areas_m2": []
+    },
+    "11150931": {
+      "type": "Polygon",
+      "parts": 1,
+      "holes": 0,
+      "vertices": 374,
+      "hole_areas_m2": []
+    },
+    "11150960": {
+      "type": "Polygon",
+      "parts": 1,
+      "holes": 0,
+      "vertices": 407,
+      "hole_areas_m2": []
+    },
+    "11150920": {
+      "type": "Polygon",
+      "parts": 1,
+      "holes": 4,
+      "vertices": 7428,
+      "hole_areas_m2": [
+        135535.6,
+        57260.9,
+        99925.6,
+        273701.6
+      ]
+    }
+  },
+  "pairwise": [
+    {
+      "a": "11150835",
+      "b": "11150920",
+      "relation": "touch (shared edge/point)",
+      "overlap_m2": 0.0,
+      "distance_m": 0.0
+    },
+    {
+      "a": "11150875",
+      "b": "11150920",
+      "relation": "touch (shared edge/point)",
+      "overlap_m2": 0.0,
+      "distance_m": 0.0
+    },
+    {
+      "a": "11150880",
+      "b": "11150920",
+      "relation": "touch (shared edge/point)",
+      "overlap_m2": 0.0,
+      "distance_m": 0.0
+    },
+    {
+      "a": "11150930",
+      "b": "11150920",
+      "relation": "touch (shared edge/point)",
+      "overlap_m2": 0.0,
+      "distance_m": 0.0
+    },
+    {
+      "a": "11150931",
+      "b": "11150920",
+      "relation": "touch (shared edge/point)",
+      "overlap_m2": 0.0,
+      "distance_m": 0.0
+    },
+    {
+      "a": "11150960",
+      "b": "11150920",
+      "relation": "touch (shared edge/point)",
+      "overlap_m2": 0.0,
+      "distance_m": 0.0
+    }
+  ],
+  "study_area_union": {
+    "type": "Polygon",
+    "parts": 1,
+    "holes": 0,
+    "valid": "Valid Geometry",
+    "holes_detail": []
+  },
+  "areas_km2": {
+    "11150835": {
+      "name": "Zawata",
+      "planar_28191": 2.9877,
+      "geodesic": 2.9876
+    },
+    "11150875": {
+      "name": "Beit Wazan",
+      "planar_28191": 1.3449,
+      "geodesic": 1.3449
+    },
+    "11150880": {
+      "name": "'Ein Beit el Ma Camp",
+      "planar_28191": 0.0573,
+      "geodesic": 0.0573
+    },
+    "11150920": {
+      "name": "Nablus",
+      "planar_28191": 41.2113,
+      "geodesic": 41.21
+    },
+    "11150930": {
+      "name": "'Askar Camp (al Qadeem)",
+      "planar_28191": 0.1355,
+      "geodesic": 0.1355
+    },
+    "11150931": {
+      "name": "'Askar Camp (al Jadeed)",
+      "planar_28191": 0.0999,
+      "geodesic": 0.0999
+    },
+    "11150960": {
+      "name": "Balata Camp",
+      "planar_28191": 0.2737,
+      "geodesic": 0.2737
+    },
+    "sum_of_localities": 46.1103,
+    "study_area_union": 46.1104,
+    "buffer_3km_total": 206.8903,
+    "buffer_ring_only": 160.7799
+  }
+}

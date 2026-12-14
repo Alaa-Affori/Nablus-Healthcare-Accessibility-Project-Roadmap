@@ -1,0 +1,170 @@
+﻿fac_id,name_ar,name_en,category,locality,loccode,operator_reported,operational_status,zone,settlement_flag,osm_date,source
+N432062865,عيادة اسنان,Dentist,dentist,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2009-07-02,OpenStreetMap (ODbL) node/432062865
+N432073644,العيادة المركزية لطب الاسنان,Central Dentist Clinic,dentist,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2009-07-02,OpenStreetMap (ODbL) node/432073644
+N432168284,الدكتور شهاب صنوبر,Dr Shihab Snobar,dentist,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2009-07-30,OpenStreetMap (ODbL) node/432168284
+N4340196132,عيادة الدكتور سامح الحنبلي,Dr.Sameh Hanbali Clinic,dentist,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2020-12-29,OpenStreetMap (ODbL) node/4340196132
+N4511879091,د.سليمان نويصر,Dr.Sulieman nwaiser,dentist,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2016-11-20,OpenStreetMap (ODbL) node/4511879091
+N6323501685,عياده د. مهدي قاعور,Dr.Mahdi qaoor,dentist,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2019-03-07,OpenStreetMap (ODbL) node/6323501685
+N6405591685,عيادة د. محمد خالد شحادة,Sh7adehClinic,dentist,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2019-04-15,OpenStreetMap (ODbL) node/6405591685
+N7464557685,عيادة د. محمد شحادة و د. براءة دسوقي,Sh7adehClinic,dentist,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2020-05-13,OpenStreetMap (ODbL) node/7464557685
+N431926829,طبيب اسنان,Dentist,dentist,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2009-07-01,OpenStreetMap (ODbL) node/431926829
+N432173896,عيادة اسنان -بهاء,Dr. Baha',dentist,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,margin_1km,0,2009-07-02,OpenStreetMap (ODbL)
+N4511879790,د.فائق عياده شام,Shame clinic,dentist,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2016-11-20,OpenStreetMap (ODbL) node/4511879790
+N431920698,مستشفى رفيديا,Rafidia Hospital,hospital,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2020-07-30,OpenStreetMap (ODbL) node/431920698
+N432184451,المستشفى الوطني,Al Watani Hospital,hospital,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2016-07-22,OpenStreetMap (ODbL) node/432184451
+N432191026,مستشفى الاتحاد,Al Itihad Hospital,hospital,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2009-07-02,OpenStreetMap (ODbL) node/432191026
+N4433190689,مستشفى جامعة النجاح,,hospital,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2020-03-21,OpenStreetMap (ODbL) node/4433190689
+N4755252221,المستشفى الانجيلي العربي,saint Luke's hospital,hospital,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2021-05-16,OpenStreetMap (ODbL) node/4755252221
+N5200693023,المستشفى العربي التخصصي,Specialized arab hospital,hospital,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2021-05-16,OpenStreetMap (ODbL) node/5200693023
+W433076784,نابلس التخصصي,,hospital,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2022-05-19,OpenStreetMap (ODbL) way/433076784
+N432054557,صيدلية مكه,Mecca Pharmacy,pharmacy,Balata Camp,11150960,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2023-03-21,OpenStreetMap (ODbL) node/432054557
+N5181447222,صيدلية مكه,Mecca Pharmacy,pharmacy,Balata Camp,11150960,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2026-05-27,OpenStreetMap (ODbL) node/5181447222
+N6013018885,صيدلية لانا كير,,pharmacy,Beit Wazan,11150875,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2018-10-25,OpenStreetMap (ODbL) node/6013018885
+N4311444891,صيدلية النور الجديدة,AnNour Aljadeda,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2020-12-29,OpenStreetMap (ODbL) node/4311444891
+N431911387,الخليل الجديدة,New Hebron,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2020-12-29,OpenStreetMap (ODbL) node/431911387
+N431915395,صيدلية سفير,Shqer,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2019-07-24,OpenStreetMap (ODbL) node/431915395
+N431923237,صيدلية سنا,Amanda Pharmacy,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2024-02-17,OpenStreetMap (ODbL) node/431923237
+N431927304,صيدلية المصري,Al Masri,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2020-12-29,OpenStreetMap (ODbL) node/431927304
+N431935516,صيدليه عبير,Abeer,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2009-07-01,OpenStreetMap (ODbL) node/431935516
+N431941611,صيدلية الامير,Al Amier,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2009-07-01,OpenStreetMap (ODbL) node/431941611
+N431943687,صيدلية رفيديا,Rafedia,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2026-08-15,OpenStreetMap (ODbL) node/431943687
+N431945002,الشخشير,Al Shakhsher,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2009-07-01,OpenStreetMap (ODbL) node/431945002
+N431955801,صيدلية راس العين,Ras Alain,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2009-07-01,OpenStreetMap (ODbL) node/431955801
+N431964362,صيدلية الزهراء,Al Zahra',pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2009-07-01,OpenStreetMap (ODbL) node/431964362
+N431967941,صيدلية الاتحاد,Al Itihad Pharmacy,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2009-07-01,OpenStreetMap (ODbL) node/431967941
+N431970468,صيدليه فادي,Fadi,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2017-08-11,OpenStreetMap (ODbL) node/431970468
+N431976389,صيدلية حواء,Hawa'a,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2018-05-16,OpenStreetMap (ODbL) node/431976389
+N4319784900,صيدلية صبري,Sabri Pharmacy,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2023-03-23,OpenStreetMap (ODbL) node/4319784900
+N431981177,صيدلية عمر,Omar,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2018-01-28,OpenStreetMap (ODbL) node/431981177
+N432004724,صيدلية الكندي,,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2009-07-01,OpenStreetMap (ODbL) node/432004724
+N432047335,ابن النفيس,Ibn Al Nafis,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2009-07-02,OpenStreetMap (ODbL) node/432047335
+N432063158,صيدلية ساهر.,Saher Pharmacy,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2018-01-16,OpenStreetMap (ODbL) node/432063158
+N432063402,سمير القادري,,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2020-03-21,OpenStreetMap (ODbL) node/432063402
+N432065448,النابلسي,Al Nabulsi,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2026-12-06,OpenStreetMap (ODbL) node/432065448
+N432073463,صيدلية سامر,Samir,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2009-07-02,OpenStreetMap (ODbL) node/432073463
+N432083390,صيدليه عرفات,Arafat,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2009-07-02,OpenStreetMap (ODbL) node/432083390
+N432092238,الضاحية,Al Dahia,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2009-07-02,OpenStreetMap (ODbL) node/432092238
+N432115123,صيدلية اسامة,Osama Pharmacy,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2023-03-26,OpenStreetMap (ODbL) node/432115123
+N432132006,صيدلية السرايا,Al Saraya Pharmacy,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2015-05-27,OpenStreetMap (ODbL) node/432132006
+N432137163,صيدلية غازي,Ghazi Pharmacy,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2009-07-02,OpenStreetMap (ODbL) node/432137163
+N432138954,صيدلية المستقبل,Al-Mostaqbal Pharmacy,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2018-01-17,OpenStreetMap (ODbL) node/432138954
+N432151180,صيدلية نابلس,Nablus,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2018-05-16,OpenStreetMap (ODbL) node/432151180
+N432164716,صيدلية الجامعه,,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2018-10-25,OpenStreetMap (ODbL) node/432164716
+N432173619,صيدلية فراس,Firas,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2009-07-02,OpenStreetMap (ODbL) node/432173619
+N432185284,صيدلية تبارك,Tabark Pharmacy,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2025-09-08,OpenStreetMap (ODbL) node/432185284
+N4526873589,صيدلية العريض,Areed Pharmacy,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2016-11-28,OpenStreetMap (ODbL) node/4526873589
+N4532702589,صيدلية الأقصى,Al-Aqsa Pharmacy,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2016-12-01,OpenStreetMap (ODbL) node/4532702589
+N4653230493,مستودع صيدليته العريض,Al areed pharmacy warehouse,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2017-09-05,OpenStreetMap (ODbL) node/4653230493
+N4654162292,صيدلية الشخشير,Aslan Pharmacy,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2020-01-13,OpenStreetMap (ODbL) node/4654162292
+N4654162293,صيدلية بلسم,Balsam Pharmacy,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2019-09-20,OpenStreetMap (ODbL) node/4654162293
+N4708713490,صيدلية الفيحاء,Al-Faiha' Pharmacy,pharmacy,Nablus,11150920,فيحاء الزربا,unknown,study_area,0,2017-02-27,OpenStreetMap (ODbL) node/4708713490
+N4921706121,وزارة الصحة - بلاطة البلد,Ministry of Health - Tile Country,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2017-09-01,OpenStreetMap (ODbL) node/4921706121
+N5181767222,صيدلية نورة,Noora pharmacy,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2018-01-21,OpenStreetMap (ODbL) node/5181767222
+N5226005021,صيدلية سناء,,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2019-09-20,OpenStreetMap (ODbL) node/5226005021
+N5226005022,مستودع المستقبل,,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2020-12-29,OpenStreetMap (ODbL) node/5226005022
+N5313975723,صيدلية الأكاديمية,,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2020-12-09,OpenStreetMap (ODbL) node/5313975723
+N5352473342,,Majdi,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2018-01-21,OpenStreetMap (ODbL) node/5352473342
+N5352490122,,Al Kamal,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2018-01-21,OpenStreetMap (ODbL) node/5352490122
+N5367809664,صيدلية حسن,Hassan Pharmacy,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2023-03-23,OpenStreetMap (ODbL) node/5367809664
+N5582520722,صيدلية طبنجة,Tabanjeh Pharmacy,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2023-03-18,OpenStreetMap (ODbL) node/5582520722
+N5999964388,صيدلية المخفيه,,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2018-10-20,OpenStreetMap (ODbL) node/5999964388
+N5999965286,صيدلية الشخشير,,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2020-12-29,OpenStreetMap (ODbL) node/5999965286
+N5999965287,صيدلية خورشيد,,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2020-12-29,OpenStreetMap (ODbL) node/5999965287
+N5999966385,صيدلية دار الدواء,,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2018-10-20,OpenStreetMap (ODbL) node/5999966385
+N6012423385,صيدلية الوليد,Pharmacy,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2023-03-21,OpenStreetMap (ODbL) node/6012423385
+N6013018585,صيدلية شرف,,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2020-12-29,OpenStreetMap (ODbL) node/6013018585
+N6013018586,صيدلية الرحمة,Al-Rahma Pharmacy,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2023-03-22,OpenStreetMap (ODbL) node/6013018586
+N6013018687,صيدلية فواز,Fawaz Pharmacy,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2023-03-26,OpenStreetMap (ODbL) node/6013018687
+N6013018688,صيدلية الحنبلي,,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2018-10-25,OpenStreetMap (ODbL) node/6013018688
+N6274201585,صيدلية المعتصم,,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2019-02-12,OpenStreetMap (ODbL) node/6274201585
+N6390534085,صيدلية الغدير,,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2019-04-08,OpenStreetMap (ODbL) node/6390534085
+N6811978287,صيدلية انعام,,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2020-12-29,OpenStreetMap (ODbL) node/6811978287
+N7570887985,صيدلية الضميدي,Demaidi Pharm,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2020-06-04,OpenStreetMap (ODbL) node/7570887985
+N7600038793,صيدلية المها,,pharmacy,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2020-06-07,OpenStreetMap (ODbL) node/7600038793
+N431897069,صيدلية الحكمة,Al Hikmah,pharmacy,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2009-07-01,OpenStreetMap (ODbL) node/431897069
+N431919833,صيدلية الزيتونة,Al Zaitona,pharmacy,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2009-07-01,OpenStreetMap (ODbL) node/431919833
+N431938150,صيدلية بورين,Bourin,pharmacy,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2009-07-01,OpenStreetMap (ODbL) node/431938150
+N431972689,صيدلية بيت ايبا,Bait Iba,pharmacy,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2009-07-01,OpenStreetMap (ODbL) node/431972689
+N431983333,صيدلية الارض المقدسة,Holy Land,pharmacy,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,margin_1km,0,2009-07-01,OpenStreetMap (ODbL)
+N431986017,صيدلية المنار,Al Manar,pharmacy,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2009-07-01,OpenStreetMap (ODbL) node/431986017
+N432005128,صيدلية عورتا,Awarta,pharmacy,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2009-07-01,OpenStreetMap (ODbL) node/432005128
+N432086911,صيدلية الهلال,Al Hilal,pharmacy,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2009-07-02,OpenStreetMap (ODbL) node/432086911
+N432120742,صيدلية بيت المقدس,Bait Al Maqdis,pharmacy,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,margin_1km,0,2009-07-02,OpenStreetMap (ODbL)
+N432129443,صيدلية حوارة,Hawwarah,pharmacy,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,margin_1km,0,2009-07-02,OpenStreetMap (ODbL)
+N432147461,صيدلية العرندي,Asirah,pharmacy,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2017-02-05,OpenStreetMap (ODbL) node/432147461
+N432160947,صيدلية بيتا,Beita,pharmacy,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,margin_1km,0,2009-07-02,OpenStreetMap (ODbL)
+N432173823,صيدلية التقوى,Al Taqwa,pharmacy,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,margin_1km,0,2009-07-02,OpenStreetMap (ODbL)
+N432186034,صيدلية الاسره,Family,pharmacy,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2019-08-28,OpenStreetMap (ODbL) node/432186034
+N4665647290,صيدلية عصيرة الشمالية,,pharmacy,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2017-02-05,OpenStreetMap (ODbL) node/4665647290
+N5645800821,صيدلية نور الخافظ,,pharmacy,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2018-05-27,OpenStreetMap (ODbL) node/5645800821
+N5645800921,صيدلية النصر,,pharmacy,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2018-05-27,OpenStreetMap (ODbL) node/5645800921
+N5667327122,صيدلية هادي الجديدة,صيدلية هادي,pharmacy,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2018-06-05,OpenStreetMap (ODbL) node/5667327122
+N5999983585,صيدلية عينابوس,,pharmacy,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,margin_1km,0,2018-10-20,OpenStreetMap (ODbL)
+N6037364086,صيدلية جيت,,pharmacy,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2020-05-16,OpenStreetMap (ODbL) node/6037364086
+N6832307686,صيدلية الترياق,,pharmacy,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2019-09-28,OpenStreetMap (ODbL) node/6832307686
+N432052667,عيادة الدكتور محمد الشوبكي,Dr. Mohammed Al-Shobaki clinic,primary_care,'Askar Camp (al Jadeed),11150931,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2015-05-04,OpenStreetMap (ODbL) node/432052667
+N4405292289,مركز صحي بلاطة,Balata Health Centre,primary_care,Balata Camp,11150960,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2023-03-18,OpenStreetMap (ODbL) node/4405292289
+N10872143306,مجمع الحكيم الطبي,,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2023-05-05,OpenStreetMap (ODbL) node/10872143306
+N11764767469,,عيادة العقاد لطب وجراحة العيون,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2024-03-26,OpenStreetMap (ODbL) node/11764767469
+N4114284190,عيادة الدكتور علام الشنار,,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2016-04-11,OpenStreetMap (ODbL) node/4114284190
+N4117028002,,Dr. Najeh Numoor,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2016-04-12,OpenStreetMap (ODbL) node/4117028002
+N431908879,مختير ابوخلف الطبي,Abu Khalaf Lab,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2009-07-30,OpenStreetMap (ODbL) node/431908879
+N431915153,مختبر احلام,Ahlam Lab,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2009-07-01,OpenStreetMap (ODbL) node/431915153
+N431935495,عمارة الرازي للاطباء,Al Razi,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2023-11-12,OpenStreetMap (ODbL) node/431935495
+N431989567,منزل وعيادة الدكتور مرزوق محمد الصالحي,Marzoq Mohammad Al Sahili,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2009-07-01,OpenStreetMap (ODbL) node/431989567
+N432038524,الادهم للاشعه,Al Adham X-ray,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2009-07-02,OpenStreetMap (ODbL) node/432038524
+N432044460,الدكتور صلاح,Dr. Salah,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2009-07-30,OpenStreetMap (ODbL) node/432044460
+N432076168,عيادة المستقبل,Future Clinic,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2009-07-02,OpenStreetMap (ODbL) node/432076168
+N432094064,الدكتور عبد الحافظ,Dr Abd Al Hafiz,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2009-07-02,OpenStreetMap (ODbL) node/432094064
+N432110244,الدكتور جمال ابو حجلة,Dr Jmal Abu Hajleh,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2009-07-02,OpenStreetMap (ODbL) node/432110244
+N432124125,أطبّاء بلا حدود,Medecins Sans Frontieres,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2017-10-13,OpenStreetMap (ODbL) node/432124125
+N432174878,الهلال الاحمر,Red Crescent,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2015-05-27,OpenStreetMap (ODbL) node/432174878
+N4522520492,الدكتور ناجي العرندي,Dr. Naji Arandi,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2020-12-29,OpenStreetMap (ODbL) node/4522520492
+N4522530890,الدكتور زياد العرندي,Dr. Ziad Arandi,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2020-12-29,OpenStreetMap (ODbL) node/4522530890
+N4636074989,عيادة الدكتور محمد حاج حمد,Dr Mohammed Hajhamad Clinic,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2018-01-28,OpenStreetMap (ODbL) node/4636074989
+N4648760390,مستوصف التضامن الخيري,,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2022-07-22,OpenStreetMap (ODbL) node/4648760390
+N4694652889,,Dr-Othman Othman,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2017-02-20,OpenStreetMap (ODbL) node/4694652889
+N4699269690,عيادة الدكتور عثمان عثمان,Dr-Othman Othman,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2017-02-22,OpenStreetMap (ODbL) node/4699269690
+N4798304621,فاروق عزت الزربا,Dr Farouq Izzat Al-Zurba,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2026-05-09,OpenStreetMap (ODbL) node/4798304621
+N4843420021,منزل الدكتور عثمان عثمان,Home of Dr. Othman Othman,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2017-09-02,OpenStreetMap (ODbL) node/4843420021
+N4901729823,عيادة ابراهيم جبر للاسنان,Ibrahim jabir dentist,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2018-01-22,OpenStreetMap (ODbL) node/4901729823
+N4919923621,مستوصف الرحمه,Alrahmah patients friends,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2017-06-17,OpenStreetMap (ODbL) node/4919923621
+N4955149321,الدكتور هاني النابلسي,Dr. Hani Nabulsi,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2017-09-02,OpenStreetMap (ODbL) node/4955149321
+N4976767621,مركز علاج لطب الأسنان,Elaj Dental Center,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2018-01-21,OpenStreetMap (ODbL) node/4976767621
+N5185586921,عيادة د احسان جيطان,,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2020-12-29,OpenStreetMap (ODbL) node/5185586921
+N5185586922,د.احسان جيطان,Dr Ihsan Jitan,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2018-01-05,OpenStreetMap (ODbL) node/5185586922
+N5233744421,عيادة الدكتور محمد رامز الخياط,,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2020-12-29,OpenStreetMap (ODbL) node/5233744421
+N5743634721,مركز ديما للإخصاب,Dima IVF Center,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2020-12-29,OpenStreetMap (ODbL) node/5743634721
+N6597003885,مستشفى الأمل للتأهيل,,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2019-07-08,OpenStreetMap (ODbL) node/6597003885
+N6811975985,عيادة الدكتورة ولاء سعد الدين,Derma clinic,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2019-09-20,OpenStreetMap (ODbL) node/6811975985
+N6966245122,غراند سنتر,grand center,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2019-11-11,OpenStreetMap (ODbL) node/6966245122
+N7794300485,عياده نويصر للأسنان,Nwaiser dental clinic,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2020-08-07,OpenStreetMap (ODbL) node/7794300485
+N7830446586,مستشفى رفيديا,Rafedia hospital,primary_care,Nablus,11150920,UNKNOWN (no operator tag in OSM),unknown,study_area,0,2020-08-20,OpenStreetMap (ODbL) node/7830446586
+N431901338,منزل الدكتور جميل,Dr Jamil,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2009-07-30,OpenStreetMap (ODbL) node/431901338
+N431905070,منزل الدكتور منير شريف,Muneer Sharif,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2009-07-01,OpenStreetMap (ODbL) node/431905070
+N431913799,عيادة هاشم,Dr Hasim,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2009-07-01,OpenStreetMap (ODbL) node/431913799
+N431919386,مركز صحي,Health Center,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2009-07-01,OpenStreetMap (ODbL) node/431919386
+N431960610,عيادة الدكتور عبد الناصر,Dr Abd Al Nasir,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2009-07-01,OpenStreetMap (ODbL) node/431960610
+N431975130,منزل الدكتور هيثم عيسى,Dr.Haitham Isa,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2026-12-08,OpenStreetMap (ODbL) node/431975130
+N431982565,عيادة بيت امرين,Bait Omren Clinic,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,margin_1km,0,2009-07-01,OpenStreetMap (ODbL)
+N431993699,عيادة طبية,Clinic,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2009-07-01,OpenStreetMap (ODbL) node/431993699
+N432000736,الدكتور حسونة,Dr Hasounah,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,margin_1km,0,2009-07-01,OpenStreetMap (ODbL)
+N432065174,عيادة سبسطية,Sabastia Clinic,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2009-07-02,OpenStreetMap (ODbL) node/432065174
+N432077445,الهلال الاحمر,Red Crescent,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2020-07-28,OpenStreetMap (ODbL) node/432077445
+N432081304,عيادة بيت فوريك,Bait Fourik Clinic,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2009-07-02,OpenStreetMap (ODbL) node/432081304
+N432098691,عيادة طبية,Clinic,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2026-12-07,OpenStreetMap (ODbL) node/432098691
+N432101121,مستوصف قريه سالم,Salem Emregency Point,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2026-12-10,OpenStreetMap (ODbL) node/432101121
+N432114106,مركز ابن سينا ( الاغاثه ),Ibn Sina Center,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2009-07-02,OpenStreetMap (ODbL) node/432114106
+N432121834,العيادة الصحية,Health Clinic,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2009-07-02,OpenStreetMap (ODbL) node/432121834
+N432124248,عيادة الدكتور سالم,Doctor Salem Clinic,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2010-04-07,OpenStreetMap (ODbL) node/432124248
+N432161656,مركز طبي,Medical Center,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2026-12-10,OpenStreetMap (ODbL) node/432161656
+N432166016,مركز سبسطية الصحي,Sabastia Helth Center,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2009-07-02,OpenStreetMap (ODbL) node/432166016
+N432183938,مختبر طبي,Medical Lab,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2009-07-02,OpenStreetMap (ODbL) node/432183938
+N432329073,عيادة امومة,Jit Clinic,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2026-12-08,OpenStreetMap (ODbL) node/432329073
+N4464809795,المستودعات المركزية -وزارة الصحة,,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2016-10-26,OpenStreetMap (ODbL) node/4464809795
+N4788974925,منزل الدكتور حازم ابوالحلاوة,,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2017-04-11,OpenStreetMap (ODbL) node/4788974925
+N5001105721,منزل الدكتور محمد أحمد صالح,Dr Mohammad Saleh's house,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2017-07-29,OpenStreetMap (ODbL) node/5001105721
+N5285813826,,,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2017-12-15,OpenStreetMap (ODbL) node/5285813826
+N5458133521,عيادة الدكتور علي خليفة,Ali Khalifa's Clinic,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2018-03-06,OpenStreetMap (ODbL) node/5458133521
+N8341497204,عيادة الدكتور حمزة للأطفال,Hamza Kids Clinic,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2021-06-26,OpenStreetMap (ODbL) node/8341497204
+N9887050917,عيادة ديرشرف,,primary_care,outside the 7 study localities (3 km ring),,UNKNOWN (no operator tag in OSM),unknown,buffer_ring,0,2022-07-14,OpenStreetMap (ODbL) node/9887050917

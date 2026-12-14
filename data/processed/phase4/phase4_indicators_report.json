@@ -1,0 +1,56 @@
+{
+ "baseline_facilities": 169,
+ "by_category": {
+  "pharmacy": 85,
+  "primary_care": 66,
+  "dentist": 11,
+  "hospital": 7
+ },
+ "operator_known": 1,
+ "operator_unknown": 168,
+ "facilities_outside_study_localities": 52,
+ "a5_all_four_ranked": [
+  {
+   "rank": 1,
+   "locality": "Zawata",
+   "facility_count": 0,
+   "facilities_per_10k": 0.0
+  },
+  {
+   "rank": 2,
+   "locality": "'Ein Beit el Ma Camp",
+   "facility_count": 0,
+   "facilities_per_10k": 0.0
+  },
+  {
+   "rank": 3,
+   "locality": "'Askar Camp (al Qadeem)",
+   "facility_count": 0,
+   "facilities_per_10k": 0.0
+  },
+  {
+   "rank": 4,
+   "locality": "Balata Camp",
+   "facility_count": 3,
+   "facilities_per_10k": 1.952
+  },
+  {
+   "rank": 5,
+   "locality": "'Askar Camp (al Jadeed)",
+   "facility_count": 1,
+   "facilities_per_10k": 1.998
+  },
+  {
+   "rank": 6,
+   "locality": "Nablus",
+   "facility_count": 112,
+   "facilities_per_10k": 6.798
+  },
+  {
+   "rank": 7,
+   "locality": "Beit Wazan",
+   "facility_count": 1,
+   "facilities_per_10k": 7.257
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "localities_imported": 62,
+ "rows_without_code": [
+  {
+   "name_en": "Nablus Gov.",
+   "2017": 384953.0,
+   "2018": 392407.0,
+   "2019": 400012.0,
+   "2020": 407754.0,
+   "2021": 415606.0
+  },
+  {
+   "name_en": "Other Localities",
+   "2017": 196.28269910718194,
+   "2018": 200.0834000736504,
+   "2019": 203.96109404333012,
+   "2020": 207.90864259208232,
+   "2021": 211.91227875906787
+  }
+ ],
+ "check_localities_plus_other_equals_governorate": {
+  "2017": 0.0,
+  "2018": 0.0,
+  "2019": 0.0,
+  "2020": 0.0,
+  "2021": 0.0
+ },
+ "html_rows_found": 62,
+ "html_mismatches": [],
+ "study_localities_matched": 7,
+ "years_available": [
+  2017,
+  2018,
+  2019,
+  2020,
+  2021
+ ],
+ "years_not_available": "2022-2026 not in the acquired table (not extrapolated)",
+ "sheet_notes": [
+  "Jalud",
+  "A’mmuriya",
+  "Duma",
+  "Other Localities",
+  " ",
+  "Mid-Year Population",
+  "Locality  Name ",
+  " Locality  Code   ",
+  " Projected Mid -Year Population for Nablus Governorate by Locality 2017-2021"
+ ]
+}

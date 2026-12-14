@@ -1,0 +1,25 @@
+{
+ "build_id": "20261214T163132",
+ "gpkg_layer_content_fingerprints": {
+  "origins_walking_time": "d351b4d666f57e2b2bb241360e23e445ebe0b7c560543b93a9d944c49d5f0964",
+  "origins_alternative_worldpop_walking_time": "992deb4ffb5ccaf177a0562993df7dfb06884bf3ada8970071cbd6f28a88ddc4",
+  "edge_terrain_strict": "59d51278e86fc47f08d386d9f87b6e120a6d1bff36fb064e8f18298f330e2a8d",
+  "edge_terrain_inclusive": "23929045c9f7762d25e4ddf244a8f170e31fab05151a0b0218dd5152d35ddcc3",
+  "service_areas_network": "53567503d05d7f659e56e77073de9a177cb46b4e92cd718afd0f123cd041b178",
+  "profile_subsegments": "eb951a4a8a3b8abe79564158ee17401354af4bfa4cb75a7614c46d01fbb10750",
+  "scenario_summary": "aa0871fdffe63e5b96e8d32d781dc56a6af5d2843f08ab46bd6bb1ebea48faf6",
+  "time_summary": "2ffb821de36683468402a67e8367b87cafaf5f7e5bf8570d8b551c90c55b60d1"
+ },
+ "qa_sha256": {
+  "step2efgh_qa.json": "644612b49d72d9d4b9de3ab338a1eaa9ef0891e97c0e26827ad3fd4871f9cdf6",
+  "step2efgh_validation.csv": "d9541c29807e08134ad9895e67721c1a73433c6257c9b7ed1881b3e027a1c94d",
+  "step2h_scenario_summary.csv": "261fba11bd812a28f5be42f91f5c564d05355f27bf6fa54917692d643f5038aa",
+  "step2g_time_summary.csv": "fb837b309a3f4166f830ba9b512bf0393a877b49a1d8fd7d88a4c9be2436685f"
+ },
+ "scripts_sha256": {
+  "analysis/09_phase2_walking_time.py": "64e5c06a6461e9b1ec807a2a5ee6bab7b5f1d9c35bed82de3eb9d3dbfdedf26b",
+  "analysis/09a_dem_windows.py": "198e8e778e3bace65de1df76f7cf3274d230880f64e2e27287f67064283b6cb1",
+  "analysis/08_phase2_baseline_access.py": "a772b9d7e7e692568fd479ad505f1f2590bf2191df0f3f675792b1ac821e7d23"
+ },
+ "runtime_s": 75.4
+}

@@ -1,0 +1,23 @@
+{
+  "dataset": "High Resolution Settlement Layer (HRSL) general population, v1.5.3 COG tile lat_30_lon_30 (30-40N, 30-40E)",
+  "resolution": "1 arc-second",
+  "reference_year": "not stated in the file name; to be checked in Step 2B",
+  "note": "No Palestine-specific HRSL dataset was found on HDX; the global AWS tile was used.",
+  "licence": "CC BY 4.0. Facebook Connectivity Lab and CIESIN - Columbia University. High Resolution Settlement Layer (HRSL).",
+  "download_date": "2026-12-13",
+  "files": [
+    {
+      "file": "cog_globallat_30_lon_30_general-v1.5.3.tif",
+      "url": "https://dataforgood-fb-data.s3.amazonaws.com/hrsl-cogs/hrsl_general/v1.5/cog_globallat_30_lon_30_general-v1.5.3.tif",
+      "bytes": 61316463,
+      "sha256": "fa809ac744cd3fe27bea83b72d867370e97d5b3409d4dc377c1e604ea976dd5a",
+      "http_last_modified": "Wed, 30 Nov 2022 16:14:21 GMT",
+      "http_etag": "\"9eaab6b4b1791b34f4099081a3f3201d-8\"",
+      "retrieved_utc": "2026-12-13T15:40:04+00:00"
+    }
+  ],
+  "sha256": {
+    "cog_globallat_30_lon_30_general-v1.5.3.tif": "fa809ac744cd3fe27bea83b72d867370e97d5b3409d4dc377c1e604ea976dd5a"
+  },
+  "script": "analysis/07_phase2a_acquire_data.py"
+}

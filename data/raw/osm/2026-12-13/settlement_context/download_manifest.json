@@ -1,0 +1,24 @@
+{
+  "purpose": "Context: named residential/place polygons, place nodes, admin_level=8 boundaries (settlement candidates)",
+  "server": "https://overpass-api.de/api/interpreter",
+  "request_time_utc": "2026-12-13T10:42:32+00:00",
+  "download_date": "2026-12-13",
+  "http_status": 200,
+  "osm_snapshot_timestamp": "2026-12-13T10:41:49Z",
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "bbox_S_W_N_E": "32.143,35.161,32.294,35.361",
+  "element_counts_by_type": {
+    "node": 83,
+    "way": 50,
+    "relation": 2
+  },
+  "element_count_total": 135,
+  "tag_group_counts": {},
+  "response_bytes": 1646539,
+  "sha256": {
+    "response_raw.json": "7d99a98fd4395941bfe436c9d5afee12f749d4619eab36693c21719af261383d",
+    "query.overpassql": "ba0176bf0febf727f1f8f06b3fdcdb005f939d4614b9566422881286b5421d96"
+  },
+  "licence": "OpenStreetMap data (c) OpenStreetMap contributors, available under the Open Database Licence (ODbL) 1.0 - https://www.openstreetmap.org/copyright",
+  "attribution": "(c) OpenStreetMap contributors"
+}

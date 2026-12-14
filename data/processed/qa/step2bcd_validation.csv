@@ -1,0 +1,40 @@
+﻿id,check,expected,actual,passed
+B1,Locality identifiers: all 7 LOCCODEs found in the PCBS table (6-digit code = LOCCODE without '11'),7,7,True
+B2,"Locality polygons do not overlap (camps are holes of Nablus, no double counting)",sum area = union area,46110377.367 vs 46110377.367,True
+B3-primary,Population conservation (primary): origins sum to PCBS 2020 per locality,199805,199805.000000 (max locality error 1.82e-12),True
+B4-primary,Partial cells (primary): no grid cell allocated more than once (sum of fractions <= 1),<= 1,max 1.000000000,True
+B3-alternative,Population conservation (alternative): origins sum to PCBS 2020 per locality,199805,199805.000000 (max locality error 2.91e-11),True
+B4-alternative,Partial cells (alternative): no grid cell allocated more than once (sum of fractions <= 1),<= 1,max 1.000000000,True
+B5,"DEM coverage: no NoData cells inside the network extent (FABDEM, Copernicus)",0,0 / 0,True
+B6,Facility reconciliation: Step 4 (171) + margin candidates (11) = facility table; no duplicate IDs,182,182,True
+C1-strict,strict: edge splitting conserves Phase 1 length_m on every split edge,< 1e-6 m,"2118 split edges, max error 1.14e-13 m",True
+C2-strict,"strict: split routing copy is symmetric (two-way walking, both directions preserved)",0,0.00e+00,True
+C3-strict,strict: total physical length of the routing copy = frozen network,1232976.074,1232976.074,True
+C1-inclusive,inclusive: edge splitting conserves Phase 1 length_m on every split edge,< 1e-6 m,"2222 split edges, max error 1.14e-13 m",True
+C2-inclusive,"inclusive: split routing copy is symmetric (two-way walking, both directions preserved)",0,0.00e+00,True
+C3-inclusive,inclusive: total physical length of the routing copy = frozen network,1592625.592,1592625.592,True
+D1-strict-hospital,strict/hospital: population accounting reachable + unreachable + unsnapped = total,199805.000,199805.000,True
+D1-strict-primary_care,strict/primary_care: population accounting reachable + unreachable + unsnapped = total,199805.000,199805.000,True
+D1-strict-pharmacy,strict/pharmacy: population accounting reachable + unreachable + unsnapped = total,199805.000,199805.000,True
+D1-strict-dentist,strict/dentist: population accounting reachable + unreachable + unsnapped = total,199805.000,199805.000,True
+D1-inclusive-hospital,inclusive/hospital: population accounting reachable + unreachable + unsnapped = total,199805.000,199805.000,True
+D1-inclusive-primary_care,inclusive/primary_care: population accounting reachable + unreachable + unsnapped = total,199805.000,199805.000,True
+D1-inclusive-pharmacy,inclusive/pharmacy: population accounting reachable + unreachable + unsnapped = total,199805.000,199805.000,True
+D1-inclusive-dentist,inclusive/dentist: population accounting reachable + unreachable + unsnapped = total,199805.000,199805.000,True
+D2-strict,strict: routing matches an independent computation on the UNSPLIT frozen network (60 origin-category pairs),0 mismatches,"0 mismatches of 60, max diff 9.33e-07 m",True
+D2-inclusive,inclusive: routing matches an independent computation on the UNSPLIT frozen network (60 origin-category pairs),0 mismatches,"0 mismatches of 60, max diff 8.85e-07 m",True
+D3,"Strict vs Inclusive: with identical snap positions, Inclusive distance is never longer than Strict",0 violations,0 violations in 17317 comparable origin-category pairs; 1255 pairs differ in snap position,True
+D4,No artificial reconnection: every origin-facility result lies within one Phase 1 component,0,0,True
+D5,"Geometry validity (origins, facilities)",0,0,True
+D6,Representative routes: drawn route length = computed network distance,< 0.01 m,"['strict/median: +0.0000', 'strict/p90: +0.0000', 'strict/max_strict_minus_inclusive: -0.0000', 'inclusive/median: +0.0000', 'inclusive/p90: -0.0000', 'inclusive/max_strict_minus_inclusive: -0.0000']",True
+E1-locality_population_comparison,staged layer locality_population_comparison written completely,7,7,True
+E1-population_origins,staged layer population_origins written completely,4905,4905,True
+E1-population_origins_alternative,staged layer population_origins_alternative written completely,5318,5318,True
+E1-facilities_phase2,staged layer facilities_phase2 written completely,182,182,True
+E1-snap_connectors,staged layer snap_connectors written completely,10172,10172,True
+E1-snap_exceptions,staged layer snap_exceptions written completely,292,292,True
+E1-virtual_nodes,staged layer virtual_nodes written completely,9240,9240,True
+E1-representative_routes,staged layer representative_routes written completely,6,6,True
+P1,Phase 1 frozen files unchanged,True,True,True
+P2,Raw data unchanged (no new/changed files),46,46,True
+P3,Main GeoPackage: all layers' content unchanged,18,18,True

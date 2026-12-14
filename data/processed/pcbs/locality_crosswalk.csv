@@ -1,0 +1,8 @@
+﻿loccode,name_en_gpkg,name_ar,pcbs_code,name_en_pcbs,camp,rule,matched
+11150835,Zawata,زواتا,150835,Zawata,0,"loccode (8 digits, GPKG) = '11' + pcbs_code (6 digits, PCBS table)",1
+11150875,Beit Wazan,بيت وزن,150875,Beit Wazan,0,"loccode (8 digits, GPKG) = '11' + pcbs_code (6 digits, PCBS table)",1
+11150880,'Ein Beit el Ma Camp,مخيم عين بيت الماء,150880,'Ein Beit el Ma Camp,1,"loccode (8 digits, GPKG) = '11' + pcbs_code (6 digits, PCBS table)",1
+11150920,Nablus,نابلس,150920,Nablus,0,"loccode (8 digits, GPKG) = '11' + pcbs_code (6 digits, PCBS table)",1
+11150930,'Askar Camp (al Qadeem),مخيم عسكر) القديم(,150930,A’skar Camp (al Qadeem),1,"loccode (8 digits, GPKG) = '11' + pcbs_code (6 digits, PCBS table)",1
+11150931,'Askar Camp (al Jadeed),مخيم عسكر )الجديد(,150931,A’skar Camp (al Jadeed),1,"loccode (8 digits, GPKG) = '11' + pcbs_code (6 digits, PCBS table)",1
+11150960,Balata Camp,مخيم بلاطة,150960,Balata Camp,1,"loccode (8 digits, GPKG) = '11' + pcbs_code (6 digits, PCBS table)",1

@@ -1,0 +1,28 @@
+{
+ "build_id": "20261214T160912",
+ "outputs_sha256": {
+  "data\\processed\\phase2\\nablus_accessibility.gpkg": "6c23fb9bbe1a124893d35a942c1a57d9fd22a1e6757a011c40e7310f9e224fee",
+  "data\\processed\\qa\\step2bcd_qa.json": "f68cb153d130d33a0513bc5d8899171fcc2b16427f0a626fb28c54b9968720ac",
+  "data\\processed\\qa\\step2bcd_validation.csv": "1ce376cbe563205cf9f8b2e2170f8b0c739501b58a105be4f06029984dec62ed",
+  "data\\processed\\qa\\step2d_accessibility_summary.csv": "800f088381c1746793196ac98e65f8898dadb293dee61da3d63ec621b293f95c"
+ },
+ "scripts_sha256": {
+  "analysis/08_phase2_baseline_access.py": "a772b9d7e7e692568fd479ad505f1f2590bf2191df0f3f675792b1ac821e7d23",
+  "analysis/08a_raster_windows.py": "09ec3d14b1afd5ae08b2024d7a1509a4174500c0f1b22a4c4688f90db73c038b"
+ },
+ "runtime_s": 71.8,
+ "note": "Committed run; only post-commit cleanup of the staging folder failed (open npz handle). Script patched to close it (npz.close) - no effect on results; hash updated.",
+ "gpkg_layer_content_fingerprints": {
+  "locality_population_comparison": "edc10f9764f232300b04e7559d73f329e06a75fc9c8ec7ee568bb1f2b9d349a4",
+  "population_origins": "ceb94cf310beca9cb52c490548d070e55f3b30e606144efdf2a10de0181219d1",
+  "population_origins_alternative": "def1cbc5a60837f47973bd25e094700a31fc7368a9e6efcf6f037ba4e14f7944",
+  "facilities_phase2": "fe52946dd867a120f13af052841a04ba0b8815a3738cd56b7ad87b146e76487a",
+  "snap_connectors": "c0892b65d1f960d32217d65323bc28c95f641896c533776989f4816c1fca46bd",
+  "snap_exceptions": "e6ba81389a79f90a70fb99ad0b5ddc81b47a97d90be406b5b50dc504441bfd44",
+  "virtual_nodes": "db578ec468a0d4ad31baf73fccd1d10c7912cf6bc4a3c4f0b1d01e88394b747d",
+  "representative_routes": "4307850944bc8c8aed2c4fcdfa72fa279d510b703e497d82be784c81d4386223",
+  "population_dataset_comparison": "e467e52716709ec0b3f3631766ff8ef06883c7bd561d876d3e55582323ad8ea6",
+  "accessibility_summary": "3e20d9f440d3c2e1e11a4221275e5d06ebda252a00cd9605e0f37a273bc11ea9"
+ },
+ "note_gpkg_bytes": "The GeoPackage file-byte SHA-256 above was taken at commit (16:10). Opening it in QGIS (16:11:52) switched SQLite to WAL journal mode, which changes header bytes only; table last_change times are unchanged. Use the content fingerprints for integrity checks."
+}

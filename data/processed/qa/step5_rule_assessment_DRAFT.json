@@ -1,0 +1,2247 @@
+{
+  "rule_version": "draft-3.1 (2026-12-13; exact zone clipping)",
+  "source_sha256": "3f111f02475d643ba544938cb65ad1555ce2bc3e02ef96ec65a9459614cf5394",
+  "osm_snapshot": "2026-12-13T11:24:21Z",
+  "disclaimer": "Neither version proves legal or actual pedestrian access. Missing OSM access tags = uncertainty; inferred access is a road-class assumption that needs local verification.",
+  "zones": "study_area ⊂ buffer3km (study_area_buffer_3km, incl. study area) ⊂ extent (buffer3km + 1000 m); converted to WGS84 via 'Palestine 1923 to WGS 84 (1)'; km_total_way_length = full way length, may extend beyond the extent",
+  "special_case_tests": [
+    {
+      "case": "collector secondary, no tags (way/37164188)",
+      "ok": true,
+      "detail": "S4_collector | inferred"
+    },
+    {
+      "case": "collector tertiary_link (minimal tags)",
+      "ok": true,
+      "detail": "S4_collector | inferred"
+    },
+    {
+      "case": "collector secondary_link (minimal tags)",
+      "ok": true,
+      "detail": "S4_collector | inferred"
+    },
+    {
+      "case": "tertiary with sidewalk=no (way/37164835, minimal tags)",
+      "ok": true,
+      "detail": "S4_collector | inferred"
+    },
+    {
+      "case": "collector with foot=no (way/406958494)",
+      "ok": true,
+      "detail": "P1_foot_no | explicit_prohibited"
+    },
+    {
+      "case": "primary, no pedestrian info",
+      "ok": true,
+      "detail": "S5b_major_no_pedestrian_info_inclusive_only | uncertain"
+    },
+    {
+      "case": "trunk_link, no pedestrian info",
+      "ok": true,
+      "detail": "S5b_major_no_pedestrian_info_inclusive_only | uncertain"
+    },
+    {
+      "case": "service tunnel permit/psv (way/895999790)",
+      "ok": true,
+      "detail": "E2_service_tunnel_permit_psv | uncertain"
+    },
+    {
+      "case": "service tunnel permit/psv (way/895999793..796)",
+      "ok": true,
+      "detail": "E2_service_tunnel_permit_psv | uncertain"
+    },
+    {
+      "case": "steps access=permit (way/37164812)",
+      "ok": true,
+      "detail": "E1_access_permit_unverified | uncertain"
+    },
+    {
+      "case": "steps access=no, no foot (way/882148956)",
+      "ok": true,
+      "detail": "P2_access_no_no_foot_override | explicit_prohibited"
+    },
+    {
+      "case": "trunk with plan note (9 ways, e.g. way/682409754; other tags omitted)",
+      "ok": true,
+      "detail": "E3_existence_unverified_plan_note | not_applicable"
+    },
+    {
+      "case": "access=no + foot=yes residential (way/605294874)",
+      "ok": true,
+      "detail": "S2_local_street | explicit_permitted"
+    },
+    {
+      "case": "access=no + foot=yes footway (way/882148949)",
+      "ok": true,
+      "detail": "S1_footway | explicit_permitted"
+    },
+    {
+      "case": "access=no + foot=yes footway (way/882148960)",
+      "ok": true,
+      "detail": "S1_footway | explicit_permitted"
+    },
+    {
+      "case": "track (typical)",
+      "ok": true,
+      "detail": "S6b_track_inclusive_only | inferred"
+    },
+    {
+      "case": "track foot=yes -> both versions (rule S6a; real way checked in main)",
+      "ok": true,
+      "detail": "S6a_track_explicit_permission | explicit_permitted"
+    },
+    {
+      "case": "track access=private (way/37146330)",
+      "ok": true,
+      "detail": "P2_access_private_no_foot_override | explicit_prohibited"
+    },
+    {
+      "case": "driveway",
+      "ok": true,
+      "detail": "S3b_service_driveway_inclusive_only | uncertain"
+    },
+    {
+      "case": "parking_aisle",
+      "ok": true,
+      "detail": "S3b_service_parking_aisle_inclusive_only | uncertain"
+    },
+    {
+      "case": "drive-through",
+      "ok": true,
+      "detail": "S3b_service_drive-through_inclusive_only | uncertain"
+    },
+    {
+      "case": "SYNTHETIC driveway + foot=yes stays out of Strict",
+      "ok": true,
+      "detail": "S3b_service_driveway_inclusive_only | explicit_permitted"
+    },
+    {
+      "case": "foot=no service (way/37152547)",
+      "ok": true,
+      "detail": "P1_foot_no | explicit_prohibited"
+    },
+    {
+      "case": "foot=no + access=no residential (way/37164851)",
+      "ok": true,
+      "detail": "P1_foot_no | explicit_prohibited"
+    },
+    {
+      "case": "foot=no + access=no + motor_vehicle=yes service (way/882596917)",
+      "ok": true,
+      "detail": "P1_foot_no | explicit_prohibited"
+    },
+    {
+      "case": "SYNTHETIC foot=no beats foot-type class",
+      "ok": true,
+      "detail": "P1_foot_no | explicit_prohibited"
+    },
+    {
+      "case": "SYNTHETIC foot=use_sidepath on primary",
+      "ok": true,
+      "detail": "P1_foot_use_sidepath | explicit_prohibited"
+    },
+    {
+      "case": "access=no service, no foot (way/554560779)",
+      "ok": true,
+      "detail": "P2_access_no_no_foot_override | explicit_prohibited"
+    },
+    {
+      "case": "informal path (way/1550609354)",
+      "ok": true,
+      "detail": "S1_path | inferred"
+    },
+    {
+      "case": "fixme residential (way/37152709)",
+      "ok": true,
+      "detail": "S2_local_street | inferred"
+    },
+    {
+      "case": "IHM machine-added track (way/477198830)",
+      "ok": true,
+      "detail": "S6b_track_inclusive_only | inferred"
+    },
+    {
+      "case": "closed footway loop without area tag",
+      "ok": true,
+      "detail": "S1_footway | inferred"
+    },
+    {
+      "case": "closed roundabout is not flagged",
+      "ok": true,
+      "detail": "S4_collector | inferred"
+    },
+    {
+      "case": "construction (way/1557830505)",
+      "ok": true,
+      "detail": "G1_lifecycle | not_applicable"
+    },
+    {
+      "case": "proposed (way/1562069372)",
+      "ok": true,
+      "detail": "G1_lifecycle | not_applicable"
+    },
+    {
+      "case": "services area (way/882593327)",
+      "ok": true,
+      "detail": "G3_area_or_non_linear | not_applicable"
+    },
+    {
+      "case": "SYNTHETIC motorway",
+      "ok": true,
+      "detail": "G2_motorway | not_applicable"
+    },
+    {
+      "case": "highway=road (way/1307089962)",
+      "ok": true,
+      "detail": "S7_highway_road_inclusive_only | uncertain"
+    },
+    {
+      "case": "living_street foot=yes (way/37152802)",
+      "ok": true,
+      "detail": "S2_local_street | explicit_permitted"
+    },
+    {
+      "case": "service alley",
+      "ok": true,
+      "detail": "S3a_service_alley | inferred"
+    },
+    {
+      "case": "service untyped",
+      "ok": true,
+      "detail": "S3a_service_untyped | inferred"
+    },
+    {
+      "case": "steps access=yes (way/1573826592)",
+      "ok": true,
+      "detail": "S1_steps | inferred"
+    },
+    {
+      "case": "unclassified",
+      "ok": true,
+      "detail": "S2_local_street | inferred"
+    },
+    {
+      "case": "residential + service=driveway (way/37151237)",
+      "ok": true,
+      "detail": "S2_local_street | inferred"
+    },
+    {
+      "case": "B1 crossing segment ends at a boundary endpoint",
+      "ok": true,
+      "detail": "1 component(s), 1 piece(s), 471.3 m = clipped length"
+    },
+    {
+      "case": "B2 two ways crossing the edge at the same point stay separate",
+      "ok": true,
+      "detail": "2 component(s), 2 piece(s), 955.5 m = clipped length"
+    },
+    {
+      "case": "B3 segment leaving a concave zone is split, not joined",
+      "ok": true,
+      "detail": "2 component(s), 2 piece(s), 942.5 m = clipped length"
+    },
+    {
+      "case": "B4 pass-through segment (both nodes outside) gives one piece",
+      "ok": true,
+      "detail": "1 component(s), 1 piece(s), 942.6 m = clipped length"
+    },
+    {
+      "case": "B5 ways sharing an inside OSM node are joined",
+      "ok": true,
+      "detail": "1 component(s), 3 piece(s), 1086.8 m = clipped length"
+    },
+    {
+      "case": "B6 node exactly on the edge keeps its OSM ID",
+      "ok": true,
+      "detail": "1 component(s), 1 piece(s), 471.3 m = clipped length"
+    }
+  ],
+  "totals": {
+    "all_raw": {
+      "ways": 6355,
+      "km_total_way_length": 2171.46,
+      "km_in_study_area": 459.49,
+      "km_in_buffer3km": 1293.4,
+      "km_in_extent": 1616.45
+    },
+    "strict": {
+      "ways": 5210,
+      "km_total_way_length": 1525.42,
+      "km_in_study_area": 418.99,
+      "km_in_buffer3km": 1031.75,
+      "km_in_extent": 1232.96
+    },
+    "inclusive": {
+      "ways": 6253,
+      "km_total_way_length": 2129.74,
+      "km_in_study_area": 453.69,
+      "km_in_buffer3km": 1273.71,
+      "km_in_extent": 1592.6
+    },
+    "inclusive_only": {
+      "ways": 1043,
+      "km_total_way_length": 604.32,
+      "km_in_study_area": 34.7,
+      "km_in_buffer3km": 241.96,
+      "km_in_extent": 359.64
+    },
+    "draft1_strict_equivalent": {
+      "ways": 4768,
+      "km_total_way_length": 1221.49,
+      "km_in_study_area": 346.51,
+      "km_in_buffer3km": 847.65,
+      "km_in_extent": 1010.99
+    },
+    "excluded_both": {
+      "ways": 102,
+      "km_total_way_length": 41.72,
+      "km_in_study_area": 5.79,
+      "km_in_buffer3km": 19.7,
+      "km_in_extent": 23.85
+    },
+    "excluded_not_a_route": {
+      "ways": 73,
+      "km_total_way_length": 26.84,
+      "km_in_study_area": 2.86,
+      "km_in_buffer3km": 11.26,
+      "km_in_extent": 12.06
+    },
+    "excluded_explicit_prohibition": {
+      "ways": 14,
+      "km_total_way_length": 5.68,
+      "km_in_study_area": 2.38,
+      "km_in_buffer3km": 4.44,
+      "km_in_extent": 5.64
+    },
+    "excluded_access_unverified": {
+      "ways": 6,
+      "km_total_way_length": 0.55,
+      "km_in_study_area": 0.55,
+      "km_in_buffer3km": 0.55,
+      "km_in_extent": 0.55
+    },
+    "excluded_existence_unverified": {
+      "ways": 9,
+      "km_total_way_length": 8.66,
+      "km_in_study_area": 0.0,
+      "km_in_buffer3km": 3.45,
+      "km_in_extent": 5.6
+    },
+    "excluded_unhandled": {
+      "ways": 0,
+      "km_total_way_length": 0,
+      "km_in_study_area": 0,
+      "km_in_buffer3km": 0,
+      "km_in_extent": 0
+    },
+    "review_flag": {
+      "ways": 78,
+      "km_total_way_length": 42.42,
+      "km_in_study_area": 12.56,
+      "km_in_buffer3km": 24.23,
+      "km_in_extent": 28.9
+    },
+    "topology_review": {
+      "ways": 26,
+      "km_total_way_length": 7.8,
+      "km_in_study_area": 1.66,
+      "km_in_buffer3km": 6.72,
+      "km_in_extent": 7.72
+    },
+    "inclusive_ped_caution": {
+      "ways": 131,
+      "km_total_way_length": 105.3,
+      "km_in_study_area": 15.86,
+      "km_in_buffer3km": 64.5,
+      "km_in_extent": 77.73
+    },
+    "inclusive_access_uncertain": {
+      "ways": 110,
+      "km_total_way_length": 15.98,
+      "km_in_study_area": 6.86,
+      "km_in_buffer3km": 8.05,
+      "km_in_extent": 10.4
+    },
+    "strict_surface_caution": {
+      "ways": 924,
+      "km_total_way_length": 243.69,
+      "km_in_study_area": 50.7,
+      "km_in_buffer3km": 145.74,
+      "km_in_extent": 177.56
+    },
+    "inclusive_surface_caution": {
+      "ways": 1738,
+      "km_total_way_length": 728.39,
+      "km_in_study_area": 64.08,
+      "km_in_buffer3km": 316.81,
+      "km_in_extent": 450.72
+    },
+    "strict_steps": {
+      "ways": 51,
+      "km_total_way_length": 2.87,
+      "km_in_study_area": 2.52,
+      "km_in_buffer3km": 2.84,
+      "km_in_extent": 2.87
+    }
+  },
+  "access_status": {
+    "explicit_permitted": {
+      "all": {
+        "ways": 23,
+        "km_total_way_length": 3.26,
+        "km_in_study_area": 0.57,
+        "km_in_buffer3km": 1.99,
+        "km_in_extent": 3.26
+      },
+      "strict": {
+        "ways": 23,
+        "km_total_way_length": 3.26,
+        "km_in_study_area": 0.57,
+        "km_in_buffer3km": 1.99,
+        "km_in_extent": 3.26
+      },
+      "inclusive": {
+        "ways": 23,
+        "km_total_way_length": 3.26,
+        "km_in_study_area": 0.57,
+        "km_in_buffer3km": 1.99,
+        "km_in_extent": 3.26
+      }
+    },
+    "inferred": {
+      "all": {
+        "ways": 5989,
+        "km_total_way_length": 2005.2,
+        "km_in_study_area": 430.4,
+        "km_in_buffer3km": 1199.17,
+        "km_in_extent": 1501.2
+      },
+      "strict": {
+        "ways": 5187,
+        "km_total_way_length": 1522.16,
+        "km_in_study_area": 418.42,
+        "km_in_buffer3km": 1029.75,
+        "km_in_extent": 1229.7
+      },
+      "inclusive": {
+        "ways": 5989,
+        "km_total_way_length": 2005.2,
+        "km_in_study_area": 430.4,
+        "km_in_buffer3km": 1199.17,
+        "km_in_extent": 1501.2
+      }
+    },
+    "uncertain": {
+      "all": {
+        "ways": 247,
+        "km_total_way_length": 121.82,
+        "km_in_study_area": 23.27,
+        "km_in_buffer3km": 73.1,
+        "km_in_extent": 88.68
+      },
+      "strict": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "inclusive": {
+        "ways": 241,
+        "km_total_way_length": 121.28,
+        "km_in_study_area": 22.72,
+        "km_in_buffer3km": 72.55,
+        "km_in_extent": 88.14
+      }
+    },
+    "explicit_prohibited": {
+      "all": {
+        "ways": 14,
+        "km_total_way_length": 5.68,
+        "km_in_study_area": 2.38,
+        "km_in_buffer3km": 4.44,
+        "km_in_extent": 5.64
+      },
+      "strict": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "inclusive": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      }
+    },
+    "not_applicable": {
+      "all": {
+        "ways": 82,
+        "km_total_way_length": 35.5,
+        "km_in_study_area": 2.86,
+        "km_in_buffer3km": 14.71,
+        "km_in_extent": 17.66
+      },
+      "strict": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "inclusive": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      }
+    }
+  },
+  "by_highway": {
+    "residential": {
+      "all": {
+        "ways": 3560,
+        "km_total_way_length": 972.07,
+        "km_in_study_area": 310.19,
+        "km_in_buffer3km": 705.1,
+        "km_in_extent": 813.15
+      },
+      "strict": {
+        "ways": 3556,
+        "km_total_way_length": 971.71,
+        "km_in_study_area": 309.83,
+        "km_in_buffer3km": 704.74,
+        "km_in_extent": 812.79
+      },
+      "inclusive": {
+        "ways": 3556,
+        "km_total_way_length": 971.71,
+        "km_in_study_area": 309.83,
+        "km_in_buffer3km": 704.74,
+        "km_in_extent": 812.79
+      },
+      "excluded_both": {
+        "ways": 4,
+        "km_total_way_length": 0.36,
+        "km_in_study_area": 0.36,
+        "km_in_buffer3km": 0.36,
+        "km_in_extent": 0.36
+      },
+      "flagged": {
+        "ways": 23,
+        "km_total_way_length": 6.1,
+        "km_in_study_area": 5.51,
+        "km_in_buffer3km": 5.89,
+        "km_in_extent": 6.01
+      },
+      "filter_reasons": {
+        "S2_local_street": 3556,
+        "P1_foot_no": 4
+      },
+      "access_status": {
+        "inferred": 3555,
+        "explicit_prohibited": 4,
+        "explicit_permitted": 1
+      }
+    },
+    "track": {
+      "all": {
+        "ways": 804,
+        "km_total_way_length": 484.63,
+        "km_in_study_area": 11.98,
+        "km_in_buffer3km": 169.95,
+        "km_in_extent": 273.05
+      },
+      "strict": {
+        "ways": 1,
+        "km_total_way_length": 1.54,
+        "km_in_study_area": 0.0,
+        "km_in_buffer3km": 0.53,
+        "km_in_extent": 1.54
+      },
+      "inclusive": {
+        "ways": 803,
+        "km_total_way_length": 484.58,
+        "km_in_study_area": 11.98,
+        "km_in_buffer3km": 169.95,
+        "km_in_extent": 273.05
+      },
+      "excluded_both": {
+        "ways": 1,
+        "km_total_way_length": 0.04,
+        "km_in_study_area": 0.0,
+        "km_in_buffer3km": 0.0,
+        "km_in_extent": 0.0
+      },
+      "flagged": {
+        "ways": 5,
+        "km_total_way_length": 12.25,
+        "km_in_study_area": 0.0,
+        "km_in_buffer3km": 4.76,
+        "km_in_extent": 5.42
+      },
+      "filter_reasons": {
+        "S6b_track_inclusive_only": 802,
+        "P2_access_private_no_foot_override": 1,
+        "S6a_track_explicit_permission": 1
+      },
+      "access_status": {
+        "inferred": 802,
+        "explicit_prohibited": 1,
+        "explicit_permitted": 1
+      }
+    },
+    "tertiary": {
+      "all": {
+        "ways": 252,
+        "km_total_way_length": 192.43,
+        "km_in_study_area": 26.4,
+        "km_in_buffer3km": 96.19,
+        "km_in_extent": 127.94
+      },
+      "strict": {
+        "ways": 252,
+        "km_total_way_length": 192.43,
+        "km_in_study_area": 26.4,
+        "km_in_buffer3km": 96.19,
+        "km_in_extent": 127.94
+      },
+      "inclusive": {
+        "ways": 252,
+        "km_total_way_length": 192.43,
+        "km_in_study_area": 26.4,
+        "km_in_buffer3km": 96.19,
+        "km_in_extent": 127.94
+      },
+      "excluded_both": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "flagged": {
+        "ways": 2,
+        "km_total_way_length": 2.54,
+        "km_in_study_area": 2.54,
+        "km_in_buffer3km": 2.54,
+        "km_in_extent": 2.54
+      },
+      "filter_reasons": {
+        "S4_collector": 252
+      },
+      "access_status": {
+        "inferred": 252
+      }
+    },
+    "unclassified": {
+      "all": {
+        "ways": 239,
+        "km_total_way_length": 113.01,
+        "km_in_study_area": 18.77,
+        "km_in_buffer3km": 61.18,
+        "km_in_extent": 81.43
+      },
+      "strict": {
+        "ways": 239,
+        "km_total_way_length": 113.01,
+        "km_in_study_area": 18.77,
+        "km_in_buffer3km": 61.18,
+        "km_in_extent": 81.43
+      },
+      "inclusive": {
+        "ways": 239,
+        "km_total_way_length": 113.01,
+        "km_in_study_area": 18.77,
+        "km_in_buffer3km": 61.18,
+        "km_in_extent": 81.43
+      },
+      "excluded_both": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "flagged": {
+        "ways": 4,
+        "km_total_way_length": 6.13,
+        "km_in_study_area": 3.61,
+        "km_in_buffer3km": 6.13,
+        "km_in_extent": 6.13
+      },
+      "filter_reasons": {
+        "S2_local_street": 239
+      },
+      "access_status": {
+        "inferred": 239
+      }
+    },
+    "secondary": {
+      "all": {
+        "ways": 160,
+        "km_total_way_length": 110.06,
+        "km_in_study_area": 44.65,
+        "km_in_buffer3km": 86.46,
+        "km_in_extent": 92.6
+      },
+      "strict": {
+        "ways": 159,
+        "km_total_way_length": 109.86,
+        "km_in_study_area": 44.45,
+        "km_in_buffer3km": 86.26,
+        "km_in_extent": 92.39
+      },
+      "inclusive": {
+        "ways": 159,
+        "km_total_way_length": 109.86,
+        "km_in_study_area": 44.45,
+        "km_in_buffer3km": 86.26,
+        "km_in_extent": 92.39
+      },
+      "excluded_both": {
+        "ways": 1,
+        "km_total_way_length": 0.21,
+        "km_in_study_area": 0.21,
+        "km_in_buffer3km": 0.21,
+        "km_in_extent": 0.21
+      },
+      "flagged": {
+        "ways": 1,
+        "km_total_way_length": 0.1,
+        "km_in_study_area": 0.1,
+        "km_in_buffer3km": 0.1,
+        "km_in_extent": 0.1
+      },
+      "filter_reasons": {
+        "S4_collector": 159,
+        "P1_foot_no": 1
+      },
+      "access_status": {
+        "inferred": 159,
+        "explicit_prohibited": 1
+      }
+    },
+    "service": {
+      "all": {
+        "ways": 656,
+        "km_total_way_length": 97.91,
+        "km_in_study_area": 13.38,
+        "km_in_buffer3km": 56.28,
+        "km_in_extent": 82.28
+      },
+      "strict": {
+        "ways": 554,
+        "km_total_way_length": 83.16,
+        "km_in_study_area": 4.27,
+        "km_in_buffer3km": 43.93,
+        "km_in_extent": 68.63
+      },
+      "inclusive": {
+        "ways": 644,
+        "km_total_way_length": 92.41,
+        "km_in_study_area": 11.13,
+        "km_in_buffer3km": 51.98,
+        "km_in_extent": 76.77
+      },
+      "excluded_both": {
+        "ways": 12,
+        "km_total_way_length": 5.5,
+        "km_in_study_area": 2.25,
+        "km_in_buffer3km": 4.3,
+        "km_in_extent": 5.5
+      },
+      "flagged": {
+        "ways": 99,
+        "km_total_way_length": 9.99,
+        "km_in_study_area": 7.39,
+        "km_in_buffer3km": 8.65,
+        "km_in_extent": 8.88
+      },
+      "filter_reasons": {
+        "S3a_service_untyped": 459,
+        "S3a_service_alley": 95,
+        "S3b_service_driveway_inclusive_only": 77,
+        "P1_foot_no": 5,
+        "S3b_service_parking_aisle_inclusive_only": 12,
+        "P2_access_no_no_foot_override": 2,
+        "E2_service_tunnel_permit_psv": 5,
+        "S3b_service_drive-through_inclusive_only": 1
+      },
+      "access_status": {
+        "inferred": 554,
+        "uncertain": 95,
+        "explicit_prohibited": 7
+      }
+    },
+    "primary": {
+      "all": {
+        "ways": 71,
+        "km_total_way_length": 67.4,
+        "km_in_study_area": 15.86,
+        "km_in_buffer3km": 46.19,
+        "km_in_extent": 53.14
+      },
+      "strict": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "inclusive": {
+        "ways": 71,
+        "km_total_way_length": 67.4,
+        "km_in_study_area": 15.86,
+        "km_in_buffer3km": 46.19,
+        "km_in_extent": 53.14
+      },
+      "excluded_both": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "flagged": {
+        "ways": 71,
+        "km_total_way_length": 67.4,
+        "km_in_study_area": 15.86,
+        "km_in_buffer3km": 46.19,
+        "km_in_extent": 53.14
+      },
+      "filter_reasons": {
+        "S5b_major_no_pedestrian_info_inclusive_only": 71
+      },
+      "access_status": {
+        "uncertain": 71
+      }
+    },
+    "trunk": {
+      "all": {
+        "ways": 56,
+        "km_total_way_length": 45.58,
+        "km_in_study_area": 0.0,
+        "km_in_buffer3km": 20.88,
+        "km_in_extent": 29.21
+      },
+      "strict": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "inclusive": {
+        "ways": 47,
+        "km_total_way_length": 36.91,
+        "km_in_study_area": 0.0,
+        "km_in_buffer3km": 17.43,
+        "km_in_extent": 23.61
+      },
+      "excluded_both": {
+        "ways": 9,
+        "km_total_way_length": 8.66,
+        "km_in_study_area": 0.0,
+        "km_in_buffer3km": 3.45,
+        "km_in_extent": 5.6
+      },
+      "flagged": {
+        "ways": 56,
+        "km_total_way_length": 45.58,
+        "km_in_study_area": 0.0,
+        "km_in_buffer3km": 20.88,
+        "km_in_extent": 29.21
+      },
+      "filter_reasons": {
+        "S5b_major_no_pedestrian_info_inclusive_only": 47,
+        "E3_existence_unverified_plan_note": 9
+      },
+      "access_status": {
+        "uncertain": 47,
+        "not_applicable": 9
+      }
+    },
+    "footway": {
+      "all": {
+        "ways": 303,
+        "km_total_way_length": 25.71,
+        "km_in_study_area": 8.72,
+        "km_in_buffer3km": 17.78,
+        "km_in_extent": 23.88
+      },
+      "strict": {
+        "ways": 303,
+        "km_total_way_length": 25.71,
+        "km_in_study_area": 8.72,
+        "km_in_buffer3km": 17.78,
+        "km_in_extent": 23.88
+      },
+      "inclusive": {
+        "ways": 303,
+        "km_total_way_length": 25.71,
+        "km_in_study_area": 8.72,
+        "km_in_buffer3km": 17.78,
+        "km_in_extent": 23.88
+      },
+      "excluded_both": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "flagged": {
+        "ways": 9,
+        "km_total_way_length": 0.63,
+        "km_in_study_area": 0.15,
+        "km_in_buffer3km": 0.3,
+        "km_in_extent": 0.63
+      },
+      "filter_reasons": {
+        "S1_footway": 303
+      },
+      "access_status": {
+        "inferred": 283,
+        "explicit_permitted": 20
+      }
+    },
+    "construction": {
+      "all": {
+        "ways": 67,
+        "km_total_way_length": 24.21,
+        "km_in_study_area": 2.45,
+        "km_in_buffer3km": 10.85,
+        "km_in_extent": 11.65
+      },
+      "strict": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "inclusive": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "excluded_both": {
+        "ways": 67,
+        "km_total_way_length": 24.21,
+        "km_in_study_area": 2.45,
+        "km_in_buffer3km": 10.85,
+        "km_in_extent": 11.65
+      },
+      "flagged": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "filter_reasons": {
+        "G1_lifecycle": 67
+      },
+      "access_status": {
+        "not_applicable": 67
+      }
+    },
+    "path": {
+      "all": {
+        "ways": 55,
+        "km_total_way_length": 21.73,
+        "km_in_study_area": 0.74,
+        "km_in_buffer3km": 14.97,
+        "km_in_extent": 18.19
+      },
+      "strict": {
+        "ways": 55,
+        "km_total_way_length": 21.73,
+        "km_in_study_area": 0.74,
+        "km_in_buffer3km": 14.97,
+        "km_in_extent": 18.19
+      },
+      "inclusive": {
+        "ways": 55,
+        "km_total_way_length": 21.73,
+        "km_in_study_area": 0.74,
+        "km_in_buffer3km": 14.97,
+        "km_in_extent": 18.19
+      },
+      "excluded_both": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "flagged": {
+        "ways": 14,
+        "km_total_way_length": 5.15,
+        "km_in_study_area": 0.0,
+        "km_in_buffer3km": 0.33,
+        "km_in_extent": 1.6
+      },
+      "filter_reasons": {
+        "S1_path": 55
+      },
+      "access_status": {
+        "inferred": 55
+      }
+    },
+    "road": {
+      "all": {
+        "ways": 20,
+        "km_total_way_length": 6.73,
+        "km_in_study_area": 0.0,
+        "km_in_buffer3km": 0.0,
+        "km_in_extent": 2.26
+      },
+      "strict": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "inclusive": {
+        "ways": 20,
+        "km_total_way_length": 6.73,
+        "km_in_study_area": 0.0,
+        "km_in_buffer3km": 0.0,
+        "km_in_extent": 2.26
+      },
+      "excluded_both": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "flagged": {
+        "ways": 20,
+        "km_total_way_length": 6.73,
+        "km_in_study_area": 0.0,
+        "km_in_buffer3km": 0.0,
+        "km_in_extent": 2.26
+      },
+      "filter_reasons": {
+        "S7_highway_road_inclusive_only": 20
+      },
+      "access_status": {
+        "uncertain": 20
+      }
+    },
+    "steps": {
+      "all": {
+        "ways": 53,
+        "km_total_way_length": 2.98,
+        "km_in_study_area": 2.63,
+        "km_in_buffer3km": 2.95,
+        "km_in_extent": 2.98
+      },
+      "strict": {
+        "ways": 51,
+        "km_total_way_length": 2.87,
+        "km_in_study_area": 2.52,
+        "km_in_buffer3km": 2.84,
+        "km_in_extent": 2.87
+      },
+      "inclusive": {
+        "ways": 51,
+        "km_total_way_length": 2.87,
+        "km_in_study_area": 2.52,
+        "km_in_buffer3km": 2.84,
+        "km_in_extent": 2.87
+      },
+      "excluded_both": {
+        "ways": 2,
+        "km_total_way_length": 0.12,
+        "km_in_study_area": 0.12,
+        "km_in_buffer3km": 0.12,
+        "km_in_extent": 0.12
+      },
+      "flagged": {
+        "ways": 2,
+        "km_total_way_length": 0.12,
+        "km_in_study_area": 0.12,
+        "km_in_buffer3km": 0.12,
+        "km_in_extent": 0.12
+      },
+      "filter_reasons": {
+        "S1_steps": 51,
+        "E1_access_permit_unverified": 1,
+        "P2_access_no_no_foot_override": 1
+      },
+      "access_status": {
+        "inferred": 51,
+        "uncertain": 1,
+        "explicit_prohibited": 1
+      }
+    },
+    "proposed": {
+      "all": {
+        "ways": 1,
+        "km_total_way_length": 2.21,
+        "km_in_study_area": 0.0,
+        "km_in_buffer3km": 0.0,
+        "km_in_extent": 0.0
+      },
+      "strict": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "inclusive": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "excluded_both": {
+        "ways": 1,
+        "km_total_way_length": 2.21,
+        "km_in_study_area": 0.0,
+        "km_in_buffer3km": 0.0,
+        "km_in_extent": 0.0
+      },
+      "flagged": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "filter_reasons": {
+        "G1_lifecycle": 1
+      },
+      "access_status": {
+        "not_applicable": 1
+      }
+    },
+    "secondary_link": {
+      "all": {
+        "ways": 24,
+        "km_total_way_length": 1.22,
+        "km_in_study_area": 1.22,
+        "km_in_buffer3km": 1.22,
+        "km_in_extent": 1.22
+      },
+      "strict": {
+        "ways": 24,
+        "km_total_way_length": 1.22,
+        "km_in_study_area": 1.22,
+        "km_in_buffer3km": 1.22,
+        "km_in_extent": 1.22
+      },
+      "inclusive": {
+        "ways": 24,
+        "km_total_way_length": 1.22,
+        "km_in_study_area": 1.22,
+        "km_in_buffer3km": 1.22,
+        "km_in_extent": 1.22
+      },
+      "excluded_both": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "flagged": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "filter_reasons": {
+        "S4_collector": 24
+      },
+      "access_status": {
+        "inferred": 24
+      }
+    },
+    "pedestrian": {
+      "all": {
+        "ways": 4,
+        "km_total_way_length": 1.2,
+        "km_in_study_area": 1.2,
+        "km_in_buffer3km": 1.2,
+        "km_in_extent": 1.2
+      },
+      "strict": {
+        "ways": 4,
+        "km_total_way_length": 1.2,
+        "km_in_study_area": 1.2,
+        "km_in_buffer3km": 1.2,
+        "km_in_extent": 1.2
+      },
+      "inclusive": {
+        "ways": 4,
+        "km_total_way_length": 1.2,
+        "km_in_study_area": 1.2,
+        "km_in_buffer3km": 1.2,
+        "km_in_extent": 1.2
+      },
+      "excluded_both": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "flagged": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "filter_reasons": {
+        "S1_pedestrian": 4
+      },
+      "access_status": {
+        "inferred": 4
+      }
+    },
+    "trunk_link": {
+      "all": {
+        "ways": 9,
+        "km_total_way_length": 0.81,
+        "km_in_study_area": 0.0,
+        "km_in_buffer3km": 0.7,
+        "km_in_extent": 0.81
+      },
+      "strict": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "inclusive": {
+        "ways": 9,
+        "km_total_way_length": 0.81,
+        "km_in_study_area": 0.0,
+        "km_in_buffer3km": 0.7,
+        "km_in_extent": 0.81
+      },
+      "excluded_both": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "flagged": {
+        "ways": 9,
+        "km_total_way_length": 0.81,
+        "km_in_study_area": 0.0,
+        "km_in_buffer3km": 0.7,
+        "km_in_extent": 0.81
+      },
+      "filter_reasons": {
+        "S5b_major_no_pedestrian_info_inclusive_only": 9
+      },
+      "access_status": {
+        "uncertain": 9
+      }
+    },
+    "living_street": {
+      "all": {
+        "ways": 5,
+        "km_total_way_length": 0.56,
+        "km_in_study_area": 0.47,
+        "km_in_buffer3km": 0.47,
+        "km_in_extent": 0.47
+      },
+      "strict": {
+        "ways": 5,
+        "km_total_way_length": 0.56,
+        "km_in_study_area": 0.47,
+        "km_in_buffer3km": 0.47,
+        "km_in_extent": 0.47
+      },
+      "inclusive": {
+        "ways": 5,
+        "km_total_way_length": 0.56,
+        "km_in_study_area": 0.47,
+        "km_in_buffer3km": 0.47,
+        "km_in_extent": 0.47
+      },
+      "excluded_both": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "flagged": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "filter_reasons": {
+        "S2_local_street": 5
+      },
+      "access_status": {
+        "explicit_permitted": 1,
+        "inferred": 4
+      }
+    },
+    "tertiary_link": {
+      "all": {
+        "ways": 7,
+        "km_total_way_length": 0.41,
+        "km_in_study_area": 0.41,
+        "km_in_buffer3km": 0.41,
+        "km_in_extent": 0.41
+      },
+      "strict": {
+        "ways": 7,
+        "km_total_way_length": 0.41,
+        "km_in_study_area": 0.41,
+        "km_in_buffer3km": 0.41,
+        "km_in_extent": 0.41
+      },
+      "inclusive": {
+        "ways": 7,
+        "km_total_way_length": 0.41,
+        "km_in_study_area": 0.41,
+        "km_in_buffer3km": 0.41,
+        "km_in_extent": 0.41
+      },
+      "excluded_both": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "flagged": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "filter_reasons": {
+        "S4_collector": 7
+      },
+      "access_status": {
+        "inferred": 7
+      }
+    },
+    "services": {
+      "all": {
+        "ways": 5,
+        "km_total_way_length": 0.41,
+        "km_in_study_area": 0.41,
+        "km_in_buffer3km": 0.41,
+        "km_in_extent": 0.41
+      },
+      "strict": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "inclusive": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "excluded_both": {
+        "ways": 5,
+        "km_total_way_length": 0.41,
+        "km_in_study_area": 0.41,
+        "km_in_buffer3km": 0.41,
+        "km_in_extent": 0.41
+      },
+      "flagged": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "filter_reasons": {
+        "G3_area_or_non_linear": 5
+      },
+      "access_status": {
+        "not_applicable": 5
+      }
+    },
+    "primary_link": {
+      "all": {
+        "ways": 4,
+        "km_total_way_length": 0.17,
+        "km_in_study_area": 0.0,
+        "km_in_buffer3km": 0.17,
+        "km_in_extent": 0.17
+      },
+      "strict": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "inclusive": {
+        "ways": 4,
+        "km_total_way_length": 0.17,
+        "km_in_study_area": 0.0,
+        "km_in_buffer3km": 0.17,
+        "km_in_extent": 0.17
+      },
+      "excluded_both": {
+        "ways": 0,
+        "km_total_way_length": 0,
+        "km_in_study_area": 0,
+        "km_in_buffer3km": 0,
+        "km_in_extent": 0
+      },
+      "flagged": {
+        "ways": 4,
+        "km_total_way_length": 0.17,
+        "km_in_study_area": 0.0,
+        "km_in_buffer3km": 0.17,
+        "km_in_extent": 0.17
+      },
+      "filter_reasons": {
+        "S5b_major_no_pedestrian_info_inclusive_only": 4
+      },
+      "access_status": {
+        "uncertain": 4
+      }
+    }
+  },
+  "review_reason_counts": {
+    "R11": 14,
+    "R10": 6,
+    "R7": 26,
+    "R2": 1,
+    "R9": 1,
+    "R1": 3,
+    "R8": 9,
+    "R3": 1,
+    "R4": 5,
+    "R6": 12
+  },
+  "connectivity_topology_only": {
+    "method": "exact segment clipping per zone (clip_way_pieces); boundary points are way-specific endpoints",
+    "note": "TOPOLOGY-ONLY, PRELIMINARY. Per zone, every segment is clipped exactly to that zone; pieces join only at shared original OSM node IDs, so roads outside the zone cannot connect pieces inside it. Not the final network; not proof of real-world walkability. Pieces outside the largest component are 'disconnected in the modeled network' - this does NOT show real-world inaccessibility. 'boundary_truncated' components touch the zone edge (roads continuing outside the zone); 'interior_disconnected' components do not.",
+    "study_area": {
+      "strict": {
+        "pieces": 17903,
+        "components": 54,
+        "total_km": 418.99,
+        "largest_component_km": 404.82,
+        "largest_share_pct": 96.6,
+        "components_under_1km": 50,
+        "km_outside_largest": 14.17,
+        "largest_touches_boundary": true,
+        "boundary_truncated_components": 51,
+        "boundary_truncated_km": 12.02,
+        "interior_disconnected_components": 2,
+        "interior_disconnected_km": 2.14
+      },
+      "inclusive": {
+        "pieces": 19246,
+        "components": 62,
+        "total_km": 453.69,
+        "largest_component_km": 444.28,
+        "largest_share_pct": 97.9,
+        "components_under_1km": 60,
+        "km_outside_largest": 9.41,
+        "largest_touches_boundary": true,
+        "boundary_truncated_components": 58,
+        "boundary_truncated_km": 9.15,
+        "interior_disconnected_components": 3,
+        "interior_disconnected_km": 0.27
+      },
+      "draft1_strict_equivalent": {
+        "pieces": 15124,
+        "components": 122,
+        "total_km": 346.51,
+        "largest_component_km": 246.7,
+        "largest_share_pct": 71.2,
+        "components_under_1km": 108,
+        "km_outside_largest": 99.81,
+        "largest_touches_boundary": true,
+        "boundary_truncated_components": 50,
+        "boundary_truncated_km": 40.05,
+        "interior_disconnected_components": 71,
+        "interior_disconnected_km": 59.76
+      },
+      "inclusive_without_tracks": {
+        "pieces": 18864,
+        "components": 52,
+        "total_km": 441.71,
+        "largest_component_km": 433.65,
+        "largest_share_pct": 98.2,
+        "components_under_1km": 50,
+        "km_outside_largest": 8.06,
+        "largest_touches_boundary": true,
+        "boundary_truncated_components": 48,
+        "boundary_truncated_km": 7.8,
+        "interior_disconnected_components": 3,
+        "interior_disconnected_km": 0.27
+      },
+      "inclusive_without_ped_caution": {
+        "pieces": 18596,
+        "components": 66,
+        "total_km": 437.83,
+        "largest_component_km": 420.85,
+        "largest_share_pct": 96.1,
+        "components_under_1km": 62,
+        "km_outside_largest": 16.98,
+        "largest_touches_boundary": true,
+        "boundary_truncated_components": 61,
+        "boundary_truncated_km": 14.76,
+        "interior_disconnected_components": 4,
+        "interior_disconnected_km": 2.23
+      },
+      "strict_pieces_disconnected_in_strict_but_in_inclusive_main": {
+        "pieces": 307,
+        "km": 8.42,
+        "by_walk_class": {
+          "collector_road": 195,
+          "local_street": 112
+        }
+      }
+    },
+    "buffer3km": {
+      "strict": {
+        "pieces": 51598,
+        "components": 77,
+        "total_km": 1031.75,
+        "largest_component_km": 868.75,
+        "largest_share_pct": 84.2,
+        "components_under_1km": 62,
+        "km_outside_largest": 163.0,
+        "largest_touches_boundary": true,
+        "boundary_truncated_components": 26,
+        "boundary_truncated_km": 84.13,
+        "interior_disconnected_components": 50,
+        "interior_disconnected_km": 78.87
+      },
+      "inclusive": {
+        "pieces": 60909,
+        "components": 30,
+        "total_km": 1273.71,
+        "largest_component_km": 1268.28,
+        "largest_share_pct": 99.6,
+        "components_under_1km": 29,
+        "km_outside_largest": 5.43,
+        "largest_touches_boundary": true,
+        "boundary_truncated_components": 23,
+        "boundary_truncated_km": 4.37,
+        "interior_disconnected_components": 6,
+        "interior_disconnected_km": 1.06
+      },
+      "draft1_strict_equivalent": {
+        "pieces": 41467,
+        "components": 369,
+        "total_km": 847.65,
+        "largest_component_km": 326.71,
+        "largest_share_pct": 38.5,
+        "components_under_1km": 302,
+        "km_outside_largest": 520.94,
+        "largest_touches_boundary": false,
+        "boundary_truncated_components": 33,
+        "boundary_truncated_km": 122.58,
+        "interior_disconnected_components": 335,
+        "interior_disconnected_km": 398.36
+      },
+      "inclusive_without_tracks": {
+        "pieces": 54541,
+        "components": 34,
+        "total_km": 1103.76,
+        "largest_component_km": 1096.43,
+        "largest_share_pct": 99.3,
+        "components_under_1km": 32,
+        "km_outside_largest": 7.33,
+        "largest_touches_boundary": true,
+        "boundary_truncated_components": 17,
+        "boundary_truncated_km": 4.05,
+        "interior_disconnected_components": 16,
+        "interior_disconnected_km": 3.28
+      },
+      "inclusive_without_ped_caution": {
+        "pieces": 58326,
+        "components": 75,
+        "total_km": 1209.21,
+        "largest_component_km": 1033.79,
+        "largest_share_pct": 85.5,
+        "components_under_1km": 65,
+        "km_outside_largest": 175.41,
+        "largest_touches_boundary": true,
+        "boundary_truncated_components": 33,
+        "boundary_truncated_km": 156.08,
+        "interior_disconnected_components": 41,
+        "interior_disconnected_km": 19.34
+      },
+      "strict_pieces_disconnected_in_strict_but_in_inclusive_main": {
+        "pieces": 8325,
+        "km": 160.9,
+        "by_walk_class": {
+          "local_street": 6019,
+          "service_alley": 32,
+          "collector_road": 1079,
+          "service_general": 838,
+          "pedestrian_way": 353,
+          "steps": 4
+        }
+      }
+    },
+    "extent": {
+      "strict": {
+        "pieces": 62991,
+        "components": 105,
+        "total_km": 1232.96,
+        "largest_component_km": 957.92,
+        "largest_share_pct": 77.7,
+        "components_under_1km": 79,
+        "km_outside_largest": 275.03,
+        "largest_touches_boundary": true,
+        "boundary_truncated_components": 34,
+        "boundary_truncated_km": 182.54,
+        "interior_disconnected_components": 70,
+        "interior_disconnected_km": 92.5
+      },
+      "inclusive": {
+        "pieces": 77654,
+        "components": 36,
+        "total_km": 1592.6,
+        "largest_component_km": 1582.71,
+        "largest_share_pct": 99.4,
+        "components_under_1km": 32,
+        "km_outside_largest": 9.89,
+        "largest_touches_boundary": true,
+        "boundary_truncated_components": 27,
+        "boundary_truncated_km": 8.66,
+        "interior_disconnected_components": 8,
+        "interior_disconnected_km": 1.23
+      },
+      "draft1_strict_equivalent": {
+        "pieces": 50440,
+        "components": 476,
+        "total_km": 1010.99,
+        "largest_component_km": 326.71,
+        "largest_share_pct": 32.3,
+        "components_under_1km": 381,
+        "km_outside_largest": 684.28,
+        "largest_touches_boundary": false,
+        "boundary_truncated_components": 61,
+        "boundary_truncated_km": 184.3,
+        "interior_disconnected_components": 414,
+        "interior_disconnected_km": 499.98
+      },
+      "inclusive_without_tracks": {
+        "pieces": 66639,
+        "components": 53,
+        "total_km": 1319.55,
+        "largest_component_km": 1297.18,
+        "largest_share_pct": 98.3,
+        "components_under_1km": 45,
+        "km_outside_largest": 22.37,
+        "largest_touches_boundary": true,
+        "boundary_truncated_components": 27,
+        "boundary_truncated_km": 16.76,
+        "interior_disconnected_components": 25,
+        "interior_disconnected_km": 5.61
+      },
+      "inclusive_without_ped_caution": {
+        "pieces": 74407,
+        "components": 85,
+        "total_km": 1514.87,
+        "largest_component_km": 1259.85,
+        "largest_share_pct": 83.2,
+        "components_under_1km": 71,
+        "km_outside_largest": 255.02,
+        "largest_touches_boundary": true,
+        "boundary_truncated_components": 32,
+        "boundary_truncated_km": 230.7,
+        "interior_disconnected_components": 52,
+        "interior_disconnected_km": 24.32
+      },
+      "strict_pieces_disconnected_in_strict_but_in_inclusive_main": {
+        "pieces": 14651,
+        "km": 270.15,
+        "by_walk_class": {
+          "local_street": 9352,
+          "service_alley": 76,
+          "collector_road": 2118,
+          "service_general": 2133,
+          "pedestrian_way": 964,
+          "steps": 8
+        }
+      }
+    }
+  },
+  "review_list": [
+    {
+      "osm": "way/37151237",
+      "highway": "residential",
+      "reason": "R11 highway=residential with service=driveway - inconsistent tagging, classified by highway",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/37151681",
+      "highway": "residential",
+      "reason": "R11 highway=residential with service=driveway - inconsistent tagging, classified by highway",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/37151877",
+      "highway": "residential",
+      "reason": "R11 highway=residential with service=driveway - inconsistent tagging, classified by highway",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/37152131",
+      "highway": "residential",
+      "reason": "R11 highway=residential with service=driveway - inconsistent tagging, classified by highway",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/37152249",
+      "highway": "residential",
+      "reason": "R11 highway=residential with service=driveway - inconsistent tagging, classified by highway",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/37152486",
+      "highway": "residential",
+      "reason": "R11 highway=residential with service=driveway - inconsistent tagging, classified by highway",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/37152515",
+      "highway": "residential",
+      "reason": "R11 highway=residential with service=driveway - inconsistent tagging, classified by highway",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/37152709",
+      "highway": "residential",
+      "reason": "R10 fixme or machine-added note",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/37152811",
+      "highway": "residential",
+      "reason": "R7 closed way without area=yes - topology review at network build",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/37152926",
+      "highway": "residential",
+      "reason": "R11 highway=residential with service=driveway - inconsistent tagging, classified by highway",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/37153032",
+      "highway": "residential",
+      "reason": "R11 highway=residential with service=driveway - inconsistent tagging, classified by highway",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/37153168",
+      "highway": "unclassified",
+      "reason": "R11 highway=unclassified with service=driveway - inconsistent tagging, classified by highway",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/37164812",
+      "highway": "steps",
+      "reason": "R2 access=permit - pedestrian permission not verified",
+      "in_strict": 0,
+      "in_inclusive": 0
+    },
+    {
+      "osm": "way/37164835",
+      "highway": "tertiary",
+      "reason": "R9 sidewalk=no (not a pedestrian prohibition)",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/37165361",
+      "highway": "residential",
+      "reason": "R11 highway=residential with service=driveway - inconsistent tagging, classified by highway",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/37165463",
+      "highway": "residential",
+      "reason": "R11 highway=residential with service=driveway - inconsistent tagging, classified by highway",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/191698628",
+      "highway": "service",
+      "reason": "R7 closed way without area=yes - topology review at network build",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/265620018",
+      "highway": "secondary",
+      "reason": "R7 closed way without area=yes - topology review at network build",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/331035272",
+      "highway": "unclassified",
+      "reason": "R11 highway=unclassified with service=driveway - inconsistent tagging, classified by highway",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/331035277",
+      "highway": "unclassified",
+      "reason": "R11 highway=unclassified with service=driveway - inconsistent tagging, classified by highway",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/385707235",
+      "highway": "residential",
+      "reason": "R7 closed way without area=yes - topology review at network build",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/446193681",
+      "highway": "residential",
+      "reason": "R7 closed way without area=yes - topology review at network build",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/446584676",
+      "highway": "track",
+      "reason": "R7 closed way without area=yes - topology review at network build",
+      "in_strict": 0,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/448792355",
+      "highway": "footway",
+      "reason": "R7 closed way without area=yes - topology review at network build",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/477198830",
+      "highway": "track",
+      "reason": "R10 fixme or machine-added note",
+      "in_strict": 0,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/497937905",
+      "highway": "footway",
+      "reason": "R10 fixme or machine-added note",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/547889875",
+      "highway": "footway",
+      "reason": "R7 closed way without area=yes - topology review at network build",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/556274133",
+      "highway": "residential",
+      "reason": "R7 closed way without area=yes - topology review at network build",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/558891409",
+      "highway": "service",
+      "reason": "R7 closed way without area=yes - topology review at network build",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/558904518",
+      "highway": "footway",
+      "reason": "R7 closed way without area=yes - topology review at network build",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/605294874",
+      "highway": "residential",
+      "reason": "R1 access=no overridden by foot=yes (included)",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/682409754",
+      "highway": "trunk",
+      "reason": "R8 note 'According to plan no. 901/8/1' - existence on the ground unverified, raw record kept",
+      "in_strict": 0,
+      "in_inclusive": 0
+    },
+    {
+      "osm": "way/691490602",
+      "highway": "trunk",
+      "reason": "R8 note 'According to plan no. 901/8/1' - existence on the ground unverified, raw record kept",
+      "in_strict": 0,
+      "in_inclusive": 0
+    },
+    {
+      "osm": "way/776599920",
+      "highway": "track",
+      "reason": "R7 closed way without area=yes - topology review at network build",
+      "in_strict": 0,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/863741479",
+      "highway": "trunk",
+      "reason": "R8 note 'According to plan no. 901/8/1' - existence on the ground unverified, raw record kept",
+      "in_strict": 0,
+      "in_inclusive": 0
+    },
+    {
+      "osm": "way/882148949",
+      "highway": "footway",
+      "reason": "R1 access=no overridden by foot=yes (included)",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/882148956",
+      "highway": "steps",
+      "reason": "R3 steps with access=no and no foot override - verify on the ground",
+      "in_strict": 0,
+      "in_inclusive": 0
+    },
+    {
+      "osm": "way/882148960",
+      "highway": "footway",
+      "reason": "R1 access=no overridden by foot=yes (included)",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/882481274",
+      "highway": "service",
+      "reason": "R7 closed way without area=yes - topology review at network build",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/895999790",
+      "highway": "service",
+      "reason": "R4 service tunnel motor_vehicle=permit + psv=yes - pedestrian access not verified",
+      "in_strict": 0,
+      "in_inclusive": 0
+    },
+    {
+      "osm": "way/895999793",
+      "highway": "service",
+      "reason": "R4 service tunnel motor_vehicle=permit + psv=yes - pedestrian access not verified",
+      "in_strict": 0,
+      "in_inclusive": 0
+    },
+    {
+      "osm": "way/895999794",
+      "highway": "service",
+      "reason": "R4 service tunnel motor_vehicle=permit + psv=yes - pedestrian access not verified",
+      "in_strict": 0,
+      "in_inclusive": 0
+    },
+    {
+      "osm": "way/895999795",
+      "highway": "service",
+      "reason": "R4 service tunnel motor_vehicle=permit + psv=yes - pedestrian access not verified",
+      "in_strict": 0,
+      "in_inclusive": 0
+    },
+    {
+      "osm": "way/895999796",
+      "highway": "service",
+      "reason": "R4 service tunnel motor_vehicle=permit + psv=yes - pedestrian access not verified",
+      "in_strict": 0,
+      "in_inclusive": 0
+    },
+    {
+      "osm": "way/1030911271",
+      "highway": "residential",
+      "reason": "R7 closed way without area=yes - topology review at network build",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/1031915577",
+      "highway": "tertiary",
+      "reason": "R7 closed way without area=yes - topology review at network build",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/1089815871",
+      "highway": "path",
+      "reason": "R7 closed way without area=yes - topology review at network build",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/1089822106",
+      "highway": "path",
+      "reason": "R10 fixme or machine-added note",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/1095037773",
+      "highway": "residential",
+      "reason": "R7 closed way without area=yes - topology review at network build",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/1118586045",
+      "highway": "service",
+      "reason": "R7 closed way without area=yes - topology review at network build",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/1223726562",
+      "highway": "trunk",
+      "reason": "R8 note 'According to plan no. 901/8/1' - existence on the ground unverified, raw record kept",
+      "in_strict": 0,
+      "in_inclusive": 0
+    },
+    {
+      "osm": "way/1223726563",
+      "highway": "trunk",
+      "reason": "R8 note 'According to plan no. 901/8/1' - existence on the ground unverified, raw record kept",
+      "in_strict": 0,
+      "in_inclusive": 0
+    },
+    {
+      "osm": "way/1223726564",
+      "highway": "trunk",
+      "reason": "R8 note 'According to plan no. 901/8/1' - existence on the ground unverified, raw record kept",
+      "in_strict": 0,
+      "in_inclusive": 0
+    },
+    {
+      "osm": "way/1249242932",
+      "highway": "trunk",
+      "reason": "R8 note 'According to plan no. 901/8/1' - existence on the ground unverified, raw record kept",
+      "in_strict": 0,
+      "in_inclusive": 0
+    },
+    {
+      "osm": "way/1249242942",
+      "highway": "trunk",
+      "reason": "R8 note 'According to plan no. 901/8/1' - existence on the ground unverified, raw record kept",
+      "in_strict": 0,
+      "in_inclusive": 0
+    },
+    {
+      "osm": "way/1278478853",
+      "highway": "footway",
+      "reason": "R7 closed way without area=yes - topology review at network build",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/1314414267",
+      "highway": "residential",
+      "reason": "R7 closed way without area=yes - topology review at network build",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/1314638180",
+      "highway": "unclassified",
+      "reason": "R7 closed way without area=yes - topology review at network build",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/1338626301",
+      "highway": "track",
+      "reason": "R7 closed way without area=yes - topology review at network build",
+      "in_strict": 0,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/1345637849",
+      "highway": "residential",
+      "reason": "R7 closed way without area=yes - topology review at network build",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/1349521055",
+      "highway": "residential",
+      "reason": "R10 fixme or machine-added note",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/1546810540",
+      "highway": "track",
+      "reason": "R10 fixme or machine-added note",
+      "in_strict": 0,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/1550609354",
+      "highway": "path",
+      "reason": "R6 informal=yes",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/1551340387",
+      "highway": "path",
+      "reason": "R6 informal=yes",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/1552449269",
+      "highway": "path",
+      "reason": "R6 informal=yes",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/1552449270",
+      "highway": "path",
+      "reason": "R6 informal=yes",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/1552449271",
+      "highway": "path",
+      "reason": "R6 informal=yes",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/1552449273",
+      "highway": "path",
+      "reason": "R6 informal=yes",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/1554074303",
+      "highway": "path",
+      "reason": "R6 informal=yes",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/1554074305",
+      "highway": "path",
+      "reason": "R6 informal=yes",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/1554074306",
+      "highway": "path",
+      "reason": "R6 informal=yes",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/1558544815",
+      "highway": "trunk",
+      "reason": "R8 note 'According to plan no. 901/8/1' - existence on the ground unverified, raw record kept",
+      "in_strict": 0,
+      "in_inclusive": 0
+    },
+    {
+      "osm": "way/1563087008",
+      "highway": "path",
+      "reason": "R6 informal=yes",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/1563087009",
+      "highway": "path",
+      "reason": "R6 informal=yes",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/1563087010",
+      "highway": "path",
+      "reason": "R6 informal=yes",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/1571468783",
+      "highway": "footway",
+      "reason": "R7 closed way without area=yes - topology review at network build",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/1571468785",
+      "highway": "footway",
+      "reason": "R7 closed way without area=yes - topology review at network build",
+      "in_strict": 1,
+      "in_inclusive": 1
+    },
+    {
+      "osm": "way/1591795496",
+      "highway": "residential",
+      "reason": "R7 closed way without area=yes - topology review at network build",
+      "in_strict": 1,
+      "in_inclusive": 1
+    }
+  ]
+}

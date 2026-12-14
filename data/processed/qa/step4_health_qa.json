@@ -1,0 +1,567 @@
+{
+  "run_utc": "2026-12-13T10:55:02+00:00",
+  "inputs": {
+    "health": "data\\raw\\osm\\2026-12-13\\health",
+    "settlement_context": "data\\raw\\osm\\2026-12-13\\settlement_context",
+    "osm_snapshot": "2026-12-13T10:40:48Z",
+    "download_date": "2026-12-13"
+  },
+  "transformation": {
+    "description": "Inverse of Palestine 1923 to WGS 84 (1) + Palestine Grid (with axis order normalized for visualization)",
+    "accuracy_m": 2.0
+  },
+  "raw_counts_by_type": {
+    "node": 187,
+    "way": 4
+  },
+  "raw_total": 191,
+  "objects_outside_buffer_or_unprocessed": [
+    {
+      "osm": "N431982565",
+      "reason": "geometry does not intersect study_area_buffer_3km",
+      "name": "Bait Omren Clinic",
+      "roles": [
+        "main"
+      ]
+    },
+    {
+      "osm": "N431983333",
+      "reason": "geometry does not intersect study_area_buffer_3km",
+      "name": "Holy Land",
+      "roles": [
+        "main"
+      ]
+    },
+    {
+      "osm": "N432000736",
+      "reason": "geometry does not intersect study_area_buffer_3km",
+      "name": "Dr Hasounah",
+      "roles": [
+        "main"
+      ]
+    },
+    {
+      "osm": "N432129443",
+      "reason": "geometry does not intersect study_area_buffer_3km",
+      "name": "Hawwarah",
+      "roles": [
+        "main"
+      ]
+    },
+    {
+      "osm": "N432135272",
+      "reason": "geometry does not intersect study_area_buffer_3km",
+      "name": "Orif",
+      "roles": [
+        "main"
+      ]
+    },
+    {
+      "osm": "N432173823",
+      "reason": "geometry does not intersect study_area_buffer_3km",
+      "name": "Al Taqwa",
+      "roles": [
+        "main"
+      ]
+    },
+    {
+      "osm": "N432173896",
+      "reason": "geometry does not intersect study_area_buffer_3km",
+      "name": "Dr. Baha'",
+      "roles": [
+        "main"
+      ]
+    },
+    {
+      "osm": "N4227034305",
+      "reason": "geometry does not intersect study_area_buffer_3km",
+      "name": "Al-Fara'a Health Clinic",
+      "roles": [
+        "main"
+      ]
+    },
+    {
+      "osm": "N5283315121",
+      "reason": "geometry does not intersect study_area_buffer_3km",
+      "name": "عيادة الدكتور عاطف الصفدي",
+      "roles": [
+        "main"
+      ]
+    },
+    {
+      "osm": "N5315485923",
+      "reason": "geometry does not intersect study_area_buffer_3km",
+      "name": "صيدلية روان",
+      "roles": [
+        "main"
+      ]
+    },
+    {
+      "osm": "N5318288524",
+      "reason": "geometry does not intersect study_area_buffer_3km",
+      "name": "صيدلية روان",
+      "roles": [
+        "main"
+      ]
+    },
+    {
+      "osm": "N5405639424",
+      "reason": "geometry does not intersect study_area_buffer_3km",
+      "name": "مركز إسعاف الهلال الأحمر",
+      "roles": [
+        "main"
+      ]
+    },
+    {
+      "osm": "N5999983585",
+      "reason": "geometry does not intersect study_area_buffer_3km",
+      "name": "صيدلية عينابوس",
+      "roles": [
+        "main"
+      ]
+    },
+    {
+      "osm": "N7302015185",
+      "reason": "geometry does not intersect study_area_buffer_3km",
+      "name": "عيادة مخيم الفارعة ( الوكالة)",
+      "roles": [
+        "main"
+      ]
+    },
+    {
+      "osm": "N8401981317",
+      "reason": "geometry does not intersect study_area_buffer_3km",
+      "name": null,
+      "roles": [
+        "main"
+      ]
+    },
+    {
+      "osm": "N8401981417",
+      "reason": "geometry does not intersect study_area_buffer_3km",
+      "name": "صيدلية العايد",
+      "roles": [
+        "main"
+      ]
+    }
+  ],
+  "role_counts_in_buffer": {
+    "main": 171,
+    "excluded": 2,
+    "context_building": 3
+  },
+  "main_before_merge": 171,
+  "main_after_merge": 171,
+  "facilities_by_osm_type": {
+    "node": 169,
+    "way": 2
+  },
+  "facilities_by_type": {
+    "centre": 1,
+    "clinic": 21,
+    "dentist": 10,
+    "doctors": 40,
+    "hospital": 17,
+    "pharmacy": 82
+  },
+  "facilities_by_zone": {
+    "study_area": 127,
+    "buffer_ring": 44
+  },
+  "facilities_by_type_and_zone": {
+    "centre | study_area": 1,
+    "clinic | study_area": 16,
+    "clinic | buffer_ring": 5,
+    "dentist | buffer_ring": 2,
+    "dentist | study_area": 8,
+    "doctors | study_area": 21,
+    "doctors | buffer_ring": 19,
+    "hospital | study_area": 15,
+    "hospital | buffer_ring": 2,
+    "pharmacy | study_area": 66,
+    "pharmacy | buffer_ring": 16
+  },
+  "missing_names": {
+    "no name at all": 1,
+    "name_ar missing": 8,
+    "name_en missing": 37,
+    "operator missing": 170
+  },
+  "invalid_geometries": {
+    "facilities_original": [],
+    "context_buildings": [],
+    "settlements": []
+  },
+  "geom_issues": {},
+  "tag_conflicts": [],
+  "review_notes": [
+    {
+      "fac_id": "N4464809795",
+      "type": "clinic",
+      "name_raw": "المستودعات المركزية -وزارة الصحة",
+      "review_note": "name suggests administration"
+    },
+    {
+      "fac_id": "N4297074605",
+      "type": "hospital",
+      "name_raw": "مديرية الصحة المخفية",
+      "review_note": "name suggests administration"
+    },
+    {
+      "fac_id": "N4317842391",
+      "type": "hospital",
+      "name_raw": "مركز الهلال الأحمر",
+      "review_note": "name suggests red_crescent"
+    },
+    {
+      "fac_id": "N4317864289",
+      "type": "hospital",
+      "name_raw": "Ambulance station",
+      "review_note": "name suggests ambulance"
+    },
+    {
+      "fac_id": "N431919386",
+      "type": "hospital",
+      "name_raw": "Health Center",
+      "review_note": "name suggests health_centre"
+    },
+    {
+      "fac_id": "N432101121",
+      "type": "hospital",
+      "name_raw": "Salem Emregency Point",
+      "review_note": "name suggests health_centre"
+    },
+    {
+      "fac_id": "N432172425",
+      "type": "hospital",
+      "name_raw": "مستشفى الأمل للعلاج الطبيعي",
+      "review_note": "name suggests physiotherapy"
+    },
+    {
+      "fac_id": "N5405639426",
+      "type": "hospital",
+      "name_raw": "بيت المسنين الهلال الأحمر",
+      "review_note": "name suggests elderly_home;name suggests red_crescent"
+    },
+    {
+      "fac_id": "N8391971717",
+      "type": "hospital",
+      "name_raw": "مركز إسعاف غرب نابلس",
+      "review_note": "name suggests ambulance"
+    },
+    {
+      "fac_id": "N4921706121",
+      "type": "pharmacy",
+      "name_raw": "وزارة الصحة - بلاطة البلد",
+      "review_note": "name suggests administration"
+    }
+  ],
+  "hospital_verification": {
+    "counts": {
+      "unverified": 9,
+      "as_tagged": 8
+    },
+    "unverified": [
+      {
+        "fac_id": "N4297074605",
+        "name_raw": "مديرية الصحة المخفية",
+        "hospital_verification_reason": "name suggests administration",
+        "location_zone": "study_area"
+      },
+      {
+        "fac_id": "N4317842391",
+        "name_raw": "مركز الهلال الأحمر",
+        "hospital_verification_reason": "name suggests red_crescent",
+        "location_zone": "study_area"
+      },
+      {
+        "fac_id": "N4317864289",
+        "name_raw": "Ambulance station",
+        "hospital_verification_reason": "name suggests ambulance",
+        "location_zone": "study_area"
+      },
+      {
+        "fac_id": "N431919386",
+        "name_raw": "Health Center",
+        "hospital_verification_reason": "name suggests health_centre",
+        "location_zone": "buffer_ring"
+      },
+      {
+        "fac_id": "N432101121",
+        "name_raw": "Salem Emregency Point",
+        "hospital_verification_reason": "name suggests health_centre",
+        "location_zone": "buffer_ring"
+      },
+      {
+        "fac_id": "N432172425",
+        "name_raw": "مستشفى الأمل للعلاج الطبيعي",
+        "hospital_verification_reason": "name suggests physiotherapy",
+        "location_zone": "study_area"
+      },
+      {
+        "fac_id": "N5405639426",
+        "name_raw": "بيت المسنين الهلال الأحمر",
+        "hospital_verification_reason": "name suggests elderly_home;name suggests red_crescent",
+        "location_zone": "study_area"
+      },
+      {
+        "fac_id": "N8391971717",
+        "name_raw": "مركز إسعاف غرب نابلس",
+        "hospital_verification_reason": "name suggests ambulance",
+        "location_zone": "study_area"
+      },
+      {
+        "fac_id": "W1591809501",
+        "name_raw": NaN,
+        "hospital_verification_reason": "unnamed",
+        "location_zone": "study_area"
+      }
+    ]
+  },
+  "name_normalisation": "NFC; remove bidi marks, tatweel and Arabic combining marks except U+0653-0655; alef variants -> ا; Latin lower-case; punctuation/whitespace collapsed. ي ئ ى و ؤ ه ة preserved.",
+  "dedup": {
+    "decisions": {
+      "flagged": 8,
+      "kept_separate": 1
+    },
+    "rules": {
+      "R2 ambiguous point/polygon (not one-to-one)": 2,
+      "R5 same type <=50 m, names equal": 3,
+      "R5 same type 50-200 m, names equal": 2,
+      "R5b same type <=50 m, similar names (>=0.8)": 1,
+      "R3 different type within 10 m of facility polygon": 1
+    },
+    "dup_groups": 7,
+    "facilities_in_dup_groups": 15,
+    "dup_status_counts": {
+      "none": 156,
+      "review_point_polygon": 3,
+      "possible_duplicate_high": 6,
+      "possible_duplicate_low": 4,
+      "possible_duplicate_medium": 2
+    },
+    "colocated_groups": 1,
+    "within_fac_id_set": 0
+  },
+  "settlements": {
+    "confirmed_polygons_in_buffer": 8,
+    "confirmed": [
+      {
+        "osm_type": "way",
+        "osm_id": 78495348,
+        "name": "הר ברכה",
+        "name_en": "Har Bracha",
+        "wikidata": "Q2889503",
+        "confirmation_method": "contains same-name place node 768037535 with wikidata Q2889503 P31: Israeli settlement, Nahal settlement"
+      },
+      {
+        "osm_type": "way",
+        "osm_id": 78500529,
+        "name": "איתמר",
+        "name_en": "Itamar",
+        "wikidata": "Q1675212",
+        "confirmation_method": "contains same-name place node 768035839 with wikidata Q1675212 P31: Israeli settlement"
+      },
+      {
+        "osm_type": "way",
+        "osm_id": 222551891,
+        "name": "סנה יעקב",
+        "name_en": null,
+        "wikidata": "Q128982691",
+        "confirmation_method": "polygon wikidata Q128982691 P31: Israeli outpost"
+      },
+      {
+        "osm_type": "way",
+        "osm_id": 547892068,
+        "name": "אלון מורה",
+        "name_en": "Elon Moreh",
+        "wikidata": "Q2890437",
+        "confirmation_method": "contains same-name place node 768036292 with wikidata Q2890437 P31: Israeli settlement"
+      },
+      {
+        "osm_type": "way",
+        "osm_id": 552214890,
+        "name": "חוות גלעד",
+        "name_en": "Havat Gilad",
+        "wikidata": "Q17050317",
+        "confirmation_method": "polygon wikidata Q17050317 P31: Israeli outpost"
+      },
+      {
+        "osm_type": "way",
+        "osm_id": 554561173,
+        "name": "שבי שומרון",
+        "name_en": "Shaveh Shomron",
+        "wikidata": "Q325876",
+        "confirmation_method": "polygon wikidata Q325876 P31: Israeli settlement"
+      },
+      {
+        "osm_type": "way",
+        "osm_id": 554734412,
+        "name": "קדומים",
+        "name_en": "Kdumim",
+        "wikidata": "Q2160189",
+        "confirmation_method": "polygon wikidata Q2160189 P31: Israeli settlement"
+      },
+      {
+        "osm_type": "relation",
+        "osm_id": 11993360,
+        "name": "קדומים",
+        "name_en": "Kdumim",
+        "wikidata": "Q2160189",
+        "confirmation_method": "polygon wikidata Q2160189 P31: Israeli settlement"
+      }
+    ],
+    "rejected": [
+      {
+        "osm": "relation/3118471",
+        "name": "מועצה אזורית שומרון",
+        "wikidata": "Q2423990",
+        "p31": [
+          "Israeli settlement",
+          "regional council of Israel"
+        ],
+        "reason": "regional council jurisdiction, not a settlement area"
+      }
+    ],
+    "unconfirmed_candidates": [
+      {
+        "osm": "way/219048404",
+        "name": "קריית לוזה",
+        "name_en": "Kiryat Luza",
+        "tags": {
+          "landuse": "residential"
+        },
+        "reason": "no Wikidata confirmation available -> NOT used for settlement_flag"
+      },
+      {
+        "osm": "way/491886948",
+        "name": "להבה",
+        "name_en": null,
+        "tags": {
+          "landuse": "residential"
+        },
+        "reason": "no Wikidata confirmation available -> NOT used for settlement_flag"
+      },
+      {
+        "osm": "way/491887651",
+        "name": "מגד שמים",
+        "name_en": null,
+        "tags": {
+          "landuse": "residential"
+        },
+        "reason": "no Wikidata confirmation available -> NOT used for settlement_flag"
+      },
+      {
+        "osm": "way/491887652",
+        "name": "להבה",
+        "name_en": null,
+        "tags": {
+          "place": "village"
+        },
+        "reason": "no Wikidata confirmation available -> NOT used for settlement_flag"
+      },
+      {
+        "osm": "way/491891129",
+        "name": "מצפה יצהר",
+        "name_en": null,
+        "tags": {
+          "place": "hamlet"
+        },
+        "reason": "no Wikidata confirmation available -> NOT used for settlement_flag"
+      },
+      {
+        "osm": "way/491891135",
+        "name": "שלהבת",
+        "name_en": null,
+        "tags": {
+          "place": "village"
+        },
+        "reason": "no Wikidata confirmation available -> NOT used for settlement_flag"
+      },
+      {
+        "osm": "way/491899038",
+        "name": "שלהבת-יה",
+        "name_en": null,
+        "tags": {
+          "place": "hamlet"
+        },
+        "reason": "no Wikidata confirmation available -> NOT used for settlement_flag"
+      },
+      {
+        "osm": "way/500411248",
+        "name": "מגד שמים",
+        "name_en": null,
+        "tags": {
+          "place": "hamlet"
+        },
+        "reason": "no Wikidata confirmation available -> NOT used for settlement_flag"
+      },
+      {
+        "osm": "way/1322883862",
+        "name": "חוות יתדות",
+        "name_en": "Yetedot Farm",
+        "tags": {
+          "landuse": "residential"
+        },
+        "reason": "no Wikidata confirmation available -> NOT used for settlement_flag"
+      },
+      {
+        "osm": "way/1487753035",
+        "name": "עיבל",
+        "name_en": null,
+        "tags": {
+          "place": "village",
+          "wikidata": "Q135482417"
+        },
+        "reason": "no Wikidata confirmation available -> NOT used for settlement_flag"
+      }
+    ],
+    "facilities_with_settlement_flag": 0,
+    "flagged": []
+  },
+  "excluded_layer": [
+    {
+      "fac_id": "N431989097",
+      "name_raw": "السعادة لتاهيل ذوي الاحتيجات الخاصة",
+      "amenity": "nursing_home",
+      "exclusion_reason": "excluded category: amenity=nursing_home",
+      "location_zone": "study_area"
+    },
+    {
+      "fac_id": "N2406649623",
+      "name_raw": "Project Hope",
+      "amenity": "social_facility",
+      "exclusion_reason": "excluded category: amenity=social_facility",
+      "location_zone": "study_area"
+    }
+  ],
+  "ambulance_stations": 0,
+  "context_health_buildings": [
+    {
+      "osm_type": "way",
+      "osm_id": 433076784,
+      "building": "hospital",
+      "name_raw": "مستشفى نابلس التخصصي",
+      "is_also_facility": 1,
+      "linked_fac_ids": "W433076784"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 625067706,
+      "building": "hospital",
+      "name_raw": "مستشفى النجاح الوطني الجامعي",
+      "is_also_facility": 0,
+      "linked_fac_ids": null
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 1223060504,
+      "building": "hospital",
+      "name_raw": null,
+      "is_also_facility": 0,
+      "linked_fac_ids": null
+    }
+  ],
+  "footprints": 2,
+  "step3_layers_unchanged": true
+}

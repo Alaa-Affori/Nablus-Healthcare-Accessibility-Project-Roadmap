@@ -1,0 +1,205 @@
+﻿osm_type,osm_id,category,amenity,healthcare,name,zone_new,zone_step4,version_step4,version_step2a,moved_m,reconciliation_status
+node,431897069,health,pharmacy,,Al Hikmah,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,431897484,health,doctors,,Jamain Medical Center,outside_extent,,,1,0.0,outside_extent
+node,431901338,health,doctors,,Dr Jamil,buffer_ring,buffer_ring,2.0,2,0.0,unchanged
+node,431905070,health,doctors,,Muneer Sharif,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,431908879,health,doctors,,Abu Khalaf Lab,study_area,study_area,2.0,2,0.0,unchanged
+node,431911387,health,pharmacy,,New Hebron,study_area,study_area,2.0,2,0.0,unchanged
+node,431913799,health,doctors,,Dr Hasim,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,431915153,health,doctors,,Ahlam Lab,study_area,study_area,1.0,1,0.0,unchanged
+node,431915395,health,pharmacy,,صيدلية شقير,study_area,study_area,2.0,2,0.0,unchanged
+node,431917500,health,doctors,,Dr Atef Clinic,outside_extent,,,1,0.0,outside_extent
+node,431919386,health,hospital,,Health Center,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,431919833,health,pharmacy,,Al Zaitona,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,431920698,health,hospital,,Rafidia Hospital,study_area,study_area,2.0,2,0.0,unchanged
+node,431923237,health,pharmacy,,صيدلية اماندا,study_area,study_area,3.0,3,0.0,unchanged
+node,431926829,health,dentist,,Dentist,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,431927304,health,pharmacy,,Al Masri,study_area,study_area,3.0,3,0.0,unchanged
+node,431935495,health,doctors,,Al Razi,study_area,study_area,2.0,2,0.0,unchanged
+node,431935516,health,pharmacy,,Abeer,study_area,study_area,1.0,1,0.0,unchanged
+node,431937595,health,pharmacy,,صيدلية المها,study_area,study_area,2.0,2,0.0,unchanged
+node,431938150,health,pharmacy,,Bourin,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,431939257,health,doctors,,Burqa Clinic,outside_extent,,,1,0.0,outside_extent
+node,431941611,health,pharmacy,,Al Amier,study_area,study_area,1.0,1,0.0,unchanged
+node,431943687,health,pharmacy,,Rafedia,study_area,study_area,2.0,2,0.0,unchanged
+node,431945002,health,pharmacy,,Al Shakhsher,study_area,study_area,1.0,1,0.0,unchanged
+node,431955801,health,pharmacy,,Ras Alain,study_area,study_area,1.0,1,0.0,unchanged
+node,431960610,health,doctors,,Dr Abd Al Nasir,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,431964362,health,pharmacy,,Al Zahra',study_area,study_area,1.0,1,0.0,unchanged
+node,431964392,health,doctors,,Bait Dajan Clinic,outside_extent,,,1,0.0,outside_extent
+node,431967941,health,pharmacy,,Al Itihad Pharmacy,study_area,study_area,1.0,1,0.0,unchanged
+node,431970468,health,pharmacy,,Fadi,study_area,study_area,2.0,2,0.0,unchanged
+node,431972689,health,pharmacy,,Bait Iba,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,431975130,health,doctors,doctor,Dr.Haitham Isa,buffer_ring,buffer_ring,2.0,2,0.0,unchanged
+node,431976389,health,pharmacy,,صيدلية حواء,study_area,study_area,2.0,2,0.0,unchanged
+node,431977294,health,hospital,,المستشفى العربي التخصصي,study_area,study_area,2.0,2,0.0,unchanged
+node,431981177,health,pharmacy,,Omar,study_area,study_area,3.0,3,0.0,unchanged
+node,431982565,health,doctors,,Bait Omren Clinic,margin_1km,margin_1km,1.0,1,0.0,unchanged
+node,431983333,health,pharmacy,,Holy Land,margin_1km,margin_1km,1.0,1,0.0,unchanged
+node,431986017,health,pharmacy,,Al Manar,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,431989097,excluded_category,nursing_home,,السعادة لتاهيل ذوي الاحتيجات الخاصة,study_area,study_area,2.0,2,0.0,unchanged
+node,431989567,health,doctors,,Marzoq Mohammad Al Sahili,study_area,study_area,1.0,1,0.0,unchanged
+node,431993699,health,doctors,,Clinic,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,432000736,health,doctors,,Dr Hasounah,margin_1km,margin_1km,1.0,1,0.0,unchanged
+node,432004724,health,pharmacy,,,study_area,study_area,1.0,1,0.0,unchanged
+node,432005128,health,pharmacy,,Awarta,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,432038524,health,doctors,,Al Adham X-ray,study_area,study_area,1.0,1,0.0,unchanged
+node,432044460,health,doctors,,Dr. Salah,study_area,study_area,2.0,2,0.0,unchanged
+node,432046159,health,pharmacy,,Al Toryak,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,432047335,health,pharmacy,,Ibn Al Nafis,study_area,study_area,1.0,1,0.0,unchanged
+node,432052667,health,doctors,,Dr. Mohammed Al-Shobaki clinic,study_area,study_area,2.0,2,0.0,unchanged
+node,432054557,health,pharmacy,,صيدلية مكه,study_area,study_area,4.0,4,0.0,unchanged
+node,432062865,health,dentist,,Dentist,study_area,study_area,1.0,1,0.0,unchanged
+node,432063158,health,pharmacy,,صيدلية ساهر,study_area,study_area,4.0,4,0.0,unchanged
+node,432063402,health,pharmacy,,صيدلية قادري,study_area,study_area,2.0,2,0.0,unchanged
+node,432065174,health,doctors,,Sabastia Clinic,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,432065448,health,pharmacy,pharmacy,Al Nabulsi,study_area,study_area,2.0,2,0.0,unchanged
+node,432073463,health,pharmacy,,Samir,study_area,study_area,1.0,1,0.0,unchanged
+node,432073644,health,dentist,,Central Dentist Clinic,study_area,study_area,1.0,1,0.0,unchanged
+node,432076168,health,doctors,,Future Clinic,study_area,study_area,1.0,1,0.0,unchanged
+node,432077445,health,doctors,,Red Crescent,buffer_ring,buffer_ring,2.0,2,0.0,unchanged
+node,432081304,health,doctors,,Bait Fourik Clinic,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,432083390,health,pharmacy,,Arafat,study_area,study_area,1.0,1,0.0,unchanged
+node,432084904,health,pharmacy,,Al Makhfiyah,study_area,study_area,2.0,2,0.0,unchanged
+node,432086911,health,pharmacy,,Al Hilal,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,432092238,health,pharmacy,,Al Dahia,study_area,study_area,1.0,1,0.0,unchanged
+node,432094064,health,doctors,,Dr Abd Al Hafiz,study_area,study_area,1.0,1,0.0,unchanged
+node,432098691,health,doctors,doctor,Clinic,buffer_ring,buffer_ring,2.0,2,0.0,unchanged
+node,432101121,health,hospital,hospital,Salem Emregency Point,buffer_ring,buffer_ring,2.0,2,0.0,unchanged
+node,432110244,health,doctors,,Dr Jmal Abu Hajleh,study_area,study_area,1.0,1,0.0,unchanged
+node,432114106,health,doctors,,Ibn Sina Center,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,432114610,health,pharmacy,,Jamain,outside_extent,,,1,0.0,outside_extent
+node,432115123,health,pharmacy,pharmacy,صيدلية اسامة,study_area,study_area,3.0,3,0.0,unchanged
+node,432120742,health,pharmacy,,Bait Al Maqdis,margin_1km,,,1,0.0,margin_only_new_coverage
+node,432121834,health,doctors,,Health Clinic,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,432124125,health,doctors,,Medecins Sans Frontieres,study_area,study_area,2.0,2,0.0,unchanged
+node,432124248,health,doctors,,Doctor Salem Clinic,buffer_ring,buffer_ring,2.0,2,0.0,unchanged
+node,432129443,health,pharmacy,,Hawwarah,margin_1km,margin_1km,1.0,1,0.0,unchanged
+node,432132006,health,pharmacy,,Al Saraya Pharmacy,study_area,study_area,2.0,2,0.0,unchanged
+node,432135272,health,pharmacy,,Orif,outside_extent,outside_extent,1.0,1,0.0,unchanged
+node,432137163,health,pharmacy,,Ghazi Pharmacy,study_area,study_area,1.0,1,0.0,unchanged
+node,432138954,health,pharmacy,,Al Mostkbl,study_area,study_area,3.0,3,0.0,unchanged
+node,432147461,health,pharmacy,,Asirah,buffer_ring,buffer_ring,2.0,2,0.0,unchanged
+node,432151180,health,pharmacy,,صيدلية نابلس,study_area,study_area,4.0,4,0.0,unchanged
+node,432160947,health,pharmacy,,Beita,margin_1km,,,1,0.0,margin_only_new_coverage
+node,432161656,health,doctors,doctor,Medical Center,buffer_ring,buffer_ring,2.0,2,0.0,unchanged
+node,432164716,health,pharmacy,,صيدلية الجامعه,study_area,study_area,4.0,4,0.0,unchanged
+node,432166016,health,doctors,,Sabastia Helth Center,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,432168284,health,dentist,,Dr Shihab Snobar,study_area,study_area,2.0,2,0.0,unchanged
+node,432172425,health,hospital,,مستشفى الأمل للعلاج الطبيعي,study_area,study_area,7.0,7,0.0,unchanged
+node,432173619,health,pharmacy,,Firas,study_area,study_area,1.0,1,0.0,unchanged
+node,432173823,health,pharmacy,,Al Taqwa,margin_1km,margin_1km,1.0,1,0.0,unchanged
+node,432173896,health,dentist,,Dr. Baha',margin_1km,margin_1km,1.0,1,0.0,unchanged
+node,432174878,health,doctors,,Red Crescent,study_area,study_area,2.0,2,0.0,unchanged
+node,432176993,health,pharmacy,,Al Andalus,outside_extent,,,1,0.0,outside_extent
+node,432183938,health,doctors,,Medical Lab,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,432184451,health,hospital,,Al Watani Hospital,study_area,study_area,2.0,2,0.0,unchanged
+node,432185284,health,pharmacy,,Tabark Pharmacy,study_area,study_area,3.0,3,0.0,unchanged
+node,432186034,health,pharmacy,pharmacy,Family,buffer_ring,buffer_ring,2.0,2,0.0,unchanged
+node,432191026,health,hospital,,Al Itihad Hospital,study_area,study_area,1.0,1,0.0,unchanged
+node,432319825,health,doctors,doctor,Shaher Mansour,outside_extent,,,2,0.0,outside_extent
+node,432329073,health,doctors,doctor,Jit Clinic,buffer_ring,buffer_ring,2.0,2,0.0,unchanged
+node,432375859,health,doctors,,Health Center,outside_extent,,,1,0.0,outside_extent
+node,2406649623,excluded_category,social_facility,,Project Hope,study_area,study_area,2.0,2,0.0,unchanged
+node,4114284190,health,clinic,,عيادة الدكتور علام الشنار,study_area,study_area,1.0,1,0.0,unchanged
+node,4117028002,health,doctors,,Dr. Najeh Numoor,study_area,study_area,1.0,1,0.0,unchanged
+node,4227034305,health,clinic,,Al-Fara'a Health Clinic,outside_extent,outside_extent,3.0,3,0.0,unchanged
+node,4297074605,health,hospital,,مديرية الصحة المخفية,study_area,study_area,1.0,1,0.0,unchanged
+node,4311444891,health,pharmacy,,AnNour Aljadeda,study_area,study_area,2.0,2,0.0,unchanged
+node,4317842391,health,hospital,hospital,مركز الهلال الأحمر,study_area,study_area,3.0,3,0.0,unchanged
+node,4317864289,health,hospital,hospital,Ambulance station,study_area,study_area,3.0,3,0.0,unchanged
+node,4319784900,health,pharmacy,,صيدلية صبري,study_area,study_area,5.0,5,0.0,unchanged
+node,4340196132,health,dentist,,Dr.Sameh Hanbali Clinic,study_area,study_area,3.0,3,0.0,unchanged
+node,4405292289,health,clinic,,مركز صحي بلاطة,study_area,study_area,2.0,2,0.0,unchanged
+node,4433190689,health,hospital,,مستشفى جامعة النجاح,study_area,study_area,3.0,3,0.0,unchanged
+node,4464809795,health,clinic,,المستودعات المركزية -وزارة الصحة,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,4511879091,health,dentist,,د.سليمان نويصر,study_area,study_area,1.0,1,0.0,unchanged
+node,4511879790,health,dentist,,د.فائق عياده شام,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,4522520492,health,doctors,,الدكتور ناجي العرندي,study_area,study_area,2.0,2,0.0,unchanged
+node,4522530890,health,doctors,,الدكتور زياد العرندي,study_area,study_area,2.0,2,0.0,unchanged
+node,4526873589,health,pharmacy,,صيدلية العريض,study_area,study_area,1.0,1,0.0,unchanged
+node,4532702589,health,pharmacy,,صيدلية الأقصى,study_area,study_area,1.0,1,0.0,unchanged
+node,4636074989,health,clinic,,عيادة الدكتور محمد حاج حمد,study_area,study_area,2.0,2,0.0,unchanged
+node,4648760390,health,,centre,مجمع نابلس الطبي الخيري,study_area,study_area,3.0,3,0.0,unchanged
+node,4653230493,health,pharmacy,,مستودع صيدليته العريض,study_area,study_area,2.0,2,0.0,unchanged
+node,4654162292,health,pharmacy,,صيدلية أصلان,study_area,study_area,3.0,3,0.0,unchanged
+node,4654162293,health,pharmacy,,صيدلية بلسم,study_area,study_area,4.0,4,0.0,unchanged
+node,4665647290,health,pharmacy,,صيدلية عصيرة الشمالية,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,4694652889,health,doctors,,,study_area,study_area,1.0,1,0.0,unchanged
+node,4699269690,health,clinic,,عيادة الدكتور عثمان عثمان,study_area,study_area,1.0,1,0.0,unchanged
+node,4708713490,health,pharmacy,,صيدلية الفيحاء,study_area,study_area,1.0,1,0.0,unchanged
+node,4755252221,health,hospital,,الانجيلي العربي,study_area,study_area,5.0,5,0.0,unchanged
+node,4788974925,health,clinic,,منزل الدكتور حازم ابوالحلاوة,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,4798304621,health,doctors,,فاروق عزت الزربا,study_area,study_area,2.0,2,0.0,unchanged
+node,4843420021,health,doctors,,منزل الدكتور عثمان عثمان,study_area,study_area,2.0,2,0.0,unchanged
+node,4901729823,health,clinic,,عيادة ابراهيم جبر للاسنان,study_area,study_area,2.0,2,0.0,unchanged
+node,4919923621,health,clinic,,مستوصف الرحمه,study_area,study_area,1.0,1,0.0,unchanged
+node,4921706121,health,pharmacy,,وزارة الصحة - بلاطة البلد,study_area,study_area,2.0,2,0.0,unchanged
+node,4955149321,health,clinic,,الدكتور هاني النابلسي,study_area,study_area,2.0,2,0.0,unchanged
+node,4976767621,health,clinic,,مركز علاج لطب الأسنان,study_area,study_area,2.0,2,0.0,unchanged
+node,5001105721,health,doctors,,منزل الدكتور محمد أحمد صالح,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,5181447222,health,pharmacy,,صيدلية مكه,study_area,study_area,4.0,4,0.0,unchanged
+node,5181767222,health,pharmacy,,صيدلية نورة,study_area,study_area,2.0,2,0.0,unchanged
+node,5185586921,health,clinic,,عيادة د احسان جيطان,study_area,study_area,2.0,2,0.0,unchanged
+node,5185586922,health,doctors,,د.احسان جيطان,study_area,study_area,2.0,2,0.0,unchanged
+node,5200693023,health,hospital,,المستفى العربي التخصصي,study_area,study_area,3.0,3,0.0,unchanged
+node,5226005021,health,pharmacy,,صيدلية سناء,study_area,study_area,2.0,2,0.0,unchanged
+node,5226005022,health,pharmacy,,مستودع المستقبل,study_area,study_area,2.0,2,0.0,unchanged
+node,5233744421,health,doctors,,عيادة الدكتور محمد رامز الخياط,study_area,study_area,2.0,2,0.0,unchanged
+node,5283315121,health,doctors,,عيادة الدكتور عاطف الصفدي,outside_extent,outside_extent,1.0,1,0.0,unchanged
+node,5285813826,health,clinic,,الدكتور شجيع ياسين - Dr. Shaji'e Yasin,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,5313975723,health,pharmacy,pharmacy,صيدلية الأكاديمية,study_area,study_area,3.0,3,0.0,unchanged
+node,5315485923,health,pharmacy,,صيدلية روان,outside_extent,outside_extent,1.0,1,0.0,unchanged
+node,5318288524,health,pharmacy,,صيدلية روان,outside_extent,outside_extent,1.0,1,0.0,unchanged
+node,5352473342,health,pharmacy,,,study_area,study_area,1.0,1,0.0,unchanged
+node,5352490122,health,pharmacy,,,study_area,study_area,1.0,1,0.0,unchanged
+node,5367809664,health,pharmacy,,صيدلية حسن,study_area,study_area,4.0,4,0.0,unchanged
+node,5405639424,health,clinic,,مركز إسعاف الهلال الأحمر,margin_1km,margin_1km,1.0,1,0.0,unchanged
+node,5405639426,health,hospital,,بيت المسنين الهلال الأحمر,study_area,study_area,1.0,1,0.0,unchanged
+node,5458133521,health,doctors,,عيادة الدكتور علي خليفة,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,5582520722,health,pharmacy,,صيدلية طبنجة,study_area,study_area,2.0,2,0.0,unchanged
+node,5645800821,health,pharmacy,,صيدلية نور الخافظ,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,5645800921,health,pharmacy,,صيدلية النصر,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,5667327122,health,pharmacy,,صيدلية هادي الجديدة,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,5743634721,health,clinic,,مركز ديما للإخصاب,study_area,study_area,2.0,2,0.0,unchanged
+node,5999964388,health,pharmacy,,صيدلية المخفيه,study_area,study_area,1.0,1,0.0,unchanged
+node,5999965286,health,pharmacy,,صيدلية الشخشير,study_area,study_area,2.0,2,0.0,unchanged
+node,5999965287,health,pharmacy,,صيدلية خورشيد,study_area,study_area,2.0,2,0.0,unchanged
+node,5999966385,health,pharmacy,,صيدلية دار الدواء,study_area,study_area,1.0,1,0.0,unchanged
+node,5999983585,health,pharmacy,,صيدلية عينابوس,margin_1km,margin_1km,1.0,1,0.0,unchanged
+node,6012423385,health,pharmacy,,صيدلية,study_area,study_area,2.0,2,0.0,unchanged
+node,6013018585,health,pharmacy,,صيدلية شرف,study_area,study_area,2.0,2,0.0,unchanged
+node,6013018586,health,pharmacy,,صيدلية الرحمة,study_area,study_area,2.0,2,0.0,unchanged
+node,6013018687,health,pharmacy,,صيدلية فواز,study_area,study_area,2.0,2,0.0,unchanged
+node,6013018688,health,pharmacy,,صيدلية الحنبلي,study_area,study_area,1.0,1,0.0,unchanged
+node,6013018885,health,pharmacy,,صيدلية لانا كير,study_area,study_area,1.0,1,0.0,unchanged
+node,6037364085,health,pharmacy,,صيدلية الزهراء,outside_extent,,,2,0.0,outside_extent
+node,6037364086,health,pharmacy,,صيدلية جيت,buffer_ring,buffer_ring,2.0,2,0.0,unchanged
+node,6274201585,health,pharmacy,,صيدلية المعتصم,study_area,study_area,1.0,1,0.0,unchanged
+node,6323501685,health,dentist,,عياده د. معدي قاعور,study_area,study_area,1.0,1,0.0,unchanged
+node,6390534085,health,pharmacy,,صيدلية الغدير,study_area,study_area,1.0,1,0.0,unchanged
+node,6405591685,health,dentist,,عيادة د. محمد خالد شحادة,study_area,study_area,1.0,1,0.0,unchanged
+node,6547547385,excluded_category,nursing_home,,بيت المرحوم عوض مفلح معالي,outside_extent,,,1,0.0,outside_extent
+node,6597003885,health,clinic,,مستشفى الأمل للتأهيل,study_area,study_area,1.0,1,0.0,unchanged
+node,6771841957,health,,laboratory,בית רופאים קדומים,margin_1km,,,4,0.0,margin_only_new_coverage
+node,6811975985,health,clinic,,عيادة الدكتورة ولاء سعد الدين,study_area,study_area,1.0,1,0.0,unchanged
+node,6811978287,health,pharmacy,,صيدلية انعام,study_area,study_area,2.0,2,0.0,unchanged
+node,6832307686,health,pharmacy,,صيدلية الترياق,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,6966245122,health,clinic,,غراند سنتر,study_area,study_area,1.0,1,0.0,unchanged
+node,7302015185,health,hospital,,عيادة مخيم الفارعة ( الوكالة),outside_extent,outside_extent,1.0,1,0.0,unchanged
+node,7464557685,health,dentist,,عيادة د. محمد شحادة و د. براءة دسوقي,study_area,study_area,2.0,2,0.0,unchanged
+node,7570887985,health,pharmacy,,صيدلية الضميدي,study_area,study_area,2.0,2,0.0,unchanged
+node,7600038793,health,pharmacy,,صيدلية المها,study_area,study_area,1.0,1,0.0,unchanged
+node,7794300485,health,clinic,,عياده نويصر للأسنان,study_area,study_area,1.0,1,0.0,unchanged
+node,7830446586,health,clinic,,مستشفى رفيديا,study_area,study_area,1.0,1,0.0,unchanged
+node,8341497204,health,clinic,clinic,عيادة الدكتور حمزة للأطفال,buffer_ring,buffer_ring,3.0,3,0.0,unchanged
+node,8391971717,health,hospital,hospital,مركز إسعاف غرب نابلس,study_area,study_area,2.0,2,0.0,unchanged
+node,8401981317,health,pharmacy,,,outside_extent,outside_extent,1.0,1,0.0,unchanged
+node,8401981417,health,pharmacy,,صيدلية العايد,outside_extent,outside_extent,1.0,1,0.0,unchanged
+node,9887050917,health,clinic,,عيادة ديرشرف,buffer_ring,buffer_ring,1.0,1,0.0,unchanged
+node,10872143306,health,doctors,,مجمع الحكيم الطبي,study_area,study_area,1.0,1,0.0,unchanged
+node,11764767469,health,clinic,,,study_area,study_area,1.0,1,0.0,unchanged
+way,433076784,health,,hospital,مستشفى نابلس التخصصي,study_area,study_area,3.0,3,0.0,unchanged
+way,625067706,hc_building_context,,,مستشفى النجاح الوطني الجامعي,study_area,study_area,4.0,4,0.0,unchanged
+way,1223060504,hc_building_context,,,,study_area,study_area,1.0,1,0.0,unchanged
+way,1591809501,health,hospital,hospital,,study_area,study_area,1.0,1,0.0,unchanged

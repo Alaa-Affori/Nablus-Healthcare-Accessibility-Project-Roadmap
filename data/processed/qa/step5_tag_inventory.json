@@ -1,0 +1,2274 @@
+{
+  "source": {
+    "raw_file": "data\\raw\\osm\\2026-12-13\\roads\\highways_raw.osm",
+    "sha256": "3f111f02475d643ba544938cb65ad1555ce2bc3e02ef96ec65a9459614cf5394",
+    "osm_snapshot": "2026-12-13T11:24:21Z",
+    "bbox_S_W_N_E": "32.136,35.153,32.301,35.370"
+  },
+  "totals": {
+    "ways": 6355,
+    "nodes": 100570,
+    "tagged_nodes": 155,
+    "relations": 0,
+    "total_length_km": 2171.46,
+    "way_node_refs_missing": 0
+  },
+  "highway": {
+    "residential": {
+      "ways": 3560,
+      "km": 972.07
+    },
+    "track": {
+      "ways": 804,
+      "km": 484.63
+    },
+    "service": {
+      "ways": 656,
+      "km": 97.91
+    },
+    "footway": {
+      "ways": 303,
+      "km": 25.71
+    },
+    "tertiary": {
+      "ways": 252,
+      "km": 192.43
+    },
+    "unclassified": {
+      "ways": 239,
+      "km": 113.01
+    },
+    "secondary": {
+      "ways": 160,
+      "km": 110.06
+    },
+    "primary": {
+      "ways": 71,
+      "km": 67.4
+    },
+    "construction": {
+      "ways": 67,
+      "km": 24.21
+    },
+    "trunk": {
+      "ways": 56,
+      "km": 45.58
+    },
+    "path": {
+      "ways": 55,
+      "km": 21.73
+    },
+    "steps": {
+      "ways": 53,
+      "km": 2.98
+    },
+    "secondary_link": {
+      "ways": 24,
+      "km": 1.22
+    },
+    "road": {
+      "ways": 20,
+      "km": 6.73
+    },
+    "trunk_link": {
+      "ways": 9,
+      "km": 0.81
+    },
+    "tertiary_link": {
+      "ways": 7,
+      "km": 0.41
+    },
+    "living_street": {
+      "ways": 5,
+      "km": 0.56
+    },
+    "services": {
+      "ways": 5,
+      "km": 0.41
+    },
+    "pedestrian": {
+      "ways": 4,
+      "km": 1.2
+    },
+    "primary_link": {
+      "ways": 4,
+      "km": 0.17
+    },
+    "proposed": {
+      "ways": 1,
+      "km": 2.21
+    }
+  },
+  "keys": {
+    "foot": {
+      "(missing)": {
+        "ways": 6322,
+        "km": 2165.87,
+        "by_highway": {
+          "residential": 3555,
+          "track": 803,
+          "service": 651,
+          "footway": 283,
+          "tertiary": 252,
+          "unclassified": 239,
+          "secondary": 159,
+          "primary": 71,
+          "construction": 67,
+          "trunk": 56,
+          "path": 55,
+          "steps": 53,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 9,
+          "tertiary_link": 7,
+          "services": 5,
+          "pedestrian": 4,
+          "living_street": 4,
+          "primary_link": 4,
+          "proposed": 1
+        }
+      },
+      "yes": {
+        "ways": 23,
+        "km": 3.26,
+        "by_highway": {
+          "footway": 20,
+          "living_street": 1,
+          "residential": 1,
+          "track": 1
+        }
+      },
+      "no": {
+        "ways": 10,
+        "km": 2.34,
+        "by_highway": {
+          "service": 5,
+          "residential": 4,
+          "secondary": 1
+        }
+      }
+    },
+    "access": {
+      "(missing)": {
+        "ways": 6339,
+        "km": 2167.23,
+        "by_highway": {
+          "residential": 3555,
+          "track": 803,
+          "service": 653,
+          "footway": 301,
+          "tertiary": 252,
+          "unclassified": 239,
+          "secondary": 159,
+          "primary": 71,
+          "construction": 67,
+          "trunk": 56,
+          "path": 55,
+          "steps": 49,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 9,
+          "tertiary_link": 7,
+          "living_street": 5,
+          "services": 5,
+          "pedestrian": 4,
+          "primary_link": 4,
+          "proposed": 1
+        }
+      },
+      "no": {
+        "ways": 12,
+        "km": 4.05,
+        "by_highway": {
+          "residential": 5,
+          "service": 3,
+          "footway": 2,
+          "secondary": 1,
+          "steps": 1
+        }
+      },
+      "yes": {
+        "ways": 2,
+        "km": 0.08,
+        "by_highway": {
+          "steps": 2
+        }
+      },
+      "private": {
+        "ways": 1,
+        "km": 0.04,
+        "by_highway": {
+          "track": 1
+        }
+      },
+      "permit": {
+        "ways": 1,
+        "km": 0.07,
+        "by_highway": {
+          "steps": 1
+        }
+      }
+    },
+    "service": {
+      "(missing)": {
+        "ways": 6156,
+        "km": 2146.93,
+        "by_highway": {
+          "residential": 3549,
+          "track": 804,
+          "service": 471,
+          "footway": 303,
+          "tertiary": 252,
+          "unclassified": 236,
+          "secondary": 160,
+          "primary": 71,
+          "construction": 67,
+          "trunk": 56,
+          "path": 55,
+          "steps": 53,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 9,
+          "tertiary_link": 7,
+          "living_street": 5,
+          "services": 5,
+          "pedestrian": 4,
+          "primary_link": 4,
+          "proposed": 1
+        }
+      },
+      "alley": {
+        "ways": 95,
+        "km": 8.14,
+        "by_highway": {
+          "service": 95
+        }
+      },
+      "driveway": {
+        "ways": 91,
+        "km": 15.37,
+        "by_highway": {
+          "service": 77,
+          "residential": 11,
+          "unclassified": 3
+        }
+      },
+      "parking_aisle": {
+        "ways": 12,
+        "km": 0.81,
+        "by_highway": {
+          "service": 12
+        }
+      },
+      "drive-through": {
+        "ways": 1,
+        "km": 0.21,
+        "by_highway": {
+          "service": 1
+        }
+      }
+    },
+    "motor_vehicle": {
+      "(missing)": {
+        "ways": 6336,
+        "km": 2169.56,
+        "by_highway": {
+          "residential": 3555,
+          "track": 804,
+          "service": 650,
+          "footway": 297,
+          "tertiary": 252,
+          "unclassified": 239,
+          "secondary": 159,
+          "primary": 71,
+          "construction": 67,
+          "trunk": 56,
+          "path": 55,
+          "steps": 53,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 9,
+          "tertiary_link": 7,
+          "services": 5,
+          "pedestrian": 4,
+          "living_street": 4,
+          "primary_link": 4,
+          "proposed": 1
+        }
+      },
+      "no": {
+        "ways": 11,
+        "km": 1.08,
+        "by_highway": {
+          "footway": 6,
+          "residential": 4,
+          "secondary": 1
+        }
+      },
+      "permit": {
+        "ways": 5,
+        "km": 0.48,
+        "by_highway": {
+          "service": 5
+        }
+      },
+      "yes": {
+        "ways": 3,
+        "km": 0.35,
+        "by_highway": {
+          "living_street": 1,
+          "residential": 1,
+          "service": 1
+        }
+      }
+    },
+    "motorcar": {
+      "(missing)": {
+        "ways": 6355,
+        "km": 2171.46,
+        "by_highway": {
+          "residential": 3560,
+          "track": 804,
+          "service": 656,
+          "footway": 303,
+          "tertiary": 252,
+          "unclassified": 239,
+          "secondary": 160,
+          "primary": 71,
+          "construction": 67,
+          "trunk": 56,
+          "path": 55,
+          "steps": 53,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 9,
+          "tertiary_link": 7,
+          "living_street": 5,
+          "services": 5,
+          "pedestrian": 4,
+          "primary_link": 4,
+          "proposed": 1
+        }
+      }
+    },
+    "vehicle": {
+      "(missing)": {
+        "ways": 6355,
+        "km": 2171.46,
+        "by_highway": {
+          "residential": 3560,
+          "track": 804,
+          "service": 656,
+          "footway": 303,
+          "tertiary": 252,
+          "unclassified": 239,
+          "secondary": 160,
+          "primary": 71,
+          "construction": 67,
+          "trunk": 56,
+          "path": 55,
+          "steps": 53,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 9,
+          "tertiary_link": 7,
+          "living_street": 5,
+          "services": 5,
+          "pedestrian": 4,
+          "primary_link": 4,
+          "proposed": 1
+        }
+      }
+    },
+    "sidewalk": {
+      "(missing)": {
+        "ways": 6354,
+        "km": 2169.02,
+        "by_highway": {
+          "residential": 3560,
+          "track": 804,
+          "service": 656,
+          "footway": 303,
+          "tertiary": 251,
+          "unclassified": 239,
+          "secondary": 160,
+          "primary": 71,
+          "construction": 67,
+          "trunk": 56,
+          "path": 55,
+          "steps": 53,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 9,
+          "tertiary_link": 7,
+          "living_street": 5,
+          "services": 5,
+          "pedestrian": 4,
+          "primary_link": 4,
+          "proposed": 1
+        }
+      },
+      "no": {
+        "ways": 1,
+        "km": 2.44,
+        "by_highway": {
+          "tertiary": 1
+        }
+      }
+    },
+    "sidewalk:both": {
+      "(missing)": {
+        "ways": 6355,
+        "km": 2171.46,
+        "by_highway": {
+          "residential": 3560,
+          "track": 804,
+          "service": 656,
+          "footway": 303,
+          "tertiary": 252,
+          "unclassified": 239,
+          "secondary": 160,
+          "primary": 71,
+          "construction": 67,
+          "trunk": 56,
+          "path": 55,
+          "steps": 53,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 9,
+          "tertiary_link": 7,
+          "living_street": 5,
+          "services": 5,
+          "pedestrian": 4,
+          "primary_link": 4,
+          "proposed": 1
+        }
+      }
+    },
+    "sidewalk:left": {
+      "(missing)": {
+        "ways": 6355,
+        "km": 2171.46,
+        "by_highway": {
+          "residential": 3560,
+          "track": 804,
+          "service": 656,
+          "footway": 303,
+          "tertiary": 252,
+          "unclassified": 239,
+          "secondary": 160,
+          "primary": 71,
+          "construction": 67,
+          "trunk": 56,
+          "path": 55,
+          "steps": 53,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 9,
+          "tertiary_link": 7,
+          "living_street": 5,
+          "services": 5,
+          "pedestrian": 4,
+          "primary_link": 4,
+          "proposed": 1
+        }
+      }
+    },
+    "sidewalk:right": {
+      "(missing)": {
+        "ways": 6355,
+        "km": 2171.46,
+        "by_highway": {
+          "residential": 3560,
+          "track": 804,
+          "service": 656,
+          "footway": 303,
+          "tertiary": 252,
+          "unclassified": 239,
+          "secondary": 160,
+          "primary": 71,
+          "construction": 67,
+          "trunk": 56,
+          "path": 55,
+          "steps": 53,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 9,
+          "tertiary_link": 7,
+          "living_street": 5,
+          "services": 5,
+          "pedestrian": 4,
+          "primary_link": 4,
+          "proposed": 1
+        }
+      }
+    },
+    "surface": {
+      "(missing)": {
+        "ways": 3382,
+        "km": 1193.64,
+        "by_highway": {
+          "residential": 1266,
+          "track": 596,
+          "service": 437,
+          "footway": 291,
+          "tertiary": 207,
+          "unclassified": 200,
+          "secondary": 113,
+          "construction": 67,
+          "path": 53,
+          "primary": 52,
+          "steps": 25,
+          "secondary_link": 24,
+          "road": 20,
+          "tertiary_link": 7,
+          "trunk": 6,
+          "services": 5,
+          "primary_link": 4,
+          "living_street": 3,
+          "trunk_link": 3,
+          "pedestrian": 2,
+          "proposed": 1
+        }
+      },
+      "paved": {
+        "ways": 1701,
+        "km": 519.15,
+        "by_highway": {
+          "residential": 1482,
+          "service": 82,
+          "tertiary": 32,
+          "secondary": 28,
+          "track": 26,
+          "steps": 15,
+          "unclassified": 13,
+          "trunk": 11,
+          "footway": 8,
+          "primary": 4
+        }
+      },
+      "unpaved": {
+        "ways": 1081,
+        "km": 356.22,
+        "by_highway": {
+          "residential": 763,
+          "track": 159,
+          "service": 127,
+          "unclassified": 23,
+          "tertiary": 5,
+          "secondary": 3,
+          "path": 1
+        }
+      },
+      "asphalt": {
+        "ways": 144,
+        "km": 81.58,
+        "by_highway": {
+          "residential": 46,
+          "trunk": 39,
+          "secondary": 16,
+          "primary": 15,
+          "tertiary": 8,
+          "trunk_link": 6,
+          "track": 5,
+          "unclassified": 3,
+          "service": 3,
+          "footway": 2,
+          "living_street": 1
+        }
+      },
+      "gravel": {
+        "ways": 13,
+        "km": 8.85,
+        "by_highway": {
+          "track": 7,
+          "service": 4,
+          "steps": 1,
+          "residential": 1
+        }
+      },
+      "ground": {
+        "ways": 13,
+        "km": 7.96,
+        "by_highway": {
+          "track": 10,
+          "path": 1,
+          "steps": 1,
+          "service": 1
+        }
+      },
+      "concrete": {
+        "ways": 10,
+        "km": 0.91,
+        "by_highway": {
+          "steps": 10
+        }
+      },
+      "paving_stones": {
+        "ways": 5,
+        "km": 1.72,
+        "by_highway": {
+          "pedestrian": 2,
+          "footway": 2,
+          "living_street": 1
+        }
+      },
+      "dirt": {
+        "ways": 3,
+        "km": 1.14,
+        "by_highway": {
+          "track": 1,
+          "residential": 1,
+          "service": 1
+        }
+      },
+      "compacted": {
+        "ways": 2,
+        "km": 0.29,
+        "by_highway": {
+          "service": 1,
+          "residential": 1
+        }
+      },
+      "sett": {
+        "ways": 1,
+        "km": 0.02,
+        "by_highway": {
+          "steps": 1
+        }
+      }
+    },
+    "smoothness": {
+      "(missing)": {
+        "ways": 6354,
+        "km": 2169.92,
+        "by_highway": {
+          "residential": 3560,
+          "track": 803,
+          "service": 656,
+          "footway": 303,
+          "tertiary": 252,
+          "unclassified": 239,
+          "secondary": 160,
+          "primary": 71,
+          "construction": 67,
+          "trunk": 56,
+          "path": 55,
+          "steps": 53,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 9,
+          "tertiary_link": 7,
+          "living_street": 5,
+          "services": 5,
+          "pedestrian": 4,
+          "primary_link": 4,
+          "proposed": 1
+        }
+      },
+      "horrible": {
+        "ways": 1,
+        "km": 1.54,
+        "by_highway": {
+          "track": 1
+        }
+      }
+    },
+    "tracktype": {
+      "(missing)": {
+        "ways": 6311,
+        "km": 2137.96,
+        "by_highway": {
+          "residential": 3560,
+          "track": 760,
+          "service": 656,
+          "footway": 303,
+          "tertiary": 252,
+          "unclassified": 239,
+          "secondary": 160,
+          "primary": 71,
+          "construction": 67,
+          "trunk": 56,
+          "path": 55,
+          "steps": 53,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 9,
+          "tertiary_link": 7,
+          "living_street": 5,
+          "services": 5,
+          "pedestrian": 4,
+          "primary_link": 4,
+          "proposed": 1
+        }
+      },
+      "grade2": {
+        "ways": 16,
+        "km": 12.04,
+        "by_highway": {
+          "track": 16
+        }
+      },
+      "grade3": {
+        "ways": 16,
+        "km": 16.24,
+        "by_highway": {
+          "track": 16
+        }
+      },
+      "grade1": {
+        "ways": 9,
+        "km": 2.79,
+        "by_highway": {
+          "track": 9
+        }
+      },
+      "grade4": {
+        "ways": 3,
+        "km": 2.43,
+        "by_highway": {
+          "track": 3
+        }
+      }
+    },
+    "footway": {
+      "(missing)": {
+        "ways": 6353,
+        "km": 2171.39,
+        "by_highway": {
+          "residential": 3560,
+          "track": 804,
+          "service": 656,
+          "footway": 301,
+          "tertiary": 252,
+          "unclassified": 239,
+          "secondary": 160,
+          "primary": 71,
+          "construction": 67,
+          "trunk": 56,
+          "path": 55,
+          "steps": 53,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 9,
+          "tertiary_link": 7,
+          "living_street": 5,
+          "services": 5,
+          "pedestrian": 4,
+          "primary_link": 4,
+          "proposed": 1
+        }
+      },
+      "crossing": {
+        "ways": 1,
+        "km": 0.02,
+        "by_highway": {
+          "footway": 1
+        }
+      },
+      "sidewalk": {
+        "ways": 1,
+        "km": 0.06,
+        "by_highway": {
+          "footway": 1
+        }
+      }
+    },
+    "crossing": {
+      "(missing)": {
+        "ways": 6354,
+        "km": 2171.44,
+        "by_highway": {
+          "residential": 3560,
+          "track": 804,
+          "service": 656,
+          "footway": 302,
+          "tertiary": 252,
+          "unclassified": 239,
+          "secondary": 160,
+          "primary": 71,
+          "construction": 67,
+          "trunk": 56,
+          "path": 55,
+          "steps": 53,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 9,
+          "tertiary_link": 7,
+          "living_street": 5,
+          "services": 5,
+          "pedestrian": 4,
+          "primary_link": 4,
+          "proposed": 1
+        }
+      },
+      "marked": {
+        "ways": 1,
+        "km": 0.02,
+        "by_highway": {
+          "footway": 1
+        }
+      }
+    },
+    "step_count": {
+      "(missing)": {
+        "ways": 6341,
+        "km": 2170.47,
+        "by_highway": {
+          "residential": 3560,
+          "track": 804,
+          "service": 656,
+          "footway": 303,
+          "tertiary": 252,
+          "unclassified": 239,
+          "secondary": 160,
+          "primary": 71,
+          "construction": 67,
+          "trunk": 56,
+          "path": 55,
+          "steps": 39,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 9,
+          "tertiary_link": 7,
+          "living_street": 5,
+          "services": 5,
+          "pedestrian": 4,
+          "primary_link": 4,
+          "proposed": 1
+        }
+      },
+      "200": {
+        "ways": 3,
+        "km": 0.23,
+        "by_highway": {
+          "steps": 3
+        }
+      },
+      "300": {
+        "ways": 2,
+        "km": 0.16,
+        "by_highway": {
+          "steps": 2
+        }
+      },
+      "350": {
+        "ways": 2,
+        "km": 0.16,
+        "by_highway": {
+          "steps": 2
+        }
+      },
+      "400": {
+        "ways": 1,
+        "km": 0.22,
+        "by_highway": {
+          "steps": 1
+        }
+      },
+      "50": {
+        "ways": 1,
+        "km": 0.07,
+        "by_highway": {
+          "steps": 1
+        }
+      },
+      "27": {
+        "ways": 1,
+        "km": 0.02,
+        "by_highway": {
+          "steps": 1
+        }
+      },
+      "14": {
+        "ways": 1,
+        "km": 0.02,
+        "by_highway": {
+          "steps": 1
+        }
+      },
+      "31": {
+        "ways": 1,
+        "km": 0.05,
+        "by_highway": {
+          "steps": 1
+        }
+      },
+      "9": {
+        "ways": 1,
+        "km": 0.01,
+        "by_highway": {
+          "steps": 1
+        }
+      },
+      "70": {
+        "ways": 1,
+        "km": 0.06,
+        "by_highway": {
+          "steps": 1
+        }
+      }
+    },
+    "handrail": {
+      "(missing)": {
+        "ways": 6352,
+        "km": 2171.41,
+        "by_highway": {
+          "residential": 3560,
+          "track": 804,
+          "service": 656,
+          "footway": 303,
+          "tertiary": 252,
+          "unclassified": 239,
+          "secondary": 160,
+          "primary": 71,
+          "construction": 67,
+          "trunk": 56,
+          "path": 55,
+          "steps": 50,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 9,
+          "tertiary_link": 7,
+          "living_street": 5,
+          "services": 5,
+          "pedestrian": 4,
+          "primary_link": 4,
+          "proposed": 1
+        }
+      },
+      "yes": {
+        "ways": 2,
+        "km": 0.05,
+        "by_highway": {
+          "steps": 2
+        }
+      },
+      "no": {
+        "ways": 1,
+        "km": 0.01,
+        "by_highway": {
+          "steps": 1
+        }
+      }
+    },
+    "ramp": {
+      "(missing)": {
+        "ways": 6355,
+        "km": 2171.46,
+        "by_highway": {
+          "residential": 3560,
+          "track": 804,
+          "service": 656,
+          "footway": 303,
+          "tertiary": 252,
+          "unclassified": 239,
+          "secondary": 160,
+          "primary": 71,
+          "construction": 67,
+          "trunk": 56,
+          "path": 55,
+          "steps": 53,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 9,
+          "tertiary_link": 7,
+          "living_street": 5,
+          "services": 5,
+          "pedestrian": 4,
+          "primary_link": 4,
+          "proposed": 1
+        }
+      }
+    },
+    "incline": {
+      "(missing)": {
+        "ways": 6343,
+        "km": 2170.39,
+        "by_highway": {
+          "residential": 3560,
+          "track": 804,
+          "service": 656,
+          "footway": 303,
+          "tertiary": 252,
+          "unclassified": 239,
+          "secondary": 160,
+          "primary": 71,
+          "construction": 67,
+          "trunk": 56,
+          "path": 55,
+          "steps": 41,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 9,
+          "tertiary_link": 7,
+          "living_street": 5,
+          "services": 5,
+          "pedestrian": 4,
+          "primary_link": 4,
+          "proposed": 1
+        }
+      },
+      "up": {
+        "ways": 11,
+        "km": 1.01,
+        "by_highway": {
+          "steps": 11
+        }
+      },
+      "down": {
+        "ways": 1,
+        "km": 0.06,
+        "by_highway": {
+          "steps": 1
+        }
+      }
+    },
+    "wheelchair": {
+      "(missing)": {
+        "ways": 6355,
+        "km": 2171.46,
+        "by_highway": {
+          "residential": 3560,
+          "track": 804,
+          "service": 656,
+          "footway": 303,
+          "tertiary": 252,
+          "unclassified": 239,
+          "secondary": 160,
+          "primary": 71,
+          "construction": 67,
+          "trunk": 56,
+          "path": 55,
+          "steps": 53,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 9,
+          "tertiary_link": 7,
+          "living_street": 5,
+          "services": 5,
+          "pedestrian": 4,
+          "primary_link": 4,
+          "proposed": 1
+        }
+      }
+    },
+    "lit": {
+      "(missing)": {
+        "ways": 6353,
+        "km": 2171.2,
+        "by_highway": {
+          "residential": 3560,
+          "track": 804,
+          "service": 656,
+          "footway": 303,
+          "tertiary": 252,
+          "unclassified": 239,
+          "secondary": 160,
+          "primary": 71,
+          "construction": 67,
+          "trunk": 56,
+          "path": 55,
+          "steps": 52,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 9,
+          "tertiary_link": 7,
+          "living_street": 5,
+          "services": 5,
+          "primary_link": 4,
+          "pedestrian": 3,
+          "proposed": 1
+        }
+      },
+      "no": {
+        "ways": 2,
+        "km": 0.26,
+        "by_highway": {
+          "pedestrian": 1,
+          "steps": 1
+        }
+      }
+    },
+    "area": {
+      "(missing)": {
+        "ways": 6350,
+        "km": 2171.05,
+        "by_highway": {
+          "residential": 3560,
+          "track": 804,
+          "service": 656,
+          "footway": 303,
+          "tertiary": 252,
+          "unclassified": 239,
+          "secondary": 160,
+          "primary": 71,
+          "construction": 67,
+          "trunk": 56,
+          "path": 55,
+          "steps": 53,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 9,
+          "tertiary_link": 7,
+          "living_street": 5,
+          "pedestrian": 4,
+          "primary_link": 4,
+          "proposed": 1
+        }
+      },
+      "yes": {
+        "ways": 5,
+        "km": 0.41,
+        "by_highway": {
+          "services": 5
+        }
+      }
+    },
+    "oneway": {
+      "(missing)": {
+        "ways": 5842,
+        "km": 2059.24,
+        "by_highway": {
+          "residential": 3394,
+          "track": 804,
+          "service": 636,
+          "footway": 302,
+          "unclassified": 224,
+          "tertiary": 155,
+          "construction": 67,
+          "secondary": 64,
+          "path": 55,
+          "steps": 53,
+          "primary": 29,
+          "trunk": 25,
+          "road": 20,
+          "services": 5,
+          "pedestrian": 4,
+          "living_street": 4,
+          "proposed": 1
+        }
+      },
+      "yes": {
+        "ways": 496,
+        "km": 105.3,
+        "by_highway": {
+          "residential": 154,
+          "secondary": 96,
+          "tertiary": 95,
+          "primary": 42,
+          "trunk": 31,
+          "secondary_link": 24,
+          "service": 19,
+          "unclassified": 14,
+          "trunk_link": 9,
+          "tertiary_link": 7,
+          "primary_link": 4,
+          "living_street": 1
+        }
+      },
+      "no": {
+        "ways": 17,
+        "km": 6.92,
+        "by_highway": {
+          "residential": 12,
+          "tertiary": 2,
+          "service": 1,
+          "footway": 1,
+          "unclassified": 1
+        }
+      }
+    },
+    "foot:backward": {
+      "(missing)": {
+        "ways": 6355,
+        "km": 2171.46,
+        "by_highway": {
+          "residential": 3560,
+          "track": 804,
+          "service": 656,
+          "footway": 303,
+          "tertiary": 252,
+          "unclassified": 239,
+          "secondary": 160,
+          "primary": 71,
+          "construction": 67,
+          "trunk": 56,
+          "path": 55,
+          "steps": 53,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 9,
+          "tertiary_link": 7,
+          "living_street": 5,
+          "services": 5,
+          "pedestrian": 4,
+          "primary_link": 4,
+          "proposed": 1
+        }
+      }
+    },
+    "bicycle": {
+      "(missing)": {
+        "ways": 6342,
+        "km": 2168.33,
+        "by_highway": {
+          "residential": 3555,
+          "track": 804,
+          "service": 656,
+          "footway": 300,
+          "tertiary": 252,
+          "unclassified": 238,
+          "secondary": 159,
+          "primary": 71,
+          "construction": 67,
+          "trunk": 56,
+          "path": 54,
+          "steps": 52,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 9,
+          "tertiary_link": 7,
+          "services": 5,
+          "pedestrian": 4,
+          "living_street": 4,
+          "primary_link": 4,
+          "proposed": 1
+        }
+      },
+      "no": {
+        "ways": 9,
+        "km": 1.89,
+        "by_highway": {
+          "residential": 4,
+          "footway": 2,
+          "secondary": 1,
+          "steps": 1,
+          "path": 1
+        }
+      },
+      "yes": {
+        "ways": 4,
+        "km": 1.24,
+        "by_highway": {
+          "residential": 1,
+          "living_street": 1,
+          "footway": 1,
+          "unclassified": 1
+        }
+      }
+    },
+    "width": {
+      "(missing)": {
+        "ways": 4404,
+        "km": 1531.34,
+        "by_highway": {
+          "residential": 1936,
+          "track": 719,
+          "service": 529,
+          "footway": 294,
+          "unclassified": 217,
+          "tertiary": 210,
+          "secondary": 150,
+          "primary": 69,
+          "construction": 67,
+          "trunk": 53,
+          "path": 53,
+          "steps": 29,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 9,
+          "tertiary_link": 7,
+          "living_street": 5,
+          "services": 5,
+          "primary_link": 4,
+          "pedestrian": 3,
+          "proposed": 1
+        }
+      },
+      "3": {
+        "ways": 1060,
+        "km": 343.73,
+        "by_highway": {
+          "residential": 946,
+          "service": 54,
+          "tertiary": 21,
+          "unclassified": 12,
+          "track": 11,
+          "secondary": 5,
+          "footway": 4,
+          "trunk": 3,
+          "primary": 2,
+          "steps": 2
+        }
+      },
+      "2": {
+        "ways": 861,
+        "km": 286.54,
+        "by_highway": {
+          "residential": 670,
+          "track": 74,
+          "service": 73,
+          "tertiary": 20,
+          "unclassified": 10,
+          "steps": 8,
+          "secondary": 5,
+          "path": 1
+        }
+      },
+      "1": {
+        "ways": 16,
+        "km": 1.96,
+        "by_highway": {
+          "steps": 13,
+          "footway": 3
+        }
+      },
+      "5": {
+        "ways": 5,
+        "km": 1.63,
+        "by_highway": {
+          "residential": 5
+        }
+      },
+      "4": {
+        "ways": 3,
+        "km": 2.57,
+        "by_highway": {
+          "residential": 2,
+          "path": 1
+        }
+      },
+      "8": {
+        "ways": 2,
+        "km": 0.3,
+        "by_highway": {
+          "footway": 2
+        }
+      },
+      "12": {
+        "ways": 1,
+        "km": 0.78,
+        "by_highway": {
+          "residential": 1
+        }
+      },
+      "9": {
+        "ways": 1,
+        "km": 2.44,
+        "by_highway": {
+          "tertiary": 1
+        }
+      },
+      "2.5": {
+        "ways": 1,
+        "km": 0.16,
+        "by_highway": {
+          "pedestrian": 1
+        }
+      },
+      "10": {
+        "ways": 1,
+        "km": 0.02,
+        "by_highway": {
+          "steps": 1
+        }
+      }
+    },
+    "layer": {
+      "(missing)": {
+        "ways": 6306,
+        "km": 2161.67,
+        "by_highway": {
+          "residential": 3540,
+          "track": 803,
+          "service": 655,
+          "footway": 300,
+          "tertiary": 246,
+          "unclassified": 236,
+          "secondary": 155,
+          "primary": 71,
+          "construction": 67,
+          "path": 55,
+          "steps": 52,
+          "trunk": 49,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 8,
+          "tertiary_link": 7,
+          "living_street": 5,
+          "services": 5,
+          "primary_link": 4,
+          "pedestrian": 3,
+          "proposed": 1
+        }
+      },
+      "1": {
+        "ways": 32,
+        "km": 5.1,
+        "by_highway": {
+          "residential": 12,
+          "trunk": 7,
+          "tertiary": 4,
+          "footway": 3,
+          "secondary": 2,
+          "steps": 1,
+          "track": 1,
+          "trunk_link": 1,
+          "unclassified": 1
+        }
+      },
+      "-1": {
+        "ways": 17,
+        "km": 4.7,
+        "by_highway": {
+          "residential": 8,
+          "secondary": 3,
+          "unclassified": 2,
+          "tertiary": 2,
+          "pedestrian": 1,
+          "service": 1
+        }
+      }
+    },
+    "bridge": {
+      "(missing)": {
+        "ways": 6337,
+        "km": 2171.13,
+        "by_highway": {
+          "residential": 3556,
+          "track": 804,
+          "service": 656,
+          "footway": 302,
+          "tertiary": 250,
+          "unclassified": 238,
+          "secondary": 158,
+          "primary": 71,
+          "construction": 67,
+          "path": 55,
+          "steps": 53,
+          "trunk": 49,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 8,
+          "tertiary_link": 7,
+          "living_street": 5,
+          "services": 5,
+          "pedestrian": 4,
+          "primary_link": 4,
+          "proposed": 1
+        }
+      },
+      "yes": {
+        "ways": 17,
+        "km": 0.32,
+        "by_highway": {
+          "trunk": 7,
+          "residential": 4,
+          "secondary": 2,
+          "tertiary": 2,
+          "trunk_link": 1,
+          "unclassified": 1
+        }
+      },
+      "no": {
+        "ways": 1,
+        "km": 0.01,
+        "by_highway": {
+          "footway": 1
+        }
+      }
+    },
+    "tunnel": {
+      "(missing)": {
+        "ways": 6342,
+        "km": 2170.76,
+        "by_highway": {
+          "residential": 3558,
+          "track": 804,
+          "service": 651,
+          "footway": 303,
+          "tertiary": 250,
+          "unclassified": 237,
+          "secondary": 158,
+          "primary": 71,
+          "construction": 67,
+          "trunk": 56,
+          "path": 55,
+          "steps": 53,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 9,
+          "tertiary_link": 7,
+          "living_street": 5,
+          "services": 5,
+          "pedestrian": 4,
+          "primary_link": 4,
+          "proposed": 1
+        }
+      },
+      "yes": {
+        "ways": 13,
+        "km": 0.71,
+        "by_highway": {
+          "service": 5,
+          "residential": 2,
+          "unclassified": 2,
+          "tertiary": 2,
+          "secondary": 2
+        }
+      }
+    },
+    "junction": {
+      "(missing)": {
+        "ways": 6305,
+        "km": 2167.69,
+        "by_highway": {
+          "residential": 3549,
+          "track": 804,
+          "service": 656,
+          "footway": 303,
+          "unclassified": 239,
+          "tertiary": 236,
+          "secondary": 149,
+          "construction": 67,
+          "primary": 62,
+          "path": 55,
+          "steps": 53,
+          "trunk": 53,
+          "secondary_link": 24,
+          "road": 20,
+          "trunk_link": 9,
+          "tertiary_link": 7,
+          "living_street": 5,
+          "services": 5,
+          "pedestrian": 4,
+          "primary_link": 4,
+          "proposed": 1
+        }
+      },
+      "roundabout": {
+        "ways": 50,
+        "km": 3.78,
+        "by_highway": {
+          "tertiary": 16,
+          "residential": 11,
+          "secondary": 11,
+          "primary": 9,
+          "trunk": 3
+        }
+      }
+    },
+    "lanes": {
+      "(missing)": {
+        "ways": 6130,
+        "km": 1976.0,
+        "by_highway": {
+          "residential": 3508,
+          "track": 804,
+          "service": 655,
+          "footway": 302,
+          "unclassified": 237,
+          "tertiary": 228,
+          "secondary": 99,
+          "construction": 67,
+          "path": 55,
+          "steps": 53,
+          "primary": 31,
+          "secondary_link": 24,
+          "trunk": 20,
+          "road": 20,
+          "tertiary_link": 6,
+          "services": 5,
+          "pedestrian": 4,
+          "living_street": 4,
+          "primary_link": 4,
+          "trunk_link": 3,
+          "proposed": 1
+        }
+      },
+      "2": {
+        "ways": 177,
+        "km": 170.74,
+        "by_highway": {
+          "secondary": 54,
+          "residential": 43,
+          "primary": 30,
+          "trunk": 25,
+          "tertiary": 21,
+          "unclassified": 2,
+          "service": 1,
+          "footway": 1
+        }
+      },
+      "1": {
+        "ways": 48,
+        "km": 24.73,
+        "by_highway": {
+          "trunk": 11,
+          "primary": 10,
+          "residential": 9,
+          "secondary": 7,
+          "trunk_link": 6,
+          "tertiary": 3,
+          "living_street": 1,
+          "tertiary_link": 1
+        }
+      }
+    },
+    "maxspeed": {
+      "(missing)": {
+        "ways": 5790,
+        "km": 1750.7,
+        "by_highway": {
+          "residential": 3282,
+          "track": 802,
+          "service": 639,
+          "footway": 301,
+          "unclassified": 218,
+          "tertiary": 149,
+          "secondary": 84,
+          "construction": 67,
+          "path": 55,
+          "steps": 53,
+          "primary": 36,
+          "trunk": 35,
+          "secondary_link": 24,
+          "road": 20,
+          "tertiary_link": 6,
+          "services": 5,
+          "trunk_link": 4,
+          "primary_link": 4,
+          "living_street": 3,
+          "pedestrian": 2,
+          "proposed": 1
+        }
+      },
+      "20": {
+        "ways": 331,
+        "km": 160.74,
+        "by_highway": {
+          "residential": 226,
+          "tertiary": 56,
+          "unclassified": 18,
+          "service": 14,
+          "secondary": 10,
+          "pedestrian": 2,
+          "living_street": 2,
+          "tertiary_link": 1,
+          "track": 1,
+          "footway": 1
+        }
+      },
+      "40": {
+        "ways": 151,
+        "km": 177.61,
+        "by_highway": {
+          "secondary": 44,
+          "tertiary": 44,
+          "residential": 36,
+          "primary": 19,
+          "service": 3,
+          "unclassified": 3,
+          "track": 1,
+          "footway": 1
+        }
+      },
+      "60": {
+        "ways": 48,
+        "km": 56.53,
+        "by_highway": {
+          "secondary": 20,
+          "trunk": 12,
+          "residential": 8,
+          "primary": 6,
+          "tertiary": 2
+        }
+      },
+      "50": {
+        "ways": 13,
+        "km": 5.45,
+        "by_highway": {
+          "residential": 6,
+          "primary": 6,
+          "secondary": 1
+        }
+      },
+      "70": {
+        "ways": 12,
+        "km": 9.8,
+        "by_highway": {
+          "trunk": 9,
+          "primary": 3
+        }
+      },
+      "30": {
+        "ways": 9,
+        "km": 10.52,
+        "by_highway": {
+          "trunk_link": 5,
+          "residential": 1,
+          "tertiary": 1,
+          "primary": 1,
+          "secondary": 1
+        }
+      },
+      "10": {
+        "ways": 1,
+        "km": 0.11,
+        "by_highway": {
+          "residential": 1
+        }
+      }
+    }
+  },
+  "all_way_keys": {
+    "highway": 6355,
+    "surface": 2973,
+    "width": 1951,
+    "cutting": 745,
+    "name": 694,
+    "maxspeed": 565,
+    "oneway": 513,
+    "name:ar": 293,
+    "name:en": 252,
+    "lanes": 225,
+    "service": 199,
+    "ref": 172,
+    "name:he": 148,
+    "source": 55,
+    "junction": 50,
+    "layer": 49,
+    "tracktype": 44,
+    "foot": 33,
+    "name:de": 30,
+    "alt_name:en": 22,
+    "railway": 19,
+    "motor_vehicle": 19,
+    "bridge": 18,
+    "old_ref": 17,
+    "access": 16,
+    "step_count": 14,
+    "grade": 14,
+    "noname": 13,
+    "bicycle": 13,
+    "colour": 13,
+    "tunnel": 13,
+    "incline": 12,
+    "informal": 12,
+    "gauge": 11,
+    "note": 11,
+    "horse": 9,
+    "embankment": 8,
+    "area": 5,
+    "psv": 5,
+    "construction": 5,
+    "fixme": 4,
+    "tactile_paving": 3,
+    "handrail": 3,
+    "description": 2,
+    "name:ru": 2,
+    "intermittent": 2,
+    "waterway": 2,
+    "lit": 2,
+    "ford": 2,
+    "proposed:ref": 2,
+    "footway": 2,
+    "markings": 1,
+    "sidewalk": 1,
+    "name:tr": 1,
+    "alt_name": 1,
+    "alt_name:ar": 1,
+    "nature": 1,
+    "maxheight": 1,
+    "direction": 1,
+    "smoothness": 1,
+    "roundabout": 1,
+    "crossing": 1,
+    "crossing:markings": 1
+  },
+  "pedestrian": {
+    "pedestrian_highways": {
+      "footway": {
+        "ways": 303,
+        "km": 25.71
+      },
+      "living_street": {
+        "ways": 5,
+        "km": 0.56
+      },
+      "path": {
+        "ways": 55,
+        "km": 21.73
+      },
+      "pedestrian": {
+        "ways": 4,
+        "km": 1.2
+      },
+      "steps": {
+        "ways": 53,
+        "km": 2.98
+      },
+      "track": {
+        "ways": 804,
+        "km": 484.63
+      }
+    },
+    "footway_subtypes": {
+      "(none)": 301,
+      "crossing": 1,
+      "sidewalk": 1
+    },
+    "steps": {
+      "ways": 53,
+      "km": 2.985,
+      "with_step_count": 14,
+      "with_handrail": 3,
+      "with_ramp": 0,
+      "with_incline": 12
+    },
+    "highway_pedestrian_area_yes": 0,
+    "sidewalk_tag_on_roads": {
+      "no": 1
+    },
+    "ways_with_any_sidewalk_key": 1
+  },
+  "trunk_primary_pedestrian_information": {
+    "no_pedestrian_information": {
+      "ways": 140,
+      "km": 113.96,
+      "refs": {
+        "(no ref)": 43,
+        "60": 42,
+        "555": 13,
+        "548": 12,
+        "55": 10,
+        "552": 9,
+        "588": 7,
+        "57": 4
+      }
+    }
+  },
+  "unusual": {
+    "non_standard_highway_value": {
+      "ways": 0,
+      "km": 0,
+      "note": "value not in OSM-wiki highway list",
+      "by_highway": {},
+      "examples": []
+    },
+    "lifecycle_highway": {
+      "ways": 68,
+      "km": 26.425,
+      "note": "construction/proposed/abandoned etc.",
+      "by_highway": {
+        "construction": 67,
+        "proposed": 1
+      },
+      "examples": [
+        "way/1272501119",
+        "way/1272501120",
+        "way/1272501121",
+        "way/1323806083",
+        "way/1345637841",
+        "way/1345637842",
+        "way/1345637845",
+        "way/1345637846",
+        "way/1345637847",
+        "way/1345637854",
+        "way/1345637855",
+        "way/1345637856",
+        "way/1345637857",
+        "way/1345637858",
+        "way/1345637859"
+      ]
+    },
+    "highway_road_unknown_type": {
+      "ways": 20,
+      "km": 6.725,
+      "note": "type unknown to mapper",
+      "by_highway": {
+        "road": 20
+      },
+      "examples": [
+        "way/1307089962",
+        "way/1307089963",
+        "way/1307089964",
+        "way/1337773644",
+        "way/1337773645",
+        "way/1337773646",
+        "way/1337773647",
+        "way/1337773648",
+        "way/1337773649",
+        "way/1337773650",
+        "way/1337773651",
+        "way/1337773652",
+        "way/1337773653",
+        "way/1337773654",
+        "way/1337774671"
+      ]
+    },
+    "motorway_present": {
+      "ways": 0,
+      "km": 0,
+      "note": "pedestrians normally prohibited",
+      "by_highway": {},
+      "examples": []
+    },
+    "area_yes": {
+      "ways": 5,
+      "km": 0.411,
+      "note": "area features (not linear routes)",
+      "by_highway": {
+        "services": 5
+      },
+      "examples": [
+        "way/882593327",
+        "way/882596322",
+        "way/882596323",
+        "way/882596324",
+        "way/882596916"
+      ]
+    },
+    "closed_way_without_area_tag": {
+      "ways": 12,
+      "km": 1.95,
+      "note": "closed loops - could be areas or real loops",
+      "by_highway": {
+        "footway": 6,
+        "service": 5,
+        "path": 1
+      },
+      "examples": [
+        "way/37152790",
+        "way/191698628",
+        "way/448792355",
+        "way/547889875",
+        "way/558891409",
+        "way/558904518",
+        "way/882481274",
+        "way/1089815871",
+        "way/1118586045",
+        "way/1278478853",
+        "way/1571468783",
+        "way/1571468785"
+      ]
+    },
+    "foot_no_or_use_sidepath": {
+      "ways": 10,
+      "km": 2.338,
+      "note": "explicit pedestrian prohibition",
+      "by_highway": {
+        "service": 5,
+        "residential": 4,
+        "secondary": 1
+      },
+      "examples": [
+        "way/37152547",
+        "way/37152790",
+        "way/37164851",
+        "way/406958494",
+        "way/556274131",
+        "way/589216601",
+        "way/882148941",
+        "way/882593311",
+        "way/882596917",
+        "way/1500761538"
+      ]
+    },
+    "access_no_private_without_foot_override": {
+      "ways": 10,
+      "km": 3.927,
+      "note": "general access restricted, foot not explicitly allowed",
+      "by_highway": {
+        "residential": 4,
+        "service": 3,
+        "track": 1,
+        "secondary": 1,
+        "steps": 1
+      },
+      "examples": [
+        "way/37146330",
+        "way/37164851",
+        "way/406958494",
+        "way/554560779",
+        "way/554560787",
+        "way/556274131",
+        "way/589216601",
+        "way/882148956",
+        "way/882596917",
+        "way/1500761538"
+      ]
+    },
+    "access_restricted_with_foot_allowed": {
+      "ways": 3,
+      "km": 0.164,
+      "note": "access restricted but foot explicitly allowed",
+      "by_highway": {
+        "footway": 2,
+        "residential": 1
+      },
+      "examples": [
+        "way/605294874",
+        "way/882148949",
+        "way/882148960"
+      ]
+    },
+    "service_private": {
+      "ways": 0,
+      "km": 0,
+      "note": "",
+      "by_highway": {},
+      "examples": []
+    },
+    "ped_way_with_motor_vehicle_allowed": {
+      "ways": 0,
+      "km": 0,
+      "note": "pedestrian way tagged as open to motor vehicles",
+      "by_highway": {},
+      "examples": []
+    },
+    "sidewalk_key_on_pedestrian_way": {
+      "ways": 0,
+      "km": 0,
+      "note": "sidewalk tag belongs on roads",
+      "by_highway": {},
+      "examples": []
+    },
+    "oneway_on_pedestrian_way": {
+      "ways": 0,
+      "km": 0,
+      "note": "oneway on foot ways (usually cycling/vehicle meaning)",
+      "by_highway": {},
+      "examples": []
+    },
+    "sidewalk_conflict": {
+      "ways": 0,
+      "km": 0,
+      "note": "sidewalk=both/yes contradicts sidewalk:left/right=no",
+      "by_highway": {},
+      "examples": []
+    },
+    "trunk_primary_no_pedestrian_info": {
+      "ways": 140,
+      "km": 113.962,
+      "note": "pedestrian access uncertain (decision 4)",
+      "by_highway": {
+        "primary": 71,
+        "trunk": 56,
+        "trunk_link": 9,
+        "primary_link": 4
+      },
+      "examples": [
+        "way/37146223",
+        "way/37150951",
+        "way/37151084",
+        "way/37153199",
+        "way/37165695",
+        "way/41456762",
+        "way/41456882",
+        "way/44644334",
+        "way/87238065",
+        "way/121796599",
+        "way/142770898",
+        "way/168572278",
+        "way/222751778",
+        "way/250813104",
+        "way/266142116"
+      ]
+    },
+    "pedestrian_way_without_surface": {
+      "ways": 967,
+      "km": 376.872,
+      "note": "info",
+      "by_highway": {
+        "track": 596,
+        "footway": 291,
+        "path": 53,
+        "steps": 25,
+        "pedestrian": 2
+      },
+      "examples": [
+        "way/37152141",
+        "way/37152540",
+        "way/37164350",
+        "way/78269166",
+        "way/78495345",
+        "way/78495346",
+        "way/78761884",
+        "way/78761886",
+        "way/121796620",
+        "way/142770617",
+        "way/152490350",
+        "way/191698603",
+        "way/191698615",
+        "way/222607994",
+        "way/222607996"
+      ]
+    },
+    "way_with_missing_node_refs": {
+      "ways": 0,
+      "km": 0,
+      "note": "incomplete geometry in download",
+      "by_highway": {},
+      "examples": []
+    },
+    "way_with_fewer_than_2_nodes": {
+      "ways": 0,
+      "km": 0,
+      "note": "degenerate",
+      "by_highway": {},
+      "examples": []
+    },
+    "highway_with_layer_or_tunnel_or_bridge": {
+      "ways": 53,
+      "km": 9.943,
+      "note": "grade separation - crossings at nodes may not exist",
+      "by_highway": {
+        "residential": 20,
+        "trunk": 7,
+        "tertiary": 6,
+        "service": 5,
+        "secondary": 5,
+        "footway": 3,
+        "unclassified": 3,
+        "steps": 1,
+        "track": 1,
+        "pedestrian": 1,
+        "trunk_link": 1
+      },
+      "examples": [
+        "way/37151033",
+        "way/37151738",
+        "way/37152114",
+        "way/37152500",
+        "way/37164666",
+        "way/37165980",
+        "way/41276777",
+        "way/54478644",
+        "way/106952522",
+        "way/128067392",
+        "way/265642936",
+        "way/265990561",
+        "way/331035231",
+        "way/331035274",
+        "way/392162820"
+      ]
+    },
+    "duplicate_node_sequence": {
+      "ways": 0,
+      "examples": [],
+      "note": "identical node sequences (possible duplicate ways)"
+    }
+  },
+  "way_last_edit_year": {
+    "2009": 29,
+    "2010": 15,
+    "2011": 32,
+    "2012": 12,
+    "2013": 698,
+    "2014": 62,
+    "2015": 32,
+    "2016": 127,
+    "2017": 438,
+    "2018": 259,
+    "2019": 78,
+    "2020": 162,
+    "2021": 47,
+    "2022": 1000,
+    "2023": 141,
+    "2024": 576,
+    "2025": 617,
+    "2026": 2030
+  },
+  "network_nodes": {
+    "highway": {
+      "crossing": 35,
+      "traffic_signals": 17,
+      "motorway_junction": 6,
+      "give_way": 2,
+      "mini_roundabout": 1,
+      "turning_circle": 1
+    },
+    "barrier": {
+      "gate": 25,
+      "entrance": 3,
+      "yes": 1,
+      "border_control": 1,
+      "block": 1
+    },
+    "crossing": {
+      "marked": 12,
+      "unmarked": 10,
+      "zebra": 8,
+      "traffic_signals": 1
+    },
+    "kerb": {},
+    "access": {
+      "yes": 2,
+      "no": 1
+    },
+    "foot": {
+      "yes": 1
+    },
+    "military": {
+      "danger_area": 2,
+      "checkpoint": 2
+    },
+    "entrance": {}
+  },
+  "context": {
+    "osm_snapshot": "2026-12-13T11:24:21Z",
+    "elements": {
+      "node": 37
+    },
+    "barrier_values": {
+      "gate": 25,
+      "entrance": 4,
+      "yes": 1,
+      "border_control": 1,
+      "block": 1
+    },
+    "barrier_nodes_on_road_network": 32,
+    "barrier_nodes_not_on_road_network": 5,
+    "checkpoint_features": [
+      {
+        "osm": "node/432123706",
+        "tags": {
+          "military": "checkpoint",
+          "name": "Hawwarah Israili Check Point",
+          "name:ar": "نقطة تفتيش حوارة العسكرية الاسرائيلية",
+          "name:en": "Hawwarah Israili Check Point"
+        }
+      },
+      {
+        "osm": "node/5341187723",
+        "tags": {
+          "military": "checkpoint",
+          "name:en": "Check Point"
+        }
+      },
+      {
+        "osm": "node/6270216433",
+        "tags": {
+          "landuse": "military",
+          "military": "checkpoint"
+        }
+      },
+      {
+        "osm": "node/12946885136",
+        "tags": {
+          "military": "checkpoint",
+          "name": "מחסום שבי שומרון حاجز شافي شمرون"
+        }
+      },
+      {
+        "osm": "node/12946885214",
+        "tags": {
+          "military": "checkpoint",
+          "name": "מחסום דיר שרף حاجز ديار شرف"
+        }
+      }
+    ]
+  }
+}

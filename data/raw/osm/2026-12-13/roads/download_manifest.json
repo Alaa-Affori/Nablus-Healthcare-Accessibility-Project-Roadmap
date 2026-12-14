@@ -1,0 +1,38 @@
+{
+  "purpose": "RAW OSM highway=* ways with all their nodes (no filtering)",
+  "server": "https://overpass-api.de/api/interpreter",
+  "request_time_utc": "2026-12-13T11:24:42+00:00",
+  "download_date": "2026-12-13",
+  "http_status": 200,
+  "content_type": "application/osm3s+xml",
+  "bbox_S_W_N_E": "32.136,35.153,32.301,35.370",
+  "extent_definition": "bbox of study_area_buffer_3km + 1000 m (EPSG:28191), converted to WGS84 with 'Palestine 1923 to WGS 84 (1)', padded 0.003 deg",
+  "osm_snapshot_timestamp": "2026-12-13T11:24:21Z",
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "element_counts": {
+    "node": 100570,
+    "way": 6355
+  },
+  "way_node_refs_missing_from_file": 0,
+  "node_extent_S_W_N_E": [
+    32.1010507,
+    35.1294291,
+    32.3353833,
+    35.4228895
+  ],
+  "response_bytes": 20747262,
+  "sha256": {
+    "highways_raw.osm": "3f111f02475d643ba544938cb65ad1555ce2bc3e02ef96ec65a9459614cf5394",
+    "query.overpassql": "b175e44a5c68868ca424408ffacc422dde99fa2a50d37666a48cb850763daa42"
+  },
+  "overpass_errors_before_success": [],
+  "environment": {
+    "python_env": "C:\\Users\\hp\\Desktop\\nablus-health-access\\.venv\\Scripts\\python.exe",
+    "osmnx": "2.2.0",
+    "pyproj": "3.8.0",
+    "proj": "9.8.1",
+    "requests": "2.34.2"
+  },
+  "licence": "OpenStreetMap data (c) OpenStreetMap contributors, available under the Open Database Licence (ODbL) 1.0 - https://www.openstreetmap.org/copyright",
+  "attribution": "(c) OpenStreetMap contributors"
+}

@@ -1,0 +1,10 @@
+﻿dup_group,rule,fac_ids,types,names,distance_m,name_match,decision,reason,reviewed
+D001,R2 ambiguous point/polygon (not one-to-one),N4317842391;W1591809501,hospital,مركز الهلال الأحمر | None,0.0,,flagged,"2 same-type points match this polygon -> no automatic merge, manual review",pending
+D001,R2 ambiguous point/polygon (not one-to-one),N4317864289;W1591809501,hospital,Ambulance station | None,0.0,,flagged,"2 same-type points match this polygon -> no automatic merge, manual review",pending
+D002,"R5 same type <=50 m, names equal",N431937595;N7600038793,pharmacy,صيدلية المها | صيدلية المها,8.38,1.0,flagged,"possible duplicate (high) - NOT merged, manual review",pending
+D003,"R5 same type <=50 m, names equal",N431977294;N5200693023,hospital,المستشفى العربي التخصصي | المستفى العربي التخصصي,9.99,1.0,flagged,"possible duplicate (high) - NOT merged, manual review",pending
+D004,"R5 same type <=50 m, names equal",N432046159;N6832307686,pharmacy,Al Toryak | صيدلية الترياق,41.21,1.0,flagged,"possible duplicate (high) - NOT merged, manual review",pending
+D005,"R5 same type 50-200 m, names equal",N432054557;N5181447222,pharmacy,صيدلية مكه | صيدلية مكه,104.86,1.0,flagged,"possible duplicate (low) - NOT merged, manual review",pending
+D006,"R5b same type <=50 m, similar names (>=0.8)",N432084904;N5999964388,pharmacy,Al Makhfiyah | صيدلية المخفيه,17.64,0.857,flagged,"possible duplicate (medium) - NOT merged, manual review",pending
+D007,"R5 same type 50-200 m, names equal",N4654162292;N5999965286,pharmacy,صيدلية أصلان | صيدلية الشخشير,54.48,1.0,flagged,"possible duplicate (low) - NOT merged, manual review",pending
+,R3 different type within 10 m of facility polygon,N432164716;W433076784,pharmacy;hospital,صيدلية الجامعه | مستشفى نابلس التخصصي,9.14,,kept_separate,"different healthcare types are never merged; point is outside the polygon, within_fac_id NOT set",pending

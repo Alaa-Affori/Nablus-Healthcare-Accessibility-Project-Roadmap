@@ -1,0 +1,28 @@
+{
+  "purpose": "CONTEXT ONLY: barrier nodes and checkpoint features (not used to alter network connectivity)",
+  "server": "https://overpass-api.de/api/interpreter",
+  "request_time_utc": "2026-12-13T11:25:20+00:00",
+  "download_date": "2026-12-13",
+  "http_status": 200,
+  "osm_snapshot_timestamp": "2026-12-13T11:24:21Z",
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "bbox_S_W_N_E": "32.136,35.153,32.301,35.370",
+  "element_counts": {
+    "node": 37
+  },
+  "response_bytes": 10770,
+  "sha256": {
+    "response_raw.json": "961600257e2234105f9215d5a695e46058f1892215f5147999087e0faff4a945",
+    "query.overpassql": "5f076ebaa193cbc7d6d0ce7789b64af76fdadf0e17ace1cd39c91b0fb10af6f1"
+  },
+  "overpass_errors_before_success": [],
+  "environment": {
+    "python_env": "C:\\Users\\hp\\Desktop\\nablus-health-access\\.venv\\Scripts\\python.exe",
+    "osmnx": "2.2.0",
+    "pyproj": "3.8.0",
+    "proj": "9.8.1",
+    "requests": "2.34.2"
+  },
+  "licence": "OpenStreetMap data (c) OpenStreetMap contributors, available under the Open Database Licence (ODbL) 1.0 - https://www.openstreetmap.org/copyright",
+  "attribution": "(c) OpenStreetMap contributors"
+}

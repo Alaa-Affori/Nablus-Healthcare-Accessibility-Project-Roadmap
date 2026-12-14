@@ -229,9 +229,9 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-# Large data: re-create with the analysis/ scripts (see docs/data_sources.md)
-data/raw/
-data/processed/
+# GeoPackage temp files (QGIS WAL mode)
+*.gpkg-wal
+*.gpkg-shm
 
 # Local / temporary
 tests/results/e2e_partial.json

@@ -1,0 +1,59 @@
+{
+  "dataset": "FABDEM V1-2 (Forest And Buildings removed Copernicus DEM)",
+  "version": "V1-2 (Jan 2023)",
+  "doi": "10.5523/bris.s5hqmjcdj8yo2ibzi9b4ew3sn",
+  "citation": "Hawker et al. (2022) Environ. Res. Lett. 17 024016",
+  "tile": "N32E035 (32-33N, 35-36E), 1 arc-second",
+  "vertical_datum": "EGM2008 (as Copernicus GLO-30)",
+  "acquisition_method": "Only the needed 1x1 degree member was read from the official 10x10 degree zip with HTTP byte-range requests (disk space); its bytes are identical to the archive member (CRC-32 checked against the archive's own central directory).",
+  "source_archive": {
+    "url": "https://data.bris.ac.uk/datasets/s5hqmjcdj8yo2ibzi9b4ew3sn/N30E030-N40E040_FABDEM_V1-2.zip",
+    "bytes": 1620371294,
+    "etag": "\"639779e1-6094e75e\"",
+    "last_modified": "Mon, 12 Dec 2022 18:58:41 GMT",
+    "range_requests": 5
+  },
+  "licence": "CC BY-NC-SA 4.0 (non-commercial, share-alike). Required statement: FABDEM is produced using Copernicus WorldDEM-30 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "download_date": "2026-12-13",
+  "files": [
+    {
+      "file": "N32E035_FABDEM_V1-2.tif",
+      "url": "https://data.bris.ac.uk/datasets/s5hqmjcdj8yo2ibzi9b4ew3sn/N30E030-N40E040_FABDEM_V1-2.zip :: N32E035_FABDEM_V1-2.tif",
+      "bytes": 26373018,
+      "sha256": "b9dc1b2958a1e2a78f932cd3be0b44df8f92d8d1003dc571f77dba43addf19aa",
+      "crc32_verified_against_archive": "1d8fdf9c",
+      "retrieved_utc": "2026-12-13T15:37:33+00:00"
+    },
+    {
+      "file": "archive_member_listing.json",
+      "url": "generated from the archive's central directory",
+      "bytes": 17363,
+      "sha256": "dd1b467bdf16ef0daab3e247949dd78ef96fc2c09cfd9dc03c838837ec49b15c"
+    },
+    {
+      "file": "readme.txt",
+      "url": "https://data.bris.ac.uk/datasets/s5hqmjcdj8yo2ibzi9b4ew3sn/readme.txt",
+      "bytes": 18866,
+      "sha256": "5035c8bc614af0de7ae78f7ef16d19191039e55ff1129a778582c4395c68454e",
+      "http_last_modified": "Thu, 05 Jan 2023 17:43:23 GMT",
+      "http_etag": "\"63b70c3b-49b2\"",
+      "retrieved_utc": "2026-12-13T15:37:33+00:00"
+    },
+    {
+      "file": "FABDEM-V1-2_Changelog.pdf",
+      "url": "https://data.bris.ac.uk/datasets/s5hqmjcdj8yo2ibzi9b4ew3sn/FABDEM-V1-2%20Changelog.pdf",
+      "bytes": 717651,
+      "sha256": "6a96aef877c053df7f8dafa9982c2f0716d65d99eec92e5192c21b9d49a7e9ec",
+      "http_last_modified": "Thu, 05 Jan 2023 14:58:11 GMT",
+      "http_etag": "\"63b6e583-af353\"",
+      "retrieved_utc": "2026-12-13T15:37:34+00:00"
+    }
+  ],
+  "sha256": {
+    "N32E035_FABDEM_V1-2.tif": "b9dc1b2958a1e2a78f932cd3be0b44df8f92d8d1003dc571f77dba43addf19aa",
+    "archive_member_listing.json": "dd1b467bdf16ef0daab3e247949dd78ef96fc2c09cfd9dc03c838837ec49b15c",
+    "readme.txt": "5035c8bc614af0de7ae78f7ef16d19191039e55ff1129a778582c4395c68454e",
+    "FABDEM-V1-2_Changelog.pdf": "6a96aef877c053df7f8dafa9982c2f0716d65d99eec92e5192c21b9d49a7e9ec"
+  },
+  "script": "analysis/07_phase2a_acquire_data.py"
+}

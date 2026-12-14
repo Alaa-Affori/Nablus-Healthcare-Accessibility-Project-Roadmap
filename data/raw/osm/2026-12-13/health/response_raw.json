@@ -1,0 +1,3406 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-13T10:40:48Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 431897069,
+  "lat": 32.2509096,
+  "lon": 35.2693013,
+  "timestamp": "2009-07-01T21:48:12Z",
+  "version": 1,
+  "changeset": 1704906,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Al Hikmah",
+    "name:ar": "صيدلية الحكمة"
+  }
+},
+{
+  "type": "node",
+  "id": 431901338,
+  "lat": 32.2604408,
+  "lon": 35.1973847,
+  "timestamp": "2009-07-30T13:58:02Z",
+  "version": 2,
+  "changeset": 1982204,
+  "user": "xybot",
+  "uid": 70696,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Dr Jamil",
+    "name:ar": "منزل الدكتور جميل"
+  }
+},
+{
+  "type": "node",
+  "id": 431905070,
+  "lat": 32.1759458,
+  "lon": 35.3381261,
+  "timestamp": "2009-07-01T21:54:12Z",
+  "version": 1,
+  "changeset": 1704979,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Muneer Sharif",
+    "name:ar": "منزل الدكتور منير شريف"
+  }
+},
+{
+  "type": "node",
+  "id": 431908879,
+  "lat": 32.2225350,
+  "lon": 35.2627939,
+  "timestamp": "2009-07-30T13:58:04Z",
+  "version": 2,
+  "changeset": 1982204,
+  "user": "xybot",
+  "uid": 70696,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Abu Khalaf Lab",
+    "name:ar": "مختير ابوخلف الطبي"
+  }
+},
+{
+  "type": "node",
+  "id": 431911387,
+  "lat": 32.2208854,
+  "lon": 35.2505042,
+  "timestamp": "2020-12-29T13:55:56Z",
+  "version": 2,
+  "changeset": 96606496,
+  "user": "AhmadHB",
+  "uid": 10182045,
+  "tags": {
+    "addr:city": "نابلس",
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "New Hebron",
+    "name:ar": "الخليل الجديدة"
+  }
+},
+{
+  "type": "node",
+  "id": 431913799,
+  "lat": 32.2525629,
+  "lon": 35.2694396,
+  "timestamp": "2009-07-01T21:59:56Z",
+  "version": 1,
+  "changeset": 1705032,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Dr Hasim",
+    "name:ar": "عيادة هاشم"
+  }
+},
+{
+  "type": "node",
+  "id": 431915153,
+  "lat": 32.2180387,
+  "lon": 35.2647514,
+  "timestamp": "2009-07-01T22:00:55Z",
+  "version": 1,
+  "changeset": 1705043,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Ahlam Lab",
+    "name:ar": "مختبر احلام"
+  }
+},
+{
+  "type": "node",
+  "id": 431915395,
+  "lat": 32.2225474,
+  "lon": 35.2416137,
+  "timestamp": "2019-07-24T12:14:14Z",
+  "version": 2,
+  "changeset": 72599296,
+  "user": "Ammar Muna",
+  "uid": 10172721,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "صيدلية شقير",
+    "name:ar": "صيدلية سفير",
+    "name:en": "Shqer"
+  }
+},
+{
+  "type": "node",
+  "id": 431919386,
+  "lat": 32.2228117,
+  "lon": 35.3139552,
+  "timestamp": "2009-07-01T22:05:00Z",
+  "version": 1,
+  "changeset": 1705082,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "hospital",
+    "name": "Health Center",
+    "name:ar": "مركز صحي"
+  }
+},
+{
+  "type": "node",
+  "id": 431919833,
+  "lat": 32.2522434,
+  "lon": 35.2690866,
+  "timestamp": "2009-07-01T22:05:24Z",
+  "version": 1,
+  "changeset": 1705082,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Al Zaitona",
+    "name:ar": "صيدلية الزيتونة"
+  }
+},
+{
+  "type": "node",
+  "id": 431920698,
+  "lat": 32.2255247,
+  "lon": 35.2416936,
+  "timestamp": "2020-07-30T20:10:36Z",
+  "version": 2,
+  "changeset": 88750706,
+  "user": "Fawaz Bitar",
+  "uid": 4310985,
+  "tags": {
+    "amenity": "hospital",
+    "name": "Rafidia Hospital",
+    "name:ar": "مستشفى رفيديا"
+  }
+},
+{
+  "type": "node",
+  "id": 431923237,
+  "lat": 32.2263293,
+  "lon": 35.3031367,
+  "timestamp": "2024-02-17T09:16:53Z",
+  "version": 3,
+  "changeset": 147561733,
+  "user": "Diana Enab",
+  "uid": 20582283,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "yes",
+    "name": "صيدلية اماندا",
+    "name:ar": "صيدلية سنا",
+    "name:en": "Amanda Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 431926829,
+  "lat": 32.2489464,
+  "lon": 35.2705381,
+  "timestamp": "2009-07-01T22:10:49Z",
+  "version": 1,
+  "changeset": 1705128,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "dentist",
+    "name": "Dentist",
+    "name:ar": "طبيب اسنان"
+  }
+},
+{
+  "type": "node",
+  "id": 431927304,
+  "lat": 32.2210613,
+  "lon": 35.2528757,
+  "timestamp": "2020-12-29T13:55:27Z",
+  "version": 3,
+  "changeset": 96606461,
+  "user": "AhmadHB",
+  "uid": 10182045,
+  "tags": {
+    "addr:city": "addr:city",
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Al Masri",
+    "name:ar": "صيدلية المصري"
+  }
+},
+{
+  "type": "node",
+  "id": 431935495,
+  "lat": 32.2258168,
+  "lon": 35.2438848,
+  "timestamp": "2023-11-12T11:57:50Z",
+  "version": 2,
+  "changeset": 143930551,
+  "user": "Diana Enab",
+  "uid": 20582283,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Al Razi",
+    "name:ar": "عمارة الرازي للاطباء"
+  }
+},
+{
+  "type": "node",
+  "id": 431935516,
+  "lat": 32.2175719,
+  "lon": 35.2693226,
+  "timestamp": "2009-07-01T22:17:29Z",
+  "version": 1,
+  "changeset": 1705182,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Abeer",
+    "name:ar": "صيدليه عبير"
+  }
+},
+{
+  "type": "node",
+  "id": 431937595,
+  "lat": 32.2292033,
+  "lon": 35.2567632,
+  "timestamp": "2019-09-20T11:55:57Z",
+  "version": 2,
+  "changeset": 74715124,
+  "user": "Mais96",
+  "uid": 10315059,
+  "tags": {
+    "addr:street": "شارع الاتحاد",
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "صيدلية المها",
+    "name:ar": "صيدلية دعاء",
+    "name:en": "Al Maha Pharmacy",
+    "phone": "092370647"
+  }
+},
+{
+  "type": "node",
+  "id": 431938150,
+  "lat": 32.1793279,
+  "lon": 35.2496759,
+  "timestamp": "2009-07-01T22:19:40Z",
+  "version": 1,
+  "changeset": 1705205,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Bourin",
+    "name:ar": "صيدلية بورين"
+  }
+},
+{
+  "type": "node",
+  "id": 431941611,
+  "lat": 32.2376753,
+  "lon": 35.2436554,
+  "timestamp": "2009-07-01T22:21:41Z",
+  "version": 1,
+  "changeset": 1705227,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Al Amier",
+    "name:ar": "صيدلية الامير"
+  }
+},
+{
+  "type": "node",
+  "id": 431943687,
+  "lat": 32.2213289,
+  "lon": 35.2383586,
+  "timestamp": "2026-08-15T16:08:11Z",
+  "version": 2,
+  "changeset": 187496147,
+  "user": "Arkan-agh",
+  "uid": 9146574,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Rafedia",
+    "name:ar": "صيدلية رفيديا"
+  }
+},
+{
+  "type": "node",
+  "id": 431945002,
+  "lat": 32.2210595,
+  "lon": 35.2314923,
+  "timestamp": "2009-07-01T22:24:24Z",
+  "version": 1,
+  "changeset": 1705253,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Al Shakhsher",
+    "name:ar": "الشخشير"
+  }
+},
+{
+  "type": "node",
+  "id": 431955801,
+  "lat": 32.2168171,
+  "lon": 35.2599845,
+  "timestamp": "2009-07-01T22:32:19Z",
+  "version": 1,
+  "changeset": 1705309,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Ras Alain",
+    "name:ar": "صيدلية راس العين"
+  }
+},
+{
+  "type": "node",
+  "id": 431960610,
+  "lat": 32.2108963,
+  "lon": 35.1891731,
+  "timestamp": "2009-07-01T22:35:34Z",
+  "version": 1,
+  "changeset": 1705333,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Dr Abd Al Nasir",
+    "name:ar": "عيادة الدكتور عبد الناصر"
+  }
+},
+{
+  "type": "node",
+  "id": 431964362,
+  "lat": 32.2156356,
+  "lon": 35.2569566,
+  "timestamp": "2009-07-01T22:37:01Z",
+  "version": 1,
+  "changeset": 1705343,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Al Zahra'",
+    "name:ar": "صيدلية الزهراء"
+  }
+},
+{
+  "type": "node",
+  "id": 431967941,
+  "lat": 32.2287198,
+  "lon": 35.2572975,
+  "timestamp": "2009-07-01T22:39:33Z",
+  "version": 1,
+  "changeset": 1705356,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Al Itihad Pharmacy",
+    "name:ar": "صيدلية الاتحاد"
+  }
+},
+{
+  "type": "node",
+  "id": 431970468,
+  "lat": 32.2188001,
+  "lon": 35.2731688,
+  "timestamp": "2017-08-11T06:43:05Z",
+  "version": 2,
+  "changeset": 51022247,
+  "user": "Mahran Ramahi",
+  "uid": 6464534,
+  "tags": {
+    "addr:street": "isso street",
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Fadi",
+    "name:ar": "صيدليه فادي"
+  }
+},
+{
+  "type": "node",
+  "id": 431972689,
+  "lat": 32.2385260,
+  "lon": 35.2128725,
+  "timestamp": "2009-07-01T22:42:53Z",
+  "version": 1,
+  "changeset": 1705378,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Bait Iba",
+    "name:ar": "صيدلية بيت ايبا"
+  }
+},
+{
+  "type": "node",
+  "id": 431975130,
+  "lat": 32.2000248,
+  "lon": 35.2124742,
+  "timestamp": "2026-12-08T03:17:01Z",
+  "version": 2,
+  "changeset": 192988657,
+  "user": "happilymappingrway",
+  "uid": 18709745,
+  "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor",
+    "name": "Dr.Haitham Isa",
+    "name:ar": "منزل الدكتور هيثم عيسى"
+  }
+},
+{
+  "type": "node",
+  "id": 431976389,
+  "lat": 32.2185220,
+  "lon": 35.2669576,
+  "timestamp": "2018-05-16T20:29:15Z",
+  "version": 2,
+  "changeset": 59030031,
+  "user": "سامبا",
+  "uid": 4860517,
+  "tags": {
+    "addr:city": "نابلس",
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "صيدلية حواء",
+    "name:ar": "صيدلية حواء",
+    "name:en": "Hawa'a"
+  }
+},
+{
+  "type": "node",
+  "id": 431977294,
+  "lat": 32.2233879,
+  "lon": 35.2398405,
+  "timestamp": "2020-07-30T20:10:36Z",
+  "version": 2,
+  "changeset": 88750706,
+  "user": "Fawaz Bitar",
+  "uid": 4310985,
+  "tags": {
+    "amenity": "hospital",
+    "name": "المستشفى العربي التخصصي",
+    "name:ar": "المستشفى العربي",
+    "name:en": "The Specialized Arabic Hospital"
+  }
+},
+{
+  "type": "node",
+  "id": 431981177,
+  "lat": 32.2220767,
+  "lon": 35.2626237,
+  "timestamp": "2018-01-28T15:18:17Z",
+  "version": 3,
+  "changeset": 55831871,
+  "user": "Humus015",
+  "uid": 3252237,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Omar",
+    "name:ar": "صيدلية عمر"
+  }
+},
+{
+  "type": "node",
+  "id": 431982565,
+  "lat": 32.2931086,
+  "lon": 35.2176196,
+  "timestamp": "2009-07-01T22:50:22Z",
+  "version": 1,
+  "changeset": 1705435,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Bait Omren Clinic",
+    "name:ar": "عيادة بيت امرين"
+  }
+},
+{
+  "type": "node",
+  "id": 431983333,
+  "lat": 32.1495726,
+  "lon": 35.2581494,
+  "timestamp": "2009-07-01T22:50:41Z",
+  "version": 1,
+  "changeset": 1705435,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Holy Land",
+    "name:ar": "صيدلية الارض المقدسة"
+  }
+},
+{
+  "type": "node",
+  "id": 431986017,
+  "lat": 32.1777503,
+  "lon": 35.3359302,
+  "timestamp": "2009-07-01T22:52:37Z",
+  "version": 1,
+  "changeset": 1705446,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Al Manar",
+    "name:ar": "صيدلية المنار"
+  }
+},
+{
+  "type": "node",
+  "id": 431989097,
+  "lat": 32.2210800,
+  "lon": 35.2321499,
+  "timestamp": "2017-11-16T19:02:36Z",
+  "version": 2,
+  "changeset": 53852490,
+  "user": "Ahmad Abu Ayesh",
+  "uid": 5744565,
+  "tags": {
+    "addr:street": "Al-Makhfeyah Street",
+    "amenity": "nursing_home",
+    "email": "assa3ade@gmail.com",
+    "name": "السعادة لتاهيل ذوي الاحتيجات الخاصة",
+    "name:ar": "الامن الوطني",
+    "phone": "0097292354544"
+  }
+},
+{
+  "type": "node",
+  "id": 431989567,
+  "lat": 32.2233277,
+  "lon": 35.2978401,
+  "timestamp": "2009-07-01T22:55:48Z",
+  "version": 1,
+  "changeset": 1705468,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Marzoq Mohammad Al Sahili",
+    "name:ar": "منزل وعيادة الدكتور مرزوق محمد الصالحي"
+  }
+},
+{
+  "type": "node",
+  "id": 431993699,
+  "lat": 32.2518239,
+  "lon": 35.2711321,
+  "timestamp": "2009-07-01T22:58:56Z",
+  "version": 1,
+  "changeset": 1705482,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Clinic",
+    "name:ar": "عيادة طبية"
+  }
+},
+{
+  "type": "node",
+  "id": 432000736,
+  "lat": 32.2934704,
+  "lon": 35.2108842,
+  "timestamp": "2009-07-01T23:04:41Z",
+  "version": 1,
+  "changeset": 1705515,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Dr Hasounah",
+    "name:ar": "الدكتور حسونة",
+    "ref": "0599286367"
+  }
+},
+{
+  "type": "node",
+  "id": 432004724,
+  "lat": 32.2146155,
+  "lon": 35.2716798,
+  "timestamp": "2009-07-01T23:07:49Z",
+  "version": 1,
+  "changeset": 1705527,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "Al Kindi",
+    "name:ar": "صيدلية الكندي"
+  }
+},
+{
+  "type": "node",
+  "id": 432005128,
+  "lat": 32.1623070,
+  "lon": 35.2864698,
+  "timestamp": "2009-07-01T23:08:16Z",
+  "version": 1,
+  "changeset": 1705533,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Awarta",
+    "name:ar": "صيدلية عورتا"
+  }
+},
+{
+  "type": "node",
+  "id": 432038524,
+  "lat": 32.2237087,
+  "lon": 35.2593954,
+  "timestamp": "2009-07-02T00:57:14Z",
+  "version": 1,
+  "changeset": 1705838,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Al Adham X-ray",
+    "name:ar": "الادهم للاشعه"
+  }
+},
+{
+  "type": "node",
+  "id": 432044460,
+  "lat": 32.2195923,
+  "lon": 35.2657767,
+  "timestamp": "2009-07-30T13:58:21Z",
+  "version": 2,
+  "changeset": 1982204,
+  "user": "xybot",
+  "uid": 70696,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Dr. Salah",
+    "name:ar": "الدكتور صلاح"
+  }
+},
+{
+  "type": "node",
+  "id": 432046159,
+  "lat": 32.1763089,
+  "lon": 35.3355399,
+  "timestamp": "2009-07-02T01:04:47Z",
+  "version": 1,
+  "changeset": 1705855,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Al Toryak",
+    "name:ar": "صيدلية الترياق"
+  }
+},
+{
+  "type": "node",
+  "id": 432047335,
+  "lat": 32.2249043,
+  "lon": 35.2313375,
+  "timestamp": "2009-07-02T01:05:41Z",
+  "version": 1,
+  "changeset": 1705858,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Ibn Al Nafis",
+    "name:ar": "ابن النفيس"
+  }
+},
+{
+  "type": "node",
+  "id": 432052667,
+  "lat": 32.2134290,
+  "lon": 35.3030347,
+  "timestamp": "2015-05-04T18:05:05Z",
+  "version": 2,
+  "changeset": 30786637,
+  "user": "AhmadPs",
+  "uid": 2890033,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Dr. Mohammed Al-Shobaki clinic",
+    "name:ar": "عيادة الدكتور محمد الشوبكي"
+  }
+},
+{
+  "type": "node",
+  "id": 432054557,
+  "lat": 32.2077823,
+  "lon": 35.2838194,
+  "timestamp": "2023-03-21T08:15:59Z",
+  "version": 4,
+  "changeset": 133928693,
+  "user": "davidmguest",
+  "uid": 4221879,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "صيدلية مكه",
+    "name:ar": "صيدلية مكه",
+    "name:en": "Mecca Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 432062865,
+  "lat": 32.2220048,
+  "lon": 35.2603494,
+  "timestamp": "2009-07-02T01:29:27Z",
+  "version": 1,
+  "changeset": 1705909,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "dentist",
+    "name": "Dentist",
+    "name:ar": "عيادة اسنان"
+  }
+},
+{
+  "type": "node",
+  "id": 432063158,
+  "lat": 32.2106731,
+  "lon": 35.2824143,
+  "timestamp": "2018-01-16T20:41:58Z",
+  "version": 4,
+  "changeset": 55504689,
+  "user": "Humus015",
+  "uid": 3252237,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "صيدلية ساهر",
+    "name:ar": "صيدلية ساهر.",
+    "name:en": "Saher Pharmacy",
+    "name:it": "Saher"
+  }
+},
+{
+  "type": "node",
+  "id": 432063402,
+  "lat": 32.2178844,
+  "lon": 35.2720008,
+  "timestamp": "2020-03-21T14:27:45Z",
+  "version": 2,
+  "changeset": 82460802,
+  "user": "jumasayeh",
+  "uid": 10427871,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "صيدلية قادري",
+    "name:ar": "سمير القادري"
+  }
+},
+{
+  "type": "node",
+  "id": 432065174,
+  "lat": 32.2769387,
+  "lon": 35.1958586,
+  "timestamp": "2009-07-02T01:31:42Z",
+  "version": 1,
+  "changeset": 1705914,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Sabastia Clinic",
+    "name:ar": "عيادة سبسطية"
+  }
+},
+{
+  "type": "node",
+  "id": 432065448,
+  "lat": 32.2193369,
+  "lon": 35.2434644,
+  "timestamp": "2026-12-06T23:13:16Z",
+  "version": 2,
+  "changeset": 192941095,
+  "user": "happilymappingrway",
+  "uid": 18709745,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "healthcare": "pharmacy",
+    "name": "Al Nabulsi",
+    "name:ar": "النابلسي"
+  }
+},
+{
+  "type": "node",
+  "id": 432073463,
+  "lat": 32.2254215,
+  "lon": 35.2455200,
+  "timestamp": "2009-07-02T01:38:44Z",
+  "version": 1,
+  "changeset": 1705934,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Samir",
+    "name:ar": "صيدلية سامر"
+  }
+},
+{
+  "type": "node",
+  "id": 432073644,
+  "lat": 32.2236827,
+  "lon": 35.2594467,
+  "timestamp": "2009-07-02T01:38:50Z",
+  "version": 1,
+  "changeset": 1705934,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "dentist",
+    "name": "Central Dentist Clinic",
+    "name:ar": "العيادة المركزية لطب الاسنان"
+  }
+},
+{
+  "type": "node",
+  "id": 432076168,
+  "lat": 32.2213687,
+  "lon": 35.2293912,
+  "timestamp": "2009-07-02T01:41:27Z",
+  "version": 1,
+  "changeset": 1705941,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Future Clinic",
+    "name:ar": "عيادة المستقبل"
+  }
+},
+{
+  "type": "node",
+  "id": 432077445,
+  "lat": 32.1779186,
+  "lon": 35.3352351,
+  "timestamp": "2020-07-28T07:11:53Z",
+  "version": 2,
+  "changeset": 88602405,
+  "user": "YaronS",
+  "uid": 61477,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Red Crescent",
+    "name:ar": "الهلال الاحمر",
+    "name:he": "הסהר האדום"
+  }
+},
+{
+  "type": "node",
+  "id": 432081304,
+  "lat": 32.1763075,
+  "lon": 35.3354324,
+  "timestamp": "2009-07-02T01:46:08Z",
+  "version": 1,
+  "changeset": 1705949,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Bait Fourik Clinic",
+    "name:ar": "عيادة بيت فوريك"
+  }
+},
+{
+  "type": "node",
+  "id": 432083390,
+  "lat": 32.2166031,
+  "lon": 35.2700844,
+  "timestamp": "2009-07-02T01:48:12Z",
+  "version": 1,
+  "changeset": 1705952,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Arafat",
+    "name:ar": "صيدليه عرفات"
+  }
+},
+{
+  "type": "node",
+  "id": 432084904,
+  "lat": 32.2191774,
+  "lon": 35.2367911,
+  "timestamp": "2018-01-28T15:44:00Z",
+  "version": 2,
+  "changeset": 55832633,
+  "user": "Humus015",
+  "uid": 3252237,
+  "tags": {
+    "addr:street": "Ibrahim Hashim Street",
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Al Makhfiyah",
+    "name:ar": "صيدلية المخفية"
+  }
+},
+{
+  "type": "node",
+  "id": 432086911,
+  "lat": 32.2099842,
+  "lon": 35.1913044,
+  "timestamp": "2009-07-02T01:51:26Z",
+  "version": 1,
+  "changeset": 1705957,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Al Hilal",
+    "name:ar": "صيدلية الهلال"
+  }
+},
+{
+  "type": "node",
+  "id": 432092238,
+  "lat": 32.2109894,
+  "lon": 35.2791700,
+  "timestamp": "2009-07-02T01:56:54Z",
+  "version": 1,
+  "changeset": 1705969,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Al Dahia",
+    "name:ar": "الضاحية"
+  }
+},
+{
+  "type": "node",
+  "id": 432094064,
+  "lat": 32.2222288,
+  "lon": 35.2630443,
+  "timestamp": "2009-07-02T01:57:58Z",
+  "version": 1,
+  "changeset": 1705971,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Dr Abd Al Hafiz",
+    "name:ar": "الدكتور عبد الحافظ"
+  }
+},
+{
+  "type": "node",
+  "id": 432098691,
+  "lat": 32.2771597,
+  "lon": 35.1936753,
+  "timestamp": "2026-12-07T21:20:50Z",
+  "version": 2,
+  "changeset": 192981928,
+  "user": "happilymappingrway",
+  "uid": 18709745,
+  "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor",
+    "name": "Clinic",
+    "name:ar": "عيادة طبية"
+  }
+},
+{
+  "type": "node",
+  "id": 432101121,
+  "lat": 32.2088895,
+  "lon": 35.3296484,
+  "timestamp": "2026-12-10T03:02:00Z",
+  "version": 2,
+  "changeset": 193085749,
+  "user": "happilymappingrway",
+  "uid": 18709745,
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Salem Emregency Point",
+    "name:ar": "مستوصف قريه سالم"
+  }
+},
+{
+  "type": "node",
+  "id": 432110244,
+  "lat": 32.2232661,
+  "lon": 35.2445238,
+  "timestamp": "2009-07-02T02:12:05Z",
+  "version": 1,
+  "changeset": 1706000,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Dr Jmal Abu Hajleh",
+    "name:ar": "الدكتور جمال ابو حجلة"
+  }
+},
+{
+  "type": "node",
+  "id": 432114106,
+  "lat": 32.2779809,
+  "lon": 35.2056054,
+  "timestamp": "2009-07-02T02:15:18Z",
+  "version": 1,
+  "changeset": 1706010,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Ibn Sina Center",
+    "name:ar": "مركز ابن سينا ( الاغاثه )"
+  }
+},
+{
+  "type": "node",
+  "id": 432115123,
+  "lat": 32.2222007,
+  "lon": 35.2616395,
+  "timestamp": "2023-03-26T11:41:33Z",
+  "version": 3,
+  "changeset": 134132882,
+  "user": "davidmguest",
+  "uid": 4221879,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "healthcare": "pharmacy",
+    "name": "صيدلية اسامة",
+    "name:ar": "صيدلية اسامة",
+    "name:en": "Osama Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 432121834,
+  "lat": 32.1541823,
+  "lon": 35.2768805,
+  "timestamp": "2009-07-02T02:23:10Z",
+  "version": 1,
+  "changeset": 1706023,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Health Clinic",
+    "name:ar": "العيادة الصحية"
+  }
+},
+{
+  "type": "node",
+  "id": 432124125,
+  "lat": 32.2232250,
+  "lon": 35.2430766,
+  "timestamp": "2017-10-13T13:24:28Z",
+  "version": 2,
+  "changeset": 52892988,
+  "user": "Naloul",
+  "uid": 6793900,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Medecins Sans Frontieres",
+    "name:ar": "أطبّاء بلا حدود"
+  }
+},
+{
+  "type": "node",
+  "id": 432124248,
+  "lat": 32.2100918,
+  "lon": 35.3307423,
+  "timestamp": "2010-04-07T06:15:56Z",
+  "version": 2,
+  "changeset": 4351515,
+  "user": "talkat",
+  "uid": 90980,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Doctor Salem Clinic",
+    "name:ar": "عيادة الدكتور سالم"
+  }
+},
+{
+  "type": "node",
+  "id": 432129443,
+  "lat": 32.1522163,
+  "lon": 35.2588448,
+  "timestamp": "2009-07-02T02:29:43Z",
+  "version": 1,
+  "changeset": 1706036,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Hawwarah",
+    "name:ar": "صيدلية حوارة"
+  }
+},
+{
+  "type": "node",
+  "id": 432132006,
+  "lat": 32.2157181,
+  "lon": 35.2740043,
+  "timestamp": "2015-05-27T12:50:06Z",
+  "version": 2,
+  "changeset": 31501992,
+  "user": "Orot92",
+  "uid": 2882810,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Al Saraya Pharmacy",
+    "name:ar": "صيدلية السرايا"
+  }
+},
+{
+  "type": "node",
+  "id": 432135272,
+  "lat": 32.1577714,
+  "lon": 35.2249053,
+  "timestamp": "2009-07-02T02:35:17Z",
+  "version": 1,
+  "changeset": 1706051,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Orif",
+    "name:ar": "صيدلية عوريف"
+  }
+},
+{
+  "type": "node",
+  "id": 432137163,
+  "lat": 32.2246630,
+  "lon": 35.2588477,
+  "timestamp": "2009-07-02T02:37:01Z",
+  "version": 1,
+  "changeset": 1706059,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Ghazi Pharmacy",
+    "name:ar": "صيدلية غازي"
+  }
+},
+{
+  "type": "node",
+  "id": 432138954,
+  "lat": 32.2177575,
+  "lon": 35.2930130,
+  "timestamp": "2018-01-17T18:16:19Z",
+  "version": 3,
+  "changeset": 55529094,
+  "user": "Humus015",
+  "uid": 3252237,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Al Mostkbl",
+    "name:ar": "صيدلية المستقبل",
+    "name:en": "Al-Mostaqbal Pharmacy",
+    "name:it": "Al Mostaqbal"
+  }
+},
+{
+  "type": "node",
+  "id": 432147461,
+  "lat": 32.2513251,
+  "lon": 35.2682093,
+  "timestamp": "2017-02-05T16:44:32Z",
+  "version": 2,
+  "changeset": 45833780,
+  "user": "Abuhannoud",
+  "uid": 5200119,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Asirah",
+    "name:ar": "صيدلية العرندي"
+  }
+},
+{
+  "type": "node",
+  "id": 432151180,
+  "lat": 32.2179482,
+  "lon": 35.2670849,
+  "timestamp": "2018-05-16T20:29:15Z",
+  "version": 4,
+  "changeset": 59030031,
+  "user": "سامبا",
+  "uid": 4860517,
+  "tags": {
+    "addr:city": "نابلس",
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "صيدلية نابلس",
+    "name:ar": "صيدلية نابلس",
+    "name:en": "Nablus"
+  }
+},
+{
+  "type": "node",
+  "id": 432161656,
+  "lat": 32.2493319,
+  "lon": 35.2681601,
+  "timestamp": "2026-12-10T03:49:14Z",
+  "version": 2,
+  "changeset": 193086579,
+  "user": "happilymappingrway",
+  "uid": 18709745,
+  "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor",
+    "name": "Medical Center",
+    "name:ar": "مركز طبي"
+  }
+},
+{
+  "type": "node",
+  "id": 432164716,
+  "lat": 32.2208330,
+  "lon": 35.2466422,
+  "timestamp": "2018-10-25T10:21:35Z",
+  "version": 4,
+  "changeset": 63862226,
+  "user": "Mamoon2018",
+  "uid": 8732142,
+  "tags": {
+    "addr:street": "Omar Ibn Al-Khattab Street",
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "صيدلية الجامعه"
+  }
+},
+{
+  "type": "node",
+  "id": 432166016,
+  "lat": 32.2757406,
+  "lon": 35.1984574,
+  "timestamp": "2009-07-02T03:03:14Z",
+  "version": 1,
+  "changeset": 1706148,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Sabastia Helth Center",
+    "name:ar": "مركز سبسطية الصحي"
+  }
+},
+{
+  "type": "node",
+  "id": 432168284,
+  "lat": 32.2203339,
+  "lon": 35.2653458,
+  "timestamp": "2009-07-30T13:58:38Z",
+  "version": 2,
+  "changeset": 1982204,
+  "user": "xybot",
+  "uid": 70696,
+  "tags": {
+    "amenity": "dentist",
+    "name": "Dr Shihab Snobar",
+    "name:ar": "الدكتور شهاب صنوبر"
+  }
+},
+{
+  "type": "node",
+  "id": 432172425,
+  "lat": 32.2065201,
+  "lon": 35.2643352,
+  "timestamp": "2026-02-02T02:32:47Z",
+  "version": 7,
+  "changeset": 177987810,
+  "user": "Peter Maris",
+  "uid": 15543111,
+  "tags": {
+    "amenity": "hospital",
+    "fixme": "name, name:ar mismatch. Flagged by SafwatHalaby_bot-nameCopy. name, name:ar mismatch. Flagged by SafwatHalaby_bot-nameCopy",
+    "name": "مستشفى الأمل للعلاج الطبيعي",
+    "name:ar": "مستشفى الأمل للعلاج الطبيعي",
+    "name:en": "Al Amal For Physical Therapy"
+  }
+},
+{
+  "type": "node",
+  "id": 432173619,
+  "lat": 32.2216023,
+  "lon": 35.2369157,
+  "timestamp": "2009-07-02T03:10:53Z",
+  "version": 1,
+  "changeset": 1706165,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Firas",
+    "name:ar": "صيدلية فراس"
+  }
+},
+{
+  "type": "node",
+  "id": 432173823,
+  "lat": 32.2932414,
+  "lon": 35.2179795,
+  "timestamp": "2009-07-02T03:11:00Z",
+  "version": 1,
+  "changeset": 1706165,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Al Taqwa",
+    "name:ar": "صيدلية التقوى"
+  }
+},
+{
+  "type": "node",
+  "id": 432173896,
+  "lat": 32.1515918,
+  "lon": 35.2576340,
+  "timestamp": "2009-07-02T03:11:04Z",
+  "version": 1,
+  "changeset": 1706165,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "dentist",
+    "name": "Dr. Baha'",
+    "name:ar": "عيادة اسنان -بهاء"
+  }
+},
+{
+  "type": "node",
+  "id": 432174878,
+  "lat": 32.2259224,
+  "lon": 35.2306719,
+  "timestamp": "2015-05-27T12:55:38Z",
+  "version": 2,
+  "changeset": 31502150,
+  "user": "Orot92",
+  "uid": 2882810,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Red Crescent",
+    "name:ar": "الهلال الاحمر"
+  }
+},
+{
+  "type": "node",
+  "id": 432183938,
+  "lat": 32.2513557,
+  "lon": 35.2691771,
+  "timestamp": "2009-07-02T03:20:21Z",
+  "version": 1,
+  "changeset": 1706189,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Medical Lab",
+    "name:ar": "مختبر طبي"
+  }
+},
+{
+  "type": "node",
+  "id": 432184451,
+  "lat": 32.2227088,
+  "lon": 35.2624703,
+  "timestamp": "2016-07-22T08:13:30Z",
+  "version": 2,
+  "changeset": 40943920,
+  "user": "Mohammed barham",
+  "uid": 2937397,
+  "tags": {
+    "amenity": "hospital",
+    "name": "Al Watani Hospital",
+    "name:ar": "المستشفى الوطني"
+  }
+},
+{
+  "type": "node",
+  "id": 432185284,
+  "lat": 32.2244324,
+  "lon": 35.2452774,
+  "timestamp": "2025-09-08T06:14:10Z",
+  "version": 3,
+  "changeset": 171615415,
+  "user": "Salmoonlight",
+  "uid": 21227025,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "name": "Tabark Pharmacy",
+    "name:ar": "صيدلية تبارك"
+  }
+},
+{
+  "type": "node",
+  "id": 432186034,
+  "lat": 32.2091193,
+  "lon": 35.3306942,
+  "timestamp": "2019-08-28T09:55:35Z",
+  "version": 2,
+  "changeset": 73831916,
+  "user": "sivan00",
+  "uid": 2045570,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "no",
+    "healthcare": "pharmacy",
+    "name": "Family",
+    "name:ar": "صيدلية الاسره"
+  }
+},
+{
+  "type": "node",
+  "id": 432191026,
+  "lat": 32.2286617,
+  "lon": 35.2572065,
+  "timestamp": "2009-07-02T03:25:36Z",
+  "version": 1,
+  "changeset": 1706203,
+  "user": "JumpStart International",
+  "uid": 125156,
+  "tags": {
+    "amenity": "hospital",
+    "name": "Al Itihad Hospital",
+    "name:ar": "مستشفى الاتحاد"
+  }
+},
+{
+  "type": "node",
+  "id": 432329073,
+  "lat": 32.2157094,
+  "lon": 35.1705883,
+  "timestamp": "2026-12-08T03:59:47Z",
+  "version": 2,
+  "changeset": 192989540,
+  "user": "happilymappingrway",
+  "uid": 18709745,
+  "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor",
+    "name": "Jit Clinic",
+    "name:ar": "عيادة امومة"
+  }
+},
+{
+  "type": "node",
+  "id": 2406649623,
+  "lat": 32.2225011,
+  "lon": 35.2532728,
+  "timestamp": "2026-12-07T03:40:56Z",
+  "version": 2,
+  "changeset": 192945430,
+  "user": "happilymappingrway",
+  "uid": 18709745,
+  "tags": {
+    "amenity": "social_facility",
+    "name": "Project Hope"
+  }
+},
+{
+  "type": "node",
+  "id": 4114284190,
+  "lat": 32.2221467,
+  "lon": 35.2604750,
+  "timestamp": "2016-04-11T13:02:41Z",
+  "version": 1,
+  "changeset": 38474992,
+  "user": "RabeeQasem93",
+  "uid": 3810673,
+  "tags": {
+    "addr:street": "Al-Adel Street",
+    "amenity": "clinic",
+    "name": "عيادة الدكتور علام الشنار"
+  }
+},
+{
+  "type": "node",
+  "id": 4117028002,
+  "lat": 32.2150634,
+  "lon": 35.2834985,
+  "timestamp": "2016-04-12T17:04:44Z",
+  "version": 1,
+  "changeset": 38505359,
+  "user": "Yazan Numor",
+  "uid": 3816115,
+  "tags": {
+    "addr:street": "Amman Street",
+    "amenity": "doctors",
+    "name": "Dr. Najeh Numoor",
+    "phone": "+970599702158"
+  }
+},
+{
+  "type": "node",
+  "id": 4227034305,
+  "lat": 32.2921900,
+  "lon": 35.3455880,
+  "timestamp": "2017-09-17T09:09:17Z",
+  "version": 3,
+  "changeset": 52112637,
+  "user": "Ahmad Ayyoub",
+  "uid": 4888054,
+  "tags": {
+    "addr:street": "Tubas - Al Far'a Camp",
+    "amenity": "clinic",
+    "name": "Al-Fara'a Health Clinic",
+    "opening_hours": "Su-Th 08:00-02:00"
+  }
+},
+{
+  "type": "node",
+  "id": 4297074605,
+  "lat": 32.2207133,
+  "lon": 35.2315003,
+  "timestamp": "2016-07-11T21:51:53Z",
+  "version": 1,
+  "changeset": 40667569,
+  "user": "RabeeQasem93",
+  "uid": 3810673,
+  "tags": {
+    "addr:street": "Al-Mkhfya Street",
+    "amenity": "hospital",
+    "name": "مديرية الصحة المخفية"
+  }
+},
+{
+  "type": "node",
+  "id": 4311444891,
+  "lat": 32.2222228,
+  "lon": 35.2598617,
+  "timestamp": "2020-12-29T13:53:45Z",
+  "version": 2,
+  "changeset": 96606335,
+  "user": "AhmadHB",
+  "uid": 10182045,
+  "tags": {
+    "addr:city": "نابلس",
+    "addr:housenumber": "0097092370618",
+    "addr:street": "al-adel street",
+    "amenity": "pharmacy",
+    "name": "AnNour Aljadeda",
+    "name:ar": "صيدلية النور الجديدة"
+  }
+},
+{
+  "type": "node",
+  "id": 4317842391,
+  "lat": 32.2125639,
+  "lon": 35.2724392,
+  "timestamp": "2026-12-09T04:37:05Z",
+  "version": 3,
+  "changeset": 193039614,
+  "user": "happilymappingrway",
+  "uid": 18709745,
+  "tags": {
+    "addr:street": "Khalit Al-Amoud Street",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "مركز الهلال الأحمر",
+    "opening_hours": "Su-Th 07:45-15:00",
+    "phone": "092380215"
+  }
+},
+{
+  "type": "node",
+  "id": 4317864289,
+  "lat": 32.2125786,
+  "lon": 35.2727305,
+  "timestamp": "2026-12-09T04:37:05Z",
+  "version": 3,
+  "changeset": 193039614,
+  "user": "happilymappingrway",
+  "uid": 18709745,
+  "tags": {
+    "addr:street": "Khalit Al-Amoud Street",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "internet_access": "wlan",
+    "name": "Ambulance station",
+    "opening_hours": "24/7",
+    "phone": "092380399",
+    "website": "https://www.palestinercs.org/"
+  }
+},
+{
+  "type": "node",
+  "id": 4319784900,
+  "lat": 32.2245946,
+  "lon": 35.2539483,
+  "timestamp": "2023-03-23T18:03:01Z",
+  "version": 5,
+  "changeset": 134034452,
+  "user": "davidmguest",
+  "uid": 4221879,
+  "tags": {
+    "addr:city": "نابلس",
+    "addr:street": "Prince Mohammad Street",
+    "amenity": "pharmacy",
+    "name": "صيدلية صبري",
+    "name:ar": "صيدلية صبري",
+    "name:en": "Sabri Pharmacy",
+    "name:it": "Sabri"
+  }
+},
+{
+  "type": "node",
+  "id": 4340196132,
+  "lat": 32.2215100,
+  "lon": 35.2573828,
+  "timestamp": "2020-12-29T13:52:45Z",
+  "version": 3,
+  "changeset": 96606271,
+  "user": "AhmadHB",
+  "uid": 10182045,
+  "tags": {
+    "addr:city": "نابلس",
+    "addr:street": "Fatimya street",
+    "amenity": "dentist",
+    "name": "Dr.Sameh Hanbali Clinic",
+    "name:ar": "عيادة الدكتور سامح الحنبلي",
+    "opening_hours": "Sa-Th 09:00-19:00",
+    "phone": "2384451"
+  }
+},
+{
+  "type": "node",
+  "id": 4405292289,
+  "lat": 32.2080215,
+  "lon": 35.2862201,
+  "timestamp": "2023-03-18T17:29:04Z",
+  "version": 2,
+  "changeset": 133831952,
+  "user": "davidmguest",
+  "uid": 4221879,
+  "tags": {
+    "addr:street": "مخيم بلاطة",
+    "amenity": "clinic",
+    "name": "مركز صحي بلاطة",
+    "name:ar": "مركز صحي بلاطة",
+    "name:en": "Balata Health Centre"
+  }
+},
+{
+  "type": "node",
+  "id": 4433190689,
+  "lat": 32.2389101,
+  "lon": 35.2452907,
+  "timestamp": "2020-03-21T13:15:12Z",
+  "version": 3,
+  "changeset": 82459344,
+  "user": "jumasayeh",
+  "uid": 10427871,
+  "tags": {
+    "amenity": "hospital",
+    "name": "مستشفى جامعة النجاح",
+    "name:ar": "مستشفى جامعة النجاح"
+  }
+},
+{
+  "type": "node",
+  "id": 4464809795,
+  "lat": 32.2088270,
+  "lon": 35.3165777,
+  "timestamp": "2016-10-26T13:02:31Z",
+  "version": 1,
+  "changeset": 43192444,
+  "user": "Abed Hamshari",
+  "uid": 4754888,
+  "tags": {
+    "amenity": "clinic",
+    "name": "المستودعات المركزية -وزارة الصحة",
+    "name:ar": "المستودعات المركزية -وزارة الصحة"
+  }
+},
+{
+  "type": "node",
+  "id": 4511879091,
+  "lat": 32.2233482,
+  "lon": 35.2440156,
+  "timestamp": "2016-11-20T11:36:13Z",
+  "version": 1,
+  "changeset": 43819761,
+  "user": "sulieman nwaiser",
+  "uid": 4644211,
+  "tags": {
+    "addr:street": "15.St",
+    "amenity": "dentist",
+    "name": "د.سليمان نويصر",
+    "name:ar": "د.سليمان نويصر",
+    "name:en": "Dr.Sulieman nwaiser"
+  }
+},
+{
+  "type": "node",
+  "id": 4511879790,
+  "lat": 32.1838499,
+  "lon": 35.2477968,
+  "timestamp": "2016-11-20T11:36:15Z",
+  "version": 1,
+  "changeset": 43819761,
+  "user": "sulieman nwaiser",
+  "uid": 4644211,
+  "tags": {
+    "amenity": "dentist",
+    "name": "د.فائق عياده شام",
+    "name:ar": "د.فائق عياده شام",
+    "name:en": "Shame clinic"
+  }
+},
+{
+  "type": "node",
+  "id": 4522520492,
+  "lat": 32.2220458,
+  "lon": 35.2601882,
+  "timestamp": "2020-12-29T13:53:48Z",
+  "version": 2,
+  "changeset": 96606339,
+  "user": "AhmadHB",
+  "uid": 10182045,
+  "tags": {
+    "addr:city": "نابلس",
+    "addr:street": "Al-Adel Street",
+    "amenity": "doctors",
+    "email": "arandi101@yahoo.com",
+    "name": "الدكتور ناجي العرندي",
+    "name:en": "Dr. Naji Arandi",
+    "opening_hours": "We-Th, Sa 10:00-18:00; Fr 12:00-13:00",
+    "phone": "0097092388443"
+  }
+},
+{
+  "type": "node",
+  "id": 4522530890,
+  "lat": 32.2213527,
+  "lon": 35.2605094,
+  "timestamp": "2020-12-29T13:53:34Z",
+  "version": 2,
+  "changeset": 96606326,
+  "user": "AhmadHB",
+  "uid": 10182045,
+  "tags": {
+    "addr:city": "نابلس",
+    "amenity": "doctors",
+    "email": "dr_arandi@hotmail.com",
+    "name": "الدكتور زياد العرندي",
+    "name:en": "Dr. Ziad Arandi",
+    "opening_hours": "Sa-Th 08:00-17:00",
+    "phone": "0097092378333"
+  }
+},
+{
+  "type": "node",
+  "id": 4526873589,
+  "lat": 32.2152458,
+  "lon": 35.2776342,
+  "timestamp": "2016-11-28T19:42:06Z",
+  "version": 1,
+  "changeset": 44016358,
+  "user": "ahmadalawal",
+  "uid": 3589462,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "صيدلية العريض",
+    "name:ar": "صيدلية العريض",
+    "name:en": "Areed Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 4532702589,
+  "lat": 32.2215930,
+  "lon": 35.2978655,
+  "timestamp": "2016-12-01T19:59:22Z",
+  "version": 1,
+  "changeset": 44095705,
+  "user": "ahmadalawal",
+  "uid": 3589462,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "صيدلية الأقصى",
+    "name:ar": "صيدلية الأقصى",
+    "name:en": "Al-Aqsa Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 4636074989,
+  "lat": 32.2058844,
+  "lon": 35.2835964,
+  "timestamp": "2018-01-28T07:44:30Z",
+  "version": 2,
+  "changeset": 55822562,
+  "user": "Humus015",
+  "uid": 3252237,
+  "tags": {
+    "addr:street": "Al-Quds Street",
+    "amenity": "clinic",
+    "name": "عيادة الدكتور محمد حاج حمد",
+    "name:en": "Dr Mohammed Hajhamad Clinic",
+    "name:it": "Dr.Mohammed Hajhamad"
+  }
+},
+{
+  "type": "node",
+  "id": 4648760390,
+  "lat": 32.2246490,
+  "lon": 35.2472080,
+  "timestamp": "2022-07-22T17:38:50Z",
+  "version": 3,
+  "changeset": 123949513,
+  "user": "Alaa Hudhud",
+  "uid": 6496906,
+  "tags": {
+    "addr:street": "Rafedya Street",
+    "healthcare": "centre",
+    "healthcare:speciality": "dentist;general;radiology;internal",
+    "name": "مجمع نابلس الطبي الخيري",
+    "name:ar": "مستوصف التضامن الخيري",
+    "name:it": "Ospedale",
+    "phone": "09 238 9070",
+    "website": "https://www.facebook.com/NCMC1985"
+  }
+},
+{
+  "type": "node",
+  "id": 4653230493,
+  "lat": 32.2159161,
+  "lon": 35.2769472,
+  "timestamp": "2017-09-05T21:42:47Z",
+  "version": 2,
+  "changeset": 51764164,
+  "user": "Johny Sabella",
+  "uid": 4075094,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "مستودع صيدليته العريض",
+    "name:ar": "مستودع صيدليته العريض",
+    "name:en": "Al areed pharmacy warehouse"
+  }
+},
+{
+  "type": "node",
+  "id": 4654162292,
+  "lat": 32.2213173,
+  "lon": 35.2603866,
+  "timestamp": "2020-01-13T09:01:21Z",
+  "version": 3,
+  "changeset": 79506451,
+  "user": "Humus015",
+  "uid": 3252237,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "صيدلية أصلان",
+    "name:ar": "صيدلية الشخشير",
+    "name:en": "Aslan Pharmacy",
+    "name:it": "Aslan"
+  }
+},
+{
+  "type": "node",
+  "id": 4654162293,
+  "lat": 32.2241628,
+  "lon": 35.2575332,
+  "timestamp": "2019-09-20T12:06:27Z",
+  "version": 4,
+  "changeset": 74715527,
+  "user": "Mais96",
+  "uid": 10315059,
+  "tags": {
+    "addr:street": "Sufian Street",
+    "amenity": "pharmacy",
+    "name": "صيدلية بلسم",
+    "name:ar": "صيدلية بلسم",
+    "name:en": "Balsam Pharmacy",
+    "phone": "092335122"
+  }
+},
+{
+  "type": "node",
+  "id": 4665647290,
+  "lat": 32.2514208,
+  "lon": 35.2667355,
+  "timestamp": "2017-02-05T16:44:34Z",
+  "version": 1,
+  "changeset": 45833780,
+  "user": "Abuhannoud",
+  "uid": 5200119,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "صيدلية عصيرة الشمالية",
+    "name:ar": "صيدلية عصيرة الشمالية"
+  }
+},
+{
+  "type": "node",
+  "id": 4694652889,
+  "lat": 32.2241552,
+  "lon": 35.2276680,
+  "timestamp": "2017-02-20T04:55:48Z",
+  "version": 1,
+  "changeset": 46233006,
+  "user": "Dr Othman Othman",
+  "uid": 4695679,
+  "tags": {
+    "amenity": "doctors",
+    "name:en": "Dr-Othman Othman"
+  }
+},
+{
+  "type": "node",
+  "id": 4699269690,
+  "lat": 32.2225142,
+  "lon": 35.2571716,
+  "timestamp": "2017-02-22T14:24:55Z",
+  "version": 1,
+  "changeset": 46308825,
+  "user": "Dr Othman Othman",
+  "uid": 4695679,
+  "tags": {
+    "amenity": "clinic",
+    "name": "عيادة الدكتور عثمان عثمان",
+    "name:ar": "عيادة الدكتور عثمان عثمان",
+    "name:en": "Dr-Othman Othman"
+  }
+},
+{
+  "type": "node",
+  "id": 4708713490,
+  "lat": 32.2207828,
+  "lon": 35.2455004,
+  "timestamp": "2017-02-27T18:30:28Z",
+  "version": 1,
+  "changeset": 46448529,
+  "user": "I made hd",
+  "uid": 5337544,
+  "tags": {
+    "addr:street": "Omar Ibn Al-Khattab Street",
+    "amenity": "pharmacy",
+    "email": "fy.zurba@gmail.com",
+    "name": "صيدلية الفيحاء",
+    "name:ar": "صيدلية الفيحاء",
+    "name:en": "Al-Faiha' Pharmacy",
+    "opening_hours": "Sa-Th 09:00-22:00",
+    "operator": "فيحاء الزربا",
+    "phone": "092341391"
+  }
+},
+{
+  "type": "node",
+  "id": 4755252221,
+  "lat": 32.2229530,
+  "lon": 35.2551483,
+  "timestamp": "2021-05-16T05:56:16Z",
+  "version": 5,
+  "changeset": 104754980,
+  "user": "pizzaiolo",
+  "uid": 1772368,
+  "tags": {
+    "addr:city": "نابلس",
+    "amenity": "hospital",
+    "name": "الانجيلي العربي",
+    "name:ar": "المستشفى الانجيلي العربي",
+    "name:en": "saint Luke's hospital",
+    "name:it": "Saint Luke's",
+    "wikidata": "Q55965654"
+  }
+},
+{
+  "type": "node",
+  "id": 4788974925,
+  "lat": 32.2532111,
+  "lon": 35.2649730,
+  "timestamp": "2017-04-11T21:02:21Z",
+  "version": 1,
+  "changeset": 47670354,
+  "user": "Hazem Halaweh",
+  "uid": 5654720,
+  "tags": {
+    "amenity": "clinic",
+    "email": "hazem_99@hotmail.com",
+    "name": "منزل الدكتور حازم ابوالحلاوة",
+    "name:ar": "منزل الدكتور حازم ابوالحلاوة",
+    "opening_hours": "Mo-Tu, Fr-Sa 15:00-19:00",
+    "phone": "0568343509"
+  }
+},
+{
+  "type": "node",
+  "id": 4798304621,
+  "lat": 32.2181205,
+  "lon": 35.2381531,
+  "timestamp": "2026-05-09T09:51:01Z",
+  "version": 2,
+  "changeset": 182416593,
+  "user": "b-jazz-bot",
+  "uid": 9451067,
+  "tags": {
+    "addr:street": "Al-Makhfeyah Street",
+    "amenity": "doctors",
+    "email": "farouq@zurba.com",
+    "name": "فاروق عزت الزربا",
+    "name:ar": "فاروق عزت الزربا",
+    "name:en": "Dr Farouq Izzat Al-Zurba",
+    "website": "https://zurba.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4843420021,
+  "lat": 32.2242442,
+  "lon": 35.2327213,
+  "timestamp": "2017-09-02T13:16:53Z",
+  "version": 2,
+  "changeset": 51669773,
+  "user": "Johny Sabella",
+  "uid": 4075094,
+  "tags": {
+    "amenity": "doctors",
+    "name": "منزل الدكتور عثمان عثمان",
+    "name:ar": "منزل الدكتور عثمان عثمان",
+    "name:en": "Home of Dr. Othman Othman"
+  }
+},
+{
+  "type": "node",
+  "id": 4901729823,
+  "lat": 32.2203231,
+  "lon": 35.2617569,
+  "timestamp": "2018-01-22T17:43:10Z",
+  "version": 2,
+  "changeset": 55661686,
+  "user": "Humus015",
+  "uid": 3252237,
+  "tags": {
+    "amenity": "clinic",
+    "name": "عيادة ابراهيم جبر للاسنان",
+    "name:ar": "عيادة ابراهيم جبر للاسنان",
+    "name:en": "Ibrahim jabir dentist",
+    "name:it": "Ibrahim Jabir Dentist"
+  }
+},
+{
+  "type": "node",
+  "id": 4919923621,
+  "lat": 32.2182312,
+  "lon": 35.2691193,
+  "timestamp": "2017-06-17T01:22:09Z",
+  "version": 1,
+  "changeset": 49605470,
+  "user": "Ayman Qadri",
+  "uid": 5528893,
+  "tags": {
+    "addr:street": "King Faisal stereetشارع فيصل",
+    "amenity": "clinic",
+    "name": "مستوصف الرحمه",
+    "name:en": "Alrahmah patients friends",
+    "opening_hours": "Mo-Su 08:00-23:00"
+  }
+},
+{
+  "type": "node",
+  "id": 4921706121,
+  "lat": 32.2118149,
+  "lon": 35.2848936,
+  "timestamp": "2017-09-01T11:23:22Z",
+  "version": 2,
+  "changeset": 51640242,
+  "user": "Johny Sabella",
+  "uid": 4075094,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "وزارة الصحة - بلاطة البلد",
+    "name:ar": "وزارة الصحة - بلاطة البلد",
+    "name:en": "Ministry of Health - Tile Country"
+  }
+},
+{
+  "type": "node",
+  "id": 4955149321,
+  "lat": 32.2204308,
+  "lon": 35.2630520,
+  "timestamp": "2017-09-02T12:52:29Z",
+  "version": 2,
+  "changeset": 51669279,
+  "user": "Johny Sabella",
+  "uid": 4075094,
+  "tags": {
+    "addr:street": "Hitteen Street",
+    "amenity": "clinic",
+    "name": "الدكتور هاني النابلسي",
+    "name:ar": "الدكتور هاني النابلسي",
+    "name:en": "Dr. Hani Nabulsi"
+  }
+},
+{
+  "type": "node",
+  "id": 4976767621,
+  "lat": 32.2242588,
+  "lon": 35.2576180,
+  "timestamp": "2018-01-21T15:39:34Z",
+  "version": 2,
+  "changeset": 55630761,
+  "user": "Humus015",
+  "uid": 3252237,
+  "tags": {
+    "amenity": "clinic",
+    "name": "مركز علاج لطب الأسنان",
+    "name:ar": "مركز علاج لطب الأسنان",
+    "name:en": "Elaj Dental Center"
+  }
+},
+{
+  "type": "node",
+  "id": 5001105721,
+  "lat": 32.1792146,
+  "lon": 35.2154150,
+  "timestamp": "2017-07-29T06:46:20Z",
+  "version": 1,
+  "changeset": 50664665,
+  "user": "Dr Mohammad Saleh",
+  "uid": 6393863,
+  "tags": {
+    "addr:street": "main street",
+    "amenity": "doctors",
+    "name": "منزل الدكتور محمد أحمد صالح",
+    "name:ar": "منزل الدكتور محمد أحمد صالح",
+    "name:en": "Dr Mohammad Saleh's house"
+  }
+},
+{
+  "type": "node",
+  "id": 5181447222,
+  "lat": 32.2068423,
+  "lon": 35.2836983,
+  "timestamp": "2026-05-27T15:58:40Z",
+  "version": 4,
+  "changeset": 183263770,
+  "user": "TaggingReviewer",
+  "uid": 24122276,
+  "tags": {
+    "addr:street": "Al-Quds Street",
+    "alt_name:en": "Makkah Pharmacy",
+    "amenity": "pharmacy",
+    "name": "صيدلية مكه",
+    "name:ar": "صيدلية مكه",
+    "name:en": "Mecca Pharmacy",
+    "name:it": "Makkah"
+  }
+},
+{
+  "type": "node",
+  "id": 5181767222,
+  "lat": 32.2154955,
+  "lon": 35.2738683,
+  "timestamp": "2018-01-21T15:46:40Z",
+  "version": 2,
+  "changeset": 55630958,
+  "user": "Humus015",
+  "uid": 3252237,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "صيدلية نورة",
+    "name:en": "Noora pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 5185586921,
+  "lat": 32.2228103,
+  "lon": 35.2589586,
+  "timestamp": "2020-12-29T13:54:54Z",
+  "version": 2,
+  "changeset": 96606412,
+  "user": "AhmadHB",
+  "uid": 10182045,
+  "tags": {
+    "addr:city": "نابلس",
+    "amenity": "clinic",
+    "name": "عيادة د احسان جيطان"
+  }
+},
+{
+  "type": "node",
+  "id": 5185586922,
+  "lat": 32.1976554,
+  "lon": 35.2947496,
+  "timestamp": "2018-01-05T19:47:08Z",
+  "version": 2,
+  "changeset": 55195693,
+  "user": "SafwatHalaby_bot",
+  "uid": 5816834,
+  "tags": {
+    "addr:housenumber": "18",
+    "addr:street": "AL-Iqleeme Street",
+    "amenity": "doctors",
+    "name": "د.احسان جيطان",
+    "name:ar": "د.احسان جيطان",
+    "name:en": "Dr Ihsan Jitan"
+  }
+},
+{
+  "type": "node",
+  "id": 5200693023,
+  "lat": 32.2233015,
+  "lon": 35.2398105,
+  "timestamp": "2021-05-16T05:56:14Z",
+  "version": 3,
+  "changeset": 104754980,
+  "user": "pizzaiolo",
+  "uid": 1772368,
+  "tags": {
+    "addr:street": "شارع رفيديا",
+    "amenity": "hospital",
+    "name": "المستفى العربي التخصصي",
+    "name:ar": "المستشفى العربي التخصصي",
+    "name:en": "Specialized arab hospital",
+    "phone": "092353000",
+    "wikidata": "Q50356315"
+  }
+},
+{
+  "type": "node",
+  "id": 5226005021,
+  "lat": 32.2231927,
+  "lon": 35.2591955,
+  "timestamp": "2019-09-20T12:16:30Z",
+  "version": 2,
+  "changeset": 74715878,
+  "user": "Mais96",
+  "uid": 10315059,
+  "tags": {
+    "addr:street": "Sufyan Street",
+    "amenity": "pharmacy",
+    "name": "صيدلية سناء"
+  }
+},
+{
+  "type": "node",
+  "id": 5226005022,
+  "lat": 32.2230212,
+  "lon": 35.2585592,
+  "timestamp": "2020-12-29T13:54:49Z",
+  "version": 2,
+  "changeset": 96606405,
+  "user": "AhmadHB",
+  "uid": 10182045,
+  "tags": {
+    "addr:city": "نابلس",
+    "addr:street": "Sufian Street",
+    "amenity": "pharmacy",
+    "name": "مستودع المستقبل"
+  }
+},
+{
+  "type": "node",
+  "id": 5233744421,
+  "lat": 32.2216753,
+  "lon": 35.2599976,
+  "timestamp": "2020-12-29T13:53:41Z",
+  "version": 2,
+  "changeset": 96606332,
+  "user": "AhmadHB",
+  "uid": 10182045,
+  "tags": {
+    "addr:city": "نابلس",
+    "amenity": "doctors",
+    "name": "عيادة الدكتور محمد رامز الخياط"
+  }
+},
+{
+  "type": "node",
+  "id": 5283315121,
+  "lat": 32.1577889,
+  "lon": 35.2249029,
+  "timestamp": "2017-12-14T05:35:01Z",
+  "version": 1,
+  "changeset": 54615000,
+  "user": "Dr-atef Elamer",
+  "uid": 6878543,
+  "tags": {
+    "amenity": "doctors",
+    "name": "عيادة الدكتور عاطف الصفدي",
+    "name:en": "Dr.atef clinic"
+  }
+},
+{
+  "type": "node",
+  "id": 5285813826,
+  "lat": 32.2520728,
+  "lon": 35.2690303,
+  "timestamp": "2017-12-15T12:38:49Z",
+  "version": 1,
+  "changeset": 54652220,
+  "user": "AshrafSawalha",
+  "uid": 4450327,
+  "tags": {
+    "amenity": "clinic",
+    "name": "الدكتور شجيع ياسين - Dr. Shaji'e Yasin"
+  }
+},
+{
+  "type": "node",
+  "id": 5313975723,
+  "lat": 32.2274899,
+  "lon": 35.2197937,
+  "timestamp": "2020-12-09T02:14:58Z",
+  "version": 3,
+  "changeset": 95518273,
+  "user": "نوراحمد",
+  "uid": 12066154,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "صيدلية الأكاديمية"
+  }
+},
+{
+  "type": "node",
+  "id": 5315485923,
+  "lat": 32.2911133,
+  "lon": 35.3453395,
+  "timestamp": "2018-01-01T22:45:23Z",
+  "version": 1,
+  "changeset": 55088105,
+  "user": "Anwaar Mahasnah",
+  "uid": 7409175,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "صيدلية روان",
+    "name:en": "rawan pharmacy",
+    "opening_hours": "Sa-Th 09:00-21:00; Fr 15:30-21:00",
+    "operator": "Rawan",
+    "phone": "092578287"
+  }
+},
+{
+  "type": "node",
+  "id": 5318288524,
+  "lat": 32.2902525,
+  "lon": 35.3437785,
+  "timestamp": "2018-01-03T12:22:24Z",
+  "version": 1,
+  "changeset": 55127485,
+  "user": "Anwaar Mahasnah",
+  "uid": 7409175,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "صيدلية روان",
+    "name:en": "Rawan pharmacy",
+    "opening_hours": "Sa-Th 09:00-21:00; Fr 15:30-21:00",
+    "operator": "Rawan",
+    "phone": "092578287"
+  }
+},
+{
+  "type": "node",
+  "id": 5352473342,
+  "lat": 32.2185228,
+  "lon": 35.2652348,
+  "timestamp": "2018-01-21T11:55:38Z",
+  "version": 1,
+  "changeset": 55625772,
+  "user": "Humus015",
+  "uid": 3252237,
+  "tags": {
+    "amenity": "pharmacy",
+    "name:en": "Majdi"
+  }
+},
+{
+  "type": "node",
+  "id": 5352490122,
+  "lat": 32.2206778,
+  "lon": 35.2634217,
+  "timestamp": "2018-01-21T11:55:48Z",
+  "version": 1,
+  "changeset": 55625772,
+  "user": "Humus015",
+  "uid": 3252237,
+  "tags": {
+    "amenity": "pharmacy",
+    "name:en": "Al Kamal"
+  }
+},
+{
+  "type": "node",
+  "id": 5367809664,
+  "lat": 32.2209987,
+  "lon": 35.2601539,
+  "timestamp": "2023-03-23T18:03:01Z",
+  "version": 4,
+  "changeset": 134034452,
+  "user": "davidmguest",
+  "uid": 4221879,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "صيدلية حسن",
+    "name:en": "Hassan Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 5405639424,
+  "lat": 32.1446071,
+  "lon": 35.2547188,
+  "timestamp": "2018-02-11T16:56:06Z",
+  "version": 1,
+  "changeset": 56268479,
+  "user": "Fawaz Bitar",
+  "uid": 4310985,
+  "tags": {
+    "amenity": "clinic",
+    "internet_access": "wlan",
+    "name": "مركز إسعاف الهلال الأحمر",
+    "name:en": "red crescent ambulance station",
+    "opening_hours": "24/7",
+    "operator": "Palestine Red Crescent Society",
+    "phone": "092380399"
+  }
+},
+{
+  "type": "node",
+  "id": 5405639426,
+  "lat": 32.2220969,
+  "lon": 35.2481820,
+  "timestamp": "2018-02-11T16:56:07Z",
+  "version": 1,
+  "changeset": 56268479,
+  "user": "Fawaz Bitar",
+  "uid": 4310985,
+  "tags": {
+    "addr:street": "16 th Street",
+    "amenity": "hospital",
+    "name": "بيت المسنين الهلال الأحمر",
+    "name:en": "jeriatric house red crescent",
+    "opening_hours": "24/7",
+    "phone": "092386606",
+    "website": "http://www.prcsn.ps"
+  }
+},
+{
+  "type": "node",
+  "id": 5458133521,
+  "lat": 32.1785860,
+  "lon": 35.2152780,
+  "timestamp": "2018-03-06T04:07:55Z",
+  "version": 1,
+  "changeset": 56921735,
+  "user": "Omâŕ Khắlỉfą",
+  "uid": 7710051,
+  "tags": {
+    "amenity": "doctors",
+    "name": "عيادة الدكتور علي خليفة",
+    "name:en": "Ali Khalifa's Clinic"
+  }
+},
+{
+  "type": "node",
+  "id": 5582520722,
+  "lat": 32.2210026,
+  "lon": 35.2421352,
+  "timestamp": "2023-03-18T08:14:08Z",
+  "version": 2,
+  "changeset": 133813602,
+  "user": "davidmguest",
+  "uid": 4221879,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "صيدلية طبنجة",
+    "name:en": "Tabanjeh Pharmacy",
+    "opening_hours": "Sa-Th 10:00-00:00",
+    "phone": "092351570"
+  }
+},
+{
+  "type": "node",
+  "id": 5645800821,
+  "lat": 32.1570809,
+  "lon": 35.2765981,
+  "timestamp": "2018-05-27T13:08:42Z",
+  "version": 1,
+  "changeset": 59313203,
+  "user": "Naseem Batyah",
+  "uid": 6978008,
+  "tags": {
+    "addr:street": "Odala Street",
+    "amenity": "pharmacy",
+    "name": "صيدلية نور الخافظ"
+  }
+},
+{
+  "type": "node",
+  "id": 5645800921,
+  "lat": 32.1619637,
+  "lon": 35.2887914,
+  "timestamp": "2018-05-27T13:08:42Z",
+  "version": 1,
+  "changeset": 59313203,
+  "user": "Naseem Batyah",
+  "uid": 6978008,
+  "tags": {
+    "addr:street": "شارع عورتا",
+    "amenity": "pharmacy",
+    "name": "صيدلية النصر"
+  }
+},
+{
+  "type": "node",
+  "id": 5667327122,
+  "lat": 32.2873657,
+  "lon": 35.2169441,
+  "timestamp": "2018-06-05T17:18:46Z",
+  "version": 1,
+  "changeset": 59575852,
+  "user": "Naseem Batyah",
+  "uid": 6978008,
+  "tags": {
+    "addr:housenumber": "‭‬092531383",
+    "addr:street": "Bait Imrin-Yasid",
+    "amenity": "pharmacy",
+    "name": "صيدلية هادي الجديدة",
+    "name:en": "صيدلية هادي"
+  }
+},
+{
+  "type": "node",
+  "id": 5743634721,
+  "lat": 32.2230967,
+  "lon": 35.2577470,
+  "timestamp": "2020-12-29T13:54:57Z",
+  "version": 2,
+  "changeset": 96606418,
+  "user": "AhmadHB",
+  "uid": 10182045,
+  "tags": {
+    "addr:city": "نابلس",
+    "addr:housenumber": "عمارة الصفوه 4",
+    "addr:street": "Sufyan Street",
+    "amenity": "clinic",
+    "name": "مركز ديما للإخصاب",
+    "name:en": "Dima IVF Center",
+    "opening_hours": "Sa-Th 08:00-16:00",
+    "phone": "092389292"
+  }
+},
+{
+  "type": "node",
+  "id": 5999964388,
+  "lat": 32.2192346,
+  "lon": 35.2366165,
+  "timestamp": "2018-10-20T10:30:45Z",
+  "version": 1,
+  "changeset": 63700262,
+  "user": "Mamoon2018",
+  "uid": 8732142,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "صيدلية المخفيه"
+  }
+},
+{
+  "type": "node",
+  "id": 5999965286,
+  "lat": 32.2213524,
+  "lon": 35.2598101,
+  "timestamp": "2020-12-29T13:52:59Z",
+  "version": 2,
+  "changeset": 96606283,
+  "user": "AhmadHB",
+  "uid": 10182045,
+  "tags": {
+    "addr:city": "نابلس",
+    "amenity": "pharmacy",
+    "name": "صيدلية الشخشير"
+  }
+},
+{
+  "type": "node",
+  "id": 5999965287,
+  "lat": 32.2211258,
+  "lon": 35.2582297,
+  "timestamp": "2020-12-29T13:52:49Z",
+  "version": 2,
+  "changeset": 96606275,
+  "user": "AhmadHB",
+  "uid": 10182045,
+  "tags": {
+    "addr:city": "نابلس",
+    "amenity": "pharmacy",
+    "name": "صيدلية خورشيد"
+  }
+},
+{
+  "type": "node",
+  "id": 5999966385,
+  "lat": 32.2322247,
+  "lon": 35.2427668,
+  "timestamp": "2018-10-20T10:31:17Z",
+  "version": 1,
+  "changeset": 63700262,
+  "user": "Mamoon2018",
+  "uid": 8732142,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "صيدلية دار الدواء"
+  }
+},
+{
+  "type": "node",
+  "id": 5999983585,
+  "lat": 32.1482740,
+  "lon": 35.2513365,
+  "timestamp": "2018-10-20T10:40:41Z",
+  "version": 1,
+  "changeset": 63700502,
+  "user": "Mamoon2018",
+  "uid": 8732142,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "صيدلية عينابوس"
+  }
+},
+{
+  "type": "node",
+  "id": 6012423385,
+  "lat": 32.2215852,
+  "lon": 35.2593492,
+  "timestamp": "2023-03-21T08:15:59Z",
+  "version": 2,
+  "changeset": 133928693,
+  "user": "davidmguest",
+  "uid": 4221879,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "صيدلية",
+    "name:ar": "صيدلية الوليد",
+    "name:en": "Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 6013018585,
+  "lat": 32.2210994,
+  "lon": 35.2592697,
+  "timestamp": "2020-12-29T13:52:52Z",
+  "version": 2,
+  "changeset": 96606278,
+  "user": "AhmadHB",
+  "uid": 10182045,
+  "tags": {
+    "addr:city": "نابلس",
+    "amenity": "pharmacy",
+    "name": "صيدلية شرف"
+  }
+},
+{
+  "type": "node",
+  "id": 6013018586,
+  "lat": 32.2291206,
+  "lon": 35.2502783,
+  "timestamp": "2023-03-22T11:37:07Z",
+  "version": 2,
+  "changeset": 133974446,
+  "user": "davidmguest",
+  "uid": 4221879,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "صيدلية الرحمة",
+    "name:en": "Al-Rahma Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 6013018687,
+  "lat": 32.2239335,
+  "lon": 35.2501516,
+  "timestamp": "2023-03-26T19:23:42Z",
+  "version": 2,
+  "changeset": 134149186,
+  "user": "davidmguest",
+  "uid": 4221879,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "صيدلية فواز",
+    "name:en": "Fawaz Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 6013018688,
+  "lat": 32.2207845,
+  "lon": 35.2646142,
+  "timestamp": "2018-10-25T14:52:44Z",
+  "version": 1,
+  "changeset": 63870495,
+  "user": "Mamoon2018",
+  "uid": 8732142,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "صيدلية الحنبلي"
+  }
+},
+{
+  "type": "node",
+  "id": 6013018885,
+  "lat": 32.2253690,
+  "lon": 35.2088237,
+  "timestamp": "2018-10-25T14:52:41Z",
+  "version": 1,
+  "changeset": 63870495,
+  "user": "Mamoon2018",
+  "uid": 8732142,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "صيدلية لانا كير"
+  }
+},
+{
+  "type": "node",
+  "id": 6037364086,
+  "lat": 32.2158694,
+  "lon": 35.1693834,
+  "timestamp": "2020-05-16T17:14:54Z",
+  "version": 2,
+  "changeset": 85311424,
+  "user": "SafwatHalaby",
+  "uid": 2138064,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "صيدلية جيت",
+    "name:ar": "صيدلية جيت"
+  }
+},
+{
+  "type": "node",
+  "id": 6274201585,
+  "lat": 32.2255385,
+  "lon": 35.2418155,
+  "timestamp": "2019-02-12T12:55:30Z",
+  "version": 1,
+  "changeset": 67130702,
+  "user": "Mamoon2018",
+  "uid": 8732142,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "صيدلية المعتصم"
+  }
+},
+{
+  "type": "node",
+  "id": 6323501685,
+  "lat": 32.2260517,
+  "lon": 35.2301400,
+  "timestamp": "2019-03-07T17:25:27Z",
+  "version": 1,
+  "changeset": 67891854,
+  "user": "be_batta",
+  "uid": 2080637,
+  "tags": {
+    "amenity": "dentist",
+    "name": "عياده د. معدي قاعور",
+    "name:ar": "عياده د. مهدي قاعور",
+    "name:en": "Dr.Mahdi qaoor"
+  }
+},
+{
+  "type": "node",
+  "id": 6390534085,
+  "lat": 32.2326714,
+  "lon": 35.2502543,
+  "timestamp": "2019-04-08T11:02:51Z",
+  "version": 1,
+  "changeset": 69002263,
+  "user": "Mamoon2018",
+  "uid": 8732142,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "صيدلية الغدير"
+  }
+},
+{
+  "type": "node",
+  "id": 6405591685,
+  "lat": 32.2035942,
+  "lon": 35.2867633,
+  "timestamp": "2019-04-15T04:22:49Z",
+  "version": 1,
+  "changeset": 69220028,
+  "user": "Shehadeh",
+  "uid": 9631076,
+  "tags": {
+    "amenity": "dentist",
+    "name": "عيادة د. محمد خالد شحادة",
+    "name:en": "Sh7adehClinic",
+    "phone": "0568336048"
+  }
+},
+{
+  "type": "node",
+  "id": 6597003885,
+  "lat": 32.2106997,
+  "lon": 35.2531770,
+  "timestamp": "2019-07-08T15:47:39Z",
+  "version": 1,
+  "changeset": 72020636,
+  "user": "أآبےو تہيہمے",
+  "uid": 10139352,
+  "tags": {
+    "amenity": "clinic",
+    "name": "مستشفى الأمل للتأهيل"
+  }
+},
+{
+  "type": "node",
+  "id": 6811975985,
+  "lat": 32.2239524,
+  "lon": 35.2555775,
+  "timestamp": "2019-09-20T12:10:01Z",
+  "version": 1,
+  "changeset": 74715652,
+  "user": "Mais96",
+  "uid": 10315059,
+  "tags": {
+    "addr:street": "شارع البساتين",
+    "amenity": "clinic",
+    "internet_access": "wlan",
+    "name": "عيادة الدكتورة ولاء سعد الدين",
+    "name:en": "Derma clinic"
+  }
+},
+{
+  "type": "node",
+  "id": 6811978287,
+  "lat": 32.2210125,
+  "lon": 35.2596791,
+  "timestamp": "2020-12-29T13:52:56Z",
+  "version": 2,
+  "changeset": 96606280,
+  "user": "AhmadHB",
+  "uid": 10182045,
+  "tags": {
+    "addr:city": "نابلس",
+    "amenity": "pharmacy",
+    "name": "صيدلية انعام"
+  }
+},
+{
+  "type": "node",
+  "id": 6832307686,
+  "lat": 32.1766492,
+  "lon": 35.3357156,
+  "timestamp": "2019-09-28T09:47:42Z",
+  "version": 1,
+  "changeset": 75035805,
+  "user": "Mamoon2018",
+  "uid": 8732142,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "صيدلية الترياق"
+  }
+},
+{
+  "type": "node",
+  "id": 6966245122,
+  "lat": 32.2230858,
+  "lon": 35.2346378,
+  "timestamp": "2019-11-11T11:20:40Z",
+  "version": 1,
+  "changeset": 76903655,
+  "user": "sulieman nwaiser",
+  "uid": 4644211,
+  "tags": {
+    "addr:street": "شارع رفيديا",
+    "amenity": "clinic",
+    "name": "غراند سنتر",
+    "name:en": "grand center",
+    "phone": "092353724"
+  }
+},
+{
+  "type": "node",
+  "id": 7302015185,
+  "lat": 32.2925402,
+  "lon": 35.3454238,
+  "timestamp": "2020-03-17T12:55:28Z",
+  "version": 1,
+  "changeset": 82303110,
+  "user": "Muneer K Sobh",
+  "uid": 10908344,
+  "tags": {
+    "amenity": "hospital",
+    "name": "عيادة مخيم الفارعة ( الوكالة)"
+  }
+},
+{
+  "type": "node",
+  "id": 7464557685,
+  "lat": 32.2237037,
+  "lon": 35.2580525,
+  "timestamp": "2020-05-13T02:29:59Z",
+  "version": 2,
+  "changeset": 85112273,
+  "user": "b-jazz-bot",
+  "uid": 9451067,
+  "tags": {
+    "addr:postcode": "00970",
+    "addr:street": "Sufian Street",
+    "amenity": "dentist",
+    "email": "dr.mohammad_shehadeh@hotmail.com",
+    "name": "عيادة د. محمد شحادة و د. براءة دسوقي",
+    "name:en": "Sh7adehClinic",
+    "phone": "0568336048",
+    "website": "https://facebook.com/Sh7adehClinic"
+  }
+},
+{
+  "type": "node",
+  "id": 7570887985,
+  "lat": 32.2152504,
+  "lon": 35.2393712,
+  "timestamp": "2020-06-04T03:26:37Z",
+  "version": 2,
+  "changeset": 86160503,
+  "user": "b-jazz-bot",
+  "uid": 9451067,
+  "tags": {
+    "addr:street": "نابلس الجديدة",
+    "amenity": "pharmacy",
+    "email": "demaidipharm@gmail.com",
+    "name": "صيدلية الضميدي",
+    "name:en": "Demaidi Pharm",
+    "opening_hours": "Mo-Su 09:00-00:00",
+    "phone": "092377701",
+    "website": "https://demaidipharm.business.site/"
+  }
+},
+{
+  "type": "node",
+  "id": 7600038793,
+  "lat": 32.2292729,
+  "lon": 35.2567287,
+  "timestamp": "2020-06-07T13:36:58Z",
+  "version": 1,
+  "changeset": 86308352,
+  "user": "Mais96",
+  "uid": 10315059,
+  "tags": {
+    "addr:housenumber": "09/2370647",
+    "addr:street": "شارع الاتحاد",
+    "amenity": "pharmacy",
+    "name": "صيدلية المها",
+    "phone": "2370647"
+  }
+},
+{
+  "type": "node",
+  "id": 7794300485,
+  "lat": 32.2240932,
+  "lon": 35.2437381,
+  "timestamp": "2020-08-07T11:25:26Z",
+  "version": 1,
+  "changeset": 89089442,
+  "user": "sulieman nwaiser",
+  "uid": 4644211,
+  "tags": {
+    "amenity": "clinic",
+    "name": "عياده نويصر للأسنان",
+    "name:en": "Nwaiser dental clinic"
+  }
+},
+{
+  "type": "node",
+  "id": 7830446586,
+  "lat": 32.2257329,
+  "lon": 35.2409873,
+  "timestamp": "2020-08-20T19:15:09Z",
+  "version": 1,
+  "changeset": 89708514,
+  "user": "Ihab Qasemsulaiman",
+  "uid": 10097849,
+  "tags": {
+    "amenity": "clinic",
+    "name": "مستشفى رفيديا",
+    "name:en": "Rafedia hospital"
+  }
+},
+{
+  "type": "node",
+  "id": 8341497204,
+  "lat": 32.2515712,
+  "lon": 35.2684770,
+  "timestamp": "2021-06-26T12:14:43Z",
+  "version": 3,
+  "changeset": 107000463,
+  "user": "zstadler",
+  "uid": 3127,
+  "tags": {
+    "addr:city": "عصيره الشماليّه",
+    "addr:country": "PS",
+    "amenity": "clinic",
+    "description": "العيادة التخصصيه لطب الاطفال د. حمزة السايح أخصائي طب الأطفال وحديثي الولاده البورد الفلسطيني مستشفى النجاح سابقا",
+    "email": "dr.hamza.alsayeh@gmail.com",
+    "healthcare": "clinic",
+    "healthcare:speciality": "pediatrician;new_born",
+    "name": "عيادة الدكتور حمزة للأطفال",
+    "name:en": "Hamza Kids Clinic",
+    "opening_hours": "15:00-21:00",
+    "phone": "+97 0597 181616"
+  }
+},
+{
+  "type": "node",
+  "id": 8391971717,
+  "lat": 32.2367374,
+  "lon": 35.2327041,
+  "timestamp": "2025-10-10T13:28:01Z",
+  "version": 2,
+  "changeset": 173095207,
+  "user": "Magadan",
+  "uid": 93696,
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "internet_access": "wlan",
+    "name": "مركز إسعاف غرب نابلس",
+    "name:ar": "مركز إسعاف غرب نابلس",
+    "name:de": "Ambulanzzentrum",
+    "name:en": "Ambulance Center"
+  }
+},
+{
+  "type": "node",
+  "id": 8401981317,
+  "lat": 32.2921704,
+  "lon": 35.3452014,
+  "timestamp": "2021-02-07T13:22:31Z",
+  "version": 1,
+  "changeset": 98849607,
+  "user": "Nedal Sawalmeh",
+  "uid": 12620552,
+  "tags": {
+    "amenity": "pharmacy",
+    "phone": "059-8979013"
+  }
+},
+{
+  "type": "node",
+  "id": 8401981417,
+  "lat": 32.2921498,
+  "lon": 35.3451928,
+  "timestamp": "2021-02-07T13:22:32Z",
+  "version": 1,
+  "changeset": 98849607,
+  "user": "Nedal Sawalmeh",
+  "uid": 12620552,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "صيدلية العايد",
+    "name:en": "Al Ayed Pharmacy",
+    "phone": "059-8979013"
+  }
+},
+{
+  "type": "node",
+  "id": 9887050917,
+  "lat": 32.2528069,
+  "lon": 35.1901768,
+  "timestamp": "2022-07-14T10:55:33Z",
+  "version": 1,
+  "changeset": 123603582,
+  "user": "Nofal1997",
+  "uid": 16542493,
+  "tags": {
+    "amenity": "clinic",
+    "name": "عيادة ديرشرف"
+  }
+},
+{
+  "type": "node",
+  "id": 10872143306,
+  "lat": 32.2358706,
+  "lon": 35.2324804,
+  "timestamp": "2023-05-05T21:42:14Z",
+  "version": 1,
+  "changeset": 135757820,
+  "user": "balqeeskh",
+  "uid": 6306047,
+  "tags": {
+    "amenity": "doctors",
+    "name": "مجمع الحكيم الطبي"
+  }
+},
+{
+  "type": "node",
+  "id": 11764767469,
+  "lat": 32.2222627,
+  "lon": 35.2582551,
+  "timestamp": "2024-03-26T21:33:09Z",
+  "version": 1,
+  "changeset": 149196439,
+  "user": "Imad Aqqad",
+  "uid": 21246174,
+  "tags": {
+    "addr:street": "شارع فلسطين",
+    "amenity": "clinic",
+    "internet_access": "wlan",
+    "name:en": "عيادة العقاد لطب وجراحة العيون",
+    "opening_hours": "Fr-We 08:30-14:00",
+    "phone": "092379721"
+  }
+},
+{
+  "type": "way",
+  "id": 433076784,
+  "timestamp": "2022-05-19T15:58:55Z",
+  "version": 3,
+  "changeset": 121202496,
+  "user": "Fred73000",
+  "uid": 8101879,
+  "bounds": {
+    "minlat": 32.2203191,
+    "minlon": 35.2466619,
+    "maxlat": 32.2207619,
+    "maxlon": 35.2469701
+  },
+  "nodes": [
+    432035994,
+    4319849518,
+    4319849513,
+    4319849141,
+    432035994
+  ],
+  "geometry": [
+    { "lat": 32.2203327, "lon": 35.2466619 },
+    { "lat": 32.2207619, "lon": 35.2466912 },
+    { "lat": 32.2207483, "lon": 35.2469701 },
+    { "lat": 32.2203191, "lon": 35.2469408 },
+    { "lat": 32.2203327, "lon": 35.2466619 }
+  ],
+  "tags": {
+    "building": "hospital",
+    "description": "Nablus Specialest",
+    "healthcare": "hospital",
+    "name": "مستشفى نابلس التخصصي",
+    "name:ar": "نابلس التخصصي",
+    "wikidata": "Q6856626"
+  }
+},
+{
+  "type": "way",
+  "id": 625067706,
+  "timestamp": "2026-12-09T03:51:11Z",
+  "version": 4,
+  "changeset": 193038629,
+  "user": "happilymappingrway",
+  "uid": 18709745,
+  "bounds": {
+    "minlat": 32.2388980,
+    "minlon": 35.2455752,
+    "maxlat": 32.2402953,
+    "maxlon": 35.2461454
+  },
+  "nodes": [
+    5901795405,
+    5901795406,
+    5901795407,
+    5901795408,
+    5901795409,
+    5901795410,
+    5901795411,
+    5901795412,
+    5901795413,
+    14468451031,
+    14468451032,
+    5901795414,
+    5901795415,
+    5901795416,
+    5901795417,
+    5901795418,
+    5901795419,
+    5901795420,
+    5901795421,
+    5901795422,
+    5901795405
+  ],
+  "geometry": [
+    { "lat": 32.2402953, "lon": 35.2460139 },
+    { "lat": 32.2402875, "lon": 35.2455775 },
+    { "lat": 32.2396702, "lon": 35.2455929 },
+    { "lat": 32.2396747, "lon": 35.2458413 },
+    { "lat": 32.2395043, "lon": 35.2458456 },
+    { "lat": 32.2395032, "lon": 35.2457851 },
+    { "lat": 32.2393588, "lon": 35.2457887 },
+    { "lat": 32.2393605, "lon": 35.2458830 },
+    { "lat": 32.2392310, "lon": 35.2458863 },
+    { "lat": 32.2392274, "lon": 35.2456870 },
+    { "lat": 32.2392598, "lon": 35.2456861 },
+    { "lat": 32.2392578, "lon": 35.2455752 },
+    { "lat": 32.2389800, "lon": 35.2455822 },
+    { "lat": 32.2389816, "lon": 35.2456744 },
+    { "lat": 32.2388980, "lon": 35.2456765 },
+    { "lat": 32.2389013, "lon": 35.2458572 },
+    { "lat": 32.2389491, "lon": 35.2458560 },
+    { "lat": 32.2389543, "lon": 35.2461454 },
+    { "lat": 32.2392311, "lon": 35.2461384 },
+    { "lat": 32.2392293, "lon": 35.2460405 },
+    { "lat": 32.2402953, "lon": 35.2460139 }
+  ],
+  "tags": {
+    "building": "hospital",
+    "name": "مستشفى النجاح الوطني الجامعي",
+    "name:ar": "مستشفى النجاح الوطني الجامعي",
+    "wikidata": "Q20423478"
+  }
+},
+{
+  "type": "way",
+  "id": 1223060504,
+  "timestamp": "2023-11-12T21:15:27Z",
+  "version": 1,
+  "changeset": 143948626,
+  "user": "Diana Enab",
+  "uid": 20582283,
+  "bounds": {
+    "minlat": 32.2250327,
+    "minlon": 35.2406754,
+    "maxlat": 32.2256644,
+    "maxlon": 35.2415326
+  },
+  "nodes": [
+    11345171753,
+    11345171754,
+    11345171755,
+    11345171756,
+    11345171757,
+    11345171758,
+    11345171759,
+    11345171760,
+    11345171761,
+    11345171762,
+    11345171763,
+    11345171764,
+    11345171765,
+    11345171753
+  ],
+  "geometry": [
+    { "lat": 32.2250985, "lon": 35.2406754 },
+    { "lat": 32.2254672, "lon": 35.2407987 },
+    { "lat": 32.2254520, "lon": 35.2408618 },
+    { "lat": 32.2256400, "lon": 35.2409247 },
+    { "lat": 32.2255654, "lon": 35.2412363 },
+    { "lat": 32.2256644, "lon": 35.2412695 },
+    { "lat": 32.2256014, "lon": 35.2415326 },
+    { "lat": 32.2253689, "lon": 35.2414548 },
+    { "lat": 32.2254078, "lon": 35.2412924 },
+    { "lat": 32.2251643, "lon": 35.2412109 },
+    { "lat": 32.2251038, "lon": 35.2411588 },
+    { "lat": 32.2251447, "lon": 35.2409877 },
+    { "lat": 32.2250327, "lon": 35.2409503 },
+    { "lat": 32.2250985, "lon": 35.2406754 }
+  ],
+  "tags": {
+    "building": "hospital",
+    "building:levels": "4",
+    "height": "15"
+  }
+},
+{
+  "type": "way",
+  "id": 1591809501,
+  "timestamp": "2026-12-09T04:37:05Z",
+  "version": 1,
+  "changeset": 193039614,
+  "user": "happilymappingrway",
+  "uid": 18709745,
+  "bounds": {
+    "minlat": 32.2121226,
+    "minlon": 35.2721177,
+    "maxlat": 32.2129582,
+    "maxlon": 35.2731940
+  },
+  "nodes": [
+    14468754115,
+    14468754116,
+    14468754117,
+    14468754118,
+    14468754119,
+    14468754120,
+    14468754121,
+    14468754115
+  ],
+  "geometry": [
+    { "lat": 32.2125158, "lon": 35.2721177 },
+    { "lat": 32.2129324, "lon": 35.2721688 },
+    { "lat": 32.2129195, "lon": 35.2724992 },
+    { "lat": 32.2129582, "lon": 35.2727893 },
+    { "lat": 32.2125355, "lon": 35.2730704 },
+    { "lat": 32.2123347, "lon": 35.2731940 },
+    { "lat": 32.2121226, "lon": 35.2725117 },
+    { "lat": 32.2125158, "lon": 35.2721177 }
+  ],
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital"
+  }
+}
+
+  ]
+}

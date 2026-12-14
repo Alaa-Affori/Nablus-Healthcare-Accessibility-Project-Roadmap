@@ -1,0 +1,44 @@
+{
+  "dataset": "GHS-POP R2023A, WGS84 3 arc-second tiles, tile R6_C22 (approx. 29.1-39.1N, 30-40E)",
+  "reference_years": [
+    2020,
+    2025
+  ],
+  "licence": "CC BY 4.0, (c) European Union 1995-2026. Schiavina M., Freire S., Carioli A., MacManus K. (2023) GHS-POP R2023A, doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE.",
+  "download_date": "2026-12-13",
+  "files": [
+    {
+      "file": "GHS_POP_E2020_GLOBE_R2023A_4326_3ss_V1_0_R6_C22.zip",
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2020_GLOBE_R2023A_4326_3ss/V1-0/tiles/GHS_POP_E2020_GLOBE_R2023A_4326_3ss_V1_0_R6_C22.zip",
+      "bytes": 73475734,
+      "sha256": "f3f58df3332d4f09ace1cd390236a2dac993236a4d7a54182d89cad66f925fde",
+      "http_last_modified": "Tue, 24 Sep 2024 14:32:36 GMT",
+      "http_etag": "\"4612696-622de6077e48e\"",
+      "retrieved_utc": "2026-12-13T15:39:00+00:00"
+    },
+    {
+      "file": "GHS_POP_E2025_GLOBE_R2023A_4326_3ss_V1_0_R6_C22.zip",
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_4326_3ss/V1-0/tiles/GHS_POP_E2025_GLOBE_R2023A_4326_3ss_V1_0_R6_C22.zip",
+      "bytes": 75703530,
+      "sha256": "85a92944cddc9a68750a457b7c44a2fc9a9dd6700d845268c7fd6b5fd6752b2c",
+      "http_last_modified": "Tue, 24 Sep 2024 14:35:32 GMT",
+      "http_etag": "\"48324ea-622de6af11442\"",
+      "retrieved_utc": "2026-12-13T15:39:46+00:00"
+    },
+    {
+      "file": "copyright.txt",
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2020_GLOBE_R2023A_4326_3ss/copyright.txt",
+      "bytes": 540,
+      "sha256": "f20723519a580fb35b3499870f0b1baea54f483195105416e547f0014f1610d2",
+      "http_last_modified": "Thu, 05 Mar 2026 12:26:53 GMT",
+      "http_etag": "\"21c-64c460d3bfd35\"",
+      "retrieved_utc": "2026-12-13T15:39:46+00:00"
+    }
+  ],
+  "sha256": {
+    "GHS_POP_E2020_GLOBE_R2023A_4326_3ss_V1_0_R6_C22.zip": "f3f58df3332d4f09ace1cd390236a2dac993236a4d7a54182d89cad66f925fde",
+    "GHS_POP_E2025_GLOBE_R2023A_4326_3ss_V1_0_R6_C22.zip": "85a92944cddc9a68750a457b7c44a2fc9a9dd6700d845268c7fd6b5fd6752b2c",
+    "copyright.txt": "f20723519a580fb35b3499870f0b1baea54f483195105416e547f0014f1610d2"
+  },
+  "script": "analysis/07_phase2a_acquire_data.py"
+}

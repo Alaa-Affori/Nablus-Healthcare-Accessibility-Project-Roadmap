@@ -1,0 +1,24 @@
+{
+  "dataset": "Copernicus DEM GLO-30 Public (DSM)",
+  "tile": "N32 E035, 1 arc-second, COG",
+  "source": "AWS Open Data bucket copernicus-dem-30m",
+  "vertical_datum": "EGM2008",
+  "licence": "Copernicus DEM GLO-30 Public: free licence (COPDEM-30 licence). (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "note": "Digital SURFACE model (includes buildings/trees); FABDEM is derived from Copernicus 2021_1",
+  "download_date": "2026-12-13",
+  "files": [
+    {
+      "file": "Copernicus_DSM_COG_10_N32_00_E035_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_E035_00_DEM/Copernicus_DSM_COG_10_N32_00_E035_00_DEM.tif",
+      "bytes": 44324196,
+      "sha256": "5b088dc8b6d9fab50873ea6daf7459141b4ee2e52cdd23b73297adf6bf602d22",
+      "http_last_modified": "Mon, 09 May 2022 14:15:38 GMT",
+      "http_etag": "\"e7fd058d905df16b6a3499592d9a3ed9\"",
+      "retrieved_utc": "2026-12-13T15:37:40+00:00"
+    }
+  ],
+  "sha256": {
+    "Copernicus_DSM_COG_10_N32_00_E035_00_DEM.tif": "5b088dc8b6d9fab50873ea6daf7459141b4ee2e52cdd23b73297adf6bf602d22"
+  },
+  "script": "analysis/07_phase2a_acquire_data.py"
+}

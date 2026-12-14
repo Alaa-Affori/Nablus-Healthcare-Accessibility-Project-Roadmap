@@ -1,0 +1,561 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-13T11:24:21Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 432082515,
+  "lat": 32.2144066,
+  "lon": 35.1786817,
+  "timestamp": "2024-08-18T05:31:15Z",
+  "version": 5,
+  "changeset": 155397192,
+  "user": "HDunn",
+  "uid": 1653199,
+  "tags": {
+    "barrier": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 432097556,
+  "lat": 32.1892463,
+  "lon": 35.2305047,
+  "timestamp": "2026-09-13T14:00:48Z",
+  "version": 2,
+  "changeset": 188963441,
+  "user": "Ilanride22",
+  "uid": 2376044,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 432109161,
+  "lat": 32.1995526,
+  "lon": 35.3178888,
+  "timestamp": "2017-06-15T06:25:23Z",
+  "version": 3,
+  "changeset": 49548816,
+  "user": "SafwatHalaby_bot",
+  "uid": 5816834,
+  "tags": {
+    "barrier": "border_control",
+    "name": "Israeli Check Point",
+    "name:ar": "نقطة تفتيش اسرائيلية",
+    "name:en": "Israeli Check Point"
+  }
+},
+{
+  "type": "node",
+  "id": 432123706,
+  "lat": 32.1780141,
+  "lon": 35.2734519,
+  "timestamp": "2026-09-09T13:20:09Z",
+  "version": 7,
+  "changeset": 188773518,
+  "user": "hatul",
+  "uid": 686490,
+  "tags": {
+    "military": "checkpoint",
+    "name": "Hawwarah Israili Check Point",
+    "name:ar": "نقطة تفتيش حوارة العسكرية الاسرائيلية",
+    "name:en": "Hawwarah Israili Check Point"
+  }
+},
+{
+  "type": "node",
+  "id": 432160867,
+  "lat": 32.2117459,
+  "lon": 35.3195531,
+  "timestamp": "2023-03-10T20:17:21Z",
+  "version": 2,
+  "changeset": 133532443,
+  "user": "davidmguest",
+  "uid": 4221879,
+  "tags": {
+    "barrier": "entrance",
+    "name": "Deer Al-Hatab Entrance",
+    "name:en": "Deer Al-Hatab Entrance"
+  }
+},
+{
+  "type": "node",
+  "id": 924123641,
+  "lat": 32.2656441,
+  "lon": 35.1888275,
+  "timestamp": "2017-06-15T06:27:18Z",
+  "version": 5,
+  "changeset": 49548816,
+  "user": "SafwatHalaby_bot",
+  "uid": 5816834,
+  "tags": {
+    "barrier": "block",
+    "name": "Israili Closure By Blocks",
+    "name:ar": "الطريق مفتوحة",
+    "name:en": "Israili Closure By Blocks"
+  }
+},
+{
+  "type": "node",
+  "id": 2022850138,
+  "lat": 32.1750224,
+  "lon": 35.2760977,
+  "timestamp": "2013-10-26T20:53:44Z",
+  "version": 9,
+  "changeset": 18557777,
+  "user": "emacsen_dwg",
+  "uid": 1782960,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 2022850149,
+  "lat": 32.1751285,
+  "lon": 35.2750501,
+  "timestamp": "2013-10-26T20:53:45Z",
+  "version": 9,
+  "changeset": 18557777,
+  "user": "emacsen_dwg",
+  "uid": 1782960,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 2022850173,
+  "lat": 32.1753926,
+  "lon": 35.2767063,
+  "timestamp": "2013-10-26T20:53:46Z",
+  "version": 9,
+  "changeset": 18557777,
+  "user": "emacsen_dwg",
+  "uid": 1782960,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 4434707999,
+  "lat": 32.1937624,
+  "lon": 35.2681149,
+  "timestamp": "2019-08-04T11:13:31Z",
+  "version": 2,
+  "changeset": 72987256,
+  "user": "ImmanuelHermon",
+  "uid": 10189945,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 4745600008,
+  "lat": 32.2178775,
+  "lon": 35.1609975,
+  "timestamp": "2018-01-21T18:42:42Z",
+  "version": 2,
+  "changeset": 55634823,
+  "user": "BMM994",
+  "uid": 189946,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 5087340254,
+  "lat": 32.2151726,
+  "lon": 35.3090044,
+  "timestamp": "2017-09-07T22:25:09Z",
+  "version": 1,
+  "changeset": 51826591,
+  "user": "zstadler",
+  "uid": 3127,
+  "tags": {
+    "barrier": "entrance",
+    "name": "Entrance To Azmut Village",
+    "name:ar": "مدخل قرية عزموط"
+  }
+},
+{
+  "type": "node",
+  "id": 5087340266,
+  "lat": 32.2121715,
+  "lon": 35.3097808,
+  "timestamp": "2022-09-15T23:13:47Z",
+  "version": 2,
+  "changeset": 126242640,
+  "user": "Ido Marom",
+  "uid": 2778924,
+  "tags": {
+    "barrier": "entrance",
+    "name": "Entrance Of Salem Village",
+    "name:ar": "مدخل قرية سالم"
+  }
+},
+{
+  "type": "node",
+  "id": 5087341677,
+  "lat": 32.2713576,
+  "lon": 35.1827855,
+  "timestamp": "2022-07-09T12:32:35Z",
+  "version": 2,
+  "changeset": 123398655,
+  "user": "Mohammed barham",
+  "uid": 2937397,
+  "tags": {
+    "barrier": "entrance",
+    "name": "sabastia entrance",
+    "name:en": "sabastia entrance"
+  }
+},
+{
+  "type": "node",
+  "id": 5282526702,
+  "lat": 32.1929932,
+  "lon": 35.2482403,
+  "timestamp": "2023-10-29T06:55:28Z",
+  "version": 7,
+  "changeset": 143296691,
+  "user": "SomeoneElse_Revert",
+  "uid": 1778799,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 5293515326,
+  "lat": 32.2261835,
+  "lon": 35.3303001,
+  "timestamp": "2017-12-19T10:55:40Z",
+  "version": 1,
+  "changeset": 54755027,
+  "user": "BMM994",
+  "uid": 189946,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 5331924120,
+  "lat": 32.1961674,
+  "lon": 35.1857447,
+  "timestamp": "2026-09-13T14:00:48Z",
+  "version": 2,
+  "changeset": 188963441,
+  "user": "Ilanride22",
+  "uid": 2376044,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 5331924449,
+  "lat": 32.2000851,
+  "lon": 35.1842466,
+  "timestamp": "2026-09-13T14:00:48Z",
+  "version": 2,
+  "changeset": 188963441,
+  "user": "Ilanride22",
+  "uid": 2376044,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 5341187723,
+  "lat": 32.2150752,
+  "lon": 35.1797733,
+  "timestamp": "2021-10-04T08:11:55Z",
+  "version": 2,
+  "changeset": 112063856,
+  "user": "דוד-צבי",
+  "uid": 5730547,
+  "tags": {
+    "military": "checkpoint",
+    "name:en": "Check Point"
+  }
+},
+{
+  "type": "node",
+  "id": 5351697616,
+  "lat": 32.2642827,
+  "lon": 35.1796015,
+  "timestamp": "2018-01-20T21:29:23Z",
+  "version": 1,
+  "changeset": 55613885,
+  "user": "BMM994",
+  "uid": 189946,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 5353498015,
+  "lat": 32.2089380,
+  "lon": 35.1582268,
+  "timestamp": "2018-01-21T22:55:03Z",
+  "version": 1,
+  "changeset": 55638906,
+  "user": "BMM994",
+  "uid": 189946,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 5353498289,
+  "lat": 32.2085664,
+  "lon": 35.1543817,
+  "timestamp": "2018-01-21T22:55:05Z",
+  "version": 1,
+  "changeset": 55638906,
+  "user": "BMM994",
+  "uid": 189946,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 6270216433,
+  "lat": 32.2076956,
+  "lon": 35.1629413,
+  "timestamp": "2026-12-05T22:57:57Z",
+  "version": 2,
+  "changeset": 192902359,
+  "user": "איש עיטי",
+  "uid": 24514126,
+  "tags": {
+    "landuse": "military",
+    "military": "checkpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 6630554099,
+  "lat": 32.2642425,
+  "lon": 35.1787393,
+  "timestamp": "2019-07-19T05:16:32Z",
+  "version": 1,
+  "changeset": 72413635,
+  "user": "raanan_t",
+  "uid": 2102921,
+  "tags": {
+    "access": "no",
+    "barrier": "gate",
+    "bicycle": "yes",
+    "foot": "yes",
+    "motor_vehicle": "permissive"
+  }
+},
+{
+  "type": "node",
+  "id": 9527434781,
+  "lat": 32.2294546,
+  "lon": 35.2742538,
+  "timestamp": "2022-02-22T15:04:22Z",
+  "version": 1,
+  "changeset": 117731493,
+  "user": "Ilanride22",
+  "uid": 2376044,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 9527434788,
+  "lat": 32.2323699,
+  "lon": 35.2714754,
+  "timestamp": "2022-02-22T15:04:22Z",
+  "version": 1,
+  "changeset": 117731493,
+  "user": "Ilanride22",
+  "uid": 2376044,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 9557253289,
+  "lat": 32.2284885,
+  "lon": 35.3369402,
+  "timestamp": "2022-08-28T11:19:43Z",
+  "version": 2,
+  "changeset": 125473213,
+  "user": "hatul",
+  "uid": 686490,
+  "tags": {
+    "access": "yes",
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 9894877710,
+  "lat": 32.2225000,
+  "lon": 35.3355431,
+  "timestamp": "2022-08-28T10:33:10Z",
+  "version": 2,
+  "changeset": 125471504,
+  "user": "hatul",
+  "uid": 686490,
+  "tags": {
+    "barrier": "gate",
+    "description": "לפתיחת השער יש להתקשר לחמ״ל אלון מורה 055-2967782",
+    "motor_vehicle": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 9983569599,
+  "lat": 32.2300500,
+  "lon": 35.3364056,
+  "timestamp": "2022-08-28T15:29:00Z",
+  "version": 1,
+  "changeset": 125482889,
+  "user": "hatul",
+  "uid": 686490,
+  "tags": {
+    "access": "yes",
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 12065900079,
+  "lat": 32.2133412,
+  "lon": 35.2850892,
+  "timestamp": "2024-07-21T07:48:43Z",
+  "version": 1,
+  "changeset": 154206677,
+  "user": "LockOnGuy",
+  "uid": 15559282,
+  "tags": {
+    "barrier": "gate",
+    "gate:type": "sliding"
+  }
+},
+{
+  "type": "node",
+  "id": 12382441658,
+  "lat": 32.1721609,
+  "lon": 35.2266078,
+  "timestamp": "2024-11-28T14:16:48Z",
+  "version": 1,
+  "changeset": 159704581,
+  "user": "דגן תירוש ויצהר",
+  "uid": 12598073,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 12946885136,
+  "lat": 32.2642241,
+  "lon": 35.1879236,
+  "timestamp": "2025-06-23T14:49:43Z",
+  "version": 1,
+  "changeset": 168007630,
+  "user": "dodben",
+  "uid": 23031161,
+  "tags": {
+    "military": "checkpoint",
+    "name": "מחסום שבי שומרון حاجز شافي شمرون"
+  }
+},
+{
+  "type": "node",
+  "id": 12946885214,
+  "lat": 32.2550694,
+  "lon": 35.1852460,
+  "timestamp": "2025-06-23T14:48:14Z",
+  "version": 1,
+  "changeset": 168007566,
+  "user": "dodben",
+  "uid": 23031161,
+  "tags": {
+    "military": "checkpoint",
+    "name": "מחסום דיר שרף حاجز ديار شرف"
+  }
+},
+{
+  "type": "node",
+  "id": 13796064657,
+  "lat": 32.1570537,
+  "lon": 35.3635358,
+  "timestamp": "2026-05-04T16:57:22Z",
+  "version": 1,
+  "changeset": 182214989,
+  "user": "מבני הנביאים",
+  "uid": 13522867,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 14177947640,
+  "lat": 32.1891528,
+  "lon": 35.2305910,
+  "timestamp": "2026-09-13T14:00:48Z",
+  "version": 1,
+  "changeset": 188963441,
+  "user": "Ilanride22",
+  "uid": 2376044,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 14456459935,
+  "lat": 32.2675574,
+  "lon": 35.1774156,
+  "timestamp": "2026-12-05T22:12:55Z",
+  "version": 1,
+  "changeset": 192901358,
+  "user": "איש עיטי",
+  "uid": 24514126,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 14456460029,
+  "lat": 32.2642559,
+  "lon": 35.1878709,
+  "timestamp": "2026-12-05T22:12:55Z",
+  "version": 1,
+  "changeset": 192901358,
+  "user": "איש עיטי",
+  "uid": 24514126,
+  "tags": {
+    "barrier": "gate",
+    "name": "כניסה אחורית שבי שומרון"
+  }
+}
+
+  ]
+}

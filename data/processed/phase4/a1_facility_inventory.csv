@@ -1,0 +1,13 @@
+﻿category,locality,operator_reported,n_facilities
+dentist,Nablus,UNKNOWN (no operator tag in OSM),8
+dentist,outside the 7 study localities (3 km ring),UNKNOWN (no operator tag in OSM),3
+hospital,Nablus,UNKNOWN (no operator tag in OSM),7
+pharmacy,Balata Camp,UNKNOWN (no operator tag in OSM),2
+pharmacy,Beit Wazan,UNKNOWN (no operator tag in OSM),1
+pharmacy,Nablus,UNKNOWN (no operator tag in OSM),60
+pharmacy,Nablus,فيحاء الزربا,1
+pharmacy,outside the 7 study localities (3 km ring),UNKNOWN (no operator tag in OSM),21
+primary_care,'Askar Camp (al Jadeed),UNKNOWN (no operator tag in OSM),1
+primary_care,Balata Camp,UNKNOWN (no operator tag in OSM),1
+primary_care,Nablus,UNKNOWN (no operator tag in OSM),36
+primary_care,outside the 7 study localities (3 km ring),UNKNOWN (no operator tag in OSM),28

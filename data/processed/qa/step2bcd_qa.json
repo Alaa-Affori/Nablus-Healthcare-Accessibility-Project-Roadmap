@@ -1,0 +1,300 @@
+{
+ "build_id": "20261214T160912",
+ "population": {
+  "pcbs": {
+   "11150835": {
+    "2017": 2515,
+    "2018": 2564,
+    "2019": 2613,
+    "2020": 2664,
+    "2021": 2715
+   },
+   "11150875": {
+    "2017": 1301,
+    "2018": 1326,
+    "2019": 1351,
+    "2020": 1378,
+    "2021": 1404
+   },
+   "11150880": {
+    "2017": 3557,
+    "2018": 3626,
+    "2019": 3696,
+    "2020": 3768,
+    "2021": 3840
+   },
+   "11150920": {
+    "2017": 155545,
+    "2018": 158557,
+    "2019": 161630,
+    "2020": 164758,
+    "2021": 167931
+   },
+   "11150930": {
+    "2017": 6480,
+    "2018": 6606,
+    "2019": 6734,
+    "2020": 6864,
+    "2021": 6996
+   },
+   "11150931": {
+    "2017": 4726,
+    "2018": 4817,
+    "2019": 4911,
+    "2020": 5006,
+    "2021": 5102
+   },
+   "11150960": {
+    "2017": 14508,
+    "2018": 14789,
+    "2019": 15076,
+    "2020": 15367,
+    "2021": 15663
+   }
+  },
+  "selection_scores_abs_pct_error_2020": {
+   "worldpop": 0.30026243139750614,
+   "ghs": 0.13932590927548366
+  },
+  "primary": "ghs",
+  "alternative": "worldpop",
+  "reference_year": 2020,
+  "origins_primary": 4905,
+  "origins_alternative": 5318,
+  "total_population": 199805.0
+ },
+ "dem_audit": {
+  "fabdem": {
+   "file": "data\\raw\\dem\\fabdem_v1-2\\2026-12-13\\N32E035_FABDEM_V1-2.tif",
+   "size": [
+    3600,
+    3600
+   ],
+   "pixel_deg": [
+    0.0002777777777777778,
+    -0.0002777777777777778
+   ],
+   "pixel_m_at_32.2N": [
+    26.2,
+    30.8
+   ],
+   "horizontal_crs": "WGS 84",
+   "vertical_datum_in_file": null,
+   "area_or_point": "Point",
+   "nodata": -9999.0,
+   "dtype": "Float32",
+   "cells_in_extent": 331691,
+   "nodata_cells_in_extent": 0,
+   "min_in_extent": {
+    "value": 29.670000076293945,
+    "lon": 35.35722222222222,
+    "lat": 32.2575,
+    "x": 183852.11664921982,
+    "y": 184881.13023773808,
+    "fabdem_at_point": 29.670000076293945,
+    "copernicus_at_point": 28.939327239990234
+   },
+   "max_in_extent": {
+    "value": 937.2999877929688,
+    "lon": 35.27333333333333,
+    "lat": 32.23222222222223,
+    "x": 175949.09250235162,
+    "y": 182069.86880924262,
+    "fabdem_at_point": 937.2999877929688,
+    "copernicus_at_point": 939.1345825195312
+   },
+   "min_in_study_area": 148.7899932861328,
+   "max_in_study_area": 910.5800170898438
+  },
+  "copernicus": {
+   "file": "data\\raw\\dem\\copernicus_glo30\\2026-12-13\\Copernicus_DSM_COG_10_N32_00_E035_00_DEM.tif",
+   "size": [
+    3600,
+    3600
+   ],
+   "pixel_deg": [
+    0.0002777777777777778,
+    -0.0002777777777777778
+   ],
+   "pixel_m_at_32.2N": [
+    26.2,
+    30.8
+   ],
+   "horizontal_crs": "WGS 84",
+   "vertical_datum_in_file": null,
+   "area_or_point": "Point",
+   "nodata": null,
+   "dtype": "Float32",
+   "cells_in_extent": 331691,
+   "nodata_cells_in_extent": 0,
+   "min_in_extent": {
+    "value": 28.939327239990234,
+    "lon": 35.35722222222222,
+    "lat": 32.2575,
+    "x": 183852.11664921982,
+    "y": 184881.13023773808,
+    "fabdem_at_point": 29.670000076293945,
+    "copernicus_at_point": 28.939327239990234
+   },
+   "max_in_extent": {
+    "value": 939.1345825195312,
+    "lon": 35.27333333333333,
+    "lat": 32.23222222222223,
+    "x": 175949.09250235162,
+    "y": 182069.86880924262,
+    "fabdem_at_point": 937.2999877929688,
+    "copernicus_at_point": 939.1345825195312
+   },
+   "min_in_study_area": 148.96453857421875,
+   "max_in_study_area": 910.411865234375
+  },
+  "fabdem_minus_copernicus": {
+   "same_pixel_grid": true,
+   "network_extent": {
+    "cells": 331691,
+    "mean": -0.530479952705879,
+    "median": -0.08270263671875,
+    "p05": -3.3706512451171875,
+    "p95": 0.4617919921875,
+    "min": -33.3447265625,
+    "max": 6.077606201171875,
+    "share_abs_gt_2m": 0.11438356783874148,
+    "share_abs_gt_5m": 0.01580085079185145
+   },
+   "study_area": {
+    "cells": 57193,
+    "mean": -1.4578518501900568,
+    "median": -0.449951171875,
+    "p05": -5.666796875,
+    "p95": 0.41884765624999787,
+    "min": -33.3447265625,
+    "max": 5.04296875,
+    "share_abs_gt_2m": 0.30996800307729966,
+    "share_abs_gt_5m": 0.06731593027118703
+   },
+   "extent_outside_study_area": {
+    "cells": 274498,
+    "mean": -0.33725748502738007,
+    "median": -0.0548095703125,
+    "p05": -2.6499069213867186,
+    "p95": 0.4691162109375,
+    "min": -11.2369384765625,
+    "max": 6.077606201171875,
+    "share_abs_gt_2m": 0.07363259477300381,
+    "share_abs_gt_5m": 0.0050674321852982535
+   },
+   "note": "FABDEM is derived from Copernicus GLO-30; agreement is NOT independent accuracy validation"
+  }
+ },
+ "snapping": {
+  "thresholds_m": {
+   "origin": 160.8022523186782,
+   "facility": 41.819223731072086
+  },
+  "observed_distances": {
+   "origin": {
+    "p50": 24.099763669688755,
+    "p90": 87.47915018030521,
+    "p99": 235.86993992950028,
+    "max": 658.076743331932,
+    "q1": 10.429506204628735,
+    "q3": 48.022692733141106,
+    "tukey_far_fence": 160.8022523186782,
+    "cell_half_diagonal": 60.247598243710726
+   },
+   "facility": {
+    "p50": 7.3855684465771665,
+    "p90": 20.437632247477303,
+    "max": 125.60946728964122,
+    "q1": 3.576276368292179,
+    "q3": 13.137013208987156,
+    "tukey_far_fence": 41.819223731072086
+   }
+  },
+  "delta_m": 10.0,
+  "status_counts": [
+   {
+    "version": "inclusive",
+    "kind": "facility",
+    "snap_status": "snapped",
+    "n": 174
+   },
+   {
+    "version": "inclusive",
+    "kind": "facility",
+    "snap_status": "unsnapped_beyond_threshold",
+    "n": 7
+   },
+   {
+    "version": "inclusive",
+    "kind": "origin",
+    "snap_status": "snapped",
+    "n": 4804
+   },
+   {
+    "version": "inclusive",
+    "kind": "origin",
+    "snap_status": "unsnapped_beyond_threshold",
+    "n": 101
+   },
+   {
+    "version": "strict",
+    "kind": "facility",
+    "snap_status": "snapped",
+    "n": 173
+   },
+   {
+    "version": "strict",
+    "kind": "facility",
+    "snap_status": "unsnapped_beyond_threshold",
+    "n": 8
+   },
+   {
+    "version": "strict",
+    "kind": "origin",
+    "snap_status": "snapped",
+    "n": 4736
+   },
+   {
+    "version": "strict",
+    "kind": "origin",
+    "snap_status": "unsnapped_beyond_threshold",
+    "n": 169
+   }
+  ],
+  "ambiguous": "{('inclusive', 'facility'): 0, ('inclusive', 'origin'): 1, ('strict', 'facility'): 2, ('strict', 'origin'): 7}",
+  "ground_level_rule_applied": 0
+ },
+ "facilities": {
+  "baseline_counts": {
+   "pharmacy": 85,
+   "primary_care": 66,
+   "dentist": 11,
+   "hospital": 7
+  },
+  "sensitivity_counts": {
+   "pharmacy": 88,
+   "primary_care": 65,
+   "hospital": 17,
+   "dentist": 11
+  },
+  "category_counts_all": {
+   "pharmacy": 88,
+   "primary_care": 66,
+   "dentist": 11,
+   "hospital": 8,
+   "emergency_ambulance": 4,
+   "administration": 1,
+   "rehabilitation": 1,
+   "elderly_home": 1,
+   "unverified_hospital": 1,
+   "other": 1
+  },
+  "raw_objects_step2a": 204
+ },
+ "validation": {
+  "total": 39,
+  "passed": 39,
+  "failed": []
+ }
+}
