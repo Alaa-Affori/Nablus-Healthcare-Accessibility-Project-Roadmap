@@ -1,6 +1,6 @@
 # Nablus Healthcare Accessibility – project MCP server (Phase 4.1)
 
-This is our own **read-only** MCP server (7 tools; the Phase 4.2 `search_documents` tool was removed on 2026-12-15), built with Python and FastMCP from the official `mcp` SDK 1.30.0. It is separate from the QGIS MCP plugin. It answers healthcare-accessibility questions for the 7 PCBS localities of the Nablus study area. It reuses the approved Phase 1 and Phase 2 data and code unchanged, and computes **genuine new results** for any location, polygon, threshold or speed a user supplies.
+This is our own **read-only** MCP server (12 tools: the 7 original tools plus 5 route tools added on 2026-12-15; the Phase 4.2 `search_documents` tool was removed the same day), built with Python and FastMCP from the official `mcp` SDK 1.30.0. It is separate from the QGIS MCP plugin. It answers healthcare-accessibility questions for the 7 PCBS localities of the Nablus study area. It reuses the approved Phase 1 and Phase 2 data and code unchanged, and computes **genuine new results** for any location, polygon, threshold or speed a user supplies.
 
 ## 1. Launch and test commands
 
@@ -14,6 +14,8 @@ uv pip sync requirements.txt --python .venv\Scripts\python.exe
 .venv\Scripts\python.exe -m mcp_server.server
 
 # automated tests: 37 tests, real MCP client over stdio + reproduction of validated results (~30 s)
+# route tools (reachable, shortest vs fastest, closures, straight vs network): 41 tests
+.venv\Scripts\python.exe -m pytest tests\test_route_features.py -v
 .venv\Scripts\python.exe -m pytest tests\test_mcp_server.py -v
 
 # Arabic question bank through a real MCP client -> tests\results\mcp_client_transcript.json
@@ -81,6 +83,11 @@ All measurements are made in **EPSG:28191**, using the explicit transformation "
 | `service_area` | `category`, `threshold`, `unit` (min/m), `method`, `speed_m_s`, `network_version`, optional `locality`/`polygon`, `simplify_m` | **Actual reachable network lines** with partial edges interpolated (never a polygon); network km; covered, unsnapped and disconnected population |
 | `coverage_gaps` | `category`, `threshold`, `unit`, `method`, `speed_m_s`, optional `locality`/`polygon`, `max_features` | Gap population and % (beyond threshold vs no network path vs unsnapped); gap origins; per-locality table; area of populated grid-cell pieces. `residential_area_dunam` = **null** (no residential polygons) |
 | `pcbs_indicator` | `indicator` population \| population_change \| population_growth_pct; `locality` (name AR/EN or code), `year` / `year_from` / `year_to`; or a `polygon` | PCBS value, unrounded value, value type (projection), source URL. Polygon: a labelled grid-based 2020 **estimate** |
+| `compare_routes` | `point`, `category` (default hospital), optional `facility` (fac_id or name), `network_version`, `speed_m_s`, `eligibility` | The **shortest** route (optimised for distance) and the **fastest** route (optimised for slope-adjusted Tobler time) to the same facility. Distance and both times are measured along **each route's own geometry**; `same_path` says whether they are identical; `difference` (m, min); two GeoJSON layers (`shortest`, `fastest`) |
+| `network_segment` | `point` (a map click), `network_version`, `max_m` (default 30) | The walking-network segment nearest to the click (physical edge id, length, OSM highway type, geometry). Used to choose a segment for a closure; error `no_segment_near_click` if none within `max_m` |
+| `closure_reroute` | `point`, `closed_edge_uid` or `closed_point`, `category`, optional `facility`, `method`, `speed_m_s`, `network_version` | **Hypothetical closure only.** The original route, then a route that avoids the segment in both directions, computed on a temporary copy (the shared network is never changed). `scenario_status`: rerouted \| unaffected \| no_alternative \| origin_cannot_connect \| destination_cannot_connect; change in distance and time; three GeoJSON layers (`closed_segment`, `original`, `alternative`) |
+| `reachable_facilities` | `point`, `categories` (default primary_care + pharmacy), `threshold`, `unit` min \| m, `method`, `speed_m_s`, `network_version`, `max_routes`, optional `route_fac_id` | **Every** facility within the limit (found before any display limit), sorted by time, with type, both walking times, route distance along the drawn path, network and straight distance; `count_total`, `count_by_category`; routes for the first `max_routes` or only for `route_fac_id` |
+| `compare_straight_network` | `point`, `category`, `network_version`, `speed_m_s`, `k` | Per facility: straight distance vs walking-network distance, difference, detour ratio; `nearest_by_straight`, `nearest_by_network`, `same_facility`, and the nearest **connected** facility when the straight-line nearest is disconnected in the modeled network; layers `network` and `straight` |
 | `summarize_by` | `metric` facilities_per_10k \| facility_count \| population_2020 \| pct_population_within \| median_value \| gap_population; `category`; threshold settings | Ranked comparison of the 7 localities |
 
 **Categories.** These four categories are accepted in English or Arabic:
@@ -112,6 +119,11 @@ The default speed is 1.35 m/s, the median of the 20–69 y strata in Bohannon & 
 | `unsnapped_location` | Location farther than 160.8 m from the walking network |
 | `no_reachable_facility` | Location disconnected in the modeled network |
 | `no_results` | No mapped facilities match |
+| `ambiguous_facility` / `unknown_facility` | A facility name matches several facilities / none (route tools) |
+| `no_segment_near_click` | No walking-network segment within `max_m` of the click (closure selection) |
+| `unsnapped_location` from `route_to_facility` | A place resolved from text lies more than 160.8 m from the walking network |
+
+**Caching.** `service_area`, `coverage_gaps` and `summarize_by` results are kept in an in-memory LRU cache (64 entries) keyed by **all** arguments. Any change (network, speed, threshold, category, area) is a new key and is recomputed; `tests/test_route_features.py` checks this.
 | `unsupported_category` | Category is not modeled; an OSM keyword search shows whether anything at all is mapped |
 | `invalid_geometry` | Polygon is invalid; it is not repaired automatically |
 | `invalid_parameters` | Parameters are invalid or contradictory |
@@ -121,6 +133,13 @@ The default speed is 1.35 m/s, the median of the 20–69 y strata in Bohannon & 
 | `internal_error` | Unexpected server error |
 
 Schema violations, such as a negative radius or a longitude of 999, are rejected by the server's input validation before any calculation.
+
+### Location tools (added 2026-12-15, total 14 tools)
+
+| Tool | Input | Output |
+|---|---|---|
+| `resolve_location` | `question` (full chat text) **or** `name`; optional `near_street` (street place_id) | roles `origin` / `destination` / `target` (+ `origin_kind` self / trip), each with `status` = resolved / ambiguous / needs_detail / unknown / outside_coverage, the place (name_ar, name_en, kind, lon, lat, source, osm_ref, match_method, confidence, approximate, nearest street, locality) and `options` / `suggestions`; `residual` = the question without the location clause; GeoJSON markers `resolved_*`. Deterministic, offline (`data/processed/places/place_index.gpkg`, cached in memory) |
+| `route_to_facility` | `point`, `facility` (fac_id or name), `method` walk_terrain / walk_constant, `network_version`, `speed_m_s`, `origin_label` | walking route to that one facility: distance, terrain and constant-speed minutes, straight-line distance, snap distances, route GeoJSON (same functions as `nearest_facility`) |
 
 ## 4. Validation (see `tests/results/`)
 

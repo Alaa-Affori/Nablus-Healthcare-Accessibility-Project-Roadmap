@@ -39,7 +39,48 @@ CAT_COL = {"hospital": "#d1495b", "primary_care": "#00a37a", "pharmacy": "#257de
 SITE_CATS = intents.SITE_CATS
 TOOL_AR = {"find_facilities": "البحث عن المرافق", "nearest_facility": "أقرب مرفق", "service_area": "منطقة الخدمة",
            "coverage_gaps": "فجوات التغطية", "pcbs_indicator": "مؤشر الإحصاء الفلسطيني", "summarize_by": "ترتيب التجمعات",
-           "list_layers": "قائمة الطبقات"}
+           "list_layers": "قائمة الطبقات", "reachable_facilities": "المرافق ضمن زمن مشي", "compare_routes": "أقصر مقابل أسرع مسار",
+           "closure_reroute": "محاكاة إغلاق مقطع", "compare_straight_network": "مستقيم مقابل مشي", "network_segment": "مقطع طريق",
+           "resolve_location": "تحديد المكان من النص", "route_to_facility": "مسار مشي إلى مرفق محدد"}
+ROUTE_STYLE = {"route_shortest": ("#257de0", 6, "أقصر مسار (حسب المسافة)"), "route_fastest": ("#f47230", 4, "أسرع مسار (زمن مع الانحدار)"),
+               "route_original": ("#5b6b7c", 7, "المسار الأصلي"), "route_alternative": ("#00a37a", 4, "المسار البديل (إغلاق افتراضي)"),
+               "closed_segment": ("#d1495b", 9, "🚧 مقطع مغلق افتراضياً"), "straight_line": ("#1d2b3a", 2, "خط مستقيم (مسافة جوية)")}
+
+EXAMPLES = [
+    ("الأسئلة الأساسية", [
+        ("ما أقرب مستشفى من النقطة اللي حددتها؟ اعرض المسار ومسافة المشي والزمن التقديري.", ["📍"]),
+        ("اعرض أقرب ثلاث عيادات مرتّبة حسب زمن المشي.", ["📍"]),
+        ("كم صيدلية ضمن 500 متر عبر طرق المشي؟ اعرض أسماءها والمسافة لكل صيدلية.", ["📍"]),
+        ("غيّر نطاق البحث إلى 800 متر. شو الصيدليات اللي انضافت؟", ["🔁"]),
+        ("كم مستشفى وعيادة وصيدلية داخل المنطقة اللي رسمتها؟ اعرضهم على الخريطة.", ["⬠"]),
+        ("من أي أجزاء شبكة الطرق بقدر أوصل لأقرب عيادة خلال 15 دقيقة؟", []),
+    ]),
+    ("مقارنات", [
+        ("هل أقرب مستشفى بالمسافة الجوية هو نفسه الأقرب عبر الطرق؟ وكم الفرق بين المسافة الجوية ومسافة المشي؟", ["📍"]),
+        ("هل بتغيّر أقرب مستشفى إذا استخدمت Strict بدل Inclusive؟ قارن المسافة والزمن واعرض النتيجتين على الخريطة.", ["📍"]),
+        ("إذا مشيت بسرعة أبطأ، قديش بصير زمن الوصول لأقرب عيادة؟ قارن بالسرعة العادية.", ["📍"]),
+        ("إذا ما في طريق مشي متصل لأقرب مستشفى جغرافيًا، شو أقرب مستشفى بقدر أوصل له؟", ["📍"]),
+        ("قارن بين الشبكة الصارمة والشاملة لمنطقة خدمة 15 دقيقة من مستشفى", []),
+    ]),
+    ("📝 حدّد موقعك بالكلام (بدون خريطة)", [
+        ("أنا عند دوار التعاون، وين أقرب صيدلية؟", []),
+        ("أنا عند جامعة النجاح الحرم الجديد، قديش بدي وقت لأوصل لمستشفى رفيديا؟", []),
+        ("أنا بوسط البلد، شو في عيادات بقدر أوصلها بربع ساعة؟", []),
+        ("وين مستشفى النجاح؟", []),
+        ("قديش المسافة بين مستشفى النجاح ومستشفى رفيديا مشي؟", []),
+        ("أنا بشارع الجامعة، كيف بروح لمستشفى النجاح مشي؟", []),
+    ]),
+    ("مسارات وسيناريوهات", [
+        ("من موقعي، أي عيادات وصيدليات بقدر أوصلها خلال 15 دقيقة مشيًا؟ اعرض المسارات.", ["📍"]),
+        ("لنفس المستشفى، قارن أقصر طريق بأسرع طريق مع الانحدار. اعرض المسارين والمسافة والزمن لكل واحد.", ["📍"]),
+        ("إذا افترضنا إن هالمقطع من الطريق مغلق، شو المسار البديل لنفس المستشفى وكم دقيقة بزيد؟", ["📍", "🚧"]),
+    ]),
+    ("السكان والتجمعات", [
+        ("ما عدد السكان الذين يبعدون أكثر من 1 كم عبر شبكة المشي عن أقرب صيدلية؟", []),
+        ("رتّب التجمعات حسب نسبة السكان ضمن 15 دقيقة من مستشفى", []),
+        ("أي التجمعات لديها أقل عدد من الصيدليات لكل 10,000 نسمة؟", []),
+    ]),
+]
 GEO_ERR = {"denied": "رُفض إذن الوصول إلى الموقع في المتصفح.",
            "unavailable": "تعذّر تحديد موقعك حالياً (الخدمة غير متاحة على هذا الجهاز).",
            "timeout": "انتهت مهلة تحديد الموقع.", "unsupported": "هذا المتصفح لا يدعم تحديد الموقع.",
@@ -53,6 +94,7 @@ st.markdown("""
 [data-testid="stSelectbox"], .stButton button, [data-testid="stNumberInput"], [data-testid="stTextInput"] {
   direction: rtl; text-align: right; font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", Arial, sans-serif; }
 [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p, [data-testid="stSidebar"] label { white-space: normal; overflow-wrap: anywhere; }
+.origin-box { background:#eaf6ee; border:1px solid #9fd3ae; border-radius:6px; padding:6px 8px; margin:4px 0; font-size:14px; }
 [data-testid="stSidebar"] code { white-space: normal; word-break: break-all; font-size: .75rem; }
 [data-testid="stChatMessage"] { flex-direction: row-reverse; }
 [data-testid="stDataFrame"] { direction: rtl; }
@@ -77,6 +119,30 @@ def get_bridge():
         b.call("nearest_facility", {"point": {"lon": 35.2568, "lat": 32.2205}, "category": "hospital", "k": 1,
                                     "include_routes": False})        # warm-up: load the Inclusive network once
     return b
+
+
+@st.cache_resource(show_spinner=False)
+def start_warmup(_bridge):
+    """Background warm-up so the first questions are fast: routing matrices for the 3 categories on both networks (both
+    weights), and the chat model + constant prompt prefix. Results are identical to cold calls (same code, same inputs)."""
+    import threading
+    info = {"gis_s": None, "llm": None}
+
+    def run():
+        t = time.perf_counter()
+        for nv in ("inclusive", "strict"):
+            for cat in SITE_CATS:
+                _bridge.call("nearest_facility", {"point": {"lon": 35.2568, "lat": 32.2205}, "category": cat, "k": 1,
+                                                  "network_version": nv, "include_routes": False})
+        _bridge.call("resolve_location", {"name": "دوار التعاون"})      # loads the place index once (cached in the server)
+        info["gis_s"] = round(time.perf_counter() - t, 1)
+        log_turn("warmup", {"gis_s": info["gis_s"]})
+        a = Agent(_bridge)
+        if a.ollama_ok()[0]:
+            info["llm"] = a.warm()
+            log_turn("warmup", {"llm": info["llm"]})
+    threading.Thread(target=run, daemon=True).start()
+    return info
 
 
 @st.cache_data(show_spinner=False)
@@ -125,6 +191,15 @@ def log_turn(kind: str, payload: dict):
         f.write(json.dumps({"t": round(time.time(), 2), "kind": kind, **payload}, ensure_ascii=False, default=str) + "\n")
 
 
+def area_note_ar(note) -> str:
+    """Arabic text for the search-area note returned by find_facilities (the MCP server answers in English)."""
+    n = str(note or "")
+    if "straight-line radius" in n:
+        return "دائرة بنصف قطر بخط مستقيم – للعرض فقط، وليست منطقة خدمة مشي"
+    from agent import GAZETTEER                      # locality names (Arabic) already used by the app
+    return (GAZETTEER.get(n) or (n,))[0]
+
+
 def turn_record(tr: TurnResult, layers: list) -> dict:
     calls = []
     for c in tr.tool_calls:
@@ -133,16 +208,46 @@ def turn_record(tr: TurnResult, layers: list) -> dict:
         calls.append({"name": c["name"], "selected_by": c.get("selected_by"), "status": c.get("status"),
                       "mcp_args": {k: v for k, v in (c.get("mcp_args") or {}).items() if k != "polygon"},
                       "used": P.settings_used(c), "count_total": res.get("count_total"),
-                      "population_covered_pct": res.get("population_covered_pct"),
+                      "population_covered_pct": res.get("population_covered_pct"), "count_by_category": res.get("count_by_category"),
+                      "fac_ids": [f.get("fac_id") for f in res.get("facilities") or []][:60],
+                      "routes_drawn": res.get("routes_drawn"), "same_path": res.get("same_path"),
+                      "scenario_status": res.get("scenario_status"), "change": res.get("change"),
                       "first": ((res.get("facilities") or [{}])[0].get("name_en") if res.get("facilities") else None)})
     return {"question": tr.question, "mode": tr.mode, "intent": tr.intent, "answer": tr.answer[:400], "calls": calls,
+            "added": [f.get("fac_id") for f in (tr.extra or {}).get("added", [])], "deferred": bool(tr.pending),
+            "location": location_record(tr), "origin": {k: (mstate.origin or {}).get(k) for k in ("source", "name_ar", "name_en", "kind",
+                                                                                                 "lon", "lat", "approximate", "match_method", "confidence", "place_id")} if mstate.origin else None,
+            "options": [{"name_ar": o.get("name_ar"), "kind": o.get("kind"), "place_id": o.get("place_id")} for o in (tr.extra or {}).get("options", [])],
+            "point": mstate.point, "polygon": bool(mstate.polygon), "polygon_geom": mstate.polygon,
+            "network": mstate.network_version, "speed": mstate.speed_m_s,
             "layers": [L["label"] for L in layers], "timing": {"selection": tr.selection_seconds, "gis": tr.gis_seconds,
-                                                                "answer": tr.answer_seconds, "total": tr.total_seconds}}
+                                                                "answer": tr.answer_seconds, "total": tr.total_seconds,
+                                                                "result": tr.result_seconds, "location": getattr(tr, "location_seconds", 0.0)}}
+
+
+def location_record(tr: TurnResult) -> dict | None:
+    c = next((c for c in tr.tool_calls if c["name"] == "resolve_location"), None)
+    if not c:
+        return None
+    r = (c.get("structured") or {}).get("results") or {}
+    out = {}
+    for role in ("origin", "destination", "target", "resolution"):
+        x = r.get(role)
+        if x:
+            p = x.get("place") or {}
+            out[role] = {"status": x.get("status"), "place_id": p.get("place_id"), "name_ar": p.get("name_ar"), "kind": p.get("kind"),
+                         "lon": p.get("lon"), "lat": p.get("lat"), "source": p.get("source"), "match_method": p.get("match_method"),
+                         "confidence": p.get("confidence"), "approximate": p.get("approximate"), "fac_id": p.get("fac_id"),
+                         "reason": x.get("reason"), "known_outside_city": x.get("known_outside_city")}
+    out["origin_kind"] = r.get("origin_kind")
+    out["residual"] = r.get("residual")
+    return out
 
 
 # ============================================================================= session
 ss = st.session_state
 bridge = get_bridge()
+warm = start_warmup(bridge) if bridge.ok else {}
 if "agent" not in ss:
     ss.agent = Agent(bridge)
     ss.state = MapState()
@@ -152,6 +257,7 @@ if "agent" not in ss:
     ss.last_draw = None
     ss.geo_ts = None
     ss.geo_msg = None
+    ss.seg_msg = None
 ag: Agent = ss.agent
 mstate: MapState = ss.state
 
@@ -178,9 +284,28 @@ with st.sidebar:
                                 format_func=lambda v: f"{v} م/ث" + (" (افتراضي)" if v == 1.35 else " (بطيئة)"))
     st.caption("تُرسل الشبكة والسرعة إلى كل أداة تعتمد عليهما، وتظهر الإعدادات الفعلية تحت كل نتيجة.")
     st.divider()
+    click_mode = st.radio("وضع النقر على الخريطة", ["point", "polygon", "segment"], horizontal=False, key="click_mode",
+                          format_func={"point": "📍 اختيار نقطة (موقع الانطلاق)", "polygon": "⬠ رسم مضلع (النقر لا يغيّر النقطة)",
+                                       "segment": "🚧 اختيار مقطع طريق مغلق (افتراضي)"}.get,
+                          help="في وضع رسم المضلع استخدم أداة المضلع أو المستطيل على يسار الخريطة؛ النقرات لا تغيّر النقطة المختارة.")
     st.markdown("**📍 الموقع المختار**")
     st.write(f"نقطة: {mstate.point['lat']:.5f}، {mstate.point['lon']:.5f}" if mstate.point else "نقطة: لا يوجد")
+    og = mstate.origin or {}
+    if mstate.point:
+        src = {"text": "من وصفك في المحادثة", "map": "من النقر على الخريطة", "gps": "من موقع المتصفح (GPS)",
+               "manual": "من الإحداثيات اليدوية", "option": "من اختيارك"}.get(og.get("source"), "من الخريطة")
+        st.markdown(f"<div class='origin-box'>📍 <b>موقع الانطلاق الحالي:</b> {og.get('name_ar') or og.get('name_en') or 'نقطة على الخريطة'}"
+                    f"<br><span style='font-size:12px'>{src}" + (" · نقطة تقريبية" if og.get("approximate") else "") + "</span></div>",
+                    unsafe_allow_html=True)
+    st.caption("💬 يمكنك أيضاً وصف موقعك في المحادثة، مثل: «أنا عند دوار التعاون» أو «I am near Rafidia Hospital».")
     st.write("مضلع: " + ("مرسوم" if mstate.polygon else "لا يوجد"))
+    seg = mstate.closed_segment
+    st.write("مقطع مغلق (افتراضي): " + (f"{seg['length_m']:.0f} م – {seg.get('highway')} – {P.NET_AR.get(seg['network'])}" if seg else "لا يوجد"))
+    if ss.seg_msg:
+        st.warning(ss.seg_msg)
+    if seg and st.button("إلغاء المقطع المغلق", use_container_width=True):
+        mstate.closed_segment = None
+        st.rerun()
     geo = _geo_component(key="geo", default=None)
     if geo and geo.get("ts") != ss.geo_ts:
         ss.geo_ts = geo.get("ts")
@@ -192,6 +317,7 @@ with st.sidebar:
             p, bad = intents.validate_lonlat(geo.get("lon"), geo.get("lat"))
             if p:
                 mstate.point = p
+                mstate.origin, mstate.pending_location = {"source": "gps"}, None
                 ss.geo_msg = ("ok", f"تم تحديد موقعك (الدقة نحو {geo.get('accuracy_m', 0):.0f} م). إذا كان خارج منطقة "
                                     "الدراسة ستُبلغك الأدوات بذلك.")
                 log_turn("geolocation", {"point": p})
@@ -210,32 +336,34 @@ with st.sidebar:
                 log_turn("manual_coordinates", {"error": bad, "input": [lon_in, lat_in]})
             else:
                 mstate.point = p
+                mstate.origin, mstate.pending_location = {"source": "manual"}, None
                 ss.geo_msg = None
                 log_turn("manual_coordinates", {"point": p})
                 st.rerun()
     c1, c2 = st.columns(2)
     if c1.button("مسح التحديد", use_container_width=True):
-        mstate.point = mstate.polygon = None
+        mstate.point = mstate.polygon = mstate.closed_segment = None
+        mstate.origin = mstate.pending_location = None
         ss.last_click = ss.last_draw = "cleared"
         st.rerun()
     if c2.button("محادثة جديدة", use_container_width=True):
         ss.agent = Agent(bridge, fast_path=ag.fast_path)
         ss.state = MapState(point=mstate.point, polygon=mstate.polygon, network_version=mstate.network_version,
-                            speed_m_s=mstate.speed_m_s)
+                            speed_m_s=mstate.speed_m_s, closed_segment=mstate.closed_segment)
         ss.turns, ss.layers = [], []
         st.rerun()
     st.divider()
     st.markdown("**أسئلة مقترحة**")
-    examples = ["ما أقرب مستشفى إلى النقطة التي اخترتها؟", "كم صيدلية تقع ضمن 500 متر من هذا الموقع؟", "غيّرها لـ800 متر",
-                "أظهر المناطق التي تبعد أقل من 15 دقيقة مشياً عن عيادة",
-                "رتّب التجمعات حسب نسبة السكان ضمن 15 دقيقة من مستشفى",
-                "قارن بين الشبكة الصارمة والشاملة لمنطقة خدمة 15 دقيقة من مستشفى",
-                "ما عدد السكان الذين يبعدون أكثر من 1 كم عبر شبكة المشي عن أقرب صيدلية؟",
-                "أي التجمعات لديها أقل عدد من الصيدليات لكل 10,000 نسمة؟",
-                "ما أقرب صيدلية إلى النقطة التي اخترتها؟", "كم عيادة رعاية أولية ضمن 1 كم عبر شبكة المشي من هذا الموقع؟"]
-    for i, ex in enumerate(examples):
-        if st.button(ex, key=f"ex_{i}", use_container_width=True):
-            ss.pending = ex
+    st.caption("المتطلبات: 📍 نقطة على الخريطة · ⬠ مضلع مرسوم · 🔁 بحث سابق · 🚧 مقطع مغلق مختار. إن نقص شيء سيطلبه المساعد.")
+    for gi, (group, items) in enumerate(EXAMPLES):
+        with st.expander(group, expanded=gi == 0):
+            for i, (ex, req) in enumerate(items):
+                missing = [r for r in req if not {"📍": mstate.point, "⬠": mstate.polygon, "🚧": mstate.closed_segment,
+                                                  "🔁": mstate.last_radius_search}.get(r)]
+                lab = (" ".join(req) + " " if req else "") + ex
+                if st.button(lab, key=f"ex_{gi}_{i}", use_container_width=True,
+                             help=("ينقص: " + " ".join(missing) + " – سيطلب المساعد ذلك.") if missing else None):
+                    ss.pending = ex
     st.divider()
     with st.expander("مصادر البيانات وحدودها"):
         st.markdown("""
@@ -296,16 +424,28 @@ if q_param and not ss.get("q_done"):
     if st.query_params.get("net") in ("strict", "inclusive"):
         mstate.network_version = st.query_params["net"]
     ss.pending = q_param
-question = st.chat_input("اكتب سؤالك بالعربية… (اختر نقطة أو ارسم مضلعاً على الخريطة عند الحاجة)")
-question = question or ss.pop("pending", None)
+question = st.chat_input("اكتب سؤالك أو صف موقعك… مثل: «أنا عند دوار التعاون، وين أقرب صيدلية؟» (أو اختر نقطة على الخريطة)")
+forced = None
 if question:
-    with st.status("جارٍ المعالجة…", expanded=True) as stat:
+    ss.pop("forced", None)
+else:
+    question = ss.pop("pending", None)
+    forced = ss.pop("forced", None)
+# a slot that exists in EVERY run: the processing status goes here, so the map/chat columns below keep their position
+# and stay visible (greyed) while a long (LLM) request runs, instead of being replaced by the status box.
+status_slot = st.container()
+if question:
+    origin_before = (dict(mstate.point) if mstate.point else None, (mstate.origin or {}).get("place_id"))
+    with status_slot, st.status("جارٍ المعالجة…", expanded=True) as stat:
         if mode == "llm" and okL:
-            tr = ag.ask(question, mstate, on_step=on_step_factory(stat))
+            tr = ag.ask(question, mstate, on_step=on_step_factory(stat), defer_answer=True, forced=forced)
         else:
-            tr = fallback(question, mstate, bridge)
-        stat.update(label=f"اكتمل خلال {tr.total_seconds:.1f} ث", state="complete" if not tr.error else "error", expanded=False)
+            tr = fallback(question, mstate, bridge, forced=forced)
+        stat.update(label=(f"النتيجة جاهزة خلال {tr.total_seconds:.1f} ث – نموذج اللغة يكتب الشرح…" if tr.pending else
+                           f"اكتمل خلال {tr.total_seconds:.1f} ث"), state="complete" if not tr.error else "error", expanded=False)
     finish_turn(tr)
+    if (dict(mstate.point) if mstate.point else None, (mstate.origin or {}).get("place_id")) != origin_before:
+        st.rerun()                     # the sidebar (drawn above) and the green marker must show the origin set from the text
 
 # ============================================================================= layout: map | chat
 locs, fac = base_layers()
@@ -328,7 +468,17 @@ with left:
         for f in L["geojson"]["features"]:
             p, g = f["properties"], f["geometry"]
             role = p.get("role")
-            if role == "route":
+            if role in ROUTE_STYLE:
+                col, w_, lab = ROUTE_STYLE[role]
+                dash = "7 7" if p.get("assumed_connection") else ("10 6" if role == "closed_segment" else None)
+                if role == "straight_line":
+                    dash = "2 6"
+                tip = f"{lab} – {p.get('length_m')} م" + (" – وصلة مفترضة" if p.get("assumed_connection") else "")
+                folium.GeoJson(g, style_function=lambda _f, c=col, d=dash, w=w_: {"color": c, "weight": w, "dashArray": d, "opacity": .95},
+                               tooltip=tip).add_to(grp)
+                if g["type"] == "LineString":
+                    bounds += [[y, x] for x, y in g["coordinates"][::max(1, len(g["coordinates"]) // 3)]]
+            elif role == "route":
                 first = p.get("rank") == 1
                 col = "#f47230" if first else "#9aa5b1"
                 dash = "7 7" if p.get("assumed_connection") else None
@@ -341,36 +491,58 @@ with left:
                                tooltip=L["label"]).add_to(grp)
             elif role == "query_area":
                 folium.GeoJson(g, style_function=lambda _f: {"color": "#257de0", "weight": 2, "fillOpacity": 0.05, "dashArray": "4 4"},
-                               tooltip="حدود البحث: " + str(p.get("note"))).add_to(grp)
+                               tooltip="حدود البحث: " + area_note_ar(p.get("note"))).add_to(grp)
             elif role == "facility" or ("fac_id" in p and g["type"] == "Point"):
                 lat_, lon_ = g["coordinates"][1], g["coordinates"][0]
                 bounds.append([lat_, lon_])
-                if L["tool"] == "nearest_facility":
+                if L["tool"] in ("nearest_facility", "compare_routes", "closure_reroute", "compare_straight_network", "route_to_facility"):
                     icon = folium.Icon(color="red" if p.get("rank") == 1 else "blue", icon="plus-sign")
-                    tip = f"#{p.get('rank')} {p.get('name_ar') or p.get('name_en')} – {p.get('network_distance_m')} م / {p.get('walk_terrain_min')} د"
+                    tip = (f"#{p.get('rank')} {P._nm(p)} – مشي {p.get('network_distance_m')} م / مستقيم {p.get('straight_distance_m')} م"
+                           + (f" / {p.get('walk_terrain_min')} د" if p.get("walk_terrain_min") is not None else ""))
                     folium.Marker([lat_, lon_], icon=icon, tooltip=tip).add_to(grp)
+                elif L["tool"] == "reachable_facilities":
+                    folium.CircleMarker([lat_, lon_], radius=8 if p.get("route_drawn") else 6, color="#f47230" if p.get("route_drawn") else "#1d2b3a",
+                                        weight=3 if p.get("route_drawn") else 1.5, fill=True, fill_color=CAT_COL.get(p.get("category"), "#257de0"),
+                                        fill_opacity=1, tooltip=f"#{p.get('rank')} {P._nm(p)} – {CAT_AR.get(p.get('category'), '')} – "
+                                                                f"{p.get('walk_terrain_min')} د – {p.get('route_distance_m')} م").add_to(grp)
                 else:
-                    folium.CircleMarker([lat_, lon_], radius=8, color="#1d2b3a", weight=2, fill=True,
-                                        fill_color=CAT_COL.get(p.get("category"), "#257de0"), fill_opacity=1,
-                                        tooltip=f"{p.get('name_ar') or p.get('name_en')} – {p.get('straight_distance_m')} م").add_to(grp)
+                    new = p.get("is_new")
+                    dist_txt = (f"{p.get('network_distance_m')} م مشياً" if p.get("network_distance_m") is not None else
+                                (f"{p.get('straight_distance_m')} م مستقيم" if p.get("straight_distance_m") is not None else ""))
+                    folium.CircleMarker([lat_, lon_], radius=10 if new else 8, color="#f4a100" if new else "#1d2b3a", weight=4 if new else 2,
+                                        fill=True, fill_color=CAT_COL.get(p.get("category"), "#257de0"), fill_opacity=1,
+                                        tooltip=("🆕 " if new else "") + f"{P._nm(p)} – {CAT_AR.get(p.get('category'), '')} {dist_txt}").add_to(grp)
             elif "origin_id" in p and g["type"] == "Point":
                 c = "#d1495b" if p.get("class") == "gap_beyond_threshold" else "#6c3483"
                 folium.CircleMarker([g["coordinates"][1], g["coordinates"][0]], radius=2 + min(6, (p.get("population") or 0) ** 0.5 / 3),
                                     color=c, weight=0, fill=True, fill_opacity=0.65,
                                     tooltip=f"سكان: {p.get('population')} – {p.get('value')} {p.get('unit')}").add_to(grp)
+            elif str(role).startswith("resolved_"):
+                lat_, lon_ = g["coordinates"][1], g["coordinates"][0]
+                kind = {"resolved_target": ("purple", "map-marker", "المكان المطلوب"), "resolved_destination": ("red", "flag", "المقصد"),
+                        "resolved_origin": ("green", "home", "موقع الانطلاق"), "resolved_place": ("purple", "map-marker", "المكان")}[role]
+                folium.Marker([lat_, lon_], icon=folium.Icon(color=kind[0], icon=kind[1]),
+                              tooltip=f"{kind[2]}: {p.get('name_ar') or p.get('name_en')}" + (" (نقطة تقريبية)" if p.get("approximate") else "")).add_to(grp)
+                bounds += [[lat_, lon_], [lat_ + 0.002, lon_ + 0.002], [lat_ - 0.002, lon_ - 0.002]]
             elif role == "query_location":
                 folium.Marker([g["coordinates"][1], g["coordinates"][0]], icon=folium.Icon(color="black", icon="user"),
-                              tooltip="موقع الاستعلام").add_to(grp)
+                              tooltip="موقع الاستعلام" + (f": {p.get('label')}" if p.get("label") else "")).add_to(grp)
                 bounds.append([g["coordinates"][1], g["coordinates"][0]])
         grp.add_to(m)
     if mstate.point:
+        og = mstate.origin or {}
         folium.Marker([mstate.point["lat"], mstate.point["lon"]], icon=folium.Icon(color="green", icon="screenshot"),
-                      tooltip="النقطة المختارة").add_to(m)
+                      tooltip="📍 موقع الانطلاق: " + (og.get("name_ar") or og.get("name_en") or "النقطة المختارة")
+                              + (" (تقريبي)" if og.get("approximate") else "")).add_to(m)
         bounds.append([mstate.point["lat"], mstate.point["lon"]])
+    if mstate.closed_segment and mstate.closed_segment.get("geojson"):
+        folium.GeoJson(mstate.closed_segment["geojson"], name="🚧 المقطع المغلق المختار",
+                       style_function=lambda _f: {"color": "#d1495b", "weight": 8, "opacity": .6, "dashArray": "10 6"},
+                       tooltip="🚧 مقطع مغلق افتراضياً (اختيارك)").add_to(m)
     if mstate.polygon:
         folium.GeoJson(mstate.polygon, name="المضلع المرسوم", style_function=lambda _f: {"color": "#257de0", "weight": 2, "fillOpacity": 0.1},
                        tooltip="المضلع المرسوم").add_to(m)
-    if ss.layers and len(bounds) >= 2 and all(L["tool"] in ("nearest_facility", "find_facilities") for L in ss.layers):
+    if ss.layers and len(bounds) >= 2 and all(L["tool"] not in ("service_area", "coverage_gaps") for L in ss.layers):
         m.fit_bounds(bounds, padding=(40, 40), max_zoom=16)
     Draw(export=False, draw_options={"polyline": False, "rectangle": True, "circle": False, "circlemarker": False,
                                      "marker": True, "polygon": True}, edit_options={"edit": False}).add_to(m)
@@ -388,9 +560,27 @@ with left:
         click = out.get("last_clicked")
         if click and click != ss.last_click:
             ss.last_click = click
-            mstate.point = {"lon": round(click["lng"], 6), "lat": round(click["lat"], 6)}
-            ss.geo_msg = None
-            st.rerun()
+            cp = {"lon": round(click["lng"], 6), "lat": round(click["lat"], 6)}
+            if click_mode == "segment":
+                r = bridge.call("network_segment", {"point": cp, "network_version": mstate.network_version})
+                if r.get("status") == "ok":
+                    res = r["results"]
+                    mstate.closed_segment = {"edge_uid": res["edge_uid"], "network": mstate.network_version, "click": cp,
+                                             "length_m": res["length_m"], "highway": res["highway"],
+                                             "geojson": r["geojson"]["features"][0]["geometry"]}
+                    ss.seg_msg = None
+                    log_turn("segment", {"click": cp, "edge_uid": res["edge_uid"], "length_m": res["length_m"]})
+                else:
+                    ss.seg_msg = P.status_message("network_segment", r).replace("**", "")
+                    log_turn("segment", {"click": cp, "status": r.get("status")})
+            elif click_mode == "point":
+                mstate.point = cp
+                mstate.origin, mstate.pending_location = {"source": "map"}, None
+                ss.geo_msg = None
+            else:
+                pass                      # drawing a polygon: vertex clicks must not rebuild the map (drawing would be lost)
+            if click_mode != "polygon":
+                st.rerun()
         drw = out.get("last_active_drawing")
         if drw and drw != ss.last_draw:
             ss.last_draw = drw
@@ -399,11 +589,12 @@ with left:
                 mstate.polygon = g
             elif g.get("type") == "Point":
                 mstate.point = {"lon": g["coordinates"][0], "lat": g["coordinates"][1]}
+                mstate.origin, mstate.pending_location = {"source": "map"}, None
             st.rerun()
 
 
 # ============================================================================= results rendering
-def render_call(c: dict):
+def render_call(c: dict, turn_idx: int = 0):
     s = c.get("structured") or {}
     res = s.get("results") or {}
     stt = s.get("status")
@@ -436,12 +627,47 @@ def render_call(c: dict):
         cc.metric("طول الشبكة المغطاة", f"{P.fmt(res.get('network_length_km'), 1)} كم")
         if res.get("population_unreachable"):
             st.caption(f"غير متصلين في الشبكة المنمذجة: {P.fmt(res['population_unreachable'], 0)} نسمة")
+    elif name == "reachable_facilities":
+        rows = res.get("facilities")
+        if res.get("count_by_category"):
+            st.markdown(f"**المجموع: {res.get('count_total', 0)}** · " + " · ".join(f"**{CAT_AR.get(k, k)}:** {v}" for k, v in res["count_by_category"].items()))
+    elif name in ("compare_routes", "closure_reroute") and res:
+        recs = res.get("routes") or [x for x in (res.get("original"), res.get("alternative")) if x]
+        lab = {"shortest_distance": "أقصر مسار", "fastest_terrain": "أسرع مسار", "original": "المسار الأصلي", "alternative": "المسار البديل"}
+        cols_ = st.columns(len(recs) + (1 if res.get("change") else 0))
+        for col_, r in zip(cols_, recs):
+            col_.metric(lab.get(r["criterion"], r["criterion"]), f"{P.fmt(r['walk_terrain_min'])} د", f"{P.fmt(r['distance_m'], 0)} م", delta_color="off")
+        if res.get("change"):
+            cols_[-1].metric("التغيير", f"{res['change']['walk_terrain_min']:+.2f} د", f"{res['change']['distance_m']:+.0f} م", delta_color="inverse")
+        if name == "closure_reroute":
+            st.caption("🚧 " + P.SCEN_AR.get(res.get("scenario_status"), "") + " – إغلاق افتراضي (محاكاة فقط، الشبكة المشتركة لم تتغير).")
+        elif res.get("same_path"):
+            st.caption("✅ المعياران اختارا المسار نفسه.")
+    elif name == "compare_straight_network":
+        rows = res.get("facilities")
     elif name == "pcbs_indicator" and res.get("value") is not None:
         st.metric(f"{res.get('locality')} – {res.get('year')}", P.fmt(res["value"]), help=res.get("value_type"))
     if rows:
         cols, data = P.table_rows(name, rows)
         st.dataframe(pd.DataFrame(data, columns=cols), hide_index=True, use_container_width=True,
                      height=min(38 + 35 * len(data), 300))
+    if name == "reachable_facilities" and rows and turn_idx == 0:
+        opts = {r["fac_id"]: f"{r['rank']}. {P._nm(r)} – {P.fmt(r['walk_terrain_min'])} د" for r in rows}
+        cur = res.get("routes_drawn") or []
+        pick = st.selectbox("اعرض مسار مرفق محدد", ["__top"] + list(opts), key=f"reach_pick_{len(ss.turns)}",
+                            format_func=lambda k: f"أقرب {len(cur) if len(cur) > 1 else 5} مرافق (افتراضي)" if k == "__top" else opts[k])
+        want = None if pick == "__top" else pick
+        if want != (c.get("mcp_args") or {}).get("route_fac_id"):
+            args = {k: v for k, v in (c.get("mcp_args") or {}).items() if k != "route_fac_id"}
+            if want:
+                args["route_fac_id"] = want
+            r2 = bridge.call("reachable_facilities", args)
+            if r2.get("status") in ("ok", "no_results"):
+                c["structured"], c["mcp_args"] = r2, args
+                ss.layers = P.turn_layers(ss.turns[-1].tool_calls)
+                log_turn("route_pick", {"route_fac_id": want, "routes_drawn": (r2.get("results") or {}).get("routes_drawn"),
+                                        "count_total": (r2.get("results") or {}).get("count_total")})
+                st.rerun()
     if s.get("reference_dates"):
         st.caption("المراجع الزمنية: السكان " + str(s["reference_dates"].get("population")) + " · الشبكة والمرافق "
                    + str(s["reference_dates"].get("network")))
@@ -453,12 +679,33 @@ def render_call(c: dict):
 
 with right:
     with st.expander("🎛️ تحليل مباشر (بدون محادثة)", expanded=False):
-        kind = st.selectbox("نوع التحليل", ["count", "nearest", "service_area", "gaps"],
+        kind = st.selectbox("نوع التحليل", ["count", "nearest", "reachable", "compare_routes", "closure", "straight", "service_area", "gaps"],
                             format_func={"count": "عدد المرافق ضمن مسافة من النقطة", "nearest": "أقرب مرفق من النقطة",
+                                         "reachable": "كل المرافق ضمن زمن مشي من النقطة (مع المسارات)",
+                                         "compare_routes": "أقصر مسار مقابل أسرع مسار مع الانحدار",
+                                         "closure": "🚧 مسار بديل عند إغلاق مقطع (افتراضي)",
+                                         "straight": "الأقرب بخط مستقيم مقابل الأقرب مشياً",
                                          "service_area": "منطقة الخدمة (السكان ضمن حد)", "gaps": "السكان خارج حد (فجوات)"}.get)
-        cats = list(SITE_CATS) + (["all"] if kind == "count" else [])
-        dcat = st.selectbox("نوع المرفق", cats, format_func=lambda c: "الأنواع الثلاثة" if c == "all" else CAT_AR[c])
-        if kind == "count":
+        hosp = None
+        if kind == "reachable":
+            dcats = st.multiselect("أنواع المرافق", list(SITE_CATS), default=["primary_care", "pharmacy"], format_func=lambda c: CAT_AR[c])
+            dcat = None
+        elif kind in ("compare_routes", "closure"):
+            dcat = "hospital"
+            hopts = {"": "أقرب مستشفى (بزمن المشي)"}
+            hopts.update({r.fac_id: (r.name_ar or r.name_en) for r in fac[fac.category == "hospital"].itertuples()})
+            hosp = st.selectbox("المستشفى", list(hopts), format_func=hopts.get) or None
+        else:
+            cats = list(SITE_CATS) + (["all"] if kind == "count" else [])
+            dcat = st.selectbox("نوع المرفق", cats, format_func=lambda c: "الأنواع الثلاثة" if c == "all" else CAT_AR[c])
+        if kind == "reachable":
+            dthr = st.number_input("الحد الزمني (دقيقة)", min_value=1, max_value=120, value=15, step=1)
+            dmeth = st.selectbox("طريقة الحساب", ["walk_terrain", "walk_constant"], format_func=lambda v: P.METHOD_AR[v])
+        elif kind in ("compare_routes", "closure", "straight"):
+            dthr = dmeth = None
+            if kind == "closure" and not mstate.closed_segment:
+                st.caption("🚧 اختر المقطع أولاً: «وضع النقر على الخريطة» ← «اختيار مقطع طريق مغلق»، ثم انقر على الطريق.")
+        elif kind == "count":
             dthr = st.number_input("نصف القطر (متر)", min_value=50, max_value=20000, value=500, step=50)
             dmeth = st.selectbox("طريقة قياس المسافة", ["straight", "network_distance"], format_func=lambda v: P.METHOD_AR[v])
         elif kind == "nearest":
@@ -481,6 +728,20 @@ with right:
             elif kind == "nearest":
                 calls = [("nearest_facility", {"category": dcat, "from": "selected_point", "method": dmeth, "k": 3}, None)]
                 intent, title = "direct_nearest", f"أقرب {CAT_AR[dcat]}"
+            elif kind == "reachable":
+                a = {"categories": dcats or ["primary_care", "pharmacy"], "from": "selected_point", "minutes": float(dthr),
+                     "terrain": dmeth == "walk_terrain"}
+                calls, intent = [("reachable_facilities", a, None)], "direct_reachable"
+                title = f"المرافق ضمن {dthr} دقيقة مشياً"
+            elif kind in ("compare_routes", "closure"):
+                a = {"category": "hospital", "from": "selected_point", **({"facility": hosp} if hosp else {})}
+                tool = "compare_routes" if kind == "compare_routes" else "closure_reroute"
+                calls, intent = [(tool, a, None)], "direct_" + kind
+                title = ("أقصر مقابل أسرع مسار" if kind == "compare_routes" else "مسار بديل عند إغلاق افتراضي") + " – " + \
+                        (next((r.name_ar or r.name_en) for r in fac.itertuples() if r.fac_id == hosp) if hosp else "أقرب مستشفى")
+            elif kind == "straight":
+                calls, intent = [("compare_straight_network", {"category": dcat, "from": "selected_point"}, None)], "straight_vs_network"
+                title = f"أقرب {CAT_AR[dcat]}: مستقيم مقابل مشي"
             else:
                 a = {"category": dcat, **({"metres": float(dthr)} if dmeth == "network_distance" else
                                           {"minutes": float(dthr), "terrain": dmeth == "walk_terrain"})}
@@ -488,10 +749,13 @@ with right:
                 calls, intent = [(tool, a, None)], "direct_" + kind
                 title = f"{'منطقة خدمة' if kind == 'service_area' else 'فجوات'} {CAT_AR[dcat]} – {dthr} {'م' if dmeth == 'network_distance' else 'دقيقة'}"
             pl = intents.Plan("tool", intent, calls=calls)
-            needs_point = kind in ("count", "nearest")
+            needs_point = kind in ("count", "nearest", "reachable", "compare_routes", "closure", "straight")
             if needs_point and not mstate.point:
                 pl = intents.Plan("clarify", intent, message="لم يتم تحديد موقع. انقر على الخريطة لاختيار نقطة، أو اضغط «استخدم موقعي»، "
                                                              "أو أدخل الإحداثيات يدوياً من الشريط الجانبي.")
+            elif kind == "closure" and not mstate.closed_segment:
+                pl = intents.Plan("clarify", intent, message="لم يُحدَّد مقطع طريق مغلق. اختر «🚧 اختيار مقطع طريق مغلق» في الشريط "
+                                                             "الجانبي ثم انقر على الطريق في الخريطة.")
             tr = run_plan(pl, mstate, bridge, "🎛️ " + title, "direct control (same MCP tools, no LLM)")
             finish_turn(tr)
             st.rerun()
@@ -511,11 +775,34 @@ with right:
             if getattr(tr, "unverified", False):
                 st.warning("لم تُستدعَ أي أداة: هذه الإجابة غير مُتحقق منها بالبيانات.")
             st.markdown(tr.answer or "_(لا توجد إجابة)_")
-            st.caption(f"⏱️ المجموع {tr.total_seconds:.1f} ث · اختيار الأداة {tr.selection_seconds:.1f} ث · تنفيذ GIS "
-                       f"{tr.gis_seconds:.1f} ث · صياغة الإجابة {tr.answer_seconds:.1f} ث")
+            if idx == 0 and (tr.extra or {}).get("options"):
+                st.markdown("**اختر المكان المقصود:**")
+                for oi, o in enumerate(tr.extra["options"][:8]):
+                    kind = CAT_AR.get(o.get("category")) if o.get("kind") == "facility" else o.get("kind_ar")
+                    if st.button(f"📍 {o.get('name_ar') or o.get('name_en')} ({kind})", key=f"opt_{len(ss.turns)}_{oi}", use_container_width=True):
+                        ss.pending = tr.question
+                        ss.forced = {(tr.extra.get("pending_role") or "origin"): {**o, "match_method": "chosen"}}
+                        log_turn("location_option", {"question": tr.question, "role": tr.extra.get("pending_role"), "place_id": o.get("place_id"),
+                                                     "name_ar": o.get("name_ar"), "lon": o.get("lon"), "lat": o.get("lat")})
+                        st.rerun()
+            if getattr(tr, "location_seconds", 0):
+                st.caption(f"📍 تحديد المكان من النص: {tr.location_seconds * 1000:.0f} مللي ثانية (بدون نموذج لغة)")
+            st.caption(f"⏱️ المجموع {tr.total_seconds:.1f} ث · النتيجة على الخريطة بعد {tr.result_seconds:.1f} ث · اختيار الأداة "
+                       f"{tr.selection_seconds:.1f} ث · تنفيذ GIS {tr.gis_seconds:.1f} ث · صياغة الإجابة {tr.answer_seconds:.1f} ث"
+                       + (" (جارٍ…)" if tr.pending else ""))
             if idx == 0:
                 for c in tr.tool_calls:
-                    render_call(c)
+                    render_call(c, idx)
             elif tr.tool_calls:
                 st.caption("الأدوات: " + " · ".join(f"{TOOL_AR.get(c['name'], c['name'])} ({P.STATUS_AR.get(c.get('status'), c.get('status'))})"
                                                     for c in tr.tool_calls))
+
+# ============================================================================= deferred answer (LLM writes after the map is shown)
+if ss.turns and ss.turns[-1].pending:
+    with right:
+        with st.spinner("✍️ نموذج اللغة يكتب الشرح بالعربية من نتائج الأداة المعروضة…"):
+            ag.write_answer(ss.turns[-1])
+    log_turn("turn_answer", {"question": ss.turns[-1].question, "answer": ss.turns[-1].answer[:400],
+                             "timing": {"result": ss.turns[-1].result_seconds, "answer": ss.turns[-1].answer_seconds,
+                                        "total": ss.turns[-1].total_seconds}})
+    st.rerun()

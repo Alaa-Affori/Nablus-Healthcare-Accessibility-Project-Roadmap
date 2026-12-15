@@ -1,0 +1,42 @@
+{
+  "built": "2026-12-15",
+  "script": "analysis/13b_build_place_index.py",
+  "crs": "EPSG:28191",
+  "counts": {
+    "landmark": 1436,
+    "street": 326,
+    "facility": 158,
+    "settlement": 105,
+    "university": 24,
+    "neighbourhood": 17,
+    "locality": 7,
+    "square": 6
+  },
+  "counts_in_coverage": {
+    "landmark": 1320,
+    "street": 326,
+    "facility": 158,
+    "settlement": 89,
+    "university": 24,
+    "neighbourhood": 17,
+    "locality": 7,
+    "square": 6
+  },
+  "aliases": 36,
+  "sources": {
+    "osm_places_raw": {
+      "file": "data\\raw\\osm\\2026-12-15\\places\\response_raw.json",
+      "sha256": "e4a6c7888fce37fc3c8cd656ae3d1ea876729757ae7109713862f00a204485cc"
+    },
+    "aliases": {
+      "file": "data\\processed\\places\\place_aliases.csv",
+      "sha256": "41b84a8859f93a9a0c16875172860c7cb82cfca30aba8ce6ee35c931a8eb9214"
+    },
+    "main_gpkg_layers": [
+      "walk_inclusive_edges",
+      "localities"
+    ],
+    "facilities": "data/processed/phase2 facilities_phase2 (baseline, 3 site types)"
+  },
+  "output_sha256": "fb8baf48f54d4687d0a7a3bbdd2993cb8bcdfd039eda943ce36245a6f11ff196"
+}

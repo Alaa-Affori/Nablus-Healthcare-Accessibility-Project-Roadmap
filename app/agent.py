@@ -22,6 +22,7 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 import intents
+import locations
 import presenters
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -153,6 +154,16 @@ COMPACT_TOOLS = [
     _t("summarize_by", "Only when the user asks to COMPARE or RANK localities (e.g. facilities per 10,000 residents per locality). For one study-area percentage use service_area.",
        {"metric": S("Metric", enum=["facilities_per_10k", "facility_count", "population_2020", "pct_population_within", "median_value", "gap_population"]),
         "category": S("Category (optional for counts)", enum=CATS), "minutes": N("Threshold minutes for pct/gap metrics")}, ["metric"]),
+    _t("reachable_facilities", "ALL clinics/pharmacies (or hospitals) reachable from the selected point within N walking minutes, with routes.",
+       {"categories": {"type": "array", "items": {"type": "string", "enum": CATS}}, "minutes": N("Time limit (default 15)"),
+        "from": S("Location", enum=["selected_point", "place", "coordinates"]), "place": LOC}, ["from"]),
+    _t("compare_routes", "Shortest-distance route vs fastest slope-adjusted route to the SAME facility.",
+       {"category": S("Category", enum=CATS), "from": S("Location", enum=["selected_point", "place", "coordinates"]), "place": LOC,
+        "facility": S("Facility name if the user names one")}, ["from"]),
+    _t("compare_straight_network", "Is the nearest facility by straight-line (air) distance the same as by walking network? Also the nearest CONNECTED facility.",
+       {"category": S("Category", enum=CATS), "from": S("Location", enum=["selected_point", "place", "coordinates"]), "place": LOC}, ["category", "from"]),
+    _t("closure_reroute", "Hypothetical closure of the road segment the user selected on the map: alternative route to the same facility.",
+       {"category": S("Category", enum=CATS), "from": S("Location", enum=["selected_point", "place", "coordinates"]), "place": LOC}, ["from"]),
     _t("list_layers", "List the datasets and their dates/sources.", {}),
 ]
 
@@ -208,6 +219,18 @@ def compact(tool: str, r: dict) -> dict:
         out["ranked_by"] = key
         out["ranked"] = [{k: x.get(k) for k in ("rank", "locality", "locality_ar", "pcbs_population_2020", "facility_count", key)}
                          for x in res.get("ranked", [])]
+    elif tool == "reachable_facilities" and res:
+        out.update(count_total=res.get("count_total"), count_by_category=res.get("count_by_category"),
+                   facilities=[{k: _round(f.get(k)) for k in ("rank", "name_ar", "name_en", "category", "walk_terrain_min", "route_distance_m")}
+                               for f in res.get("facilities", [])[:8]])
+    elif tool in ("compare_routes", "closure_reroute") and res:
+        out.update({k: res.get(k) for k in ("routes", "same_path", "difference", "scenario_status", "reason", "original",
+                                            "alternative", "change", "original_uses_closed_segment") if k in res})
+        out["destination"] = (res.get("destination") or {}).get("name_ar") or (res.get("destination") or {}).get("name_en")
+    elif tool == "compare_straight_network" and res:
+        pick = lambda f: f and {k: _round(f.get(k)) for k in ("name_ar", "name_en", "straight_distance_m", "network_distance_m", "difference_m", "network_status")}  # noqa: E731
+        out.update(nearest_by_straight=pick(res.get("nearest_by_straight")), nearest_by_network=pick(res.get("nearest_by_network")),
+                   same_facility=res.get("same_facility"), straight_nearest_connected=res.get("straight_nearest_connected"))
     elif tool == "list_layers" and res:
         out["layers"] = [l["name"] for l in res.get("layers", [])]
     if r.get("reference_dates"):
@@ -230,6 +253,12 @@ class MapState:
     last_call: dict | None = None    # last SUCCESSFUL tool name + compact args (LLM follow-up context)
     last_radius_search: dict | None = None   # last SUCCESSFUL point + radius find_facilities: {"mcp_args", "status"}
     last_threshold_call: dict | None = None  # last SUCCESSFUL service_area / coverage_gaps: {"tool", "mcp_args"}
+    closed_segment: dict | None = None       # hypothetical closure chosen on the map: {"edge_uid","network","click","geojson",...}
+    last_facility: dict | None = None        # destination of the last successful route result: {"fac_id","name","category"}
+    last_by_category: dict | None = None     # last destination per facility type ("the same hospital" after a clinic question)
+    origin: dict | None = None               # how the current point was set: {"source": text|map|gps|manual, "name_ar", ...}
+    pending_location: dict | None = None     # open location clarification: {"question","role","options","street"}
+    origin_in_question: bool = False         # transient: the origin was written in the current question
 
 
 @dataclass
@@ -247,13 +276,17 @@ class TurnResult:
     gis_seconds: float = 0.0                    # MCP/GIS execution
     answer_seconds: float = 0.0                 # answer generation (LLM) or template formatting
     intent: str | None = None                   # deterministic intent, if the fast path was used
+    extra: dict = field(default_factory=dict)   # e.g. follow-up comparison {"added": [...], "removed": [...]}
+    result_seconds: float = 0.0                 # time until the GIS result (map + key numbers) could be shown
+    pending: list | None = None                 # LLM messages for a deferred answer (map shown first, text written after)
+    location_seconds: float = 0.0               # natural-language location resolution (resolve_location tool)
 
 
 def to_mcp_args(name: str, a: dict, st: MapState) -> tuple[dict | None, str | None]:
     """Translate compact model arguments into full MCP arguments (no computation)."""
     a = {k: v for k, v in (a or {}).items() if v not in (None, "", [])}
     nv = {"network_version": a.get("network") or st.network_version}
-    sp = {"speed_m_s": float(st.speed_m_s or 1.35)}
+    sp = {"speed_m_s": float(a.get("speed_m_s") or st.speed_m_s or 1.35)}
 
     def where(kind, place):
         if kind == "selected_point":
@@ -328,6 +361,35 @@ def to_mcp_args(name: str, a: dict, st: MapState) -> tuple[dict | None, str | No
         elif out["metric"] == "median_value":
             out.update(unit="min", method="walk_terrain")
         return out, None
+    if name in ("compare_routes", "closure_reroute", "reachable_facilities", "compare_straight_network"):
+        p, err = where(a.get("from", "selected_point"), a.get("place"))
+        if err:
+            return None, err
+        out = {"point": p, **nv, **sp}
+        if name == "reachable_facilities":
+            out["categories"] = a.get("categories") or ["primary_care", "pharmacy"]
+            if "metres" in a:
+                out.update(threshold=float(a["metres"]), unit="m", method="network_distance")
+            else:
+                out.update(threshold=float(a.get("minutes") or 15), unit="min",
+                           method="walk_terrain" if a.get("terrain", True) else "walk_constant")
+            out["max_routes"] = int(a.get("max_routes", 5))
+            if a.get("route_fac_id"):
+                out["route_fac_id"] = a["route_fac_id"]
+            return out, None
+        out["category"] = a.get("category") or "hospital"
+        if name in ("compare_routes", "closure_reroute") and a.get("facility"):
+            out["facility"] = a["facility"]
+        if name == "closure_reroute":
+            seg = st.closed_segment
+            if not seg:
+                return None, "لم يُحدَّد مقطع طريق مغلق. فعّل «🚧 اختيار مقطع طريق مغلق» ثم انقر على الطريق في الخريطة."
+            if seg.get("network") == out["network_version"] and seg.get("edge_uid"):
+                out["closed_edge_uid"] = seg["edge_uid"]
+            else:
+                out["closed_point"] = seg["click"]
+            out["method"] = "walk_terrain"
+        return out, None
     if name == "list_layers":
         return {}, None
     return None, f"Unknown tool {name}"
@@ -363,6 +425,29 @@ def ground_args(name: str, margs: dict, question: str, st: "MapState"):
             margs["year"] = yrs[0]
         elif len(yrs) >= 2 and margs.get("indicator") in ("population_change", "population_growth_pct"):
             margs["year_from"], margs["year_to"] = min(yrs), max(yrs)
+    # durations / distances written by the user (incl. colloquial 'ربع ساعة', 'نص كيلو') override the model's numbers
+    qn = intents.colloquial(intents.norm(intents.english_to_arabic(question)))
+    mins, dist, dm = intents.parse_minutes(qn), intents.parse_distance_m(qn), intents.parse_distance_method(qn)
+    margs = dict(margs)
+    fixed = []
+    if name in ("reachable_facilities", "service_area", "coverage_gaps", "summarize_by"):
+        if mins is not None and not dist and margs.get("minutes") != mins:
+            fixed.append(f"minutes {margs.get('minutes')} -> {mins}")
+            margs["minutes"] = mins
+            margs.pop("metres", None)
+        elif dist is not None and not mins and name != "summarize_by" and margs.get("metres") != dist:
+            fixed.append(f"metres {margs.get('metres')} -> {dist}")
+            margs["metres"] = dist
+            margs.pop("minutes", None)
+    if name == "find_facilities" and dist is not None:
+        if margs.get("radius_m") != dist:
+            fixed.append(f"radius_m {margs.get('radius_m')} -> {dist}")
+            margs["radius_m"] = dist
+        if dm and margs.get("distance_method") != dm:
+            fixed.append(f"distance_method {margs.get('distance_method')} -> {dm}")
+            margs["distance_method"] = dm
+    if fixed:
+        note = "set as written by the user: " + ", ".join(fixed)
     for key in ("locality", "place"):
         loc = margs.get(key)
         if not loc or locality_mentioned(str(loc), question, st):
@@ -386,10 +471,24 @@ def remember(st: MapState, name: str, compact_args: dict | None, mcp_args: dict 
     if res.get("status") not in OK_STATUSES or mcp_args is None:
         return
     st.last_call = {"tool": name, "args": compact_args or {}}
+    r = res.get("results") or {}
     if name == "find_facilities" and "radius_m" in mcp_args and "point" in mcp_args:
-        st.last_radius_search = {"mcp_args": dict(mcp_args), "status": res.get("status")}
+        st.last_radius_search = {"mcp_args": dict(mcp_args), "status": res.get("status"),
+                                 "facilities": [{k: f.get(k) for k in ("fac_id", "name_ar", "name_en", "category", "straight_distance_m",
+                                                                       "network_distance_m")} for f in r.get("facilities") or []]}
     elif name in ("service_area", "coverage_gaps"):
         st.last_threshold_call = {"tool": name, "mcp_args": dict(mcp_args)}
+    dest = None
+    if name == "nearest_facility" and r.get("facilities") and r["facilities"][0].get(r.get("ranked_by")) is not None:
+        dest = r["facilities"][0]
+    elif name in ("compare_routes", "closure_reroute"):
+        dest = r.get("destination")
+    elif name == "compare_straight_network":
+        dest = r.get("nearest_by_network")
+    if dest and dest.get("fac_id"):
+        nm = dest.get("name_ar") if not str(dest.get("name_ar", "")).startswith("(") else dest.get("name_en")
+        st.last_facility = {"fac_id": dest["fac_id"], "name": nm, "category": dest.get("category")}
+        st.last_by_category = {**(st.last_by_category or {}), dest.get("category"): st.last_facility}
 
 
 def apply_settings(name: str, full: dict, st: MapState) -> dict:
@@ -398,9 +497,7 @@ def apply_settings(name: str, full: dict, st: MapState) -> dict:
     if name in ("service_area", "coverage_gaps", "nearest_facility", "summarize_by"):
         full["network_version"] = st.network_version
         full["speed_m_s"] = float(st.speed_m_s or 1.35)
-    elif name == "find_facilities":
-        full["network_version"] = st.network_version
-    return full
+    return full                     # find_facilities follow-up: same origin, categories, network and method; only the radius changes
 
 
 def run_plan(pl, st: MapState, bridge: MCPBridge, question: str, mode: str, step=None) -> TurnResult:
@@ -408,6 +505,7 @@ def run_plan(pl, st: MapState, bridge: MCPBridge, question: str, mode: str, step
     t0 = time.perf_counter()
     step = step or (lambda *_: None)
     tr = TurnResult(question=question, answer="", mode=mode, intent=pl.intent)
+    prev_radius = st.last_radius_search
     tr.selection_seconds = round(time.perf_counter() - t0, 3)
     if pl.kind == "clarify":
         tr.answer = "❓ " + pl.message
@@ -428,18 +526,36 @@ def run_plan(pl, st: MapState, bridge: MCPBridge, question: str, mode: str, step
         tr.tool_calls.append(call)
         remember(st, name, None if a.get("_full") else a, mcp_args, res)
         step("result", call)
+    tr.result_seconds = round(time.perf_counter() - t0, 3)
     t3 = time.perf_counter()
     if pl.intent == "compare_networks":
         tr.answer = presenters.compare_answer(tr.tool_calls)
+    elif pl.intent in ("compare_nearest_networks", "compare_speed"):
+        tr.answer = presenters.compare_nearest_answer(tr.tool_calls, pl.intent)
     else:
         c = tr.tool_calls[-1]
-        tr.answer = presenters.answer_for(c["name"], c["structured"], c["mcp_args"] or {})
-        if pl.intent == "followup_radius" and c["status"] in OK_STATUSES:
-            tr.answer = "🔁 أُعيد البحث نفسه (الموقع والفئة وطريقة المسافة نفسها) بعد تغيير نصف القطر فقط.\n\n" + tr.answer
+        tr.answer = presenters.answer_for(c["name"], c["structured"], c["mcp_args"] or {}, intent=pl.intent)
+        if pl.intent == "followup_radius" and c["status"] in OK_STATUSES and prev_radius:
+            tr.extra = followup_diff(prev_radius, c)
+            tr.answer = presenters.followup_answer(prev_radius, c, tr.extra, st.network_version) + "\n\n" + tr.answer
     tr.answer_seconds = round(time.perf_counter() - t3, 3)
     tr.gis_seconds = round(tr.gis_seconds, 2)
     tr.total_seconds = round(time.perf_counter() - t0, 2)
     return tr
+
+
+def followup_diff(prev: dict, call: dict) -> dict:
+    """Facilities added/removed by a radius change (compared by facility id); marks the new ones for the table and map."""
+    old = {f["fac_id"] for f in prev.get("facilities") or []}
+    rows = (call.get("structured") or {}).get("results", {}).get("facilities") or []
+    new = {f["fac_id"] for f in rows}
+    for f in rows:
+        f["is_new"] = f["fac_id"] not in old
+    for ft in ((call.get("structured") or {}).get("geojson") or {}).get("features", []):
+        if "fac_id" in ft["properties"]:
+            ft["properties"]["is_new"] = ft["properties"]["fac_id"] not in old
+    return {"added": [f for f in rows if f["fac_id"] not in old], "removed": [f for f in prev.get("facilities") or [] if f["fac_id"] not in new],
+            "previous_radius_m": prev["mcp_args"].get("radius_m"), "previous_count": len(old), "count": len(new)}
 
 
 class Agent:
@@ -456,15 +572,47 @@ class Agent:
         except Exception as e:
             return False, f"Ollama not reachable at {OLLAMA_URL}: {type(e).__name__}"
 
-    def _chat(self, messages, tools=True):
+    def _chat(self, messages, tools=True, num_predict=None):
         body = {"model": self.model, "messages": messages, "stream": False, "think": False, "keep_alive": "30m",
                 "options": {"num_ctx": self.num_ctx, "temperature": 0.1, "top_p": 0.9,
-                            "num_predict": 400 if not tools else 320}}
+                            "num_predict": num_predict or (400 if not tools else 320)}}
         if tools:
             body["tools"] = COMPACT_TOOLS
         r = requests.post(f"{OLLAMA_URL}/api/chat", json=body, timeout=900)
         r.raise_for_status()
         return r.json()
+
+    def warm(self) -> dict:
+        """Load the chat model and cache the constant prompt prefix (system prompt + tool list) so the first real
+        question does not pay the model load and prefix processing. Returns timings (s)."""
+        t = time.perf_counter()
+        try:
+            r = self._chat([{"role": "system", "content": SYSTEM}, {"role": "user", "content": "مرحبا"}], tools=True, num_predict=1)
+            return {"ok": True, "wall_s": round(time.perf_counter() - t, 2), "load_s": round(r.get("load_duration", 0) / 1e9, 2)}
+        except Exception as e:
+            return {"ok": False, "error": f"{type(e).__name__}: {e}", "wall_s": round(time.perf_counter() - t, 2)}
+
+    def write_answer(self, tr: "TurnResult") -> "TurnResult":
+        """Second phase of a deferred turn: the language model writes the Arabic answer from the tool results already
+        shown on the map. On failure the grounded template answer stays."""
+        if not tr.pending:
+            return tr
+        t1 = time.perf_counter()
+        try:
+            resp = self._chat(tr.pending, tools=False)
+            txt = _clean(resp["message"].get("content", ""))
+            if txt:
+                tr.answer = txt
+            tr.llm_rounds += 1
+        except requests.RequestException as e:
+            tr.error = f"Ollama error while writing the answer: {type(e).__name__}"
+        dt = time.perf_counter() - t1
+        tr.llm_seconds += dt
+        tr.answer_seconds = round(tr.answer_seconds + dt, 2)
+        tr.total_seconds = round(tr.total_seconds + dt, 2)
+        tr.pending = None
+        self.history += [{"role": "user", "content": tr.question}, {"role": "assistant", "content": tr.answer[:600]}]
+        return tr
 
     def _context_msg(self, st: MapState) -> str:
         parts = [f"Map selection: point={'yes (lon %.5f, lat %.5f)' % (st.point['lon'], st.point['lat']) if st.point else 'none'}; "
@@ -475,9 +623,40 @@ class Agent:
         return " ".join(parts)
 
     # ---------------------------------------------------------------- main turn
-    def ask(self, question: str, st: MapState, on_step=None) -> TurnResult:
+    def ask(self, question: str, st: MapState, on_step=None, defer_answer: bool = False, forced: dict | None = None) -> TurnResult:
         t0 = time.perf_counter()
         step = on_step or (lambda *_: None)
+        # ---- natural-language locations first (deterministic, every mode): origin / destination / "where is"
+        loc_tr, residual, linfo = None, None, {}
+        if intents.plan_scope_ok(question):
+            loc_tr, residual, linfo = locations.handle(self, question, st, step, forced=forced)
+        if loc_tr is not None:
+            self.history += [{"role": "user", "content": question}, {"role": "assistant", "content": loc_tr.answer[:600]}]
+            return loc_tr
+        trip = linfo.get("trip_point")
+        saved_point = st.point
+        if trip:
+            st.point = trip                       # a "from X ..." origin is used for this question only
+        st.origin_in_question = bool(residual) and (bool(trip) or bool(linfo.get("origin_changed")) or residual != question)
+        try:
+            tr = self._ask_core(residual or question, st, step, defer_answer, t0)
+        finally:
+            st.origin_in_question = False
+            if trip:
+                st.point = saved_point
+        if linfo.get("call") and (residual or trip):
+            tr.tool_calls.insert(0, linfo["call"])
+            o = (linfo["call"]["structured"].get("results") or {}).get("origin") or {}
+            rec = linfo.get("trip_rec") or (o.get("place") if o.get("status") == "resolved" else None)   # what was used
+            if rec and rec.get("lon") is not None:
+                tr.answer = locations.origin_line(rec, trip=bool(trip)) + "\n\n" + tr.answer
+        tr.question = question
+        tr.location_seconds = linfo.get("location_seconds", 0.0)
+        if tr.location_seconds:
+            tr.extra.setdefault("location", {}).update({k: v for k, v in linfo.items() if k not in ("call", "trip_rec")})
+        return tr
+
+    def _ask_core(self, question: str, st: MapState, step, defer_answer: bool, t0: float) -> TurnResult:
         pl = intents.plan(question, st)
         if pl is not None and (self.fast_path or pl.intent == "out_of_scope"):   # the scope gate applies in every mode
             tr = run_plan(pl, st, self.bridge, question, "deterministic (rule-based tool selection, template answer; NOT an LLM)", step)
@@ -488,6 +667,15 @@ class Agent:
             {"role": "system", "content": self._context_msg(st)}, {"role": "user", "content": question}]
         try:
             for rnd in range(MAX_ROUNDS):
+                if defer_answer and tr.tool_calls:
+                    # show the map and key numbers now (grounded template); the LLM writes the text afterwards
+                    c = tr.tool_calls[-1]
+                    tr.answer = presenters.answer_for(c["name"], c.get("structured") or {}, c.get("mcp_args") or {})
+                    tr.pending = list(msgs)
+                    tr.result_seconds = round(time.perf_counter() - t0, 2)
+                    tr.selection_seconds, tr.gis_seconds = round(tr.selection_seconds, 2), round(tr.gis_seconds, 2)
+                    tr.total_seconds = tr.result_seconds
+                    return tr
                 step("llm", rnd)
                 t1 = time.perf_counter()
                 resp = self._chat(msgs, tools=True)
@@ -559,6 +747,7 @@ class Agent:
                                           "seconds": sec, "structured": res, "selected_by": "llm",
                                           "grounding_note": gnote})
                     remember(st, name, margs, mcp_args, res)
+                    tr.result_seconds = round(time.perf_counter() - t0, 2)
                     step("result", tr.tool_calls[-1])
                     cres = compact(name, res)
                     if gnote:
@@ -619,9 +808,24 @@ def route_rule(question: str, st: MapState):
     return name, a
 
 
-def fallback(question: str, st: MapState, bridge: MCPBridge) -> TurnResult:
+class _FallbackAgent(Agent):
+    """Same natural-language location step as the main agent, then the rule-based fallback instead of the LLM."""
+
+    def _ask_core(self, question, st, step, defer_answer, t0):
+        return _fallback_core(question, st, self.bridge)
+
+
+def fallback(question: str, st: MapState, bridge: MCPBridge, forced: dict | None = None) -> TurnResult:
     """Rule-based keyword router used ONLY when the LLM is unavailable. It is NOT a language model: it fills an answer
     template with the MCP result. Clearly labelled in the UI and tests."""
+    tr = _FallbackAgent(bridge).ask(question, st, forced=forced)
+    tr.mode = "fallback (rule-based, NOT an LLM)"
+    if not tr.answer.startswith("[وضع احتياطي"):
+        tr.answer = "[وضع احتياطي – ليس نموذج لغة]\n\n" + tr.answer
+    return tr
+
+
+def _fallback_core(question: str, st: MapState, bridge: MCPBridge) -> TurnResult:
     t0 = time.perf_counter()
     mode = "fallback (rule-based, NOT an LLM)"
     pl = intents.plan(question, st)

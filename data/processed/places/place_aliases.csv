@@ -1,0 +1,42 @@
+alias,lang,target,reason
+مستشفى النجاح,ar,fac:N4433190689,common short name of An-Najah National University Hospital
+مستشفى النجاح الوطني,ar,fac:N4433190689,common name
+مستشفى جامعة النجاح الوطنية,ar,fac:N4433190689,official long name
+An-Najah Hospital,en,fac:N4433190689,English name (OSM has no name:en)
+An-Najah National University Hospital,en,fac:N4433190689,English name (OSM has no name:en)
+Najah Hospital,en,fac:N4433190689,English short name
+مستشفى رفيديا الحكومي,ar,fac:N431920698,common name (government hospital)
+Rafidia Governmental Hospital,en,fac:N431920698,English variant
+St Luke's Hospital,en,fac:N4755252221,English spelling variant of OSM name:en
+Saint Luke Hospital,en,fac:N4755252221,English spelling variant
+Evangelical Hospital,en,fac:N4755252221,translation of المستشفى الانجيلي
+مستشفى نابلس التخصصي,ar,fac:W433076784,OSM name lacks the word مستشفى
+Nablus Specialized Hospital,en,fac:W433076784,English name (OSM has no name:en)
+Nablus Specialist Hospital,en,fac:W433076784,English variant
+Arab Specialized Hospital,en,fac:N5200693023,English variant of OSM name:en
+مستشفى الوطني,ar,fac:N432184451,colloquial form without the article
+Al-Watani Hospital,en,fac:N432184451,spelling variant
+National Hospital,en,fac:N432184451,translation of المستشفى الوطني
+جامعة النجاح الحرم القديم,ar,osm:way/345018868,short form of the OSM name
+An-Najah National University - Old Campus,en,osm:way/345018868,English name (OSM has no name:en)
+An-Najah Old Campus,en,osm:way/345018868,English short form
+جامعة النجاح الحرم الجديد,ar,osm:way/345017904,short form of the OSM name
+An-Najah New Campus,en,osm:way/345017904,English short form
+وسط البلد,ar,osm:node/4583238591,colloquial name of the OSM neighbourhood "نابلس - مركز المدينة"
+وسط المدينة,ar,osm:node/4583238591,synonym
+مركز المدينة,ar,osm:node/4583238591,short form
+Downtown Nablus,en,osm:node/4583238591,English synonym
+Downtown,en,osm:node/4583238591,English synonym
+City Center,en,osm:node/4583238591,short form of OSM name:en
+City Centre,en,osm:node/4583238591,British spelling
+البلد القديمة,ar,osm:node/431933570,colloquial form of البلدة القديمة
+Old City of Nablus,en,osm:node/431933570,English variant
+دوار عصيرة,ar,osm:node/431946815,OSM name:ar (kept for clarity)
+Asira Roundabout,en,osm:node/431946815,English variant of "Asirah Circle"
+رفيديا,ar,osm:node/432101379,neighbourhood name (OSM: رفيديا البلد)
+Rafidia,en,osm:node/432101379,neighbourhood name (OSM: Rafidia Al-Balad)
+Martyrs' Square Roundabout,en,osmref:way/265620018,"OSM alt_name of way 265620018 (name=دوار الحسين / Al Hsen Roundabout), roads download 2026-12-13; added 2026-12-16"
+Martyrs Square,en,osmref:way/265620018,"short form of the OSM alt_name ""Martyrs' Square Roundabout"" (way 265620018)"
+دوار الشهداء,ar,osmref:way/265620018,"Arabic rendering of the OSM alt_name ""Martyrs' Square Roundabout"" (way 265620018, name=دوار الحسين)"
+ساحة الشهداء,ar,osmref:way/265620018,"Arabic rendering of ""Martyrs' Square"" from the OSM alt_name (way 265620018)"
+دوار النخلة,ar,osmref:way/265620018,"OSM alt_name:ar of way 265620018"

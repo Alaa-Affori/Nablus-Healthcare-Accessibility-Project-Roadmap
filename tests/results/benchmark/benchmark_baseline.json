@@ -1,0 +1,448 @@
+{
+ "label": "baseline",
+ "date": "2026-12-15 18:21",
+ "point": {
+  "lon": 35.2568166,
+  "lat": 32.2205323
+ },
+ "server_start_s": 6.08,
+ "fast_path": {
+  "nearest_hospital": {
+   "first": [
+    {
+     "question": "ما أقرب مستشفى من النقطة التي اخترتها؟",
+     "mode": "deterministic",
+     "intent": "nearest",
+     "routing_s": 0.0,
+     "gis_s": 6.44,
+     "answer_s": 0.0,
+     "total_s": 6.44,
+     "tools": [
+      [
+       "nearest_facility",
+       "ok"
+      ]
+     ],
+     "fingerprint": "385bfc9d430adaf7"
+    }
+   ],
+   "repeats": [
+    [
+     {
+      "question": "ما أقرب مستشفى من النقطة التي اخترتها؟",
+      "mode": "deterministic",
+      "intent": "nearest",
+      "routing_s": 0.0,
+      "gis_s": 0.08,
+      "answer_s": 0.0,
+      "total_s": 0.08,
+      "tools": [
+       [
+        "nearest_facility",
+        "ok"
+       ]
+      ],
+      "fingerprint": "385bfc9d430adaf7"
+     }
+    ],
+    [
+     {
+      "question": "ما أقرب مستشفى من النقطة التي اخترتها؟",
+      "mode": "deterministic",
+      "intent": "nearest",
+      "routing_s": 0.0,
+      "gis_s": 0.08,
+      "answer_s": 0.0,
+      "total_s": 0.08,
+      "tools": [
+       [
+        "nearest_facility",
+        "ok"
+       ]
+      ],
+      "fingerprint": "385bfc9d430adaf7"
+     }
+    ],
+    [
+     {
+      "question": "ما أقرب مستشفى من النقطة التي اخترتها؟",
+      "mode": "deterministic",
+      "intent": "nearest",
+      "routing_s": 0.0,
+      "gis_s": 0.08,
+      "answer_s": 0.0,
+      "total_s": 0.08,
+      "tools": [
+       [
+        "nearest_facility",
+        "ok"
+       ]
+      ],
+      "fingerprint": "385bfc9d430adaf7"
+     }
+    ]
+   ],
+   "repeat_median_total_s": [
+    0.08
+   ],
+   "repeat_median_gis_s": [
+    0.08
+   ],
+   "same_result_first_vs_repeats": true
+  },
+  "pharmacy_500_800": {
+   "first": [
+    {
+     "question": "كم صيدلية ضمن 500 متر عبر طرق المشي من هذا الموقع؟",
+     "mode": "deterministic",
+     "intent": "count_radius",
+     "routing_s": 0.0,
+     "gis_s": 0.24,
+     "answer_s": 0.0,
+     "total_s": 0.24,
+     "tools": [
+      [
+       "find_facilities",
+       "ok"
+      ]
+     ],
+     "fingerprint": "fea23a237e28b905"
+    },
+    {
+     "question": "غيّرها لـ800 متر",
+     "mode": "deterministic",
+     "intent": "followup_radius",
+     "routing_s": 0.0,
+     "gis_s": 0.06,
+     "answer_s": 0.0,
+     "total_s": 0.06,
+     "tools": [
+      [
+       "find_facilities",
+       "ok"
+      ]
+     ],
+     "fingerprint": "0012aef9a9ee04d0"
+    }
+   ],
+   "repeats": [
+    [
+     {
+      "question": "كم صيدلية ضمن 500 متر عبر طرق المشي من هذا الموقع؟",
+      "mode": "deterministic",
+      "intent": "count_radius",
+      "routing_s": 0.0,
+      "gis_s": 0.06,
+      "answer_s": 0.0,
+      "total_s": 0.06,
+      "tools": [
+       [
+        "find_facilities",
+        "ok"
+       ]
+      ],
+      "fingerprint": "fea23a237e28b905"
+     },
+     {
+      "question": "غيّرها لـ800 متر",
+      "mode": "deterministic",
+      "intent": "followup_radius",
+      "routing_s": 0.0,
+      "gis_s": 0.06,
+      "answer_s": 0.0,
+      "total_s": 0.06,
+      "tools": [
+       [
+        "find_facilities",
+        "ok"
+       ]
+      ],
+      "fingerprint": "0012aef9a9ee04d0"
+     }
+    ],
+    [
+     {
+      "question": "كم صيدلية ضمن 500 متر عبر طرق المشي من هذا الموقع؟",
+      "mode": "deterministic",
+      "intent": "count_radius",
+      "routing_s": 0.0,
+      "gis_s": 0.06,
+      "answer_s": 0.0,
+      "total_s": 0.06,
+      "tools": [
+       [
+        "find_facilities",
+        "ok"
+       ]
+      ],
+      "fingerprint": "fea23a237e28b905"
+     },
+     {
+      "question": "غيّرها لـ800 متر",
+      "mode": "deterministic",
+      "intent": "followup_radius",
+      "routing_s": 0.0,
+      "gis_s": 0.06,
+      "answer_s": 0.0,
+      "total_s": 0.06,
+      "tools": [
+       [
+        "find_facilities",
+        "ok"
+       ]
+      ],
+      "fingerprint": "0012aef9a9ee04d0"
+     }
+    ],
+    [
+     {
+      "question": "كم صيدلية ضمن 500 متر عبر طرق المشي من هذا الموقع؟",
+      "mode": "deterministic",
+      "intent": "count_radius",
+      "routing_s": 0.0,
+      "gis_s": 0.06,
+      "answer_s": 0.0,
+      "total_s": 0.06,
+      "tools": [
+       [
+        "find_facilities",
+        "ok"
+       ]
+      ],
+      "fingerprint": "fea23a237e28b905"
+     },
+     {
+      "question": "غيّرها لـ800 متر",
+      "mode": "deterministic",
+      "intent": "followup_radius",
+      "routing_s": 0.0,
+      "gis_s": 0.06,
+      "answer_s": 0.0,
+      "total_s": 0.06,
+      "tools": [
+       [
+        "find_facilities",
+        "ok"
+       ]
+      ],
+      "fingerprint": "0012aef9a9ee04d0"
+     }
+    ]
+   ],
+   "repeat_median_total_s": [
+    0.06,
+    0.06
+   ],
+   "repeat_median_gis_s": [
+    0.06,
+    0.06
+   ],
+   "same_result_first_vs_repeats": true
+  },
+  "clinic_sa_15": {
+   "first": [
+    {
+     "question": "أظهر المناطق التي تبعد أقل من 15 دقيقة مشياً عن عيادة",
+     "mode": "deterministic",
+     "intent": "service_area",
+     "routing_s": 0.0,
+     "gis_s": 2.34,
+     "answer_s": 0.0,
+     "total_s": 2.34,
+     "tools": [
+      [
+       "service_area",
+       "ok"
+      ]
+     ],
+     "fingerprint": "3ce90394fd509747"
+    }
+   ],
+   "repeats": [
+    [
+     {
+      "question": "أظهر المناطق التي تبعد أقل من 15 دقيقة مشياً عن عيادة",
+      "mode": "deterministic",
+      "intent": "service_area",
+      "routing_s": 0.0,
+      "gis_s": 2.2,
+      "answer_s": 0.0,
+      "total_s": 2.2,
+      "tools": [
+       [
+        "service_area",
+        "ok"
+       ]
+      ],
+      "fingerprint": "3ce90394fd509747"
+     }
+    ],
+    [
+     {
+      "question": "أظهر المناطق التي تبعد أقل من 15 دقيقة مشياً عن عيادة",
+      "mode": "deterministic",
+      "intent": "service_area",
+      "routing_s": 0.0,
+      "gis_s": 1.75,
+      "answer_s": 0.0,
+      "total_s": 1.75,
+      "tools": [
+       [
+        "service_area",
+        "ok"
+       ]
+      ],
+      "fingerprint": "3ce90394fd509747"
+     }
+    ],
+    [
+     {
+      "question": "أظهر المناطق التي تبعد أقل من 15 دقيقة مشياً عن عيادة",
+      "mode": "deterministic",
+      "intent": "service_area",
+      "routing_s": 0.0,
+      "gis_s": 1.31,
+      "answer_s": 0.0,
+      "total_s": 1.31,
+      "tools": [
+       [
+        "service_area",
+        "ok"
+       ]
+      ],
+      "fingerprint": "3ce90394fd509747"
+     }
+    ]
+   ],
+   "repeat_median_total_s": [
+    1.75
+   ],
+   "repeat_median_gis_s": [
+    1.75
+   ],
+   "same_result_first_vs_repeats": true
+  },
+  "nearest_hospital_strict": {
+   "first": [
+    {
+     "question": "ما أقرب مستشفى من النقطة التي اخترتها؟",
+     "mode": "deterministic",
+     "intent": "nearest",
+     "routing_s": 0.0,
+     "gis_s": 2.14,
+     "answer_s": 0.0,
+     "total_s": 2.14,
+     "tools": [
+      [
+       "nearest_facility",
+       "ok"
+      ]
+     ],
+     "fingerprint": "81df4bff340c053f"
+    }
+   ],
+   "repeats": [
+    [
+     {
+      "question": "ما أقرب مستشفى من النقطة التي اخترتها؟",
+      "mode": "deterministic",
+      "intent": "nearest",
+      "routing_s": 0.0,
+      "gis_s": 0.05,
+      "answer_s": 0.0,
+      "total_s": 0.05,
+      "tools": [
+       [
+        "nearest_facility",
+        "ok"
+       ]
+      ],
+      "fingerprint": "81df4bff340c053f"
+     }
+    ]
+   ]
+  }
+ },
+ "model_cold_load": {
+  "wall_s": 20.39,
+  "load_s": 19.24
+ },
+ "llm_path": {
+  "nearest_hospital": [
+   [
+    {
+     "question": "ما أقرب مستشفى من النقطة التي اخترتها؟",
+     "mode": "llm",
+     "intent": null,
+     "routing_s": 59.5,
+     "gis_s": 0.51,
+     "answer_s": 58.01,
+     "total_s": 118.03,
+     "tools": [
+      [
+       "nearest_facility",
+       "ok"
+      ]
+     ],
+     "fingerprint": "385bfc9d430adaf7"
+    }
+   ],
+   [
+    {
+     "question": "ما أقرب مستشفى من النقطة التي اخترتها؟",
+     "mode": "llm",
+     "intent": null,
+     "routing_s": 8.09,
+     "gis_s": 0.1,
+     "answer_s": 68.13,
+     "total_s": 76.31,
+     "tools": [
+      [
+       "nearest_facility",
+       "ok"
+      ]
+     ],
+     "fingerprint": "385bfc9d430adaf7"
+    }
+   ]
+  ],
+  "clinic_sa_15": [
+   [
+    {
+     "question": "أظهر المناطق التي تبعد أقل من 15 دقيقة مشياً عن عيادة",
+     "mode": "llm",
+     "intent": null,
+     "routing_s": 14.39,
+     "gis_s": 2.41,
+     "answer_s": 51.05,
+     "total_s": 67.85,
+     "tools": [
+      [
+       "service_area",
+       "ok"
+      ]
+     ],
+     "fingerprint": "3ce90394fd509747"
+    }
+   ],
+   [
+    {
+     "question": "أظهر المناطق التي تبعد أقل من 15 دقيقة مشياً عن عيادة",
+     "mode": "llm",
+     "intent": null,
+     "routing_s": 9.82,
+     "gis_s": 1.63,
+     "answer_s": 49.79,
+     "total_s": 61.24,
+     "tools": [
+      [
+       "service_area",
+       "ok"
+      ]
+     ],
+     "fingerprint": "3ce90394fd509747"
+    }
+   ]
+  ]
+ }
+}

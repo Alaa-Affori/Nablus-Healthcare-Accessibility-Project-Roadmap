@@ -357,3 +357,26 @@ Downloaded 2026-12-14 by `analysis/13_acquire_documents.py` into `data/raw/docum
 - Five pages (20, 21, 24, 25, 26) have garbled glyph mapping and are excluded from the index.
 - Tables are read as running text.
 - No walking-distance or travel-time access norm was identified in these documents. None is used as a threshold in the project; the 500 m–1 km and 15–30 min values are analysis scenarios, not official standards.
+
+## 9. Natural-language locations – OSM named places (2026-12-15)
+
+| Item | Value |
+|---|---|
+| Source | OpenStreetMap via Overpass API (`https://overpass-api.de/api/interpreter`), ODbL 1.0 © OpenStreetMap contributors |
+| Downloaded | 2026-12-15 19:17 UTC (OSM snapshot 2026-12-15T19:17:11Z) |
+| Area | bbox 32.136, 35.153 – 32.301, 35.370 (same as the 2026-12-13 roads download) |
+| Query | named `place`, `amenity`, `junction`, `tourism`, `historic`, `leisure`, `shop`, `office`, `building`, `landuse` objects; `out tags center bb` |
+| Raw files (read-only) | `data/raw/osm/2026-12-15/places/query.overpassql`, `response_raw.json` (1,428 nodes, 177 ways, 1 relation), `download_manifest.json` (sha256) |
+| Script | `analysis/13a_download_osm_places.py` (refuses to overwrite an existing download) |
+| Processed | `data/processed/places/place_index.gpkg` (layers `places`, `street_lines`; EPSG:28191) built by `analysis/13b_build_place_index.py`; `place_index_manifest.json` |
+| Hand-made table | `data/processed/places/place_aliases.csv`: 36 common names → existing facility / OSM ids (no coordinates) |
+
+**Assumptions:**
+- A way's point is its centre as returned by Overpass, or the bbox centre when only bounds were returned.
+- A street's point is the midpoint of its longest merged part of the walking network.
+- A locality's point is a representative point inside the PCBS polygon.
+
+**Limitations:**
+- Names are as mapped in OSM on 2026-12-15. Some local names are not mapped (e.g. «دوار الشهداء»).
+- Objects tagged only with a Hebrew name keep that name.
+- Point features of extended objects are marked *approximate* when their extent is more than 150 m.

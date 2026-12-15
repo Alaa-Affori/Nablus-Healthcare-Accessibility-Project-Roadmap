@@ -57,9 +57,11 @@
    "first": "saint Luke's hospital",
    "timing": {
     "selection": 0.0,
-    "gis": 0.12,
+    "gis": 0.05,
     "answer": 0.0,
-    "total": 0.12
+    "total": 0.05,
+    "result": 0.052,
+    "location": 0.027
    }
   }
  },
@@ -96,7 +98,7 @@
   }
  },
  {
-  "check": "button 'غيّرها لـ800 متر': same args, radius 800 -> 22",
+  "check": "typed 'غيّرها لـ800 متر' (straight line): same args, radius 800 -> 22",
   "pass": true,
   "detail": {
    "categories": [
@@ -117,14 +119,14 @@
   "detail": ""
  },
  {
-  "check": "button 500 -> typed follow-up 800 (14 -> 22)",
+  "check": "example 500 m walking network: find_facilities network_distance 500",
   "pass": true,
-  "detail": [
-   {
+  "detail": {
+   "args": {
     "categories": [
      "pharmacy"
     ],
-    "distance_method": "straight",
+    "distance_method": "network_distance",
     "network_version": "inclusive",
     "point": {
      "lon": 35.256817,
@@ -132,19 +134,47 @@
     },
     "radius_m": 500.0
    },
-   {
-    "categories": [
-     "pharmacy"
-    ],
-    "distance_method": "straight",
-    "network_version": "inclusive",
-    "point": {
-     "lon": 35.256817,
-     "lat": 32.220532
-    },
-    "radius_m": 800.0
-   }
-  ]
+   "count": 11
+  }
+ },
+ {
+  "check": "example 800 m follow-up: origin, type, network, method unchanged; only radius 800",
+  "pass": true,
+  "detail": {
+   "categories": [
+    "pharmacy"
+   ],
+   "distance_method": "network_distance",
+   "network_version": "inclusive",
+   "point": {
+    "lon": 35.256817,
+    "lat": 32.220532
+   },
+   "radius_m": 800.0
+  }
+ },
+ {
+  "check": "follow-up lists exactly the newly included pharmacies (by facility id)",
+  "pass": true,
+  "detail": {
+   "before": 11,
+   "after": 19,
+   "added": [
+    "N4654162293",
+    "N432137163",
+    "N431911387",
+    "N432115123",
+    "N4319784900",
+    "N5352490122",
+    "N431981177",
+    "N431955801"
+   ]
+  }
+ },
+ {
+  "check": "answer + table show the added pharmacies (🆕)",
+  "pass": true,
+  "detail": ""
  },
  {
   "check": "KPI cards follow settings and are labelled",
@@ -280,12 +310,14 @@
   "detail": {
    "mode": "llm",
    "timing": {
-    "selection": 130.77,
-    "gis": 0.58,
-    "answer": 42.5,
-    "total": 173.91
+    "selection": 53.86,
+    "gis": 0.12,
+    "answer": 0.0,
+    "total": 54.04,
+    "result": 54.04,
+    "location": 0.033
    },
-   "answer": "عدد سكان مخيم بلاطة في عام 2020: **15,367 نسمة** (توقّع PCBS، منسوب 2020).  \nملاحظة: القيمة مبنية على توقعات 2017–2021، "
+   "answer": "مخيم بلاطة – 2020: **15,367** نسمة (إسقاط منتصف العام من الجهاز المركزي، مبني على تعداد 2017؛ المصدر: الجهاز المركزي للإ"
   }
  },
  {
@@ -349,6 +381,497 @@
    },
    "radius_m": 1000.0
   }
+ },
+ {
+  "check": "example needing a point asks for it when missing (no tool call)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "point set again through manual coordinates",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "polygon drawn in the UI with the draw tool (sidebar: مرسوم), point kept",
+  "pass": true,
+  "detail": true
+ },
+ {
+  "check": "example «ما أقرب مستشفى من النقطة الل…» -> nearest_facility ok",
+  "pass": true,
+  "detail": {
+   "intent": "nearest",
+   "calls": [
+    [
+     "nearest_facility",
+     "ok"
+    ]
+   ],
+   "timing": {
+    "selection": 0.0,
+    "gis": 0.3,
+    "answer": 0.0,
+    "total": 0.3,
+    "result": 0.304,
+    "location": 0.029
+   }
+  }
+ },
+ {
+  "check": "example «اعرض أقرب ثلاث عيادات…» -> nearest_facility ok",
+  "pass": true,
+  "detail": {
+   "intent": "nearest",
+   "calls": [
+    [
+     "nearest_facility",
+     "ok"
+    ]
+   ],
+   "timing": {
+    "selection": 0.0,
+    "gis": 0.07,
+    "answer": 0.0,
+    "total": 0.07,
+    "result": 0.073,
+    "location": 0.033
+   }
+  }
+ },
+ {
+  "check": "example «كم مستشفى وعيادة وصيدلية داخ…» -> find_facilities ok",
+  "pass": true,
+  "detail": {
+   "intent": "count_area",
+   "calls": [
+    [
+     "find_facilities",
+     "ok"
+    ]
+   ],
+   "timing": {
+    "selection": 0.0,
+    "gis": 0.07,
+    "answer": 0.0,
+    "total": 0.07,
+    "result": 0.073,
+    "location": 0.027
+   }
+  }
+ },
+ {
+  "check": "example «من أي أجزاء شبكة الطرق…» -> service_area ok",
+  "pass": true,
+  "detail": {
+   "intent": "service_area",
+   "calls": [
+    [
+     "service_area",
+     "ok"
+    ]
+   ],
+   "timing": {
+    "selection": 0.0,
+    "gis": 0.22,
+    "answer": 0.0,
+    "total": 0.22,
+    "result": 0.221,
+    "location": 0.031
+   }
+  }
+ },
+ {
+  "check": "example «هل أقرب مستشفى بالمسافة الجو…» -> compare_straight_network ok",
+  "pass": true,
+  "detail": {
+   "intent": "straight_vs_network",
+   "calls": [
+    [
+     "compare_straight_network",
+     "ok"
+    ]
+   ],
+   "timing": {
+    "selection": 0.0,
+    "gis": 0.05,
+    "answer": 0.0,
+    "total": 0.05,
+    "result": 0.046,
+    "location": 0.068
+   }
+  }
+ },
+ {
+  "check": "example «إذا ما في طريق مشي متصل…» -> compare_straight_network ok",
+  "pass": true,
+  "detail": {
+   "intent": "nearest_connected",
+   "calls": [
+    [
+     "compare_straight_network",
+     "ok"
+    ]
+   ],
+   "timing": {
+    "selection": 0.0,
+    "gis": 0.04,
+    "answer": 0.0,
+    "total": 0.04,
+    "result": 0.039,
+    "location": 0.031
+   }
+  }
+ },
+ {
+  "check": "example «إذا مشيت بسرعة أبطأ…» -> nearest_facility ok",
+  "pass": true,
+  "detail": {
+   "intent": "compare_speed",
+   "calls": [
+    [
+     "nearest_facility",
+     "ok"
+    ],
+    [
+     "nearest_facility",
+     "ok"
+    ]
+   ],
+   "timing": {
+    "selection": 0.0,
+    "gis": 0.1,
+    "answer": 0.0,
+    "total": 0.1,
+    "result": 0.095,
+    "location": 0.031
+   }
+  }
+ },
+ {
+  "check": "example «لنفس المستشفى، قارن أقصر طري…» -> compare_routes ok",
+  "pass": true,
+  "detail": {
+   "intent": "compare_routes",
+   "calls": [
+    [
+     "compare_routes",
+     "ok"
+    ]
+   ],
+   "timing": {
+    "selection": 0.0,
+    "gis": 0.05,
+    "answer": 0.0,
+    "total": 0.05,
+    "result": 0.054,
+    "location": 0.03
+   }
+  }
+ },
+ {
+  "check": "example «من موقعي، أي عيادات وصيدليات…» -> reachable_facilities ok",
+  "pass": true,
+  "detail": {
+   "intent": "reachable",
+   "calls": [
+    [
+     "reachable_facilities",
+     "ok"
+    ]
+   ],
+   "timing": {
+    "selection": 0.0,
+    "gis": 0.12,
+    "answer": 0.0,
+    "total": 0.12,
+    "result": 0.124,
+    "location": 0.03
+   }
+  }
+ },
+ {
+  "check": "example «هل بتغيّر أقرب مستشفى إذا اس…» -> nearest_facility ok",
+  "pass": true,
+  "detail": {
+   "intent": "compare_nearest_networks",
+   "calls": [
+    [
+     "nearest_facility",
+     "ok"
+    ],
+    [
+     "nearest_facility",
+     "ok"
+    ]
+   ],
+   "timing": {
+    "selection": 0.0,
+    "gis": 0.1,
+    "answer": 0.0,
+    "total": 0.1,
+    "result": 0.095,
+    "location": 0.027
+   }
+  }
+ },
+ {
+  "check": "drawn-polygon counts equal the GIS result for the drawn geometry",
+  "pass": true,
+  "detail": {
+   "ui": {
+    "hospital": 2,
+    "primary_care": 16,
+    "pharmacy": 17
+   },
+   "gis": {
+    "hospital": 2,
+    "primary_care": 16,
+    "pharmacy": 17
+   }
+  }
+ },
+ {
+  "check": "map markers of the polygon result match the count",
+  "pass": true,
+  "detail": {
+   "markers": 35,
+   "count": 35
+  }
+ },
+ {
+  "check": "each comparison layer toggles independently (layer control)",
+  "pass": true,
+  "detail": {
+   "all_on": {
+    "📊 أقرب مستشفى – أسرع مسار مشي مع الانحدار – الشبكة الصارمة (Strict) – 1.35 م/ث": 6,
+    "📊 أقرب مستشفى – أسرع مسار مشي مع الانحدار – الشبكة الشاملة (Inclusive) – 1.35 م/ث": 6
+   },
+   "labels": [
+    "📊 أقرب مستشفى – أسرع مسار مشي مع الانحدار – الشبكة الصارمة (Strict) – 1.35 م/ث",
+    "📊 أقرب مستشفى – أسرع مسار مشي مع الانحدار – الشبكة الشاملة (Inclusive) – 1.35 م/ث"
+   ]
+  }
+ },
+ {
+  "check": "after a 2-layer comparison, a no-map answer clears result layers; point and polygon remain",
+  "pass": true,
+  "detail": [
+   "التجمعات (PCBS)",
+   "مستشفى (7)",
+   "رعاية أولية/عيادة (66)",
+   "صيدلية (85)",
+   "المضلع المرسوم"
+  ]
+ },
+ {
+  "check": "network + speed reach reachable_facilities (strict, 0.94)",
+  "pass": true,
+  "detail": {
+   "sent": {
+    "point": {
+     "lon": 35.256817,
+     "lat": 32.220532
+    },
+    "network_version": "strict",
+    "speed_m_s": 0.94,
+    "categories": [
+     "primary_care",
+     "pharmacy"
+    ],
+    "threshold": 15.0,
+    "unit": "min",
+    "method": "walk_terrain",
+    "max_routes": 5
+   },
+   "used": {
+    "tool": "reachable_facilities",
+    "method": "walk_terrain",
+    "network": "strict",
+    "speed_m_s": 0.94,
+    "sent_network": "strict",
+    "sent_speed": 0.94
+   }
+  }
+ },
+ {
+  "check": "slower speed + Strict give fewer reachable facilities than defaults",
+  "pass": true,
+  "detail": [
+   31,
+   43
+  ]
+ },
+ {
+  "check": "selecting a facility draws only its route",
+  "pass": true,
+  "detail": {
+   "t": 1797368940.28,
+   "kind": "route_pick",
+   "route_fac_id": "N4699269690",
+   "routes_drawn": [
+    "N4699269690"
+   ],
+   "count_total": 31
+  }
+ },
+ {
+  "check": "closure without a selected segment asks for it",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "map click in segment mode selects the road segment",
+  "pass": true,
+  "detail": {
+   "t": 1797368973.53,
+   "kind": "segment",
+   "click": {
+    "lon": 35.256935,
+    "lat": 32.221215
+   },
+   "edge_uid": "inclusive:37164466:37164466:52..37164466:54",
+   "length_m": 83.9
+  }
+ },
+ {
+  "check": "point unchanged while selecting a segment",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "closure: rerouted to the same hospital, +0.9 min, labelled hypothetical",
+  "pass": true,
+  "detail": {
+   "change": {
+    "distance_m": 34.9,
+    "walk_terrain_min": 0.9,
+    "walk_constant_min": 0.44
+   },
+   "layers": [
+    "🚧 المقطع المغلق (افتراضي)",
+    "المسار الأصلي – الشبكة الشاملة (Inclusive)",
+    "المسار البديل – الشبكة الشاملة (Inclusive)"
+   ]
+  }
+ },
+ {
+  "check": "closure layers (segment, original, alternative) toggle independently",
+  "pass": true,
+  "detail": {
+   "📊 🚧 المقطع المغلق (افتراضي)": 1,
+   "📊 المسار الأصلي – الشبكة الشاملة (Inclusive)": 6,
+   "📊 المسار البديل – الشبكة الشاملة (Inclusive)": 6
+  }
+ },
+ {
+  "check": "normal route unchanged after the closure simulation (St Luke's, 406.9 m)",
+  "pass": true,
+  "detail": {
+   "name": "nearest_facility",
+   "selected_by": "deterministic (nearest)",
+   "status": "ok",
+   "mcp_args": {
+    "point": {
+     "lon": 35.256817,
+     "lat": 32.220532
+    },
+    "category": "hospital",
+    "method": "walk_terrain",
+    "k": 3,
+    "network_version": "inclusive",
+    "speed_m_s": 1.35
+   },
+   "used": {
+    "tool": "nearest_facility",
+    "method": "walk_terrain",
+    "network": "inclusive",
+    "speed_m_s": 1.35,
+    "sent_network": "inclusive",
+    "sent_speed": 1.35
+   },
+   "count_total": null,
+   "population_covered_pct": null,
+   "count_by_category": null,
+   "fac_ids": [
+    "N4755252221",
+    "N432184451",
+    "W433076784"
+   ],
+   "routes_drawn": null,
+   "same_path": null,
+   "scenario_status": null,
+   "change": null,
+   "first": "saint Luke's hospital"
+  }
+ },
+ {
+  "check": "chat hint for describing the location is shown",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "text origin: resolve_location then nearest_facility from the resolved point; sidebar label + marker",
+  "pass": true,
+  "detail": {
+   "calls": [
+    "resolve_location",
+    "nearest_facility"
+   ],
+   "point": {
+    "lon": 35.252876,
+    "lat": 32.2312672
+   },
+   "loc_s": 0.04
+  }
+ },
+ {
+  "check": "long street: clarification with option buttons, no GIS tool, origin unchanged",
+  "pass": true,
+  "detail": {
+   "options": [
+    "مسجد رفيديا",
+    "جامعة النجاح الوطنية - الحرم القديم",
+    "منتدى ثقافي",
+    "نابلس التخصصي",
+    "تقاطع شارع الجامعة مع شارع رفيديا",
+    "تقاطع شارع الجامعة مع راس العين"
+   ]
+  }
+ },
+ {
+  "check": "choosing an option answers the original question (route to An-Najah hospital) from the chosen place",
+  "pass": true,
+  "detail": {
+   "layers": [
+    "📍 مستشفى جامعة النجاح",
+    "مسار المشي إلى مستشفى جامعة النجاح – الشبكة الشاملة (Inclusive)"
+   ]
+  }
+ },
+ {
+  "check": "location-only question: marker layer, no routing tool, origin unchanged",
+  "pass": true,
+  "detail": {
+   "layers": [
+    "📍 مستشفى رفيديا"
+   ]
+  }
+ },
+ {
+  "check": "unknown place: says so, keeps but does not use the old origin",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "example button (text location group) works",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "map click after a text origin switches the origin source to the map",
+  "pass": true,
+  "detail": "\n\nنقطة: 32.21500، 35.27000\n\n📍 موقع الانطلاق الحالي: نقطة على الخريطة\nمن النقر على الخريطة\n\n"
  },
  {
   "check": "no horizontal overflow at 900px",

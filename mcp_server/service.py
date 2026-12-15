@@ -13,7 +13,7 @@ from scipy.spatial import cKDTree
 from shapely.ops import substring
 
 from .engine import (CATEGORIES, COMMON_LIMITS, DUNAM_M2, MODELS, NETWORK_NOTE, OSM_SNAPSHOT, POP_REF, SPEED_MAX,
-                     SPEED_MIN, V_PRIMARY, Engine, ToolError, gj, resolve_category)
+                     SPEED_MIN, V_PRIMARY, Engine, ToolError, gj, norm_text, resolve_category, to28)
 
 SOURCES = {
     "osm": {"name": "OpenStreetMap contributors (ODbL)", "date": "2026-12-13", "use": "walking networks, health facilities"},
@@ -23,6 +23,9 @@ SOURCES = {
     "ghs": {"name": "GHS-POP R2023A epoch 2020 (European Commission JRC)", "use": "distribution of PCBS 2020 totals inside localities"},
     "fabdem": {"name": "FABDEM V1-2 (University of Bristol)", "use": "directional slope (Tobler) for walk_terrain"},
     "boundaries": {"name": "PCBS locality polygons (project GeoPackage)", "crs": "EPSG:28191"},
+    "places": {"name": "Offline place-name index (data/processed/places/place_index.gpkg)",
+               "built_from": "OSM facilities + Phase 1 street names (2026-12-13), OSM named places (2026-12-15), PCBS localities, "
+                             "hand-written aliases that point only to existing objects"},
 }
 REF = {"population": "2020 (PCBS projection)", "network": "2026-12-13 (OSM)", "facilities": "2026-12-13 (OSM)"}
 MODEL_NOTE = {
@@ -471,15 +474,19 @@ def pcbs_indicator(indicator, locality=None, year=None, year_from=None, year_to=
             raise ToolError("year_not_available", f"Year {y} is not in the acquired PCBS table. {miss}", available_years=years)
         return float(r[f"pop_{y}"]), int(r[f"pop_{y}_published"])
 
+    try:
+        loc_ar = str(eng.locality(r.name_en).NAMEAR)
+    except Exception:
+        loc_ar = None
     if indicator == "population":
         y = 2020 if year is None else int(year)
         raw, pub = val(y)
-        res = {"locality": r.name_en, "pcbs_code": r.pcbs_code, "loccode": r.loccode, "year": y, "value": pub,
+        res = {"locality": r.name_en, "locality_ar": loc_ar, "pcbs_code": r.pcbs_code, "loccode": r.loccode, "year": y, "value": pub,
                "value_unrounded": round(raw, 3), "value_type": "projection (PCBS mid-year, based on 2017 census)"}
     else:
         y0, y1 = int(year_from or 2017), int(year_to or 2021)
         (a, ap), (b, bp) = val(y0), val(y1)
-        res = {"locality": r.name_en, "pcbs_code": r.pcbs_code, "year_from": y0, "year_to": y1,
+        res = {"locality": r.name_en, "locality_ar": loc_ar, "pcbs_code": r.pcbs_code, "year_from": y0, "year_to": y1,
                "value": (bp - ap) if indicator == "population_change" else round(100 * (b - a) / a, 3),
                "from_value": ap, "to_value": bp, "value_type": "derived from PCBS projections"}
     return envelope("pcbs_indicator", {"indicator": indicator, "locality": locality, "year": year, "year_from": year_from,
@@ -578,3 +585,429 @@ def list_layers():
     return envelope("list_layers", {}, {"layers": out, "coverage": "7 PCBS localities of Nablus city area; routing extent "
                                         "= study area + 3 km buffer + 1 km margin", "crs_measurement": "EPSG:28191",
                                         "crs_geojson": "EPSG:4326"}, sources=("osm", "pcbs", "ghs", "fabdem", "boundaries"))
+
+
+# ============================================================================================ result cache (2026-12-15)
+_RESULT_CACHE: dict = {}
+_RESULT_CACHE_MAX = 64
+
+
+def cached(_tool, _fn, **kw):
+    """Reuse the result of a deterministic read-only tool when ALL inputs are identical (network, speed, threshold,
+    method, category, area...). Any changed input gives a different key, so a changed setting is always recomputed."""
+    import json as _json
+    key = (_tool, _json.dumps(kw, sort_keys=True, default=str))
+    eng = Engine.get()
+    with eng.lock:
+        if key in _RESULT_CACHE:
+            hit = _RESULT_CACHE.pop(key)
+            _RESULT_CACHE[key] = hit                     # LRU order
+            return hit
+    out = _fn(**kw)
+    with eng.lock:
+        _RESULT_CACHE[key] = out
+        while len(_RESULT_CACHE) > _RESULT_CACHE_MAX:
+            _RESULT_CACHE.pop(next(iter(_RESULT_CACHE)))
+    return out
+
+
+# ============================================================================================ route tools (2026-12-15)
+ROUTE_NOTE = ("Route costs are summed along each route's own network arcs: distance = network metres; slope-adjusted time = "
+              "directional Tobler (FABDEM) equivalent metres / flat speed; connectors between a location/facility and the "
+              "network are straight, flat walking links.")
+CLOSURE_NOTE = ("HYPOTHETICAL closure: the selected physical segment is excluded (both directions) only inside this "
+                "simulation; the shared walking network is not modified. It is not a reported real closure.")
+
+
+def _setup_origin(eng, point, network_version):
+    p, warns = eng.point(point["lon"], point["lat"])
+    net = eng.net(network_version)
+    snap = net.snap(p)
+    if snap.snap_status != "snapped":
+        raise ToolError("unsnapped_location", f"The location is {snap.connector_m:.0f} m from the nearest {network_version} "
+                        f"walking edge (threshold {eng.thr_origin:.1f} m); network routes are not computed.",
+                        connector_m=round(float(snap.connector_m), 1))
+    if int(snap.ambiguous_component):
+        warns.append("Snap is ambiguous: an edge of another network component lies within 10 m of the nearest edge.")
+    return p, warns, net, snap
+
+
+def resolve_facility(eng, cat, facility, eligibility="baseline"):
+    """fac_id or a name (Arabic/English, generic words ignored) -> one facility row of the category."""
+    fac = eng.facilities(cat, eligibility)
+    if facility in set(fac.fac_id):
+        return fac[fac.fac_id == facility].iloc[0]
+    generic = {"مستشفى", "المستشفى", "مشفى", "hospital", "صيدلية", "الصيدلية", "pharmacy", "عيادة", "العيادة", "مركز", "clinic"}
+    q = norm_text(facility)
+    q_core = " ".join(t for t in q.split() if t not in {norm_text(g) for g in generic})
+    hits = []
+    for r in fac.itertuples():
+        for nm in (r.name_ar, r.name_en):
+            if not isinstance(nm, str) or not nm:
+                continue
+            n = norm_text(nm)
+            core = " ".join(t for t in n.split() if t not in {norm_text(g) for g in generic})
+            if core and q_core and (core in q_core or q_core in core or n == q):
+                hits.append(r)
+                break
+    if len(hits) == 1:
+        return fac[fac.fac_id == hits[0].fac_id].iloc[0]
+    opts = [{"fac_id": r.fac_id, "name_ar": _clean(r.name_ar), "name_en": _clean(r.name_en)} for r in (hits or list(fac.itertuples()))]
+    if hits:
+        raise ToolError("ambiguous_facility", f"'{facility}' matches several {cat} facilities.", matches=opts)
+    raise ToolError("unknown_facility", f"'{facility}' is not a mapped {cat} facility (OSM 2026-12-13).", options=opts)
+
+
+def _path_rec(net, path, v, criterion):
+    return {"criterion": criterion, "distance_m": round(path["w_m"], 1), "walk_terrain_min": round(path["eq_m"] / v / 60, 2),
+            "walk_constant_min": round(path["w_m"] / v / 60, 2), "n_arcs": len(path["rows"])}
+
+
+def _path_feats(net, p, snap, path, props):
+    return [_feat(g, {**props, "segment": kind, "assumed_connection": kind != "network", "length_m": round(g.length, 1)})
+            for kind, g in net.path_pieces(p, snap, path)]
+
+
+def _nearest_path(net, snap, cat, eligibility, weight):
+    tot, info = net.point_costs(snap, cat, eligibility, weight)
+    if tot is None or not np.isfinite(tot).any():
+        return None, None
+    fi = int(np.nanargmin(np.where(np.isfinite(tot), tot, np.nan)))
+    return info["m"]["facs"][fi][0], net.matrix_path(snap, info, fi, weight)
+
+
+def compare_routes(point, category="hospital", facility=None, network_version="inclusive", speed_m_s=None, eligibility="baseline"):
+    """Shortest-distance route vs fastest slope-adjusted route to the SAME facility from the same origin."""
+    eng = Engine.get()
+    cat = resolve_category(category)
+    v = _speed(speed_m_s)
+    p, warns, net, snap = _setup_origin(eng, point, network_version)
+    if facility:
+        fid = resolve_facility(eng, cat, facility, eligibility).fac_id
+        rule = "facility chosen by the user"
+    else:
+        fid, _ = _nearest_path(net, snap, cat, eligibility, "eq")
+        if fid is None:
+            raise ToolError("no_reachable_facility", "No facility of this category is connected to the location in the modeled network.")
+        rule = "nearest facility by slope-adjusted walking time (no facility named)"
+    out = {}
+    for crit, w in (("shortest_distance", "w"), ("fastest_terrain", "eq")):
+        tot, info = net.point_costs(snap, cat, eligibility, w)
+        ids = [f[0] for f in info["m"]["facs"]]
+        if fid not in ids or not np.isfinite(tot[ids.index(fid)]):
+            raise ToolError("no_reachable_facility", "The chosen facility is disconnected from the location in the modeled network "
+                            "(or not snapped to it).", fac_id=fid)
+        out[crit] = net.matrix_path(snap, info, ids.index(fid), w)
+    same = out["shortest_distance"]["rows"] == out["fastest_terrain"]["rows"] and out["shortest_distance"]["side"] == out["fastest_terrain"]["side"]
+    S, F_ = (_path_rec(net, out[k], v, k) for k in ("shortest_distance", "fastest_terrain"))
+    fr = eng.F.set_index("fac_id", drop=False).loc[fid]
+    feats = [_feat(p, {"role": "query_location"}), _feat(fr.geometry, {"role": "facility", "rank": 1, **_fac_props(fr)})]
+    for k, lab in (("shortest_distance", "shortest"), ("fastest_terrain", "fastest")):
+        feats += _path_feats(net, p, snap, out[k], {"role": "route_" + lab, "layer": lab, "criterion": k, "fac_id": fid})
+    res = {"destination": {**_fac_props(fr), "straight_distance_m": round(float(fr.geometry.distance(p)), 1)},
+           "destination_rule": rule, "routes": [S, F_], "same_path": bool(same),
+           "difference": {"distance_m_fastest_minus_shortest": round(F_["distance_m"] - S["distance_m"], 1),
+                          "terrain_min_shortest_minus_fastest": round(S["walk_terrain_min"] - F_["walk_terrain_min"], 2)}}
+    return envelope("compare_routes", {"point": point, "category": cat, "facility": fid, "speed_m_s": v, "eligibility": eligibility,
+                                       "method": "network_distance vs walk_terrain"},
+                    res, units={"distance": "m", "time": "min", "speed": "m/s"}, model=ROUTE_NOTE, version=network_version,
+                    warnings=warns, geojson=_fc(feats), assumptions=[SPEED_NOTE], sources=("osm", "fabdem"))
+
+
+def network_segment(point, network_version="inclusive", max_m=30.0):
+    """The physical walking segment nearest to a clicked location (to choose a hypothetical closure)."""
+    eng = Engine.get()
+    p, warns = eng.point(point["lon"], point["lat"])
+    net = eng.net(network_version)
+    e, d = net.segment_at(p, max_m)
+    r = net.E.iloc[e]
+    res = {"edge_uid": r.physical_edge_uid, "highway": r.highway, "length_m": round(float(r.length_m), 1),
+           "distance_from_click_m": round(d, 1), "component_id": r.component_id}
+    return envelope("network_segment", {"point": point, "max_m": max_m}, res, units={"length": "m"}, version=network_version,
+                    warnings=warns, geojson=_fc([_feat(r.geometry, {"role": "closed_segment", "layer": "closed_segment", **res})]),
+                    sources=("osm",))
+
+
+def closure_reroute(point, closed_point=None, closed_edge_uid=None, category="hospital", facility=None, method="walk_terrain",
+                    network_version="inclusive", speed_m_s=None, eligibility="baseline"):
+    """Original route vs alternative route to the SAME facility with one physical segment hypothetically closed."""
+    eng = Engine.get()
+    cat = resolve_category(category)
+    v = _speed(speed_m_s)
+    if method not in ("network_distance", "walk_terrain", "walk_constant"):
+        raise ToolError("invalid_parameters", "method must be network_distance, walk_constant or walk_terrain.")
+    weight = "eq" if method == "walk_terrain" else "w"
+    p, warns, net, snap = _setup_origin(eng, point, network_version)
+    if closed_edge_uid and closed_edge_uid in set(net.E.physical_edge_uid):
+        e = int(np.flatnonzero(net.E.physical_edge_uid.values == closed_edge_uid)[0])
+    elif closed_point:
+        e, _d = net.segment_at(eng.point(closed_point["lon"], closed_point["lat"])[0])
+    else:
+        raise ToolError("invalid_parameters", "Give closed_point (clicked location) or closed_edge_uid of the closed segment.")
+    seg = net.E.iloc[e]
+    fid = resolve_facility(eng, cat, facility, eligibility).fac_id if facility else _nearest_path(net, snap, cat, eligibility, weight)[0]
+    if fid is None:
+        raise ToolError("no_reachable_facility", "No facility of this category is connected to the location in the modeled network.")
+    orig = net.od_path(snap, fid, weight)
+    if orig is None:
+        raise ToolError("no_reachable_facility", "The facility is disconnected from the location in the modeled network.", fac_id=fid)
+    uses = e in net.path_edges(orig, snap) or int(net.fsnap.loc[fid, "edge_idx"]) == e
+    scen, alt, snap2, reason = None, None, snap, None
+    if int(net.fsnap.loc[fid, "edge_idx"]) == e:
+        scen, reason = "destination_cannot_connect", "The facility joins the walking network on the closed segment itself."
+    else:
+        if int(snap.edge_idx) == e:
+            snap2 = net.snap_excluding(p, (e,))
+            if snap2.snap_status != "snapped":
+                scen, reason = "origin_cannot_connect", (f"The location joins the network on the closed segment and no other walking "
+                                                         f"segment is within {eng.thr_origin:.1f} m.")
+        if scen is None:
+            alt = net.od_path(snap2, fid, weight, closed_edges=(e,))
+            if alt is None:
+                scen, reason = "no_alternative", "No walking path to the same facility avoids the closed segment in the modeled network."
+            else:
+                scen = "rerouted" if uses else "unaffected"
+    O = _path_rec(net, orig, v, "original")
+    fr = eng.F.set_index("fac_id", drop=False).loc[fid]
+    feats = [_feat(p, {"role": "query_location"}), _feat(fr.geometry, {"role": "facility", "rank": 1, **_fac_props(fr)}),
+             _feat(seg.geometry, {"role": "closed_segment", "layer": "closed_segment", "hypothetical": True,
+                                  "edge_uid": seg.physical_edge_uid, "length_m": round(float(seg.length_m), 1)})]
+    feats += _path_feats(net, p, snap, orig, {"role": "route_original", "layer": "original", "fac_id": fid})
+    res = {"destination": {**_fac_props(fr)}, "closed_segment": {"edge_uid": seg.physical_edge_uid, "highway": seg.highway,
+                                                                 "length_m": round(float(seg.length_m), 1), "hypothetical": True},
+           "original_uses_closed_segment": bool(uses), "scenario_status": scen, "reason": reason, "original": O,
+           "alternative": None, "change": None, "ranked_by": method}
+    if alt is not None:
+        Al = _path_rec(net, alt, v, "alternative")
+        res["alternative"] = Al
+        res["change"] = {"distance_m": round(Al["distance_m"] - O["distance_m"], 1),
+                         "walk_terrain_min": round(Al["walk_terrain_min"] - O["walk_terrain_min"], 2),
+                         "walk_constant_min": round(Al["walk_constant_min"] - O["walk_constant_min"], 2)}
+        feats += _path_feats(net, p, snap2, alt, {"role": "route_alternative", "layer": "alternative", "fac_id": fid})
+        if snap2 is not snap:
+            warns.append("The location was re-snapped to the nearest open segment for the closure scenario.")
+    return envelope("closure_reroute", {"point": point, "category": cat, "facility": fid, "method": method, "speed_m_s": v,
+                                        "eligibility": eligibility, "closed_edge_uid": seg.physical_edge_uid},
+                    res, units={"distance": "m", "time": "min"}, model=ROUTE_NOTE, version=network_version, warnings=warns,
+                    geojson=_fc(feats), assumptions=[CLOSURE_NOTE, SPEED_NOTE], sources=("osm", "fabdem"))
+
+
+def reachable_facilities(point, categories=("primary_care", "pharmacy"), threshold=15, unit="min", method="walk_terrain",
+                         network_version="inclusive", speed_m_s=None, eligibility="baseline", max_routes=5, route_fac_id=None):
+    """ALL facilities of the categories reachable within the threshold from one origin (before any display limit),
+    sorted by walking time/distance, with route distance along each route's own geometry."""
+    eng = Engine.get()
+    cats = [resolve_category(c) for c in (categories or ("primary_care", "pharmacy"))]
+    method = _model(method)
+    if method == "straight":
+        raise ToolError("invalid_parameters", "reachable_facilities is network-based: use walk_terrain, walk_constant or network_distance.")
+    thr = _threshold(threshold, unit, method)
+    v = _speed(speed_m_s)
+    if not (0 <= int(max_routes) <= 30):
+        raise ToolError("invalid_parameters", "max_routes must be 0..30.")
+    p, warns, net, snap = _setup_origin(eng, point, network_version)
+    weight = _weight(method)
+    F = eng.F.set_index("fac_id", drop=False)
+    rows, paths = [], {}
+    for cat in cats:
+        tot, info = net.point_costs(snap, cat, eligibility, weight)
+        totw, _iw = net.point_costs(snap, cat, eligibility, "w")
+        if tot is None:
+            continue
+        val = tot if method == "network_distance" else tot / v / 60
+        for fi in np.flatnonzero(np.isfinite(val) & (val <= thr)):
+            fid = info["m"]["facs"][fi][0]
+            path = net.matrix_path(snap, info, fi, weight)
+            paths[fid] = path
+            pr = _fac_props(F.loc[fid])
+            pr.update({"value": round(float(val[fi]), 2), "walk_terrain_min": round(path["eq_m"] / v / 60, 2),
+                       "walk_constant_min": round(path["w_m"] / v / 60, 2), "route_distance_m": round(path["w_m"], 1),
+                       "network_distance_m": round(float(totw[fi]), 1),
+                       "straight_distance_m": round(float(F.geometry[fid].distance(p)), 1)})
+            rows.append(pr)
+    rows.sort(key=lambda r: (r["value"], r["fac_id"]))
+    for i, r in enumerate(rows, 1):
+        r["rank"] = i
+    feats = [_feat(p, {"role": "query_location"})]
+    show = [r["fac_id"] for r in rows if r["fac_id"] == route_fac_id] if route_fac_id else [r["fac_id"] for r in rows[:int(max_routes)]]
+    if route_fac_id and not show:
+        warns.append(f"Facility {route_fac_id} is not within the threshold; no route drawn.")
+    for r in rows:
+        feats.append(_feat(F.geometry[r["fac_id"]], {"role": "facility", "rank": r["rank"], "route_drawn": r["fac_id"] in show, **r}))
+    for fid in show:
+        rk = next(r["rank"] for r in rows if r["fac_id"] == fid)
+        feats += _path_feats(net, p, snap, paths[fid], {"role": "route", "rank": rk, "fac_id": fid})
+    counts = {c: sum(1 for r in rows if r["category"] == c) for c in cats}
+    return envelope("reachable_facilities", {"point": point, "categories": cats, "threshold": thr, "unit": unit, "method": method,
+                                             "speed_m_s": v, "eligibility": eligibility, "max_routes": int(max_routes),
+                                             "route_fac_id": route_fac_id},
+                    {"count_total": len(rows), "count_by_category": counts, "routes_drawn": show, "ranked_by": method,
+                     "facilities": rows},
+                    status="ok" if rows else "no_results", units={"distance": "m", "time": "min"}, model=MODEL_NOTE[method] + " " + ROUTE_NOTE,
+                    version=network_version, warnings=warns + ([] if rows else ["No facility of these categories within the threshold."]),
+                    geojson=_fc(feats), assumptions=[SPEED_NOTE] if unit == "min" else [], sources=("osm", "fabdem"))
+
+
+def compare_straight_network(point, category="hospital", network_version="inclusive", speed_m_s=None, eligibility="baseline"):
+    """Nearest facility by straight-line distance vs by walking-network distance; both distances for EACH facility (same
+    destination), and the nearest facility actually connected in the modeled network."""
+    eng = Engine.get()
+    cat = resolve_category(category)
+    v = _speed(speed_m_s)
+    p, warns, net, snap = _setup_origin(eng, point, network_version)
+    fac = eng.facilities(cat, eligibility).set_index("fac_id", drop=False)
+    totw, infow = net.point_costs(snap, cat, eligibility, "w")
+    tote, _ie = net.point_costs(snap, cat, eligibility, "eq")
+    ids = [f[0] for f in infow["m"]["facs"]] if infow else []
+    rows = []
+    for fid, r in fac.iterrows():
+        sd = float(r.geometry.distance(p))
+        nd = float(totw[ids.index(fid)]) if fid in ids and np.isfinite(totw[ids.index(fid)]) else None
+        te = float(tote[ids.index(fid)]) if fid in ids and np.isfinite(tote[ids.index(fid)]) else None
+        pr = _fac_props(r)
+        pr.update({"straight_distance_m": round(sd, 1), "network_distance_m": None if nd is None else round(nd, 1),
+                   "difference_m": None if nd is None else round(nd - sd, 1),
+                   "detour_ratio": None if nd is None or sd <= 0 else round(nd / sd, 2),
+                   "walk_terrain_min": None if te is None else round(te / v / 60, 2),
+                   "network_status": "reachable" if nd is not None else ("facility_not_snapped" if fid not in ids else "unreachable_in_modeled_network")})
+        rows.append(pr)
+    by_s = min(rows, key=lambda x: x["straight_distance_m"])
+    reach = [x for x in rows if x["network_distance_m"] is not None]
+    by_n = min(reach, key=lambda x: x["network_distance_m"]) if reach else None
+    rows.sort(key=lambda x: (x["network_distance_m"] is None, x["network_distance_m"] or 0, x["straight_distance_m"]))
+    feats = [_feat(p, {"role": "query_location"})]
+    for x, lab in ((by_n, "network"), (by_s, "straight")):
+        if x is None:
+            continue
+        feats.append(_feat(fac.geometry[x["fac_id"]], {"role": "facility", "rank": 1 if lab == "network" else 2,
+                                                       "nearest_by": lab, "layer": lab, **x}))
+        feats.append(_feat(shapely.LineString([p, fac.geometry[x["fac_id"]]]), {"role": "straight_line", "layer": "straight",
+                                                                               "fac_id": x["fac_id"], "length_m": x["straight_distance_m"]}))
+        if x["network_distance_m"] is not None:
+            fi = ids.index(x["fac_id"])
+            path = net.matrix_path(snap, infow, fi, "w")
+            feats += _path_feats(net, p, snap, path, {"role": "route", "layer": "network", "rank": 1 if lab == "network" else 2,
+                                                      "fac_id": x["fac_id"]})
+        if by_n is not None and by_n["fac_id"] == by_s["fac_id"]:
+            break
+    res = {"nearest_by_straight": by_s, "nearest_by_network": by_n, "same_facility": bool(by_n and by_n["fac_id"] == by_s["fac_id"]),
+           "straight_nearest_connected": by_s["network_distance_m"] is not None, "facilities": rows}
+    return envelope("compare_straight_network", {"point": point, "category": cat, "speed_m_s": v, "eligibility": eligibility,
+                                                 "method": "straight vs network_distance"},
+                    res, status="ok" if by_n else "no_reachable_facility", units={"distance": "m", "time": "min"},
+                    model=MODEL_NOTE["straight"] + " " + MODEL_NOTE["network_distance"], version=network_version, warnings=warns,
+                    geojson=_fc(feats), assumptions=[SPEED_NOTE], sources=("osm", "fabdem"))
+
+
+# ============================================================================ natural-language locations (2026-12-15)
+LOCATION_NOTE = ("Locations are resolved deterministically from the offline place index (no language model, no online geocoder). "
+                 "Streets, neighbourhoods, campuses and localities are extended features: their point is a representative point "
+                 "(approximate=true) and long streets / large areas are not used as an origin without a landmark or intersection.")
+
+
+def _place_feature(rec, role):
+    if not rec or rec.get("lon") is None:
+        return None
+    p = to28(shapely.Point(rec["lon"], rec["lat"]))
+    return _feat(p, {"role": role, "name_ar": rec.get("name_ar"), "name_en": rec.get("name_en"), "kind": rec.get("kind"),
+                     "approximate": rec.get("approximate"), "place_id": rec.get("place_id"), "source": rec.get("source")})
+
+
+def _describe(rec):
+    """Nearest named street (Inclusive network edges) and locality of a resolved point - for 'where is X?'."""
+    from .places import PlaceIndex
+    eng = Engine.get()
+    p = to28(shapely.Point(rec["lon"], rec["lat"]))
+    ix = PlaceIndex.get()
+    best = None
+    for pid, g in ix.lines.items():
+        d = g.distance(p)
+        if d <= 120 and (best is None or d < best[0]):
+            best = (d, pid)
+    loc = [r.NAMEAR for r in eng.loc.itertuples() if r.geometry.contains(p)]
+    out = {"locality_ar": " ".join(str(loc[0]).replace("(", " ").replace(")", " ").split()) if loc else None,
+           "in_study_area": bool(eng.study.contains(p)), "in_coverage": bool(eng.extent.contains(p))}
+    if best:
+        r = ix.rec(ix.by_id[best[1]])
+        out.update(nearest_street_ar=r.get("name_ar") or r.get("name_en"), nearest_street_m=round(best[0], 1))
+    return out
+
+
+def resolve_location(question: str | None = None, name: str | None = None, near_street: str | None = None,
+                     forced_origin: dict | None = None):
+    """Resolve place names. question: find origin / destination / 'where is' target in a whole question. name: one place."""
+    from . import places as PL
+    if not (question or name):
+        raise ToolError("invalid_parameters", "Give a question or a place name.")
+    if name:
+        r = PL.resolve_name(name, near_street=near_street)
+        res = {"mode": "name", "resolution": r}
+        recs = [("place", r.get("place") if r.get("status") == "resolved" else None)]
+    else:
+        q = PL.parse_question(question, forced={"origin": forced_origin} if forced_origin else None)
+        res = {"mode": "question", **{k: q[k] for k in ("origin", "destination", "target", "origin_kind", "residual", "cues",
+                                                       "wants_route", "wants_nearest")}}
+        # markers only for places that were actually accepted (a long street / ambiguous name is not drawn as a start point)
+        recs = [(k, (q[k] or {}).get("place") if (q[k] or {}).get("status") == "resolved" else None)
+                for k in ("origin", "destination", "target")]
+    for role, rec in recs:
+        if rec and rec.get("status") is None and role in ("target", "place") and rec.get("lon") is not None:
+            rec.update(_describe(rec))
+    feats = [f for f in (_place_feature(rec, "resolved_" + role) for role, rec in recs) if f]
+    return envelope("resolve_location", {"question": question, "name": name, "near_street": near_street}, res,
+                    model=LOCATION_NOTE, warnings=[], geojson=_fc(feats), sources=("places",))
+
+
+def route_to_facility(point, facility, category=None, method="walk_terrain", network_version="inclusive", speed_m_s=None,
+                      eligibility="baseline", origin_label=None):
+    """Walking route from a point to ONE named facility (fac_id or name) with the existing network matrices: the same paths
+    and costs that nearest_facility reports for that facility."""
+    eng = Engine.get()
+    v = _speed(speed_m_s)
+    if method not in ("walk_terrain", "network_distance", "walk_constant"):
+        raise ToolError("invalid_parameters", "method must be walk_terrain, network_distance or walk_constant for a route.")
+    p, warns, net, snap = _setup_origin(eng, point, network_version)
+    F = eng.F.set_index("fac_id", drop=False)
+    if facility in F.index:
+        fr = F.loc[facility]
+        cat = fr.category
+        if cat not in ("hospital", "primary_care", "pharmacy") or (eligibility == "baseline" and int(fr.eligible_baseline) != 1):
+            raise ToolError("unknown_facility", f"'{facility}' is not one of the site's facilities (hospital / primary care / pharmacy).")
+    else:
+        from . import places as PL
+        cat = resolve_category(category) if category else None
+        rr = PL.resolve_name(facility)
+        if rr.get("status") == "resolved" and (rr["place"].get("fac_id") in F.index) and (cat is None or rr["place"]["category"] == cat):
+            return route_to_facility(point, rr["place"]["fac_id"], None, method, network_version, speed_m_s, eligibility, origin_label)
+        cands = [c for c in (["hospital", "primary_care", "pharmacy"] if cat is None else [cat])]
+        hits, last_err = [], None
+        for c in cands:
+            try:
+                hits.append(resolve_facility(eng, c, facility, eligibility))
+            except ToolError as e:
+                last_err = e
+        if len(hits) != 1:
+            if hits:
+                raise ToolError("ambiguous_facility", f"'{facility}' matches several facilities.",
+                                matches=[{"fac_id": h.fac_id, "name_ar": _clean(h.name_ar), "category": h.category} for h in hits])
+            raise last_err
+        fr, cat = hits[0], hits[0].category
+    fid = fr.fac_id
+    weight = _weight(method)
+    tot, info = net.point_costs(snap, cat, eligibility, weight)
+    ids = [f[0] for f in info["m"]["facs"]] if info else []
+    if fid not in ids or not np.isfinite(tot[ids.index(fid)]):
+        raise ToolError("no_reachable_facility", "The facility is disconnected from the location in the modeled network "
+                        "(or not snapped to it); no walking route is computed.", fac_id=fid)
+    path = net.matrix_path(snap, info, ids.index(fid), weight)
+    rec = _path_rec(net, path, v, "fastest_terrain" if weight == "eq" else "shortest_distance")
+    feats = [_feat(p, {"role": "query_location", "label": origin_label}),
+             _feat(fr.geometry, {"role": "facility", "rank": 1, **_fac_props(fr)})]
+    feats += _path_feats(net, p, snap, path, {"role": "route", "rank": 1, "criterion": rec["criterion"], "fac_id": fid,
+                                              "method": method})
+    res = {"destination": {**_fac_props(fr), "straight_distance_m": round(float(fr.geometry.distance(p)), 1)},
+           "route": rec, "origin_label": origin_label, "origin_snap": {"connector_m": round(float(snap.connector_m), 1)}}
+    return envelope("route_to_facility", {"point": point, "facility": fid, "category": cat, "method": method,
+                                          "speed_m_s": v, "eligibility": eligibility},
+                    res, units={"distance": "m", "time": "min", "speed": "m/s"}, model=ROUTE_NOTE, version=network_version,
+                    warnings=warns, geojson=_fc(feats), assumptions=[SPEED_NOTE], sources=("osm", "fabdem"))

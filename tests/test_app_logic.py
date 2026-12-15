@@ -140,7 +140,7 @@ def test_document_and_out_of_scope_questions_get_scope_message_no_tool(q):
 
 def test_chat_cannot_offer_search_documents_or_dentists():
     names = [t["function"]["name"] for t in A.COMPACT_TOOLS]
-    assert "search_documents" not in names and len(names) == 7
+    assert "search_documents" not in names and len(names) == 11          # 7 GIS + 4 route tools (2026-12-15)
     assert "dentist" not in str(A.COMPACT_TOOLS) and "search_documents" not in A.SYSTEM
     assert A.CATS == ["hospital", "primary_care", "pharmacy"] == I.SITE_CATS
     assert I.plan("كم مرفق صحي ضمن 500 متر من هنا؟", st_with()).calls[0][1]["categories"] == ["hospital", "primary_care", "pharmacy"]
@@ -239,7 +239,7 @@ def test_missing_point_makes_no_tool_call(bridge):
 
 def test_server_has_no_search_documents_tool(bridge):
     names = [t.name for t in bridge.tools]
-    assert "search_documents" not in names and len(names) == 7
+    assert "search_documents" not in names and len(names) == 14          # 7 GIS + 5 route tools + 2 location tools (2026-12-15)
 
 
 @pytest.mark.parametrize("nv", ["strict", "inclusive"])

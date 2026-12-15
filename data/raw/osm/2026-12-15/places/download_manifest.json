@@ -1,0 +1,24 @@
+{
+  "purpose": "Named OSM places for offline location resolution (landmarks, squares, roundabouts, universities, schools, places of worship, neighbourhoods, parks...)",
+  "server": "https://overpass-api.de/api/interpreter",
+  "request_time_utc": "2026-12-15T19:17:57+00:00",
+  "download_date": "2026-12-15",
+  "http_status": 200,
+  "content_type": "application/json",
+  "bbox_S_W_N_E": "32.136,35.153,32.301,35.370",
+  "extent_definition": "same bbox as data/raw/osm/2026-12-13/roads",
+  "osm_snapshot_timestamp": "2026-12-15T19:17:11Z",
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "element_counts": {
+    "node": 1428,
+    "way": 177,
+    "relation": 1
+  },
+  "response_bytes": 413187,
+  "sha256": {
+    "response_raw.json": "e4a6c7888fce37fc3c8cd656ae3d1ea876729757ae7109713862f00a204485cc",
+    "query.overpassql": "0ed73f08df4408dfb72e754bbb8b0e28c016274f7e5b6d81391ed0f7235184cb"
+  },
+  "overpass_errors_before_success": [],
+  "license": "ODbL 1.0 (c) OpenStreetMap contributors"
+}

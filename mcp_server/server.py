@@ -26,7 +26,12 @@ mcp = FastMCP(
         "Read-only GIS tools for healthcare accessibility in the 7 PCBS localities of Nablus (Nablus city, Balata, 'Askar "
         "al Qadeem, 'Askar al Jadeed, 'Ein Beit el Ma camps, Zawata, Beit Wazan). Coordinates are WGS84 lon/lat. "
         "Categories: hospital, primary_care, pharmacy, dentist (Arabic names accepted). Methods: straight, network_distance, "
-        "walk_constant, walk_terrain.  Population = PCBS 2020 projections; roads/facilities = OSM 2026-12-13. "
+        "walk_constant, walk_terrain. Route tools: compare_routes (shortest vs fastest to one facility), closure_reroute "
+        "(hypothetical segment closure, simulation only), reachable_facilities (all facilities within a time), "
+        "compare_straight_network (straight-line vs walking nearest), network_segment (segment at a clicked location). "
+        "Locations by name: resolve_location (Arabic/English place names -> verified index points; never guess coordinates), "
+        "route_to_facility (walking route from a point to one named facility). "
+        "Population = PCBS 2020 projections; roads/facilities = OSM 2026-12-13. "
         "Always report the units, reference years and limitations returned. If status is not 'ok', explain the error and "
         "never substitute an invented value."),
 )
@@ -70,7 +75,7 @@ def _run(tool: str, fn, **kw) -> ToolResponse:
     try:
         return ToolResponse(**fn(**kw))
     except ToolError as e:
-        return ToolResponse(**service.envelope(tool, {k: v for k, v in kw.items() if v is not None}, {}, status=e.code, sources=()),
+        return ToolResponse(**service.envelope(tool, {k: v for k, v in kw.items() if v is not None and k not in ("_fn", "_tool")}, {}, status=e.code, sources=()),
                             error={"code": e.code, "message": str(e), **e.details})
     except Exception as e:      # never leak a stack trace as an answer
         logging.error("internal error in %s: %s", tool, traceback.format_exc())
@@ -140,7 +145,7 @@ def service_area(
 ) -> ToolResponse:
     """Network service area: the actual walking-network lines from which the nearest facility of a category is within the
     threshold (partial edges interpolated), plus covered/uncovered population (PCBS 2020). Not an approximate polygon."""
-    return _run("service_area", service.service_area, category=category, threshold=threshold, unit=unit, method=method,
+    return _run("service_area", service.cached, _tool="service_area", _fn=service.service_area, category=category, threshold=threshold, unit=unit, method=method,
                 network_version=network_version, speed_m_s=speed_m_s, eligibility=eligibility, locality=locality,
                 polygon=polygon, include_geometry=include_geometry, simplify_m=simplify_m)
 
@@ -161,7 +166,7 @@ def coverage_gaps(
 ) -> ToolResponse:
     """Coverage gaps: population (PCBS 2020) and population origins beyond the threshold or without a network path, by
     locality. Residential-area dunams are NOT computed (no residential/planning polygons acquired)."""
-    return _run("coverage_gaps", service.coverage_gaps, category=category, threshold=threshold, unit=unit, method=method,
+    return _run("coverage_gaps", service.cached, _tool="coverage_gaps", _fn=service.coverage_gaps, category=category, threshold=threshold, unit=unit, method=method,
                 network_version=network_version, speed_m_s=speed_m_s, eligibility=eligibility, locality=locality,
                 polygon=polygon, include_geometry=include_geometry, max_features=max_features)
 
@@ -196,8 +201,125 @@ def summarize_by(
     ascending: Annotated[Optional[bool], Field(None, description="Sort order (default: worst first)")] = None,
 ) -> ToolResponse:
     """Ranked comparison of the 7 study localities (e.g. facilities per 10,000 residents, % population within a threshold)."""
-    return _run("summarize_by", service.summarize_by, metric=metric, category=category, threshold=threshold, unit=unit,
+    return _run("summarize_by", service.cached, _tool="summarize_by", _fn=service.summarize_by, metric=metric, category=category, threshold=threshold, unit=unit,
                 method=method, network_version=network_version, speed_m_s=speed_m_s, eligibility=eligibility, ascending=ascending)
+
+
+Facility = Annotated[Optional[str], Field(None, description="Facility fac_id or name (Arabic/English); default = the nearest one")]
+
+
+@mcp.tool(annotations=RO)
+def compare_routes(
+    point: Annotated[LonLat, Field(description="Origin")],
+    category: Category = "hospital",
+    facility: Facility = None,
+    network_version: Version = "inclusive",
+    speed_m_s: Speed = None,
+    eligibility: Elig = "baseline",
+) -> ToolResponse:
+    """Compare the SHORTEST-distance route and the FASTEST slope-adjusted (Tobler/FABDEM) route from one origin to the SAME
+    facility on the same network and speed. Distance and both times are summed along each route's own geometry; reports
+    whether both criteria choose the same path. Two route layers (shortest / fastest)."""
+    return _run("compare_routes", service.compare_routes, point=_pt(point), category=category, facility=facility,
+                network_version=network_version, speed_m_s=speed_m_s, eligibility=eligibility)
+
+
+@mcp.tool(annotations=RO)
+def network_segment(
+    point: Annotated[LonLat, Field(description="Clicked location")],
+    network_version: Version = "inclusive",
+    max_m: Annotated[float, Field(gt=0, le=100, description="Max distance from the click to the segment (m)")] = 30.0,
+) -> ToolResponse:
+    """Return the physical walking-network segment nearest to a clicked location (id, OSM highway type, length, geometry),
+    used to choose a hypothetical closure."""
+    return _run("network_segment", service.network_segment, point=_pt(point), network_version=network_version, max_m=max_m)
+
+
+@mcp.tool(annotations=RO)
+def closure_reroute(
+    point: Annotated[LonLat, Field(description="Origin")],
+    closed_point: Annotated[Optional[LonLat], Field(None, description="Location on the segment to close (nearest segment is used)")] = None,
+    closed_edge_uid: Annotated[Optional[str], Field(None, description="physical_edge_uid of the segment to close (from network_segment)")] = None,
+    category: Category = "hospital",
+    facility: Facility = None,
+    method: Annotated[Literal["network_distance", "walk_constant", "walk_terrain"], Field(description="Route criterion")] = "walk_terrain",
+    network_version: Version = "inclusive",
+    speed_m_s: Speed = None,
+    eligibility: Elig = "baseline",
+) -> ToolResponse:
+    """HYPOTHETICAL closure simulation: original route to a facility, then the alternative route to the SAME facility with one
+    physical segment excluded in both directions (simulation only; the shared network is not modified). Reports the change
+    in distance and time, or why the origin/destination cannot connect or no alternative exists."""
+    return _run("closure_reroute", service.closure_reroute, point=_pt(point), closed_point=_pt(closed_point),
+                closed_edge_uid=closed_edge_uid, category=category, facility=facility, method=method,
+                network_version=network_version, speed_m_s=speed_m_s, eligibility=eligibility)
+
+
+@mcp.tool(annotations=RO)
+def reachable_facilities(
+    point: Annotated[LonLat, Field(description="Origin")],
+    categories: Annotated[Optional[list[str]], Field(None, description="Categories (default primary_care + pharmacy)")] = None,
+    threshold: Annotated[float, Field(gt=0, description="Time (min) or distance (m) limit")] = 15,
+    unit: Annotated[Literal["min", "m"], Field(description="'min' for walk models, 'm' for network_distance")] = "min",
+    method: Annotated[Literal["network_distance", "walk_constant", "walk_terrain"], Field(description="Measure")] = "walk_terrain",
+    network_version: Version = "inclusive",
+    speed_m_s: Speed = None,
+    eligibility: Elig = "baseline",
+    max_routes: Annotated[int, Field(ge=0, le=30, description="Routes drawn (display limit; all facilities are always listed)")] = 5,
+    route_fac_id: Annotated[Optional[str], Field(None, description="Draw only this facility's route")] = None,
+) -> ToolResponse:
+    """ALL facilities of the categories reachable from one origin within a walking time/distance (found before any display
+    limit), sorted by walking time, with names, types, times, route distances along each route, and route geometries."""
+    return _run("reachable_facilities", service.reachable_facilities, point=_pt(point), categories=categories, threshold=threshold,
+                unit=unit, method=method, network_version=network_version, speed_m_s=speed_m_s, eligibility=eligibility,
+                max_routes=max_routes, route_fac_id=route_fac_id)
+
+
+@mcp.tool(annotations=RO)
+def compare_straight_network(
+    point: Annotated[LonLat, Field(description="Origin")],
+    category: Category = "hospital",
+    network_version: Version = "inclusive",
+    speed_m_s: Speed = None,
+    eligibility: Elig = "baseline",
+) -> ToolResponse:
+    """Nearest facility by straight-line (air) distance vs by walking-network distance, with BOTH distances and their
+    difference for every facility (same destination), and the nearest facility actually connected in the modeled network."""
+    return _run("compare_straight_network", service.compare_straight_network, point=_pt(point), category=category,
+                network_version=network_version, speed_m_s=speed_m_s, eligibility=eligibility)
+
+
+@mcp.tool(annotations=RO)
+def resolve_location(
+    question: Annotated[Optional[str], Field(None, description="A whole question: origin ('أنا عند ...', 'I am near ...', "
+                                                                "'من ... لـ ...', 'بين ... و ...'), destination and 'where is' target are found")] = None,
+    name: Annotated[Optional[str], Field(None, description="One place name (street, landmark, square, campus, neighbourhood, "
+                                                           "facility, locality; Arabic or English)")] = None,
+    near_street: Annotated[Optional[str], Field(None, description="place_id of a street: prefer matches close to it")] = None,
+) -> ToolResponse:
+    """Resolve place names to verified points of the offline place index (OSM + PCBS data in the project). Returns status
+    resolved / ambiguous (options) / needs_detail (long street or large area: options) / outside_coverage / unknown
+    (suggestions), the point (lon/lat), type, source, confidence and match method. No coordinates are ever guessed."""
+    return _run("resolve_location", service.resolve_location, question=question, name=name, near_street=near_street)
+
+
+@mcp.tool(annotations=RO)
+def route_to_facility(
+    point: Annotated[LonLat, Field(description="Origin")],
+    facility: Annotated[str, Field(description="fac_id or facility name (Arabic/English)")],
+    category: Annotated[Optional[str], Field(None, description="Optional category to restrict a name search")] = None,
+    method: Annotated[Literal["walk_terrain", "network_distance", "walk_constant"], Field(description="walk_terrain = fastest "
+                                                                                              "slope-adjusted route (default)")] = "walk_terrain",
+    network_version: Version = "inclusive",
+    speed_m_s: Speed = None,
+    eligibility: Elig = "baseline",
+    origin_label: Annotated[Optional[str], Field(None, description="Label of the origin (echoed only)")] = None,
+) -> ToolResponse:
+    """Walking route from a point to ONE named facility: route geometry, network distance, slope-adjusted and constant-speed
+    walking times (same network matrices as nearest_facility)."""
+    return _run("route_to_facility", service.route_to_facility, point=_pt(point), facility=facility, category=category,
+                method=method, network_version=network_version, speed_m_s=speed_m_s, eligibility=eligibility,
+                origin_label=origin_label)
 
 
 def main():

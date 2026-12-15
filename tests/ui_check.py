@@ -24,7 +24,7 @@ CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 PORT = 9334
 URL = "http://127.0.0.1:8501/"
 PT = (35.2568166, 32.2205323)
-LOG, OUT = sys.argv[1], sys.argv[2]
+LOG, OUT = (sys.argv + ["tests/results/ui/ui_turns.jsonl", "tests/results/ui"])[1:3]
 results = []
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -118,7 +118,14 @@ class Page:
 
     async def click_button_turn(self, txt):
         async def act():
-            assert await self.click_text(txt), txt
+            ok = await self.click_text(txt)
+            if not ok:                              # example groups may be collapsed after a rerun: open them and retry
+                for grp in ("الأسئلة الأساسية", "مقارنات", "مسارات وسيناريوهات", "السكان والتجمعات"):
+                    if not await self.js(f"[...document.querySelectorAll('button')].some(b => b.innerText.includes({json.dumps(txt)}))"):
+                        await self.click_text(grp, "summary")
+                        await asyncio.sleep(1)
+                ok = await self.click_text(txt)
+            assert ok, txt
         return await self.turn(act)
 
     async def set_text_input(self, label, value):
@@ -157,6 +164,100 @@ class Page:
         for t in ("mousePressed", "mouseReleased"):
             await self.cmd("Input.dispatchMouseEvent", type=t, x=x, y=y, button="left", clickCount=1)
         await self.idle(3)
+
+    async def set_point_manual(self, lon, lat, tries=3):
+        """Set the selected point through the sidebar's manual-coordinate inputs; verified in the sidebar text."""
+        for _ in range(tries):
+            vis = await self.js("""(() => { const w=[...document.querySelectorAll('[data-testid=stTextInput]')].find(x => x.innerText.includes('خط الطول'));
+                  return !!(w && w.offsetParent); })()""")
+            if not vis:
+                await self.click_text("إدخال الإحداثيات يدوياً", "summary")
+                await asyncio.sleep(1.5)
+            await self.set_text_input("خط الطول", str(lon))
+            await self.set_text_input("دائرة العرض", str(lat))
+            await self.click_text("تعيين كنقطة مختارة")
+            await self.idle(2.5)
+            if f"نقطة: {lat:.5f}" in await self.text():
+                return True
+        return False
+
+    async def map_rect(self):
+        return await self.js("""(() => { const f=[...document.querySelectorAll('iframe')].find(x => { try { return x.contentDocument
+              && x.contentDocument.querySelector('.leaflet-container'); } catch(e) { return false; } });
+              const r=f.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()""")
+
+    async def leaflet(self, body):
+        """Run JS with `M` = the folium Leaflet map object inside the map iframe."""
+        return await self.map_doc_js("const w=d.defaultView; const M=w[Object.keys(w).find(k => k.startsWith('map_') && w[k] && w[k]._container)];"
+                                     " if(!M) return null; " + body)
+
+    async def lonlat_to_page(self, lon, lat):
+        await self.js("(() => { const f=[...document.querySelectorAll('iframe')].find(x => { try { return x.contentDocument && "
+                      "x.contentDocument.querySelector('.leaflet-container'); } catch(e) { return false; } }); f.scrollIntoView({block:'center'}); })()")
+        await asyncio.sleep(0.8)
+        p = await self.leaflet(f"const p=M.latLngToContainerPoint([{lat}, {lon}]); return [p.x, p.y];")
+        r = await self.map_rect()
+        return r[0] + p[0], r[1] + p[1]
+
+    async def mouse_click(self, x, y):
+        await self.cmd("Input.dispatchMouseEvent", type="mouseMoved", x=x, y=y)
+        for t in ("mousePressed", "mouseReleased"):
+            await self.cmd("Input.dispatchMouseEvent", type=t, x=x, y=y, button="left", clickCount=1)
+        await asyncio.sleep(0.35)
+
+    async def click_lonlat(self, lon, lat, zoom=None):
+        if zoom:
+            await self.leaflet(f"M.setView([{lat}, {lon}], {zoom}, {{animate:false}}); return true;")
+            await asyncio.sleep(1.5)
+        x, y = await self.lonlat_to_page(lon, lat)
+        await self.mouse_click(x, y)
+        await self.idle(3)
+
+    async def draw_polygon(self, ring, zoom=15):
+        """Draw a polygon with the real Leaflet.draw toolbar: polygon tool, vertex clicks, 'Finish'."""
+        clon = sum(p[0] for p in ring) / len(ring)
+        clat = sum(p[1] for p in ring) / len(ring)
+        await self.leaflet(f"M.setView([{clat}, {clon}], {zoom}, {{animate:false}}); return true;")
+        await asyncio.sleep(1.5)
+        ok = await self.map_doc_js("const a=d.querySelector('.leaflet-draw-draw-polygon'); if(!a) return false; a.click(); return true;")
+        await asyncio.sleep(0.8)
+        for lon, lat in ring:
+            x, y = await self.lonlat_to_page(lon, lat)
+            await self.mouse_click(x, y)
+        fin = await self.map_doc_js("const a=[...d.querySelectorAll('.leaflet-draw-actions a')].find(x => /Finish|إنهاء/.test(x.title + x.innerText));"
+                                    " if(!a) return false; a.click(); return true;")
+        await self.idle(4)
+        return ok and fin
+
+    async def overlay_paths(self):
+        """Visible vector paths per result overlay ('📊 ...'): {label: n_paths}."""
+        return await self.leaflet("""const out={};
+            const k=Object.keys(w).find(k => k.startsWith('layer_control') && w[k] && w[k].overlays);
+            if(!k) return null; const ov=w[k].overlays;
+            Object.keys(ov).filter(nm => nm.trim().startsWith('📊')).forEach(nm => { let n=0; const L=ov[nm];
+              const walk = g => { if(g._path) { if(M.hasLayer(g)) n++; } else if(g.eachLayer) g.eachLayer(walk); }; walk(L);
+              out[nm.trim()] = M.hasLayer(L) ? n : 0; }); return out;""")
+
+    async def toggle_overlay(self, prefix):
+        return await self.map_doc_js(f"""const lab=[...d.querySelectorAll('.leaflet-control-layers-overlays label')].find(l => l.innerText.trim().startsWith({json.dumps(prefix)}));
+            if(!lab) return false; lab.querySelector('input').click(); return true;""")
+
+    async def count_paths_stroke(self, stroke):
+        return await self.map_doc_js(f"return d.querySelectorAll('path.leaflet-interactive[stroke=\"{stroke}\"]').length;")
+
+    async def select_option(self, label, option_contains):
+        r = await self.js(f"""(() => {{ const w=[...document.querySelectorAll('[data-testid=stSelectbox]')].find(x => x.innerText.includes({json.dumps(label)}));
+              if(!w) return null; w.scrollIntoView({{block:'center'}}); const i=w.querySelector('input') || w;
+              const b=i.getBoundingClientRect(); return [b.x, b.y, b.width, b.height]; }})()""")
+        if not r:
+            return False
+        await asyncio.sleep(0.8)
+        await self.mouse_click(r[0] + r[2] / 2, r[1] + r[3] / 2)
+        await asyncio.sleep(1.2)
+        ok2 = await self.js(f"""(() => {{ const o=[...document.querySelectorAll('li[role=option], [role=option]')].find(x => x.innerText.includes({json.dumps(option_contains)}));
+              if(!o) return false; o.click(); return true; }})()""")
+        await self.idle(4)
+        return ok2
 
     async def geo_click(self):
         ok = await self.js("""(() => { const f=[...document.querySelectorAll('iframe')].find(x => (x.src||'').includes('geolocate'));
@@ -264,21 +365,32 @@ async def main():
 
             # ---------------------------------------------------------------- 2. pharmacies 500 m (typed) -> 800 m (button)
             t1 = await pg.ask("كم صيدلية ضمن 500 متر من هذا الموقع؟")
-            t2 = await pg.click_button_turn("غيّرها لـ800 متر")
+            t2 = await pg.ask("غيّرها لـ800 متر")
             c1, c2 = first_call(t1), first_call(t2)
             same = {k: v for k, v in c1.get("mcp_args", {}).items() if k != "radius_m"} == {k: v for k, v in c2.get("mcp_args", {}).items() if k != "radius_m"}
             check("typed 500 m: find_facilities radius 500 -> 14", c1.get("name") == "find_facilities" and c1["mcp_args"].get("radius_m") == 500
                   and c1.get("count_total") == 14, c1.get("mcp_args"))
-            check("button 'غيّرها لـ800 متر': same args, radius 800 -> 22", c2.get("name") == "find_facilities" and same
+            check("typed 'غيّرها لـ800 متر' (straight line): same args, radius 800 -> 22", c2.get("name") == "find_facilities" and same
                   and c2["mcp_args"].get("radius_m") == 800 and c2.get("count_total") == 22, c2.get("mcp_args"))
             txt = await pg.text()
             check("answer shows count 22 and straight-line method", "22" in t2["answer"] and "خط مستقيم" in txt)
-            # button 500 -> typed 800
-            t3 = await pg.click_button_turn("كم صيدلية تقع ضمن 500 متر من هذا الموقع؟")
-            t4 = await pg.ask("غيّرها لـ800 متر")
-            check("button 500 -> typed follow-up 800 (14 -> 22)", first_call(t3).get("count_total") == 14 and first_call(t4).get("count_total") == 22
-                  and first_call(t4)["mcp_args"].get("radius_m") == 800, [first_call(t3).get("mcp_args"), first_call(t4).get("mcp_args")])
             await pg.shot("ui_02_followup_800m.png", scroll="chat")
+            # ---------------------------------------------------------------- 2b. WALKING-NETWORK 500 -> 800 via the example buttons
+            w1 = await pg.click_button_turn("كم صيدلية ضمن 500 متر عبر طرق المشي؟")
+            w2 = await pg.click_button_turn("غيّر نطاق البحث إلى 800 متر")
+            a1, a2 = first_call(w1).get("mcp_args", {}), first_call(w2).get("mcp_args", {})
+            check("example 500 m walking network: find_facilities network_distance 500",
+                  first_call(w1).get("name") == "find_facilities" and a1.get("distance_method") == "network_distance" and a1.get("radius_m") == 500,
+                  {"args": a1, "count": first_call(w1).get("count_total")})
+            unchanged = {k: v for k, v in a1.items() if k != "radius_m"} == {k: v for k, v in a2.items() if k != "radius_m"}
+            check("example 800 m follow-up: origin, type, network, method unchanged; only radius 800", unchanged and a2.get("radius_m") == 800, a2)
+            ids1, ids2 = set(first_call(w1).get("fac_ids") or []), set(first_call(w2).get("fac_ids") or [])
+            check("follow-up lists exactly the newly included pharmacies (by facility id)",
+                  set(w2.get("added") or []) == ids2 - ids1 and len(w2.get("added") or []) > 0 and ids1 <= ids2,
+                  {"before": len(ids1), "after": len(ids2), "added": w2.get("added")})
+            txt = await pg.text()
+            check("answer + table show the added pharmacies (🆕)", "أُضيفت" in w2["answer"] and "🆕" in txt)
+            await pg.shot("ui_08_walking_500_800.png", scroll="chat")
 
             # ---------------------------------------------------------------- 3. coverage + ranking, then change network & speed
             sa1 = await pg.ask("ما نسبة السكان ضمن 15 دقيقة من مستشفى؟")
@@ -364,6 +476,194 @@ async def main():
                   and "ليس نموذج لغة" in tf["answer"], first_call(tf).get("mcp_args"))
             await pg.shot("ui_06_fallback_km.png", scroll="chat")
 
+            # ---------------------------------------------------------------- 9. new core questions + features (Parts A-C)
+            await pg.click_text("نموذج اللغة (Qwen3)", "label")
+            await pg.idle(2)
+            await pg.click_text("مسح التحديد")
+            await pg.idle(3)
+            await pg.click_text("تحليل مباشر", "summary")       # collapse the direct-analysis panel again
+            await asyncio.sleep(1)
+            tq = await pg.click_button_turn("ما أقرب مستشفى من النقطة اللي حددتها؟")
+            check("example needing a point asks for it when missing (no tool call)", tq and tq["calls"] == [] and "لم يتم تحديد موقع" in tq["answer"])
+            check("point set again through manual coordinates", await pg.set_point_manual(PT[0], PT[1]))
+            # polygon drawn with the real Leaflet.draw toolbar
+            ring = [(35.2500, 32.2160), (35.2650, 32.2160), (35.2650, 32.2250), (35.2500, 32.2250)]
+            await pg.click_text("⬠ رسم مضلع", "label")             # draw mode: vertex clicks do not move the selected point
+            await pg.idle(2)
+            drew = await pg.draw_polygon(ring)
+            await pg.click_text("📍 اختيار نقطة (موقع الانطلاق)", "label")
+            await pg.idle(2)
+            txt = await pg.text()
+            check("polygon drawn in the UI with the draw tool (sidebar: مرسوم), point kept", drew and "مضلع: مرسوم" in txt
+                  and "نقطة: 32.22053" in txt, drew)
+            for grp in ("مقارنات", "مسارات وسيناريوهات"):                 # open the example groups
+                await pg.click_text(grp, "summary")
+                await asyncio.sleep(1)
+            examples = [("ما أقرب مستشفى من النقطة اللي حددتها؟", "nearest", "nearest_facility"),
+                        ("اعرض أقرب ثلاث عيادات", "nearest", "nearest_facility"),
+                        ("كم مستشفى وعيادة وصيدلية داخل المنطقة اللي رسمتها؟", "count_area", "find_facilities"),
+                        ("من أي أجزاء شبكة الطرق", "service_area", "service_area"),
+                        ("هل أقرب مستشفى بالمسافة الجوية", "straight_vs_network", "compare_straight_network"),
+                        ("إذا ما في طريق مشي متصل", "nearest_connected", "compare_straight_network"),
+                        ("إذا مشيت بسرعة أبطأ", "compare_speed", "nearest_facility"),
+                        ("لنفس المستشفى، قارن أقصر طريق", "compare_routes", "compare_routes"),
+                        ("من موقعي، أي عيادات وصيدليات", "reachable", "reachable_facilities"),
+                        ("هل بتغيّر أقرب مستشفى إذا استخدمت Strict", "compare_nearest_networks", "nearest_facility")]
+            got = {}
+            for ex, intent, tool in examples:
+                t = await pg.click_button_turn(ex)
+                got[intent if intent not in got else intent + "2"] = t
+                c = first_call(t)
+                check(f"example «{ex[:28]}…» -> {tool} ok", t and t["intent"] == intent and c.get("name") == tool and c.get("status") == "ok",
+                      {"intent": (t or {}).get("intent"), "calls": [(x.get("name"), x.get("status")) for x in (t or {}).get("calls", [])],
+                       "timing": (t or {}).get("timing")})
+            # polygon counts vs the structured tool output + markers on the map
+            tpo = got["count_area"]
+            cpo = first_call(tpo)
+            import sys as _s
+            _s.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from mcp_server import service as _S
+            ref = _S.find_facilities(categories=["hospital", "primary_care", "pharmacy"], polygon=tpo.get("polygon_geom"))["results"]
+            check("drawn-polygon counts equal the GIS result for the drawn geometry", cpo.get("count_by_category") == ref["count_by_category"]
+                  and cpo.get("count_total") == ref["count_total"] > 0, {"ui": cpo.get("count_by_category"), "gis": ref["count_by_category"]})
+            # markers: re-run the polygon question so its layer is on the map now
+            tpo2 = await pg.click_button_turn("كم مستشفى وعيادة وصيدلية داخل المنطقة اللي رسمتها؟")
+            nmk = await pg.count_paths_stroke("#1d2b3a")
+            check("map markers of the polygon result match the count", nmk == first_call(tpo2).get("count_total"), {"markers": nmk, "count": first_call(tpo2).get("count_total")})
+            await pg.shot("ui_09_polygon_counts.png", scroll="map")
+            # comparison layers toggle independently (Strict vs Inclusive nearest hospital)
+            tcmp = await pg.click_button_turn("هل بتغيّر أقرب مستشفى إذا استخدمت Strict")
+            p0 = await pg.overlay_paths() or {}
+            labs = list(p0)
+            ok_t = len(labs) == 2 and all(v > 0 for v in p0.values())
+            if ok_t:
+                await pg.toggle_overlay(labs[0]); await asyncio.sleep(1)
+                p1 = await pg.overlay_paths()
+                await pg.toggle_overlay(labs[0]); await pg.toggle_overlay(labs[1]); await asyncio.sleep(1)
+                p2 = await pg.overlay_paths()
+                await pg.toggle_overlay(labs[1]); await asyncio.sleep(1)
+                p3 = await pg.overlay_paths()
+                ok_t = p1[labs[0]] == 0 and p1[labs[1]] == p0[labs[1]] and p2[labs[1]] == 0 and p2[labs[0]] == p0[labs[0]] and p3 == p0
+            check("each comparison layer toggles independently (layer control)", ok_t, {"all_on": p0, "labels": labs})
+            await pg.shot("ui_10_compare_networks_layers.png", scroll="map")
+            # no-map question clears result layers, keeps point + polygon
+            tnm = await pg.ask("أي التجمعات لديها أقل عدد من الصيدليات لكل 10,000 نسمة؟")
+            ovn = await pg.map_overlays() or []
+            txt = await pg.text()
+            check("after a 2-layer comparison, a no-map answer clears result layers; point and polygon remain",
+                  tnm.get("layers") == [] and not [o for o in ovn if o.startswith("📊")] and "المضلع المرسوم" in " ".join(ovn)
+                  and "نقطة: 32.22053" in txt and "مضلع: مرسوم" in txt, ovn)
+            # reachable: settings reach the tool + route selection
+            await pg.click_text("الشبكة الصارمة (Strict)", "label")
+            await pg.idle(2)
+            await pg.click_text("0.94 م/ث (بطيئة)", "label")
+            await pg.idle(6)
+            tr_ = await pg.click_button_turn("من موقعي، أي عيادات وصيدليات")
+            cr = first_call(tr_)
+            check("network + speed reach reachable_facilities (strict, 0.94)", cr.get("mcp_args", {}).get("network_version") == "strict"
+                  and cr["mcp_args"].get("speed_m_s") == 0.94 and (cr.get("used") or {}).get("network") == "strict"
+                  and (cr.get("used") or {}).get("speed_m_s") == 0.94, {"sent": cr.get("mcp_args"), "used": cr.get("used")})
+            check("slower speed + Strict give fewer reachable facilities than defaults",
+                  0 < cr.get("count_total", 0) < first_call(got["reachable"]).get("count_total", 0),
+                  [cr.get("count_total"), first_call(got["reachable"]).get("count_total")])
+            pick_ok = await pg.select_option("اعرض مسار مرفق محدد", "3.")
+            picks = [e for e in log_entries() if e["kind"] == "route_pick"]
+            check("selecting a facility draws only its route", pick_ok and picks and len(picks[-1].get("routes_drawn") or []) == 1
+                  and picks[-1].get("count_total") == cr.get("count_total"), picks[-1] if picks else None)
+            await pg.shot("ui_11_reachable_pick.png", scroll="map")
+            await pg.click_text("الشبكة الشاملة (Inclusive)", "label")
+            await pg.idle(2)
+            await pg.click_text("1.35 م/ث (افتراضي)", "label")
+            await pg.idle(6)
+            # closure: missing segment -> ask; choose the segment on the map; simulate; toggle 3 layers
+            tcl0 = await pg.click_button_turn("إذا افترضنا إن هالمقطع من الطريق مغلق")
+            check("closure without a selected segment asks for it", tcl0 and tcl0["calls"] == [] and "مقطع" in tcl0["answer"])
+            await pg.click_text("🚧 اختيار مقطع طريق مغلق (افتراضي)", "label")
+            await pg.idle(2)
+            await pg.click_lonlat(35.2569333, 32.2212176, zoom=18)
+            segs = [e for e in log_entries() if e["kind"] == "segment"]
+            check("map click in segment mode selects the road segment", segs and segs[-1].get("edge_uid") == "inclusive:37164466:37164466:52..37164466:54",
+                  segs[-1] if segs else None)
+            txt = await pg.text()
+            check("point unchanged while selecting a segment", "نقطة: 32.22053" in txt)
+            await pg.click_text("📍 اختيار نقطة (موقع الانطلاق)", "label")
+            await pg.idle(2)
+            tcl = await pg.click_button_turn("إذا افترضنا إن هالمقطع من الطريق مغلق")
+            ccl = first_call(tcl)
+            check("closure: rerouted to the same hospital, +0.9 min, labelled hypothetical", ccl.get("name") == "closure_reroute"
+                  and ccl.get("scenario_status") == "rerouted" and abs((ccl.get("change") or {}).get("walk_terrain_min", 0) - 0.9) < 0.03
+                  and "افتراضي" in tcl["answer"], {"change": ccl.get("change"), "layers": tcl.get("layers")})
+            pc = await pg.overlay_paths() or {}
+            ok_c = len(pc) == 3 and all(v > 0 for v in pc.values())
+            if ok_c:
+                for lab in pc:
+                    await pg.toggle_overlay(lab); await asyncio.sleep(0.8)
+                    st_ = await pg.overlay_paths()
+                    ok_c = ok_c and st_[lab] == 0 and all(st_[o] == pc[o] for o in pc if o != lab)
+                    await pg.toggle_overlay(lab); await asyncio.sleep(0.8)
+            check("closure layers (segment, original, alternative) toggle independently", ok_c, pc)
+            await pg.shot("ui_12_closure.png", scroll="map")
+            tsame = await pg.click_button_turn("ما أقرب مستشفى من النقطة اللي حددتها؟")
+            check("normal route unchanged after the closure simulation (St Luke's, 406.9 m)", first_call(tsame).get("first") == "saint Luke's hospital"
+                  and first_call(tsame).get("status") == "ok", first_call(tsame))
+
+            # ---------------------------------------------------------------- 9. locations described in the chat (2026-12-15)
+            await pg.click_text("مسح التحديد")
+            await pg.idle(3)
+            txt = await pg.text()
+            check("chat hint for describing the location is shown", "يمكنك أيضاً وصف موقعك في المحادثة" in txt)
+            ta = await pg.ask("أنا عند دوار عصيرة، وين أقرب مستشفى؟")
+            names = [c["name"] for c in (ta or {}).get("calls", [])]
+            txt = await pg.text()
+            check("text origin: resolve_location then nearest_facility from the resolved point; sidebar label + marker",
+                  names == ["resolve_location", "nearest_facility"] and ta["point"] == {"lon": 35.252876, "lat": 32.2312672}
+                  and ta["calls"][1]["mcp_args"]["point"] == ta["point"] and "موقع الانطلاق الحالي: دوار عصيرة" in txt
+                  and "من وصفك في المحادثة" in txt and (ta.get("origin") or {}).get("source") == "text",
+                  {"calls": names, "point": (ta or {}).get("point"), "loc_s": (ta or {}).get("timing", {}).get("location")})
+            await pg.shot("ui_13_text_origin_nearest.png", scroll="map")
+            tc = await pg.ask("أنا بشارع الجامعة، كيف بروح لمستشفى النجاح؟")
+            txt = await pg.text()
+            check("long street: clarification with option buttons, no GIS tool, origin unchanged",
+                  tc and [c["name"] for c in tc["calls"]] == ["resolve_location"] and tc["intent"] == "location_clarify"
+                  and len(tc.get("options") or []) >= 3 and "اختر المكان المقصود" in txt and "📍 تقاطع شارع الجامعة" in txt
+                  and tc["point"] == {"lon": 35.252876, "lat": 32.2312672}, {"options": [o["name_ar"] for o in (tc or {}).get("options", [])]})
+            await pg.shot("ui_14_clarify_options.png", scroll="chat")
+            to = await pg.click_button_turn("📍 جامعة النجاح الوطنية - الحرم القديم")
+            txt = await pg.text()
+            check("choosing an option answers the original question (route to An-Najah hospital) from the chosen place",
+                  to and [c["name"] for c in to["calls"]] == ["resolve_location", "route_to_facility"]
+                  and to["calls"][1]["mcp_args"]["facility"] == "N4433190689" and to["point"] == {"lon": 35.2442595, "lat": 32.2202492}
+                  and "موقع الانطلاق الحالي: جامعة النجاح الوطنية - الحرم القديم" in txt
+                  and any("مسار المشي إلى" in L for L in to.get("layers", [])), {"layers": (to or {}).get("layers")})
+            await pg.shot("ui_15_option_route.png", scroll="map")
+            tl = await pg.ask("وين مستشفى رفيديا؟")
+            check("location-only question: marker layer, no routing tool, origin unchanged",
+                  tl and [c["name"] for c in tl["calls"]] == ["resolve_location"] and tl["intent"] == "locate_place"
+                  and any(L.startswith("📍") for L in tl.get("layers", [])) and tl["point"] == {"lon": 35.2442595, "lat": 32.2202492},
+                  {"layers": (tl or {}).get("layers")})
+            await pg.shot("ui_16_locate_only.png", scroll="map")
+            tu = await pg.ask("أنا عند دوار الشهداء، وين أقرب صيدلية؟")
+            check("unknown place: says so, keeps but does not use the old origin",
+                  tu and [c["name"] for c in tu["calls"]] == ["resolve_location"] and "لم أجد" in tu["answer"]
+                  and tu["point"] == {"lon": 35.2442595, "lat": 32.2202492})
+            await pg.click_text("📝 حدّد موقعك بالكلام (بدون خريطة)", "summary")
+            await asyncio.sleep(1.5)
+            te = await pg.click_button_turn("أنا عند دوار التعاون، وين أقرب صيدلية؟")
+            check("example button (text location group) works", te and [c["name"] for c in te["calls"]] == ["resolve_location", "nearest_facility"]
+                  and te["calls"][1]["mcp_args"]["category"] == "pharmacy")
+            await pg.idle(5)                                   # the previous turn may still be re-rendering (origin changed -> rerun)
+            for _ in range(2):
+                await pg.click_lonlat(35.2700, 32.2150, zoom=17)          # empty spot (not on the drawn route or markers)
+                await pg.idle(4)
+                txt = await pg.text()
+                if "نقطة: 32.21500" in txt:
+                    break
+            side = txt.split("الموقع المختار")[1].split("💬")[0] if "الموقع المختار" in txt else ""   # the origin label only (the hint
+            #                                                                   below it quotes «أنا عند دوار التعاون» as an example)
+            check("map click after a text origin switches the origin source to the map", "من النقر على الخريطة" in side
+                  and "دوار التعاون" not in side, side[:200])
+            await pg.shot("ui_17_map_click_after_text.png", scroll="map")
+
             # ---------------------------------------------------------------- 8. narrow viewport layout
             for w in (900, 420):
                 await pg.cmd("Emulation.setDeviceMetricsOverride", width=w, height=1250, deviceScaleFactor=1, mobile=w < 700)
@@ -378,4 +678,5 @@ async def main():
     print(f"{sum(r['pass'] for r in results)}/{len(results)} UI checks passed")
 
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())

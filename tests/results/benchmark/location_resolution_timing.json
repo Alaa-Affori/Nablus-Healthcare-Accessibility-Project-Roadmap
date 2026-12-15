@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-15",
+ "index_load_s": 6.894,
+ "first_resolve_location_s": 0.011,
+ "rows": [
+  {
+   "question": "أنا عند دوار التعاون، وين أقرب صيدلية؟",
+   "parse_ms_median": 0.4,
+   "resolve_location_ms_median": 0.5
+  },
+  {
+   "question": "وين مستشفى النجاح؟",
+   "parse_ms_median": 0.6,
+   "resolve_location_ms_median": 2.0
+  },
+  {
+   "question": "أنا بشارع الجامعة، كيف بروح لمستشفى النجاح مشي؟",
+   "parse_ms_median": 7.4,
+   "resolve_location_ms_median": 7.2
+  },
+  {
+   "question": "كم دقيقة مشي من دوار عصيرة لمستشفى الاتحاد؟",
+   "parse_ms_median": 0.7,
+   "resolve_location_ms_median": 0.9
+  },
+  {
+   "question": "I'm on Omar Al-Mukhtar Street, where is the nearest clinic?",
+   "parse_ms_median": 0.7,
+   "resolve_location_ms_median": 0.7
+  },
+  {
+   "question": "أنا عند دوار الشهداء",
+   "parse_ms_median": 0.3,
+   "resolve_location_ms_median": 0.3
+  },
+  {
+   "question": "انا بالبلده القديمه، وين اقرب عياده؟",
+   "parse_ms_median": 0.4,
+   "resolve_location_ms_median": 0.5
+  },
+  {
+   "question": "where is rafidya hospital?",
+   "parse_ms_median": 4.8,
+   "resolve_location_ms_median": 6.1
+  },
+  {
+   "question": "ما أقرب مستشفى من النقطة اللي حددتها؟",
+   "parse_ms_median": 0.2,
+   "resolve_location_ms_median": 0.2
+  }
+ ],
+ "note": "in-process timings (no MCP transport); MCP round trip measured in tests/test_location_resolution.py (PERF row)"
+}

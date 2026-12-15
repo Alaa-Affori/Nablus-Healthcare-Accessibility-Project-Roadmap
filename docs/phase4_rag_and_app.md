@@ -211,3 +211,228 @@ For these, it calls the MCP tool directly, and `app/presenters.py` writes the Ar
 **Tests.**
 - `tests/test_app_logic.py`: 33 tests, including 7 against the real MCP server.
 - `tests/ui_check.py`: 31 checks in the live UI, driving headless Chrome. They read the turn log the app writes when `NABLUS_UI_LOG` is set.
+
+## 7. Core questions, route features and performance (2026-12-15)
+
+Scope is unchanged: walking access to hospitals, primary care and pharmacies. All answers, labels and errors are in Arabic.
+
+### 7.1 The 10 core questions
+
+They appear as clickable examples in the sidebar and also work when typed. Each example shows what it needs: 📍 a point, ⬠ a drawn polygon, 🔁 a previous search, or 🚧 a selected segment. If the input is missing, the app asks for it and calls no tool.
+
+| # | Question (short) | Tool(s) | What is kept fixed |
+|---|---|---|---|
+| 1 | Nearest hospital, route, distance and time | `nearest_facility` (walk_terrain) | – |
+| 2 | Nearest three clinics by walking time | `nearest_facility` k=3 | – |
+| 3 | Pharmacies within 500 m by walking network | `find_facilities` network_distance | – |
+| 4 | «Change it to 800 m – which were added?» | `find_facilities` | Same origin, type, network and method; only `radius_m` changes. Facility ids are compared and the added ones are listed (🆕) |
+| 5 | Hospitals, clinics and pharmacies inside the drawn polygon | `find_facilities` polygon | – |
+| 6 | Straight-line nearest vs walking-network nearest hospital | `compare_straight_network` | Both distances are labelled per hospital |
+| 7 | Strict vs Inclusive nearest hospital | `nearest_facility` ×2 | Point, speed, method; two map layers |
+| 8 | Slower speed vs normal (nearest clinic) | `nearest_facility` ×2 | Point, network, method |
+| 9 | Network parts within 15 min of the nearest clinic | `service_area` | – |
+| 10 | Nearest **connected** hospital when the straight-line nearest is disconnected in the modeled network | `compare_straight_network` | – |
+
+Every comparison states the method, network and speed it used.
+
+### 7.2 Three new features (new MCP tools)
+
+- **Reachable facilities (`reachable_facilities`).**
+  - Finds all clinics and pharmacies within N minutes (or metres) before any display limit is applied.
+  - Uses the selected network, speed and terrain method.
+  - Sorted by time, with type, both walking times, route distance and the total per type.
+  - Routes are drawn for the first 5. A picker under the result redraws only the chosen facility's route.
+  - Reference: 43 facilities within 15 min of the test point (18 primary care, 25 pharmacies). With Strict and 0.94 m/s: 31.
+- **Shortest vs fastest (`compare_routes`).**
+  - Same origin, hospital, network and speed. One route is optimised for distance, the other for slope-adjusted Tobler time.
+  - Distance and time are measured along each route's own geometry. The two routes are drawn in different colours.
+  - If they are the same path, the answer says so.
+  - The hospital can be named or chosen in the direct-analysis panel. Otherwise the nearest is used and named.
+- **Hypothetical road closure (`network_segment`, `closure_reroute`).**
+  - In the sidebar, choose «🚧 اختيار مقطع طريق مغلق», then click a road; the nearest segment within 30 m is selected.
+  - The original route is computed first. The reroute then excludes that segment in both directions, on a temporary copy of the graph, so the shared network is never changed.
+  - The closed segment, the original route and the alternative route are separate layers in distinct styles.
+  - Reported results: the change in distance and time, or why there is no result (origin cannot connect, destination cannot connect, no alternative). A closure that does not touch the route is reported as unaffected.
+  - The closure is always labelled hypothetical.
+
+**Polygon drawing.** A third click mode, «⬠ رسم مضلع», lets vertex clicks go to the draw tool without moving the selected point.
+
+### 7.3 Verification
+
+- **Automated (all pass):**
+  - `tests/test_route_features.py` (41): routing of the 13 questions and their arguments; missing and invalid inputs; reachable facilities just inside and just outside the limit; same-path case; closures with and without a detour, the two cannot-connect cases, and a normal route unchanged after a closure; shared network intact; result cache.
+  - `test_app_logic.py` (45) and `test_mcp_server.py` (37); phase checks 22/22, 30/30 and 50/50.
+- **Live UI (`tests/ui_check.py`, headless Chrome; 63/63):**
+  - every new example button;
+  - walking 500 m → 800 m (11 → 19 pharmacies; inputs unchanged; the 8 added listed by id);
+  - a polygon drawn with the real Leaflet.draw tool: counts equal both the GIS result for that geometry and the markers on the map;
+  - comparison and closure layers toggled one at a time in the layer control;
+  - a no-map question after a two-layer comparison clears the layers but keeps the point and polygon;
+  - Strict / 0.94 m/s reach `reachable_facilities`;
+  - the route picker;
+  - segment selection by map click;
+  - the closure (+0.9 min, +35 m);
+  - the nearest-hospital route unchanged afterwards.
+- Screenshots are in `tests/results/ui/` (`ui_08` to `ui_12` are new).
+
+### 7.4 Performance (`tests/benchmark_response.py`; same laptop, 8 GB RAM, CPU only)
+
+Changes made:
+- `service_area`, `coverage_gaps` and `summarize_by` results are cached by all their arguments. A change in any argument recomputes.
+- At startup the app warms the networks and the chat model in the background.
+- In LLM mode the map and key numbers are shown as soon as the GIS step finishes, and the model writes the answer in a second phase.
+
+The GIS result fingerprints (facility ids, distances, times, counts, coverage) are **identical** before and after for all four scenarios.
+
+| Scenario (deterministic path) | Before: first / repeat | After: first / repeat |
+|---|---|---|
+| MCP server start | 6.08 s | 3.91 s |
+| Nearest hospital | 6.44 s / 0.08 s | 3.03 s / 0.05 s |
+| Pharmacies 500 → 800 m (walking) | 0.24 + 0.06 s / 0.06 + 0.06 s | 0.13 + 0.04 s / 0.04 + 0.04 s |
+| Clinic 15-min service area | 2.34 s / 1.75 s | 1.45 s / **0.17 s** (cached) |
+| Strict network, first use | 2.14 s | 2.11 s |
+
+Start-up and first-request differences come mostly from the operating-system file cache, not from code changes. The cached service area (1.75 → 0.17 s on repeat) is a real gain.
+
+| LLM path (routing / GIS / answer) | Before | After, deferred answer |
+|---|---|---|
+| Nearest hospital, 1st | 59.5 / 0.5 / 58.0 s = 118 s | Map and numbers at **11.2 s**; full answer at 53.1 s |
+| Nearest hospital, 2nd | 8.1 / 0.1 / 68.1 s = 76 s | Map at **8.6 s**; answer at 33.2 s |
+| Clinic service area, 1st | 14.4 / 2.4 / 51.1 s = 68 s | Map at **16.8 s**; answer at 53.2 s |
+| Clinic service area, 2nd | 9.8 / 1.6 / 49.8 s = 61 s | Map at **13.1 s**; answer at 42.2 s |
+
+**Remaining bottleneck:** the language model on the CPU, about 8–17 s to select a tool and 25–45 s to write the answer. GIS takes 0.05–1.5 s.
+- The tool list grew from 7 to 12 tools, so the prompt is longer. Without the start-up warm-up, the very first LLM question took 88.8 s just to select its tool. The app's background warm-up processes this prompt prefix at start-up (1.8 s once the model is loaded).
+- Model cold load from disk took 8–20 s depending on the file cache.
+
+## 8. Natural-language locations (2026-12-15)
+
+Users can now describe the starting point and destination in words (Arabic, Palestinian colloquial or English) instead of
+clicking the map. Examples:
+- «أنا عند دوار التعاون، وين أقرب صيدلية؟»
+- «كم دقيقة مشي من دوار عصيرة لمستشفى الاتحاد؟»
+- «وين المستشفى الانجيلي؟»
+- "I'm on Omar Al-Mukhtar Street, where is the nearest clinic?"
+
+### 8.1 How it works (beginner summary)
+
+1. **A local list of places (gazetteer)** is built once, offline: `analysis/13b_build_place_index.py` →
+   `data/processed/places/place_index.gpkg`. Each place has:
+   - its names (Arabic and English), a type and one point (EPSG:28191, plus lon/lat);
+   - the source of that point;
+   - whether it lies in the study area and inside the routing coverage.
+2. **Before any tool is chosen**, the app sends the question to the MCP tool **`resolve_location`**. It:
+   - splits the question into roles: *origin* («أنا عند…», "I'm near…", «صرت عند…»), *trip origin* («من X لـ Y», «بين X و Y»),
+     *destination* («لمستشفى…») or *place to show* («وين…», "where is…");
+   - looks each name up in the gazetteer.
+   
+   **No language model is involved, and coordinates never come from a language model.**
+3. **When the place is certain**, its point becomes the origin. The green marker moves, the sidebar shows «موقع الانطلاق الحالي»,
+   and the rest of the question runs through the existing tools exactly as if the user had clicked that point. The tools are
+   nearest, count within a radius, reachable within N minutes, and the new `route_to_facility` for a named facility. They keep
+   the same network, speed and terrain settings.
+4. **When it is not certain**, nothing is computed. The answer explains why, offers choices as buttons, and keeps the previous
+   origin **without using it** for that question.
+
+### 8.2 Datasets
+
+| Dataset | New? | Used for |
+|---|---|---|
+| `facilities_phase2` (OSM 2026-12-13) | reused | hospitals, clinics, pharmacies as origins / destinations (158 places, same points as all GIS tools) |
+| `walk_inclusive_edges` (`nablus_health.gpkg`) | reused | 326 named streets. Edges with the same name are merged; the point is the midpoint of the longest part. Lines are kept in layer `street_lines` for intersections |
+| PCBS `localities` (`nablus_health.gpkg`) | reused | the 7 study localities (point = `representative_point`, identical to the old app gazetteer) |
+| **OSM named places, downloaded 2026-12-15** | **new** | landmarks, squares and roundabouts, universities, schools, mosques, neighbourhoods, villages. Raw: `data/raw/osm/2026-12-15/places/` (`query.overpassql`, `response_raw.json` with 1,428 nodes, 177 ways and 1 relation, `download_manifest.json` with sha256). Same bbox as the 2026-12-13 roads download; ODbL. Script `analysis/13a_download_osm_places.py` |
+| **`place_aliases.csv`** | **new, hand-written** | 36 common names that are not OSM names, for example «وسط البلد» → OSM node 4583238591 *Nablus – City Center*, or «مستشفى النجاح» → facility N4433190689. Each alias points to an **existing** facility or OSM object id, never to coordinates, and the build fails if a target is missing. |
+
+Index contents:
+
+| Kind | Total | Inside the routing coverage |
+|---|---|---|
+| Landmark | 1,436 | 1,320 |
+| Street | 326 | 326 |
+| Facility | 158 | 158 |
+| Settlement | 105 | 89 |
+| University / college | 24 | 24 |
+| Neighbourhood | 17 | 17 |
+| Locality | 7 | 7 |
+| Square / roundabout | 6 | 6 |
+
+No new Python dependency was added. Matching uses only the standard library (`difflib`).
+
+### 8.3 Matching
+
+- **Arabic normalisation:**
+  - alef forms → ا;
+  - ة → ه;
+  - ى → ي;
+  - diacritics, tatweel and bidi marks removed;
+  - Arabic-Indic digits converted.
+- **Word forms:** the attached prepositions ب / ل / ك / و / ف and the article ال are stripped, and a final يه is treated as يا, so «بالبلده القديمه» = «البلدة القديمة» and «رفيدية» = «رفيديا».
+- **Type words** (شارع، دوار، مستشفى، صيدلية، جامعة، street, hospital, …) must agree with the place type. For example, «دوار الشهداء» does not match «قاعة الشهداء».
+- **English:** English OSM names (`name:en`) and English aliases are searched; the articles "al", "el" and "the" are ignored.
+- **Typos:** controlled fuzzy matching (`difflib`) is applied only to words that are not in the gazetteer.
+  - A single candidate with similarity ≥ 0.80 is accepted and the answer says «تصحيح إملائي».
+  - From 0.75 it is only suggested.
+- **Partial names** (confidence < 0.78) are never used as a point; they are offered as suggestions.
+- **Intersections:** «تقاطع شارع فيصل مع شارع حيفا» uses the nearest meeting point of the two street lines.
+- **Street + landmark:** «شارع الجامعة عند الحرم القديم» resolves the landmark near that street.
+
+### 8.4 Ambiguity rules
+
+| Situation | Behaviour |
+|---|---|
+| Several places match ("An-Najah University" = 2 campuses; «مخيم عسكر» = old/new) | asks which one; option buttons; no tool runs |
+| Street longer than 400 m («شارع الجامعة» 1.8 km, «شارع فيصل» 2.2 km) | asks for a landmark or intersection; options = landmarks along the street + 2 crossing streets |
+| Area larger than 1.5 km, or a whole city | asks for a landmark / street |
+| Area, campus or short street (approximate point) | used, but the answer says «نقطة تقريبية» and how the point was chosen (street midpoint, OSM neighbourhood node, campus centre) |
+| Unknown name («دوار الشهداء» / Martyrs Square is **not mapped in OSM** here) | «لم أجد…» + suggestions if any; the old origin is kept but not used |
+| Outside the study area (Jenin, Ramallah… or an OSM village outside the coverage, e.g. عينابوس) | clear message; no coordinates and no route |
+| Resolved but cannot reach the network (> 160.8 m from it, e.g. Kh. Ifqas) | the existing `unsnapped_location` message; no distance or time |
+| Area name and a facility with the same name («الضاحية» neighbourhood vs «صيدلية الضاحية») | the area, unless the user wrote the type word («صيدلية الضاحية») |
+
+### 8.5 Conversation behaviour
+
+- A text origin is **remembered**: follow-ups («وين أقرب مستشفى؟», «قديش بدي وقت لأوصله؟», «وفي صيدليات قريبة مني؟») use it.
+- **A new explicit location replaces it** and clears results that belonged to the old origin, such as the last radius search. «غيّر النطاق إلى 800 متر» therefore does not reuse a search from the old point.
+- A **trip origin** («من X لـ Y», «بين X و Y») is used for that question only; the remembered origin is not changed.
+- **If a new location cannot be resolved, the old origin is never used silently**: nothing is computed and the answer says «لم أغيّر موقع الانطلاق ولم أستخدم الموقع السابق».
+- Map click, «استخدم موقعي» (GPS) and manual coordinates still work. The latest method wins, and the sidebar shows which one set the origin.
+- A short reply to a clarification (e.g. «الحرم القديم» after the «شارع الجامعة» question) is resolved near that street, and the original question is then answered.
+
+### 8.6 New MCP tools (now 14)
+
+- **`resolve_location(question | name, near_street)`:** read-only. It returns the roles with name, type, lon/lat, source, match method, confidence, approximate flag, nearest named street and locality, plus clarification options.
+- **`route_to_facility(point, facility, …)`:** the walking route to **one named facility**. It uses the same cost and path functions as `nearest_facility` (checked: St Luke's from the reference point = 406.9 m / 5.23 min, the same as before).
+
+### 8.7 Limitations
+
+- The gazetteer contains only what OSM and PCBS contain. Some well-known local names are missing (e.g. «دوار الشهداء» / Martyrs Square, a name used for the city-centre square). They are reported as unknown rather than guessed. More aliases can be added to `place_aliases.csv`, but only with a verified OSM or facility id.
+- Points for streets, neighbourhoods and campuses are representative points, not addresses.
+- Routes can be calculated only **to** healthcare facilities (hospitals, primary care, pharmacies). Other named destinations are shown on the map without a route.
+- English Hebrew-script names in OSM (settlements) are kept as they are in the data.
+- Colloquial phrasing outside the cue lists (e.g. a location stated without «أنا / عند / ب…») may not be recognised. The app then behaves as before: it asks for a map point or uses the current origin, and never invents one.
+
+### 8.8 Verification
+
+`tests/test_location_resolution.py` runs 20 scenarios (33 test cases, all passing) through the real MCP server. Every resolved point is checked
+against the index **and** its source:
+- the facility in `facilities_phase2`;
+- the node, or the bbox centre of a way, in the raw Overpass JSON;
+- the street line;
+- the PCBS polygon.
+
+The report is in `tests/results/location/location_results.md`.
+
+Results (2026-12-15):
+
+| Check | Result |
+|---|---|
+| `test_location_resolution.py` | 33 / 33 cases pass; all resolved points identical to the index and to their source (Δ 0 m) |
+| Existing pytest suites (`test_mcp_server`, `test_app_logic`, `test_route_features`) | all pass (tool count assertions updated 12 → 14) |
+| Phase check scripts (environment, pedestrian rules, walk network) | 22/22, 50/50, 30/30 |
+| Live UI (`tests/ui_check.py`) | 71 / 71, including 8 new text-location checks; screenshots `tests/results/ui/ui_13` … `ui_17` |
+| Timing (`tests/results/benchmark/location_resolution_timing.json`) | resolution 0.2–7 ms per question in-process; ~26 ms per MCP round trip; the index loads once at warm-up |
+
+The live UI run found two regressions that unit tests had missed; both were fixed and added as tests (S20b):
+- «أوصل له» inside a "nearest" question was taken as a follow-up;
+- «من موقعي» was taken as a place description.
