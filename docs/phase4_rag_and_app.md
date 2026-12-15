@@ -2,12 +2,27 @@
 
 Date: 2026-12-14. This builds on the validated Phase 2 GIS analysis and the Phase 4.1 MCP server; neither was changed.
 
+
+> **Scope change (2026-12-15).** The website now covers only walking routes and walking access to **hospitals, primary care clinics and pharmacies**.
+>
+> **Removed:**
+> - The Ministry of Health document search (RAG): the `search_documents` MCP tool, citation rendering and document examples.
+> - The `data/processed/rag_index/` index.
+> - The PyMuPDF dependency.
+> - The BGE-M3 embedding model (deleted from Ollama).
+>
+> **Archived** in `archive/moh_document_search_2026-12-15/` (outside the app's data paths; ignored by git):
+> - The two PDFs and their download manifest, byte-identical (SHA-256 checked).
+> - `13_acquire_documents.py`, `14_build_rag_index.py`, `rag.py`, `documents.py` and `test_rag.py`.
+>
+> Sections 1–5 below describe the RAG design as it was built and tested on 2026-12-14. They are kept as a historical record and do not describe the current app.
+
 ## 1. Local AI runtime (Ollama)
 
 | Setting | Value | Why |
 |---|---|---|
 | Host | Same computer as the project (Ollama 0.40.22 listens on 127.0.0.1:11434) | Verified by process path and listening socket |
-| `OLLAMA_MODELS` | `D:\ollama\models` (Windows **user** environment variable) | C: had only ~6 GB free; D: has 926 GB |
+| `OLLAMA_MODELS` | `C:\Users\hp\.ollama\models` (Windows **user** environment variable; Ollama's default folder) | Moved from `D:\ollama\models` on 2026-12-15 after C: was freed (36 GB free); C: is the fast NVMe SSD, so the model loads in about 34 s instead of about 75 s from the D: hard drive |
 | `OLLAMA_MAX_LOADED_MODELS` | 1 | 8 GB RAM: the chat model and the embedding model are never resident together |
 | `OLLAMA_NUM_PARALLEL` | 1 | One request at a time; less KV-cache memory |
 | `OLLAMA_HOST` | not set → default `127.0.0.1:11434` | **Local only**; the unauthenticated API is not exposed |
@@ -20,7 +35,7 @@ The server's own startup log line (`server config`) confirms all of these values
 - Connect through a private, authenticated channel instead: an SSH tunnel (`ssh -N -L 11434:127.0.0.1:11434 user@ollama-host`) or a private VPN such as WireGuard or Tailscale.
 - Then point `NABLUS_OLLAMA_URL` at the tunnel end.
 
-**Models** (pulled 2026-12-14; all stored in `D:\ollama\models`, 5.8 GB):
+**Models** (pulled 2026-12-14; stored in `C:\Users\hp\.ollama\models` since 2026-12-15, 5.8 GB):
 
 | Model | ID | Parameters | Quantization | Disk | Context | Capabilities |
 |---|---|---|---|---|---|---|
@@ -36,7 +51,7 @@ The server's own startup log line (`server config`) confirms all of these values
 |---|---|
 | llama-server, instruct 4B at `num_ctx` 4096 | working set about 3.1 GB, private 3.17 GB; KV cache 576 MB |
 | Speed | prompt eval about 39 tok/s; generation 4.8 tok/s (about 3 tok/s when RAM is tight) |
-| Cold load from the D: HDD | about 75 s (first question only; `keep_alive` is 30 min) |
+| Cold load | about 34 s from the C: SSD (about 75 s earlier from the D: HDD); first question only, `keep_alive` is 30 min |
 | MCP server | working set 90–250 MB (peak 378 MB); a warm tool call takes 0.2–1.5 s |
 | Streamlit | working set about 170 MB, private about 420 MB |
 | Free RAM with everything running | about 0.4–0.95 GB |
@@ -151,3 +166,48 @@ Results files are in `tests/results/` (`e2e_arabic_results.json/.md` and the `_r
 - E17: "Rafidia" (not a PCBS locality) is now rejected rather than substituted. The answer is honest, but the scorer expected the tool to receive `unknown_locality`.
 - The model sometimes paraphrases figures loosely. Example: in one app run it described 100 % *gap* localities as "100 % coverage". Tables and the map always show the exact MCP values, so treat the tables as authoritative.
 - No passage in the two MoH documents refers to Nablus specifically. The 2021 annual report has 5 pages with garbled glyph mapping; these are excluded from the index.
+
+## 6. Application fixes (2026-12-15)
+
+**Deterministic fast path.** `app/intents.py` recognises common Arabic questions whose inputs are complete:
+- counting facilities within a distance;
+- nearest facility;
+- service area;
+- coverage gaps;
+- rankings;
+- Strict-versus-Inclusive comparison;
+- follow-ups such as «غيّرها لـ800 متر» (*change it to 800 m*).
+
+For these, it calls the MCP tool directly, and `app/presenters.py` writes the Arabic answer from the tool result only. In the UI the result is labelled «مسار محدد … بدون نموذج لغة» (*fixed path … without a language model*). Other questions still go to Qwen3. The fast path can be switched off in the sidebar. The end-to-end LLM test (`tests/e2e_arabic.py`) runs with it disabled, so it still measures LLM tool selection.
+
+**Follow-up state.**
+- `MapState.last_radius_search` stores the complete MCP arguments of the last *successful* point-and-radius search. A failed or unrelated call never overwrites it.
+- A radius follow-up changes only `radius_m`, plus the distance method if the user explicitly asks for another one.
+- Missing inputs produce an Arabic clarification and no tool call. Examples: no point selected, no facility type, invalid coordinates, or no earlier search to change.
+
+**Settings.**
+- The sidebar network (Strict or Inclusive) and walking speed are sent to every applicable tool, including `summarize_by`.
+- `summarize_by` now also echoes the speed it used in its `query`.
+- Every result shows the method, network and speed the tool actually evaluated.
+- The two coverage cards are computed for the current settings and labelled with them. The population and facility-count cards are marked as not affected by the settings.
+
+**Map.**
+- One labelled, toggleable layer per tool result. A Strict-versus-Inclusive comparison therefore shows two layers.
+- A turn without map output clears the earlier analysis layers but keeps the base layers and the user's point or polygon.
+- The route legend says whether the drawn route is the *fastest terrain-adjusted* route (when ranking by `walk_terrain`) or the *shortest-distance* route. Assumed straight connectors are dashed and labelled.
+
+**Controls.**
+- A "direct analysis" panel offers facility type, threshold and method, and calls the same tools as the chat.
+- Manual longitude/latitude fields are validated before use.
+- «استخدم موقعي» (*use my location*) asks for browser permission only after the click (`app/components/geolocate/index.html`). Denied, unavailable, timeout and unsupported cases each get an Arabic message and point to the manual options.
+
+**Timing.** Each answer shows the time spent on tool selection, GIS execution and answer writing separately.
+
+| Path | Total time per question |
+|---|---|
+| Deterministic path | 0.05–0.5 s |
+| LLM path (CPU) | 60–160 s |
+
+**Tests.**
+- `tests/test_app_logic.py`: 33 tests, including 7 against the real MCP server.
+- `tests/ui_check.py`: 31 checks in the live UI, driving headless Chrome. They read the turn log the app writes when `NABLUS_UI_LOG` is set.

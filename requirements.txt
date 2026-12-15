@@ -139,8 +139,6 @@ pygments==2.21.0
     # via pytest
 pyjwt==2.15.1
     # via mcp
-pymupdf==1.28.2
-    # via -r requirements.in
 pyogrio==0.13.0
     # via
     #   -r requirements.in

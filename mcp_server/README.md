@@ -1,6 +1,6 @@
 # Nablus Healthcare Accessibility – project MCP server (Phase 4.1)
 
-This is our own **read-only** MCP server (8 tools since Phase 4.2), built with Python and FastMCP from the official `mcp` SDK 1.30.0. It is separate from the QGIS MCP plugin. It answers healthcare-accessibility questions for the 7 PCBS localities of the Nablus study area. It reuses the approved Phase 1 and Phase 2 data and code unchanged, and computes **genuine new results** for any location, polygon, threshold or speed a user supplies.
+This is our own **read-only** MCP server (7 tools; the Phase 4.2 `search_documents` tool was removed on 2026-12-15), built with Python and FastMCP from the official `mcp` SDK 1.30.0. It is separate from the QGIS MCP plugin. It answers healthcare-accessibility questions for the 7 PCBS localities of the Nablus study area. It reuses the approved Phase 1 and Phase 2 data and code unchanged, and computes **genuine new results** for any location, polygon, threshold or speed a user supplies.
 
 ## 1. Launch and test commands
 
@@ -49,7 +49,6 @@ To try it later, where resources allow: `pip install ollmcp`, then `ollmcp --ser
 | `mcp_server/server.py` | FastMCP server; typed inputs (pydantic) and typed `ToolResponse` output schema; all tools annotated `readOnlyHint` |
 | `mcp_server/service.py` | Tool logic and the common response envelope |
 | `mcp_server/engine.py` | Data loading (read-only), dynamic snapping and routing, directional terrain weights, GeoJSON conversion |
-| `mcp_server/documents.py`, `mcp_server/rag.py` | `search_documents` (8th tool, Phase 4.2): hybrid BGE-M3 + BM25 retrieval over the MoH document index; registered when `data/processed/rag_index/index_manifest.json` exists |
 | `mcp_server/tool_schemas.json` | Exported input and output JSON schemas of every tool |
 | `analysis/11_import_pcbs.py` | Reproducible PCBS import, plus the locality crosswalk |
 | `analysis/12_phase4_indicators.py` | A1 / A4 / A5 tables (`data/processed/phase4/`) |
@@ -82,14 +81,13 @@ All measurements are made in **EPSG:28191**, using the explicit transformation "
 | `service_area` | `category`, `threshold`, `unit` (min/m), `method`, `speed_m_s`, `network_version`, optional `locality`/`polygon`, `simplify_m` | **Actual reachable network lines** with partial edges interpolated (never a polygon); network km; covered, unsnapped and disconnected population |
 | `coverage_gaps` | `category`, `threshold`, `unit`, `method`, `speed_m_s`, optional `locality`/`polygon`, `max_features` | Gap population and % (beyond threshold vs no network path vs unsnapped); gap origins; per-locality table; area of populated grid-cell pieces. `residential_area_dunam` = **null** (no residential polygons) |
 | `pcbs_indicator` | `indicator` population \| population_change \| population_growth_pct; `locality` (name AR/EN or code), `year` / `year_from` / `year_to`; or a `polygon` | PCBS value, unrounded value, value type (projection), source URL. Polygon: a labelled grid-based 2020 **estimate** |
-| `search_documents` | `query` (Arabic/English), `k`, optional `doc_ids` | Verbatim passages with document title, publisher, year, **exact PDF page + printed page**, source URL, semantic/BM25/fused scores. Status `no_results` below the calibrated evidence gate (0.52); `embedding_service_unavailable` if Ollama is down |
 | `summarize_by` | `metric` facilities_per_10k \| facility_count \| population_2020 \| pct_population_within \| median_value \| gap_population; `category`; threshold settings | Ranked comparison of the 7 localities |
 
 **Categories.** These four categories are accepted in English or Arabic:
 - `hospital` (مستشفى)
 - `primary_care` (عيادة / مركز صحي)
 - `pharmacy` (صيدلية)
-- `dentist` (طبيب أسنان)
+- `dentist` (طبيب أسنان) – supported by the server for the validated analysis, but not offered by the website
 
 `eligibility="baseline"` uses the verified Phase 2 classes (169 facilities). `"all_tagged"` uses the OSM tags as they are (sensitivity).
 

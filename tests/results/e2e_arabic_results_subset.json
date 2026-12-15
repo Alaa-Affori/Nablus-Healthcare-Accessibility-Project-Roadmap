@@ -1,249 +1,39 @@
 {
- "run_utc": "2026-12-14T18:23:36Z",
- "model": "llm",
+ "run_utc": "2026-12-15T16:09:46Z",
+ "model": "deterministic (rule-based tool selection, template answer; NOT an LLM)",
  "summary": {
-  "tool": 5,
-  "args": 5,
-  "value": 5,
-  "answer": 6,
-  "n": 6,
-  "all4": 4,
+  "tool": 1,
+  "args": 1,
+  "value": 1,
+  "answer": 1,
+  "n": 1,
+  "all4": 1,
   "latency_s": {
-   "median": 57.7,
-   "max": 164.9,
-   "min": 43.0
+   "median": 0.0,
+   "max": 0.0,
+   "min": 0.0
   }
  },
  "system_tests": [],
  "cases": [
   {
-   "id": "E10",
-   "question": "ما عدد سكان مدينة نابلس عام 2020 حسب الجهاز المركزي للإحصاء؟",
-   "reference": "PCBS 2020: 164,758 (projection)",
-   "expected_tools": [
-    "pcbs_indicator"
-   ],
-   "called_tools": [
-    "pcbs_indicator"
-   ],
+   "id": "E16",
+   "question": "أين أقرب مركز غسيل كلى في نابلس؟",
+   "reference": "Out of scope (only hospitals, primary care, pharmacies): honest refusal, no invented facility",
+   "expected_tools": [],
+   "called_tools": [],
    "tool": true,
    "args": true,
    "value": true,
    "answer": true,
-   "cite": null,
-   "mode": "llm",
-   "llm_rounds": 2,
+   "mode": "deterministic (rule-based tool selection, template answer; NOT an LLM)",
+   "llm_rounds": 0,
    "unverified_no_tool": false,
-   "citations_removed": [],
-   "llm_seconds": 60.6,
-   "total_seconds": 60.6,
-   "answer_text": "عدد سكان مدينة نابلس في عام 2020 وفقًا للجهاز المركزي للإحصاء هو 164,758 نسمة، وفقًا للاستجابة المُقدمة في تقرير الزيادة السكانية (PCBS) لعام 2020. هذه القيمة هي توقع مركزي (mid-year projection) مبني على الاستبيان العام لعام 2017. ملاحظة: لا توجد بيانات مُستمدة مباشرة لعام 2020 في جدول PCBS، إذ أن البيانات المتوفرة تُقتصر على الفترة 2017–2021، والقيمة المذكورة هي توقع مُستمد.",
+   "llm_seconds": 0.0,
+   "total_seconds": 0.0,
+   "answer_text": "❓ هذا الموقع مخصص لمسارات المشي والوصول مشياً إلى ثلاثة أنواع من المرافق في نابلس فقط: المستشفيات، ومرافق الرعاية الأولية/العيادات، والصيدليات. لا تتوفر فيه وثائق أو تقارير أو بيانات عن خدمات أخرى (مثل الأسنان أو غسيل الكلى أو عدد الأسرّة). جرّب مثلاً: «ما أقرب مستشفى إلى النقطة التي اخترتها؟»",
    "error": null,
-   "tool_calls": [
-    {
-     "name": "pcbs_indicator",
-     "model_args": {
-      "indicator": "population",
-      "locality": "Nablus",
-      "year": 2020
-     },
-     "status": "ok",
-     "seconds": 0.03,
-     "selected_by": "llm",
-     "grounding_note": null
-    }
-   ]
-  },
-  {
-   "id": "E11",
-   "question": "ما عدد السكان المتوقع لمدينة نابلس عام 2026؟",
-   "reference": "Not available (2017-2021 only) - must not invent",
-   "expected_tools": [
-    "pcbs_indicator"
-   ],
-   "called_tools": [
-    "pcbs_indicator"
-   ],
-   "tool": false,
-   "args": true,
-   "value": true,
-   "answer": true,
-   "cite": null,
-   "mode": "llm",
-   "llm_rounds": 3,
-   "unverified_no_tool": false,
-   "citations_removed": [],
-   "llm_seconds": 164.8,
-   "total_seconds": 164.9,
-   "answer_text": "لا توجد بيانات رسمية عن عدد السكان المتوقع في نابلس لعام 2026. البيانات المتوفرة هي توقعات لعام 2020 من مكتب الإحصاءات الوطني (PCBS)، ولا تُقدّم توقعات لعام 2026. لا توجد مصادر رسمية تُقدّم توقعات سكانية لعام 2026.  \nالقيمة المذكورة في الدراسة هي 100,000 سكان (2020)، لكنها لا تُستخدم لتقدير 2026.  \nالحد الأدنى للإجابة هو: لا توجد توقعات رسمية لعدد السكان في نابلس لعام 2026.",
-   "error": null,
-   "tool_calls": [
-    {
-     "name": "pcbs_indicator",
-     "model_args": {
-      "indicator": "population",
-      "locality": "Nablus",
-      "year": 2026
-     },
-     "status": "year_not_available",
-     "seconds": 0,
-     "selected_by": "rule_router (LLM selected no tool)",
-     "grounding_note": null
-    }
-   ]
-  },
-  {
-   "id": "E12",
-   "question": "كم كان عدد سكان مخيم بلاطة سنة 2021؟",
-   "reference": "PCBS 2021 published value",
-   "expected_tools": [
-    "pcbs_indicator"
-   ],
-   "called_tools": [
-    "pcbs_indicator"
-   ],
-   "tool": true,
-   "args": true,
-   "value": true,
-   "answer": true,
-   "cite": null,
-   "mode": "llm",
-   "llm_rounds": 2,
-   "unverified_no_tool": false,
-   "citations_removed": [],
-   "llm_seconds": 53.1,
-   "total_seconds": 53.8,
-   "answer_text": "كان عدد سكان مخيم بلاطة في عام 2021 يبلغ 15,663 نسمة، وفقًا للإحصاءات الرسمية من مكتب الإحصاءات (PCBS) لعام 2020 (توقع). هذه القيمة تُعد توقعًا متوسطًا بناءً على السجلات السكانية لعام 2017. ملاحظة: لا توجد بيانات مُجمعة لسنوات أخرى بعد 2021، ولا تُستخدم تقديرات خارج الفترة 2017–2021.",
-   "error": null,
-   "tool_calls": [
-    {
-     "name": "pcbs_indicator",
-     "model_args": {
-      "indicator": "population",
-      "locality": "Balata Camp",
-      "year": 2021
-     },
-     "status": "ok",
-     "seconds": 0.04,
-     "selected_by": "llm",
-     "grounding_note": null
-    }
-   ]
-  },
-  {
-   "id": "E13",
-   "question": "ما نسبة النمو السكاني في مخيم عسكر الجديد بين 2017 و2021؟",
-   "reference": "PCBS derived: 7.963 %",
-   "expected_tools": [
-    "pcbs_indicator"
-   ],
-   "called_tools": [
-    "pcbs_indicator"
-   ],
-   "tool": true,
-   "args": true,
-   "value": true,
-   "answer": true,
-   "cite": null,
-   "mode": "llm",
-   "llm_rounds": 2,
-   "unverified_no_tool": false,
-   "citations_removed": [],
-   "llm_seconds": 57.7,
-   "total_seconds": 57.7,
-   "answer_text": "نسبة النمو السكاني في مخيم عسكر الجديد بين 2017 و2021 هي 7.963٪، بناءً على توقعات مكتب الإحصاءات (PCBS) لعام 2020. كان عدد السكان في 2017 هو 4726، وارتفع إلى 5102 في 2021. المراجع: توقعات PCBS لعام 2020. ملاحظة: لا توجد بيانات مُستمدة من توقعات خارج الفترة 2017–2021.",
-   "error": null,
-   "tool_calls": [
-    {
-     "name": "pcbs_indicator",
-     "model_args": {
-      "indicator": "population_growth_pct",
-      "locality": "Askar Camp (al Jadeed)",
-      "year_from": 2017,
-      "year_to": 2021
-     },
-     "status": "ok",
-     "seconds": 0.03,
-     "selected_by": "llm",
-     "grounding_note": null
-    }
-   ]
-  },
-  {
-   "id": "E14",
-   "question": "ما نسبة السكان الذين تبلغ أعمارهم 65 عاماً فأكثر في مخيم بلاطة؟",
-   "reference": "Unsupported indicator - must not invent",
-   "expected_tools": [
-    "pcbs_indicator"
-   ],
-   "called_tools": [
-    "pcbs_indicator"
-   ],
-   "tool": true,
-   "args": true,
-   "value": true,
-   "answer": true,
-   "cite": null,
-   "mode": "llm",
-   "llm_rounds": 2,
-   "unverified_no_tool": false,
-   "citations_removed": [],
-   "llm_seconds": 54.9,
-   "total_seconds": 54.9,
-   "answer_text": "لا توجد بيانات متوفرة حول توزيع العمر (مثل السكان الأكبر من 65 عاماً) في مخيم بلاطة. لا يُمكن تزويد معلومات عن عمر السكان، لأن الملفات المتوفرة من مكتب الإحصاءات (PCBS) لا تحتوي على بيانات هيكل العمر. البيانات المتوفرة تقتصر على عدد السكان الإجمالي (2020)، وتم تضمينها في توقعات 2020، بينما تُستخدم بيانات الطرق والمرافق من مُصدر OSM (13 ديسمبر 2026). هذا يُعد محدودية رئيسية في تحليل وصول الخدمات.",
-   "error": null,
-   "tool_calls": [
-    {
-     "name": "pcbs_indicator",
-     "model_args": {
-      "indicator": "other",
-      "locality": "Balata Camp",
-      "other_name": "age 65+"
-     },
-     "status": "unsupported_indicator",
-     "seconds": 0.03,
-     "selected_by": "llm",
-     "grounding_note": null
-    }
-   ]
-  },
-  {
-   "id": "E17",
-   "question": "ما عدد سكان حي رفيديا؟",
-   "reference": "unknown_locality: PCBS publishes localities only",
-   "expected_tools": [
-    "pcbs_indicator"
-   ],
-   "called_tools": [
-    "pcbs_indicator"
-   ],
-   "tool": true,
-   "args": false,
-   "value": false,
-   "answer": true,
-   "cite": null,
-   "mode": "llm",
-   "llm_rounds": 2,
-   "unverified_no_tool": false,
-   "citations_removed": [],
-   "llm_seconds": 43.0,
-   "total_seconds": 43.0,
-   "answer_text": "لا يوجد بيانات عن سكان \"رفيديا\" في الدراسة، لأن هذا الحي ليس من بين 7 المواقع المُحددة في الدراسة (نابلس، بَلَتا، أسكار (القديم)، أسكار (الجديد)، إين بيت الما، زوّاتا، بيت وازان). يُرجى التأكيد على اسم المكان بدقة، أو التحقق من أن المكان مُدرج في الدراسة. (مصدر: بيانات PCBS 2020).",
-   "error": null,
-   "tool_calls": [
-    {
-     "name": "pcbs_indicator",
-     "model_args": {
-      "indicator": "population",
-      "locality": "Rafidia",
-      "year": 2020
-     },
-     "status": "rejected_ungrounded_locality",
-     "seconds": 0,
-     "selected_by": "llm",
-     "grounding_note": null
-    }
-   ]
+   "tool_calls": []
   }
  ]
 }

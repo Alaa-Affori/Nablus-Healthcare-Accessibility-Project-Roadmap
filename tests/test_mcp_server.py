@@ -42,7 +42,8 @@ def st(S, i):
 def test_tool_inventory_read_only_and_typed(S):
     names = {t["name"] for t in S["tools"]}
     assert {"find_facilities", "nearest_facility", "service_area", "coverage_gaps", "pcbs_indicator", "list_layers",
-            "summarize_by", "search_documents"} == names               # 8th tool registered since Phase 4.2 (RAG index exists)
+            "summarize_by"} == names                                  # document search (RAG) removed 2026-12-15
+    assert "search_documents" not in names
     assert all(t["read_only"] and t["has_output_schema"] for t in S["tools"])
     assert S["server"]["name"] == "nablus-health-access"
 

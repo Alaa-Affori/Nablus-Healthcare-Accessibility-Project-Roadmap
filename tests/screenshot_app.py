@@ -7,6 +7,7 @@ Usage: .venv\\Scripts\\python.exe tests\\screenshot_app.py <out.png> "<question>
 import asyncio
 import base64
 import json
+import os
 import subprocess
 import sys
 import time
@@ -20,7 +21,7 @@ PORT = 9333
 
 
 async def shoot(url, out, max_wait):
-    proc = subprocess.Popen([CHROME, "--headless=new", f"--remote-debugging-port={PORT}", "--user-data-dir=D:/cache/chrome_shots",
+    proc = subprocess.Popen([CHROME, "--headless=new", f"--remote-debugging-port={PORT}", "--user-data-dir=" + os.path.join(os.environ["LOCALAPPDATA"], "nablus_chrome_shots"),
                              "--window-size=1680,1250", "--hide-scrollbars", "--lang=ar", "--no-first-run", "about:blank"])
     try:
         for _ in range(60):

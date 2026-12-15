@@ -342,6 +342,8 @@ No new downloads. Walking-speed values: Bohannon & Andrews (2011) table as repro
 
 ## Phase 4.2 – Ministry of Health documents (RAG corpus)
 
+> **Retired 2026-12-15.** Document search was removed from the website. The PDFs and their manifest were moved unchanged (SHA-256 verified) to `archive/moh_document_search_2026-12-15/data_raw_documents/2026-12-14/`. The app no longer uses them.
+
 Downloaded 2026-12-14 by `analysis/13_acquire_documents.py` into `data/raw/documents/2026-12-14/` (read-only). `download_manifest.json` records each file's URL, SHA-256 hash, Last-Modified date and retrieval time.
 
 | doc_id | Document | Language | Pages | Source |

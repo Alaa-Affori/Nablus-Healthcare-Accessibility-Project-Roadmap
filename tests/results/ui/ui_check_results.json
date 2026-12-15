@@ -1,0 +1,363 @@
+[
+ {
+  "check": "app loads with KPI settings label",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "no document / population / dentist items in the interface",
+  "pass": true,
+  "detail": []
+ },
+ {
+  "check": "map filters + legend show only hospitals, primary care, pharmacies",
+  "pass": true,
+  "detail": [
+   "التجمعات (PCBS)",
+   "مستشفى (7)",
+   "رعاية أولية/عيادة (66)",
+   "صيدلية (85)"
+  ]
+ },
+ {
+  "check": "document question: scope message, no tool call (no search_documents)",
+  "pass": true,
+  "detail": "❓ هذا الموقع مخصص لمسارات المشي والوصول مشياً إلى ثلاثة أنواع من المرافق في نابلس فقط: المستشفيات، ومرافق الرعاية الأولي"
+ },
+ {
+  "check": "map click selects a point (sidebar shows coordinates)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "invalid manual coordinates rejected with Arabic message",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "valid manual coordinates set the point",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "nearest hospital: tool + St Luke's",
+  "pass": true,
+  "detail": {
+   "mcp_args": {
+    "point": {
+     "lon": 35.256817,
+     "lat": 32.220532
+    },
+    "category": "hospital",
+    "method": "walk_terrain",
+    "k": 3,
+    "network_version": "inclusive",
+    "speed_m_s": 1.35
+   },
+   "first": "saint Luke's hospital",
+   "timing": {
+    "selection": 0.0,
+    "gis": 0.12,
+    "answer": 0.0,
+    "total": 0.12
+   }
+  }
+ },
+ {
+  "check": "nearest hospital: route layer on the map with fastest-terrain label",
+  "pass": true,
+  "detail": [
+   "التجمعات (PCBS)",
+   "مستشفى (7)",
+   "رعاية أولية/عيادة (66)",
+   "صيدلية (85)",
+   "📊 أقرب مستشفى – أسرع مسار مشي مع الانحدار – الشبكة الشاملة (Inclusive)"
+  ]
+ },
+ {
+  "check": "route legend states fastest terrain route + assumed connection",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "typed 500 m: find_facilities radius 500 -> 14",
+  "pass": true,
+  "detail": {
+   "categories": [
+    "pharmacy"
+   ],
+   "distance_method": "straight",
+   "network_version": "inclusive",
+   "point": {
+    "lon": 35.256817,
+    "lat": 32.220532
+   },
+   "radius_m": 500.0
+  }
+ },
+ {
+  "check": "button 'غيّرها لـ800 متر': same args, radius 800 -> 22",
+  "pass": true,
+  "detail": {
+   "categories": [
+    "pharmacy"
+   ],
+   "distance_method": "straight",
+   "network_version": "inclusive",
+   "point": {
+    "lon": 35.256817,
+    "lat": 32.220532
+   },
+   "radius_m": 800.0
+  }
+ },
+ {
+  "check": "answer shows count 22 and straight-line method",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "button 500 -> typed follow-up 800 (14 -> 22)",
+  "pass": true,
+  "detail": [
+   {
+    "categories": [
+     "pharmacy"
+    ],
+    "distance_method": "straight",
+    "network_version": "inclusive",
+    "point": {
+     "lon": 35.256817,
+     "lat": 32.220532
+    },
+    "radius_m": 500.0
+   },
+   {
+    "categories": [
+     "pharmacy"
+    ],
+    "distance_method": "straight",
+    "network_version": "inclusive",
+    "point": {
+     "lon": 35.256817,
+     "lat": 32.220532
+    },
+    "radius_m": 800.0
+   }
+  ]
+ },
+ {
+  "check": "KPI cards follow settings and are labelled",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "settings reach GIS: service_area inclusive/1.35",
+  "pass": true,
+  "detail": {
+   "sent": {
+    "category": "hospital",
+    "network_version": "inclusive",
+    "speed_m_s": 1.35,
+    "threshold": 15.0,
+    "unit": "min",
+    "method": "walk_terrain",
+    "simplify_m": 2.0
+   },
+   "used": {
+    "tool": "service_area",
+    "method": "walk_terrain",
+    "network": "inclusive",
+    "speed_m_s": 1.35,
+    "sent_network": "inclusive",
+    "sent_speed": 1.35
+   }
+  }
+ },
+ {
+  "check": "settings reach GIS: summarize_by inclusive/1.35",
+  "pass": true,
+  "detail": {
+   "sent": {
+    "metric": "pct_population_within",
+    "network_version": "inclusive",
+    "speed_m_s": 1.35,
+    "category": "hospital",
+    "threshold": 15.0,
+    "unit": "min",
+    "method": "walk_terrain"
+   },
+   "used": {
+    "tool": "summarize_by",
+    "method": "walk_terrain",
+    "network": "inclusive",
+    "speed_m_s": 1.35,
+    "sent_network": "inclusive",
+    "sent_speed": 1.35
+   }
+  }
+ },
+ {
+  "check": "settings reach GIS: service_area strict/0.94",
+  "pass": true,
+  "detail": {
+   "sent": {
+    "category": "hospital",
+    "network_version": "strict",
+    "speed_m_s": 0.94,
+    "threshold": 15.0,
+    "unit": "min",
+    "method": "walk_terrain",
+    "simplify_m": 2.0
+   },
+   "used": {
+    "tool": "service_area",
+    "method": "walk_terrain",
+    "network": "strict",
+    "speed_m_s": 0.94,
+    "sent_network": "strict",
+    "sent_speed": 0.94
+   }
+  }
+ },
+ {
+  "check": "settings reach GIS: summarize_by strict/0.94",
+  "pass": true,
+  "detail": {
+   "sent": {
+    "metric": "pct_population_within",
+    "network_version": "strict",
+    "speed_m_s": 0.94,
+    "category": "hospital",
+    "threshold": 15.0,
+    "unit": "min",
+    "method": "walk_terrain"
+   },
+   "used": {
+    "tool": "summarize_by",
+    "method": "walk_terrain",
+    "network": "strict",
+    "speed_m_s": 0.94,
+    "sent_network": "strict",
+    "sent_speed": 0.94
+   }
+  }
+ },
+ {
+  "check": "service area value changes with settings (31.34% -> lower)",
+  "pass": true,
+  "detail": [
+   31.34,
+   21.68
+  ]
+ },
+ {
+  "check": "settings line shown under result",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "comparison: two labelled, toggleable map layers",
+  "pass": true,
+  "detail": [
+   "📊 منطقة خدمة 15 دقيقة – مستشفى – الشبكة الصارمة (Strict) – 1.35 م/ث",
+   "📊 منطقة خدمة 15 دقيقة – مستشفى – الشبكة الشاملة (Inclusive) – 1.35 م/ث"
+  ]
+ },
+ {
+  "check": "no-map turn clears analytical layers, keeps selection",
+  "pass": true,
+  "detail": [
+   "التجمعات (PCBS)",
+   "مستشفى (7)",
+   "رعاية أولية/عيادة (66)",
+   "صيدلية (85)"
+  ]
+ },
+ {
+  "check": "LLM path answers PCBS question (no map layer)",
+  "pass": true,
+  "detail": {
+   "mode": "llm",
+   "timing": {
+    "selection": 130.77,
+    "gis": 0.58,
+    "answer": 42.5,
+    "total": 173.91
+   },
+   "answer": "عدد سكان مخيم بلاطة في عام 2020: **15,367 نسمة** (توقّع PCBS، منسوب 2020).  \nملاحظة: القيمة مبنية على توقعات 2017–2021، "
+  }
+ },
+ {
+  "check": "missing point: clarification, no tool call",
+  "pass": true,
+  "detail": "❓ لم يتم تحديد موقع. انقر على الخريطة لاختيار نقطة، أو اضغط «استخدم موقعي»، أو أدخل الإحداثيات يدوياً (خط الطول ودائرة العرض)، ثم أعد السؤال."
+ },
+ {
+  "check": "invalid coordinates in chat: rejected before any tool",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "geolocation iframe allows geolocation",
+  "pass": true,
+  "detail": "accelerometer; ambient-light-sensor; autoplay; battery; camera; clipboard-write; document-domain; encrypted-media; fullscreen; geolocation; gyroscope; layout-animations; legacy-image-formats; magnetometer; microphone; midi; oversized-images; payment; picture-in-picture; publickey-credentials-get; sync-xhr; usb; vr ; wake-lock; xr-spatial-tracking"
+ },
+ {
+  "check": "location denied -> Arabic message + manual option",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "location unavailable -> Arabic message",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "location granted -> point set from browser",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "direct control runs the same MCP tool",
+  "pass": true,
+  "detail": {
+   "categories": [
+    "hospital"
+   ],
+   "distance_method": "straight",
+   "network_version": "inclusive",
+   "point": {
+    "lon": 35.256817,
+    "lat": 32.220532
+   },
+   "radius_m": 500.0
+  }
+ },
+ {
+  "check": "fallback mode: labelled, km parsed to 1000 m",
+  "pass": true,
+  "detail": {
+   "categories": [
+    "pharmacy"
+   ],
+   "distance_method": "straight",
+   "network_version": "inclusive",
+   "point": {
+    "lon": 35.256817,
+    "lat": 32.220532
+   },
+   "radius_m": 1000.0
+  }
+ },
+ {
+  "check": "no horizontal overflow at 900px",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "no horizontal overflow at 420px",
+  "pass": true,
+  "detail": ""
+ }
+]

@@ -23,8 +23,6 @@ SOURCES = {
     "ghs": {"name": "GHS-POP R2023A epoch 2020 (European Commission JRC)", "use": "distribution of PCBS 2020 totals inside localities"},
     "fabdem": {"name": "FABDEM V1-2 (University of Bristol)", "use": "directional slope (Tobler) for walk_terrain"},
     "boundaries": {"name": "PCBS locality polygons (project GeoPackage)", "crs": "EPSG:28191"},
-    "moh_docs": {"name": "Ministry of Health (Palestine): Annual Health Report 2021; National Health Strategy 2021-2025",
-                 "retrieved": "2026-12-14", "use": "document passages (RAG)"},
 }
 REF = {"population": "2020 (PCBS projection)", "network": "2026-12-13 (OSM)", "facilities": "2026-12-13 (OSM)"}
 MODEL_NOTE = {
@@ -536,7 +534,8 @@ def summarize_by(metric, category=None, unit_of_analysis="locality", threshold=N
     for i, r in enumerate(rows, 1):
         r["rank"] = i
     return envelope("summarize_by", {"metric": metric, "categories": cats, "unit_of_analysis": "locality", "threshold": threshold,
-                                     "unit": unit, "method": method if vals is not None else None, "eligibility": eligibility,
+                                     "unit": unit, "method": method if vals is not None else None,
+                                     "speed_m_s": v if vals is not None else None, "eligibility": eligibility,
                                      "ascending": asc}, {"ranked": rows, "ranked_by": key},
                     units={"facilities_per_10k": "facilities per 10,000 residents (PCBS 2020)", "population": "persons",
                            "median_value": unit if metric == "median_value" else None},

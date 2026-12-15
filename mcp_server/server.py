@@ -15,7 +15,7 @@ from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
 from pydantic import BaseModel, Field
 
-from . import documents, service
+from . import service
 from .engine import ToolError
 
 logging.basicConfig(stream=sys.stderr, level=logging.WARNING)   # stdout is reserved for the MCP protocol
@@ -27,7 +27,6 @@ mcp = FastMCP(
         "al Qadeem, 'Askar al Jadeed, 'Ein Beit el Ma camps, Zawata, Beit Wazan). Coordinates are WGS84 lon/lat. "
         "Categories: hospital, primary_care, pharmacy, dentist (Arabic names accepted). Methods: straight, network_distance, "
         "walk_constant, walk_terrain.  Population = PCBS 2020 projections; roads/facilities = OSM 2026-12-13. "
-        "search_documents returns cited passages from official Ministry of Health documents. "
         "Always report the units, reference years and limitations returned. If status is not 'ok', explain the error and "
         "never substitute an invented value."),
 )
@@ -199,9 +198,6 @@ def summarize_by(
     """Ranked comparison of the 7 study localities (e.g. facilities per 10,000 residents, % population within a threshold)."""
     return _run("summarize_by", service.summarize_by, metric=metric, category=category, threshold=threshold, unit=unit,
                 method=method, network_version=network_version, speed_m_s=speed_m_s, eligibility=eligibility, ascending=ascending)
-
-
-documents.register(mcp, RO, ToolResponse, _run)  # search_documents (8th tool): registered when the RAG index exists
 
 
 def main():

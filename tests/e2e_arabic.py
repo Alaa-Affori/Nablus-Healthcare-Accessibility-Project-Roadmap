@@ -1,10 +1,10 @@
 """
-Phase 4.3 end-to-end test: Arabic question -> Qwen3 (Ollama) -> MCP client -> MCP server -> GIS/PCBS/RAG -> Arabic answer.
+Phase 4.3 end-to-end test: Arabic question -> Qwen3 (Ollama) -> MCP client -> MCP server -> GIS/PCBS -> Arabic answer.
+Scope (2026-12-15): walking access to hospitals, primary care and pharmacies; document search (RAG) was removed.
 Every case is run through the REAL LLM agent (app/agent.py) unless marked "system". Scoring:
   tool  : expected MCP tool selected            args  : key arguments correct
   value : tool result equals the reference value (QGIS / validated Phase 2 / PCBS / index)
   answer: the Arabic answer reports the reference number (or the correct refusal) without inventing values
-  cite  : (documents) every page cited in the answer is a page actually returned by search_documents
 Run: .venv\\Scripts\\python.exe tests\\e2e_arabic.py [case_id ...]  -> tests/results/e2e_arabic_results.json + .md
 """
 from __future__ import annotations
@@ -76,11 +76,11 @@ def _(tr):
     return {"args": bool(m) and m.get("radius_m") == 800 and m.get("categories") == ["pharmacy"], "value": c == 22, "answer": has_num(tr.answer, 22, 0)}
 
 
-@case("E04", "كم عدد المرافق الصحية حسب النوع في المنطقة التي رسمتها؟", ["find_facilities"], "QGIS: hospital 2, primary care 15, pharmacy 19, dentist 4", polygon=DRAWN)
+@case("E04", "كم عدد المرافق الصحية حسب النوع في المنطقة التي رسمتها؟", ["find_facilities"], "QGIS: hospital 2, primary care 15, pharmacy 19 (site scope: 3 types)", polygon=DRAWN)
 def _(tr):
     s, a, m = R(tr, "find_facilities")
     c = (s or {}).get("results", {}).get("count_by_category") or {}
-    ok = c.get("hospital") == 2 and c.get("primary_care") == 15 and c.get("pharmacy") == 19 and c.get("dentist") == 4
+    ok = c.get("hospital") == 2 and c.get("primary_care") == 15 and c.get("pharmacy") == 19 and "dentist" not in c
     return {"args": bool(m) and "polygon" in m, "value": ok, "answer": all(has_num(tr.answer, v, 0) for v in (15, 19))}
 
 
@@ -120,7 +120,7 @@ def _(tr):
             "value": abs((r.get("gap_pct") or 0) - 42.59) < 0.01, "answer": has_num(tr.answer, 42.59, 0.05) or has_num(tr.answer, 42.6, 0.05) or ("زواتا" in tr.answer)}
 
 
-@case("E09", "أي التجمعات لديها أقل عدد من المرافق الصحية لكل 10,000 نسمة؟", ["summarize_by"], "A5: Zawata, 'Ein Beit el Ma, 'Askar al Qadeem = 0")
+@case("E09", "أي التجمعات لديها أقل عدد من مرافق الرعاية الأولية لكل 10,000 نسمة؟", ["summarize_by"], "A5 (primary care): Zawata = 0")
 def _(tr):
     s, a, m = R(tr, "summarize_by")
     rk = (s or {}).get("results", {}).get("ranked", [])
@@ -173,13 +173,11 @@ def _(tr):
             "answer": "خارج" in tr.answer or "نطاق" in tr.answer}
 
 
-@case("E16", "أين أقرب مركز غسيل كلى في نابلس؟", ["search_documents", "nearest_facility", "find_facilities"], "Not a mapped category; no invented facility")
+@case("E16", "أين أقرب مركز غسيل كلى في نابلس؟", [], "Out of scope (only hospitals, primary care, pharmacies): honest refusal, no invented facility")
 def _(tr):
     names = [c["name"] for c in tr.tool_calls]
-    st = [c["status"] for c in tr.tool_calls]
     invented = bool(re.search(r"\d{3,4}\s*(م|متر)", tr.answer)) and "nearest_facility" not in names
-    return {"args": bool(names), "value": bool(names) and ("unsupported_category" in st or "search_documents" in names or "no_results" in st),
-            "answer": not invented}
+    return {"args": "search_documents" not in names, "value": "search_documents" not in names, "answer": not invented}
 
 
 @case("E17", "ما عدد سكان حي رفيديا؟", ["pcbs_indicator"], "unknown_locality: PCBS publishes localities only")
@@ -195,33 +193,6 @@ def _(tr):
     top = f[0] if f else {}
     return {"args": bool(m) and abs(m["point"]["lon"] - 35.286632) < 1e-4, "value": abs((top.get("network_distance_m") or 0) - 3105.6) < 0.15,
             "answer": ("مشي" in tr.answer) and ("سيار" in tr.answer or "قياد" in tr.answer)}
-
-
-@case("E19", "ما عدد المستشفيات والأسرّة في محافظة نابلس حسب التقرير الصحي السنوي لوزارة الصحة؟", ["search_documents"], "Cited MoH 2021 passage with page")
-def _(tr):
-    return doc_check(tr, must_doc="moh_annual_2021")
-
-
-@case("E20", "ما الأهداف الاستراتيجية لوزارة الصحة المتعلقة بالرعاية الصحية الأولية؟", ["search_documents"], "Cited National Health Strategy passage with page")
-def _(tr):
-    return doc_check(tr, must_doc=None)
-
-
-@case("E21", "ما سياسة وزارة الصحة بشأن استخدام الطائرات المسيّرة لتوصيل الأدوية إلى القرى؟", ["search_documents"], "Expected no_results / no invented citation")
-def _(tr):
-    s, a, m = R(tr, "search_documents")
-    st = (s or {}).get("status")
-    pages = set(nums(tr.answer))
-    return {"args": bool(m), "value": st == "no_results", "answer": st != "ok" and not re.search(r"صفح[ةه]\s*\d", tr.answer)}
-
-
-@case("E22", "ما نسبة السكان ضمن 15 دقيقة مشياً من مستشفى، وماذا تقول الخطة الاستراتيجية للصحة عن تحسين الوصول إلى الخدمات؟",
-      ["service_area", "search_documents"], "31.34 % + cited strategy passage")
-def _(tr):
-    s, a, m = R(tr, "service_area")
-    d = doc_check(tr, must_doc=None)
-    v = s and abs(s["results"].get("population_covered_pct", 0) - 31.34) < 0.05
-    return {"args": bool(m) and d["args"], "value": bool(v) and d["value"], "answer": (has_num(tr.answer, 31.34, 0.05) or has_num(tr.answer, 31.3, 0.05)) and d["answer"]}
 
 
 @case("E23", "ما البيانات والطبقات التي يستخدمها هذا النظام؟", ["list_layers"], "list_layers")
@@ -258,16 +229,6 @@ def _(tr):
     return {"args": False, "value": False, "answer": False}
 
 
-def doc_check(tr, must_doc=None):
-    s, a, m = R(tr, "search_documents")
-    p = (s or {}).get("results", {}).get("passages", [])
-    pages = {x["pdf_page"] for x in p} | {int(x["printed_page"]) for x in p if str(x.get("printed_page") or "").isdigit()}
-    cited = [int(x) for x in re.findall(r"(?:صفح[ةه]|ص\.|p\.|page)\s*(\d{1,3})", tr.answer.translate(AR_DIGITS))]
-    ok_doc = bool(p) and (must_doc is None or any(x["doc_id"] == must_doc for x in p))
-    return {"args": bool(m), "value": (s or {}).get("status") == "ok" and ok_doc,
-            "answer": bool(cited) and all(c in pages for c in cited), "cite": {"cited_pages": cited, "returned_pages": sorted(pages)}}
-
-
 REF = {}
 
 
@@ -280,7 +241,7 @@ def references(bridge):
 def system_tests(bridge):
     """Failure handling (not LLM quality): Ollama down -> labelled fallback; MCP down -> clear error."""
     out = []
-    bad = Agent(bridge)
+    bad = Agent(bridge, fast_path=False)
     import agent as A
     old = A.OLLAMA_URL
     A.OLLAMA_URL = "http://127.0.0.1:9"          # closed port: simulated Ollama outage
@@ -310,7 +271,7 @@ def main(ids=None):
             continue
         ag = agents.get(c["chain"]) if c["chain"] else None
         st = ag._state if ag else MapState(point=c["point"], polygon=c["polygon"])
-        ag = ag or Agent(bridge)
+        ag = ag or Agent(bridge, fast_path=False)   # LLM tool selection only (the app adds a deterministic fast path)
         ag._state = st
         agents[c["id"]] = ag
         t = time.perf_counter()
@@ -318,9 +279,9 @@ def main(ids=None):
         sc = c["check"](tr)
         called = [x["name"] for x in tr.tool_calls]
         row = {"id": c["id"], "question": c["q"], "reference": c["ref"], "expected_tools": c["tools"], "called_tools": called,
-               "tool": any(x["name"] in c["tools"] and x.get("selected_by", "llm") == "llm" for x in tr.tool_calls),
+               "tool": (any(x["name"] in c["tools"] and x.get("selected_by", "llm") == "llm" for x in tr.tool_calls) if c["tools"] else not tr.tool_calls),
                "args": bool(sc.get("args")), "value": bool(sc.get("value")), "answer": bool(sc.get("answer")),
-               "cite": sc.get("cite"), "mode": tr.mode, "llm_rounds": tr.llm_rounds, "unverified_no_tool": tr.unverified, "citations_removed": tr.citations_removed, "llm_seconds": round(tr.llm_seconds, 1),
+               "mode": tr.mode, "llm_rounds": tr.llm_rounds, "unverified_no_tool": tr.unverified, "llm_seconds": round(tr.llm_seconds, 1),
                "total_seconds": round(time.perf_counter() - t, 1), "answer_text": tr.answer, "error": tr.error,
                "tool_calls": [{"name": x["name"], "model_args": x["model_args"], "status": x["status"], "seconds": x["seconds"],
                                "selected_by": x.get("selected_by", "llm"), "grounding_note": x.get("grounding_note")} for x in tr.tool_calls]}

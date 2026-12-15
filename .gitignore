@@ -238,3 +238,6 @@ tests/results/e2e_partial.json
 *.log
 *.qgz~
 .qgs~
+
+# Retired material (not loaded by the app, not packaged)
+archive/
