@@ -241,106 +241,119 @@ if "agent" not in ss:
 ag: Agent = ss.agent
 mstate: MapState = ss.state
 
-# ============================================================================= sidebar
-with st.sidebar:
-    st.header("⚙️ الإعدادات")
-    okL, msgL = ag.ollama_ok()
-    with st.expander("إعدادات المحادثة والمشي", expanded=False):
-        mode = st.radio("وضع المحادثة", ["llm", "fallback"], index=0 if okL else 1,
-                        format_func=lambda v: "نموذج اللغة (Qwen3)" if v == "llm" else "وضع احتياطي بالقواعد (ليس ذكاءً اصطناعياً)")
-        ag.fast_path = st.checkbox("مسار سريع للأسئلة الواضحة (بدون نموذج لغة)", value=True,
-                                   help="عدّ المرافق، أقرب مرفق، مناطق الخدمة، الفجوات، الترتيب، وتعديل المسافة: تُختار الأداة بالقواعد "
-                                        "وتُصاغ الإجابة من نتيجة الأداة مباشرة.")
-        mstate.network_version = st.radio("شبكة المشي", ["inclusive", "strict"], format_func=lambda v: P.NET_AR[v])
-        mstate.speed_m_s = st.radio("سرعة المشي على أرض مستوية", [1.35, 0.94],
-                                    format_func=lambda v: f"{v} م/ث" + (" (افتراضي)" if v == 1.35 else " (بطيئة)"))
-        st.caption("تُرسل الشبكة والسرعة إلى كل أداة تعتمد عليهما، وتظهر الإعدادات الفعلية تحت كل نتيجة.")
-        if not okL:
-            st.caption(msgL)
-    st.divider()
-    click_mode = st.radio("وضع النقر على الخريطة", ["point", "polygon", "segment"], horizontal=False, key="click_mode",
-                          format_func={"point": "📍 اختيار نقطة (موقع الانطلاق)", "polygon": "⬠ رسم مضلع (النقر لا يغيّر النقطة)",
-                                       "segment": "🚧 اختيار مقطع طريق مغلق (افتراضي)"}.get,
-                          help="في وضع رسم المضلع استخدم أداة المضلع أو المستطيل على يسار الخريطة؛ النقرات لا تغيّر النقطة المختارة.")
-    st.markdown("**📍 الموقع المختار**")
-    st.write(f"نقطة: {mstate.point['lat']:.5f}، {mstate.point['lon']:.5f}" if mstate.point else "نقطة: لا يوجد")
-    og = mstate.origin or {}
-    if mstate.point:
-        src = {"text": "من وصفك في المحادثة", "map": "من النقر على الخريطة", "gps": "من موقع المتصفح (GPS)",
-               "manual": "من الإحداثيات اليدوية", "option": "من اختيارك"}.get(og.get("source"), "من الخريطة")
-        st.markdown(f"<div class='origin-box'>📍 <b>موقع الانطلاق الحالي:</b> {og.get('name_ar') or og.get('name_en') or 'نقطة على الخريطة'}"
-                    f"<br><span style='font-size:12px'>{src}" + (" · نقطة تقريبية" if og.get("approximate") else "") + "</span></div>",
-                    unsafe_allow_html=True)
-    st.caption("💬 يمكنك أيضاً وصف موقعك في المحادثة، مثل: «أنا عند دوار التعاون» أو «I am near Rafidia Hospital».")
-    st.write("مضلع: " + ("مرسوم" if mstate.polygon else "لا يوجد"))
-    seg = mstate.closed_segment
-    st.write("مقطع مغلق (افتراضي): " + (f"{seg['length_m']:.0f} م – {seg.get('highway')} – {P.NET_AR.get(seg['network'])}" if seg else "لا يوجد"))
-    if ss.seg_msg:
-        st.warning(ss.seg_msg)
-    if seg and st.button("إلغاء المقطع المغلق", use_container_width=True):
-        mstate.closed_segment = None
-        st.rerun()
-    geo = _geo_component(key="geo", default=None)
-    if geo and geo.get("ts") != ss.geo_ts:
-        ss.geo_ts = geo.get("ts")
-        if geo.get("error"):
-            ss.geo_msg = ("err", GEO_ERR.get(geo["error"], GEO_ERR["unknown"]) +
-                          " يمكنك بدلاً من ذلك النقر على الخريطة لاختيار نقطة، أو إدخال الإحداثيات يدوياً أدناه.")
-            log_turn("geolocation", {"error": geo["error"]})
-        else:
-            p, bad = intents.validate_lonlat(geo.get("lon"), geo.get("lat"))
-            if p:
-                mstate.point = p
-                mstate.origin, mstate.pending_location = {"source": "gps"}, None
-                ss.geo_msg = ("ok", f"تم تحديد موقعك (الدقة نحو {geo.get('accuracy_m', 0):.0f} م). إذا كان خارج منطقة "
-                                    "الدراسة ستُبلغك الأدوات بذلك.")
-                log_turn("geolocation", {"point": p})
-                st.rerun()
-            else:
-                ss.geo_msg = ("err", bad)
-    if ss.geo_msg:
-        (st.success if ss.geo_msg[0] == "ok" else st.warning)(ss.geo_msg[1])
-    with st.expander("إدخال الإحداثيات يدوياً"):
-        lon_in = st.text_input("خط الطول (Longitude)", value=f"{mstate.point['lon']:.6f}" if mstate.point else "", placeholder="35.2568")
-        lat_in = st.text_input("دائرة العرض (Latitude)", value=f"{mstate.point['lat']:.6f}" if mstate.point else "", placeholder="32.2205")
-        if st.button("تعيين كنقطة مختارة", use_container_width=True):
-            p, bad = intents.validate_lonlat(lon_in, lat_in)
-            if bad:
-                st.error(bad)
-                log_turn("manual_coordinates", {"error": bad, "input": [lon_in, lat_in]})
-            else:
-                mstate.point = p
-                mstate.origin, mstate.pending_location = {"source": "manual"}, None
-                ss.geo_msg = None
-                log_turn("manual_coordinates", {"point": p})
-                st.rerun()
-    c1, c2 = st.columns(2)
-    if c1.button("مسح التحديد", use_container_width=True):
-        mstate.point = mstate.polygon = mstate.closed_segment = None
-        mstate.origin = mstate.pending_location = None
-        ss.last_click = ss.last_draw = "cleared"
-        st.rerun()
-    if c2.button("محادثة جديدة", use_container_width=True):
-        ss.agent = Agent(bridge, fast_path=ag.fast_path)
-        ss.state = MapState(point=mstate.point, polygon=mstate.polygon, network_version=mstate.network_version,
-                            speed_m_s=mstate.speed_m_s, closed_segment=mstate.closed_segment)
-        ss.turns, ss.layers = [], []
-        st.rerun()
-    st.divider()
-    st.markdown("**أسئلة مقترحة**")
-    st.caption("المتطلبات: 📍 نقطة على الخريطة · ⬠ مضلع مرسوم · 🔁 بحث سابق · 🚧 مقطع مغلق مختار. إن نقص شيء سيطلبه المساعد.")
-    for gi, (group, items) in enumerate(EXAMPLES):
-        with st.expander(group, expanded=gi == 0):
-            for i, (ex, req) in enumerate(items):
-                missing = [r for r in req if not {"📍": mstate.point, "⬠": mstate.polygon, "🚧": mstate.closed_segment,
-                                                  "🔁": mstate.last_radius_search}.get(r)]
-                lab = (" ".join(req) + " " if req else "") + ex
-                if st.button(lab, key=f"ex_{gi}_{i}", use_container_width=True,
-                             help=("ينقص: " + " ".join(missing) + " – سيطلب المساعد ذلك.") if missing else None):
-                    ss.pending = ex
-    st.divider()
-    with st.expander("مصادر البيانات وحدودها"):
-        st.markdown("""
+# ============================================================================= top bar: brand, place search, settings, stats
+okL, msgL = ag.ollama_ok()
+locs, fac = base_layers()
+map_modes = {"browse": "🧭 استعراض الخريطة", "point": "📍 تحديد موقع الانطلاق",
+             "polygon": "⬠ رسم مضلع", "segment": "🚧 اختيار مقطع طريق مغلق"}
+
+
+def _clear_selection():
+    mstate.point = mstate.polygon = mstate.closed_segment = None
+    mstate.origin = mstate.pending_location = None
+    ss.last_click = ss.last_draw = "cleared"
+    st.rerun()
+
+
+with st.container(key="topbar"):
+    tb_a, tb_s, tb_b = st.columns([0.62, 1.0, 0.72], gap="small", vertical_alignment="center")
+    with tb_b:
+        st.markdown(
+            "<div class='brand'><div class='logo'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' "
+            "stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'>"
+            "<path d='M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z'/><path d='M9.5 11h5M12 8.5v5'/></svg></div>"
+            "<div><b>وصول · نابلس</b><span>الوصول مشياً إلى الرعاية الصحية</span></div></div>",
+            unsafe_allow_html=True)
+    with tb_s:
+        with st.container(key="searchbox"):
+            with st.form(key="place_search_form", border=False, clear_on_submit=True):
+                sc_in, sc_go = st.columns([1, 0.14], gap="small", vertical_alignment="center")
+                place_q = sc_in.text_input("ابحث عن مكان", placeholder="ابحث عن مكان… مثل «دوار التعاون»",
+                                           label_visibility="collapsed", key="place_query")
+                search_go = sc_go.form_submit_button("🔍", help="ابحث عن مكان")
+    with tb_a:
+        a_set, a_stat, a_geo, a_dot = st.columns([0.4, 0.95, 1.0, 0.24], gap="small", vertical_alignment="center")
+        with a_set:
+            with st.popover("⚙️", use_container_width=True, help="الإعدادات والأدوات"):
+                st.markdown("**إعدادات المحادثة والمشي**")
+                mode = st.radio("وضع المحادثة", ["llm", "fallback"], index=0 if okL else 1, key="chat_mode",
+                                format_func=lambda v: "نموذج اللغة (Qwen3)" if v == "llm" else "وضع احتياطي بالقواعد (ليس ذكاءً اصطناعياً)")
+                ag.fast_path = st.checkbox("مسار سريع للأسئلة الواضحة (بدون نموذج لغة)", value=True, key="fast_path",
+                                           help="عدّ المرافق، أقرب مرفق، مناطق الخدمة، الفجوات، الترتيب، وتعديل المسافة: تُختار الأداة بالقواعد "
+                                                "وتُصاغ الإجابة من نتيجة الأداة مباشرة.")
+                mstate.network_version = st.radio("شبكة المشي", ["inclusive", "strict"], index=0, key="network_version",
+                                                  format_func=lambda v: P.NET_AR[v])
+                mstate.speed_m_s = st.radio("سرعة المشي على أرض مستوية", [1.35, 0.94], index=0, key="speed_m_s",
+                                            format_func=lambda v: f"{v} م/ث" + (" (افتراضي)" if v == 1.35 else " (بطيئة)"))
+                st.caption("تُرسل الشبكة والسرعة إلى كل أداة تعتمد عليهما، وتظهر الإعدادات الفعلية تحت كل نتيجة.")
+                if not okL:
+                    st.caption(msgL)
+                st.divider()
+                map_mode = st.radio("وضع النقر على الخريطة", ["browse", "point", "polygon", "segment"], index=0, key="map_mode",
+                                    format_func=map_modes.get,
+                                    help="وضع الاستعراض الافتراضي لا يغيّر موقع الانطلاق عند النقر. اختر وضعاً آخر لتحديد موقع أو مقطع طريق مغلق.")
+                st.markdown("**📍 موقع الانطلاق الحالي**")
+                st.write(f"نقطة: {mstate.point['lat']:.5f}، {mstate.point['lon']:.5f}" if mstate.point else "نقطة: لا يوجد")
+                og = mstate.origin or {}
+                if mstate.point:
+                    src = {"text": "من وصفك في المحادثة", "map": "من النقر على الخريطة", "gps": "من موقع المتصفح (GPS)",
+                           "manual": "من الإحداثيات اليدوية", "option": "من اختيارك"}.get(og.get("source"), "من الخريطة")
+                    st.markdown(f"<div class='origin-box'>📍 <b>موقع الانطلاق الحالي:</b> {og.get('name_ar') or og.get('name_en') or 'نقطة على الخريطة'}"
+                                f"<br><span style='font-size:12px'>{src}" + (" · نقطة تقريبية" if og.get("approximate") else "") + "</span></div>",
+                                unsafe_allow_html=True)
+                st.caption("💬 يمكنك أيضاً وصف موقعك في المحادثة، مثل: «أنا عند دوار التعاون» أو «I am near Rafidia Hospital».")
+                st.write("مضلع: " + ("مرسوم" if mstate.polygon else "لا يوجد"))
+                seg = mstate.closed_segment
+                st.write("مقطع مغلق (افتراضي): " + (f"{seg['length_m']:.0f} م – {seg.get('highway')} – {P.NET_AR.get(seg['network'])}" if seg else "لا يوجد"))
+                if seg and st.button("إلغاء المقطع المغلق", use_container_width=True, key="cancel_seg"):
+                    mstate.closed_segment = None
+                    st.rerun()
+                with st.expander("إدخال الإحداثيات يدوياً"):
+                    lon_in = st.text_input("خط الطول (Longitude)", value=f"{mstate.point['lon']:.6f}" if mstate.point else "", placeholder="35.2568")
+                    lat_in = st.text_input("دائرة العرض (Latitude)", value=f"{mstate.point['lat']:.6f}" if mstate.point else "", placeholder="32.2205")
+                    if st.button("تعيين كنقطة مختارة", use_container_width=True):
+                        p, bad = intents.validate_lonlat(lon_in, lat_in)
+                        if bad:
+                            st.error(bad)
+                            log_turn("manual_coordinates", {"error": bad, "input": [lon_in, lat_in]})
+                        else:
+                            mstate.point = p
+                            mstate.origin, mstate.pending_location = {"source": "manual"}, None
+                            ss.geo_msg = None
+                            log_turn("manual_coordinates", {"point": p})
+                            st.rerun()
+                if st.button("مسح التحديد", use_container_width=True, key="clear_sel"):
+                    _clear_selection()
+        with a_stat:
+            with st.popover("إحصائيات", use_container_width=True):
+                st.markdown("**مؤشرات التغطية**")
+                if not bridge.ok:
+                    st.error(f"تعذّر تشغيل خادم MCP: {bridge.error}")
+                else:
+                    k = kpis(mstate.network_version, float(mstate.speed_m_s or 1.35))
+                    nv_used, sp_used = k["hospital_used"]
+                    setting = f"مشي مع الانحدار · {P.NET_AR.get(nv_used, nv_used)} · {sp_used} م/ث"
+                    st.caption("بطاقتا التغطية تُحسبان بإعدادات الشبكة والسرعة الحالية.")
+                    tiles = [(f"{k['pop']:,}", "سكان منطقة الدراسة", "PCBS – إسقاط 2020 (لا يتأثر بالإعدادات)"),
+                             (f"{k['fac_in']}", "مستشفيات وعيادات وصيدليات داخل التجمعات السبعة", "OSM 13/12/2026 (لا يتأثر بالإعدادات)"),
+                             (f"{k['hospital']:.1f}%", "السكان ضمن 15 دقيقة من مستشفى", setting),
+                             (f"{k['primary_care']:.1f}%", "السكان ضمن 15 دقيقة من رعاية أولية", setting)]
+                    tc1, tc2 = st.columns(2, gap="small")
+                    for i, (v, l, s_) in enumerate(tiles):
+                        (tc1 if i % 2 == 0 else tc2).markdown(
+                            f"<div class='kpi'><div class='v'>{v}</div><div class='l'>{l}</div><div class='s'>{s_}</div></div>",
+                            unsafe_allow_html=True)
+                st.markdown(
+                    "<div class='chips'>"
+                    + ("<span class='chip ok'><span class='dot'></span>نموذج اللغة Qwen3: متصل</span>" if okL else
+                       "<span class='chip off'><span class='dot'></span>نموذج اللغة Qwen3: غير متاح</span>")
+                    + (f"<span class='chip ok'><span class='dot'></span>أدوات GIS (MCP): متصل – {len(bridge.tools)} أدوات</span>" if bridge.ok else
+                       "<span class='chip err'><span class='dot'></span>أدوات GIS (MCP): غير متاح</span>")
+                    + f"<span class='chip'>شبكة {P.NET_AR[mstate.network_version]} · {mstate.speed_m_s} م/ث</span>"
+                    + f"<span class='chip'>{'Qwen3' if mode == 'llm' else 'الوضع الاحتياطي'}</span></div>", unsafe_allow_html=True)
+                st.divider()
+                st.markdown("**مصادر البيانات وحدودها**")
+                st.markdown("""
 - **السكان:** إسقاطات الجهاز المركزي للإحصاء الفلسطيني لعام **2020** موزعة على شبكة GHS-POP 2020.
 - **الطرق والمرافق:** لقطة OpenStreetMap بتاريخ **13‏/12‏/2026**؛ حالة تشغيل المرافق **غير معروفة**.
 - **الوصول المنمذج** (مشي فقط) لا يعني الوصول الفعلي (الأمان، القيود، توفر الخدمة).
@@ -348,33 +361,40 @@ with st.sidebar:
 - **النطاق:** المستشفيات، ومرافق الرعاية الأولية/العيادات، والصيدليات فقط (مرافق OSM المؤهلة في خط الأساس).
 - **الارتفاعات:** FABDEM لحساب زمن المشي مع الانحدار (Tobler)؛ سرعة المشي 1.35 م/ث افتراضياً.
 """)
-    st.caption(f"Ollama: {OLLAMA_URL} · num_ctx {NUM_CTX}")
+                st.caption(f"Ollama: {OLLAMA_URL} · num_ctx {NUM_CTX}")
+        with a_geo:
+            with st.container(key="geobtn"):
+                geo = _geo_component(key="geo", default=None)
+        with a_dot:
+            st.markdown("<span class='status-dot' title='الخدمة متصلة'></span>" if bridge.ok else
+                        "<span class='status-dot' style='background:#d1495b;box-shadow:0 0 0 3px #f7d7db' title='الخدمة غير متاحة'></span>",
+                        unsafe_allow_html=True)
 
-# ============================================================================= header + KPIs
-st.markdown(
-    "<div class='app-head'><h1>🏥 الوصول مشياً إلى الرعاية الصحية – نابلس</h1>"
-    "<div class='app-sub'>مسارات المشي والوصول مشياً إلى المستشفيات ومرافق الرعاية الأولية والصيدليات في نابلس – "
-    "أدوات GIS الخاصة بالمشروع (MCP) مع نموذج Qwen3 المحلي</div>"
-    "<div class='chips'>"
-    + ("<span class='chip ok'><span class='dot'></span>نموذج اللغة Qwen3: متصل</span>" if okL else
-       "<span class='chip off'><span class='dot'></span>نموذج اللغة Qwen3: غير متاح</span>")
-    + (f"<span class='chip ok'><span class='dot'></span>أدوات GIS (MCP): متصل – {len(bridge.tools)} أدوات</span>" if bridge.ok else
-       "<span class='chip err'><span class='dot'></span>أدوات GIS (MCP): غير متاح</span>")
-    + f"<span class='chip'>شبكة {P.NET_AR[mstate.network_version]} · {mstate.speed_m_s} م/ث</span>"
-    + f"<span class='chip'>{'Qwen3' if mode == 'llm' else 'الوضع الاحتياطي'}</span></div></div>", unsafe_allow_html=True)
-if not bridge.ok:
-    st.error(f"تعذّر تشغيل خادم MCP: {bridge.error}")
-if bridge.ok:
-    k = kpis(mstate.network_version, float(mstate.speed_m_s or 1.35))
-    nv_used, sp_used = k["hospital_used"]
-    cols = st.columns(4, gap="small")
-    setting = f"مشي مع الانحدار · {P.NET_AR.get(nv_used, nv_used)} · {sp_used} م/ث"
-    tiles = [(f"{k['pop']:,}", "سكان منطقة الدراسة", "PCBS – إسقاط 2020 (لا يتأثر بالإعدادات)"),
-             (f"{k['fac_in']}", "مستشفيات وعيادات وصيدليات داخل التجمعات السبعة", "OSM 13/12/2026 (لا يتأثر بالإعدادات)"),
-             (f"{k['hospital']:.1f}%", "السكان ضمن 15 دقيقة من مستشفى", setting),
-             (f"{k['primary_care']:.1f}%", "السكان ضمن 15 دقيقة من رعاية أولية", setting)]
-    for c, (v, l, s_) in zip(cols, tiles):
-        c.markdown(f"<div class='kpi'><div class='v'>{v}</div><div class='l'>{l}</div><div class='s'>{s_}</div></div>", unsafe_allow_html=True)
+if search_go and place_q.strip():
+    ss.pending = f"أنا عند {place_q.strip()}"
+
+if geo and geo.get("ts") != ss.geo_ts:
+    ss.geo_ts = geo.get("ts")
+    if geo.get("error"):
+        ss.geo_msg = ("err", GEO_ERR.get(geo["error"], GEO_ERR["unknown"]) +
+                      " يمكنك بدلاً من ذلك النقر على الخريطة بعد اختيار وضع تحديد موقع الانطلاق، أو إدخال الإحداثيات يدوياً من الإعدادات.")
+        log_turn("geolocation", {"error": geo["error"]})
+    else:
+        p, bad = intents.validate_lonlat(geo.get("lon"), geo.get("lat"))
+        if p:
+            mstate.point = p
+            mstate.origin, mstate.pending_location = {"source": "gps"}, None
+            ss.geo_msg = ("ok", f"تم تحديد موقعك (الدقة نحو {geo.get('accuracy_m', 0):.0f} م). إذا كان خارج منطقة "
+                                "الدراسة ستُبلغك الأدوات بذلك.")
+            log_turn("geolocation", {"point": p})
+            st.rerun()
+        else:
+            ss.geo_msg = ("err", bad)
+
+ss.setdefault("mobile_view", "map")
+with st.container(key="mobile-switch"):
+    st.segmented_control("عرض الهاتف", ["map", "chat"], key="mobile_view",
+                         format_func=lambda v: "🗺️ الخريطة" if v == "map" else "💬 المحادثة", label_visibility="collapsed")
 
 
 # ============================================================================= run a question / a direct analysis
@@ -406,19 +426,45 @@ if q_param and not ss.get("q_done"):
     if st.query_params.get("net") in ("strict", "inclusive"):
         mstate.network_version = st.query_params["net"]
     ss.pending = q_param
-question = st.chat_input("اكتب سؤالك أو صف موقعك… مثل: «أنا عند دوار التعاون، وين أقرب صيدلية؟» (أو اختر نقطة على الخريطة)")
+ws = st.container(key=f"ws-{ss.get('mobile_view', 'map')}")
+map_col, chat_col = ws.columns([1, 1], gap=None)
+with map_col:
+    map_slot = st.container(key="mapcol")
+with chat_col:
+    chat_slot = st.container(key="chatcol")
+    with chat_slot:
+        with st.container(key="chathead"):
+            hc_direct, hc_ex, hc_new, hc_title = st.columns([0.42, 0.42, 0.42, 1.6], gap="small", vertical_alignment="center")
+            with hc_direct:
+                direct_pop = st.popover("🎛️", use_container_width=True, help="تحليل مباشر (بدون محادثة)")
+            with hc_ex:
+                examples_pop = st.popover("💡", use_container_width=True, help="أسئلة مقترحة")
+            with hc_new:
+                if st.button("＋", key="new_chat_top", help="محادثة جديدة", use_container_width=True):
+                    ss.agent = Agent(bridge, fast_path=ag.fast_path)
+                    ss.state = MapState(point=mstate.point, polygon=mstate.polygon, network_version=mstate.network_version,
+                                        speed_m_s=mstate.speed_m_s, closed_segment=mstate.closed_segment)
+                    ss.turns, ss.layers = [], []
+                    st.rerun()
+            with hc_title:
+                st.markdown(
+                    "<div class='chat-title'><div class='ai-avatar'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' "
+                    "stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z'/>"
+                    "<path d='M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z'/></svg></div>"
+                    "<div><b>المساعد الصحي</b><span><i></i> جاهز · المحادثة من بيانات GIS</span></div></div>", unsafe_allow_html=True)
+        notice_slot = st.container(key="notice")
+        msgs_slot = st.container(key="msgs")
+        with st.container(key="chatinput"):
+            question = st.chat_input("اسأل عن مرفق صحي أو صف موقعك…")
 forced = None
 if question:
     ss.pop("forced", None)
 else:
     question = ss.pop("pending", None)
     forced = ss.pop("forced", None)
-# a slot that exists in EVERY run: the processing status goes here, so the map/chat columns below keep their position
-# and stay visible (greyed) while a long (LLM) request runs, instead of being replaced by the status box.
-status_slot = st.container()
 if question:
     origin_before = (dict(mstate.point) if mstate.point else None, (mstate.origin or {}).get("place_id"))
-    with status_slot, st.status("جارٍ المعالجة…", expanded=True) as stat:
+    with msgs_slot, st.status("جارٍ المعالجة…", expanded=True) as stat:
         if mode == "llm" and okL:
             tr = ag.ask(question, mstate, on_step=on_step_factory(stat), defer_answer=True, forced=forced)
         else:
@@ -429,10 +475,14 @@ if question:
     if (dict(mstate.point) if mstate.point else None, (mstate.origin or {}).get("place_id")) != origin_before:
         st.rerun()                     # the sidebar (drawn above) and the green marker must show the origin set from the text
 
-# ============================================================================= layout: map | chat
-locs, fac = base_layers()
-left, right = st.columns([63, 37], gap="medium")
-with left:
+with notice_slot:
+    if ss.geo_msg:
+        (st.success if ss.geo_msg[0] == "ok" else st.warning)(ss.geo_msg[1])
+    if ss.seg_msg:
+        st.warning(ss.seg_msg)
+
+# ============================================================================= map
+with map_slot:
     m = folium.Map(location=[32.2205, 35.262], zoom_start=13, tiles=None, control_scale=True)
     folium.TileLayer("OpenStreetMap", name="OpenStreetMap", attr="© OpenStreetMap contributors").add_to(m)
     folium.GeoJson(locs, name="التجمعات (PCBS)", style_function=lambda f: {"color": "#7a1f2b", "weight": 2, "fill": False},
@@ -528,40 +578,53 @@ with left:
         m.fit_bounds(bounds, padding=(40, 40), max_zoom=16)
     Draw(export=False, draw_options={"polyline": False, "rectangle": True, "circle": False, "circlemarker": False,
                                      "marker": True, "polygon": True}, edit_options={"edit": False}).add_to(m)
-    folium.LayerControl(collapsed=False).add_to(m)
+    folium.LayerControl(collapsed=True).add_to(m)
     entries = [(f"<span style='color:{CAT_COL[c]};font-size:15px'>●</span>", CAT_AR[c]) for c in CAT_COL]
     entries += P.legend_entries(ss.layers)
-    legend = ("<div style='position:fixed;bottom:18px;left:18px;z-index:9999;background:white;padding:6px 10px;border-radius:6px;"
+    legend = ("<div style='position:fixed;bottom:52px;left:18px;z-index:9999;background:white;padding:6px 10px;border-radius:6px;'"
               "font-size:12px;direction:rtl;text-align:right;color:#1d2b3a;line-height:1.55;max-width:280px;box-shadow:0 1px 4px #0003'>"
               + "".join(f"<div>{sym} {txt}</div>" for sym, txt in entries) + "</div>")
     m.get_root().html.add_child(folium.Element(legend))
-    out = st_folium(m, key="map", height=600, use_container_width=True, returned_objects=["last_clicked", "last_active_drawing"])
-    st.markdown("<div class='note'>انقر على الخريطة لاختيار نقطة، أو استخدم أدوات الرسم لرسم مضلع. زر الطبقات (أعلى اليمين) "
-                "يُظهر/يُخفي كل نتيجة. الخلفية © مساهمو OpenStreetMap.</div>", unsafe_allow_html=True)
+    og_ = mstate.origin or {}
+    origin_lab = (og_.get("name_ar") or og_.get("name_en") or "نقطة على الخريطة") if mstate.point else ""
+    src_lab = {"text": "من وصفك في المحادثة", "map": "من الخريطة", "gps": "من موقع المتصفح", "manual": "إحداثيات يدوية",
+               "option": "اختيارك"}.get(og_.get("source"), "")
+    chips = ("<div style='position:fixed;top:12px;right:64px;z-index:9998;direction:rtl;display:flex;flex-direction:column;"
+             "gap:6px;align-items:flex-end;font-family:\"IBM Plex Sans Arabic\",\"Segoe UI\",Tahoma,sans-serif'>"
+             f"<div style='background:#fff;border:1px solid #e4ece9;border-radius:999px;padding:6px 12px;font-size:12px;"
+             f"font-weight:600;color:#20352f;box-shadow:0 2px 8px #0002'>{map_modes[map_mode]}</div>"
+             + (f"<div style='background:#fff;border:1px solid #e4ece9;border-radius:999px;padding:5px 11px;font-size:11.5px;"
+                f"color:#0d3f36;box-shadow:0 2px 8px #0002'>📍 <b>{origin_lab}</b>"
+                + (f" <span style='color:#64766f'>· {src_lab}</span>" if src_lab else "") + "</div>" if mstate.point else "")
+             + "</div>")
+    m.get_root().html.add_child(folium.Element(chips))
+    m.get_root().html.add_child(folium.Element(
+        "<style>html,body{margin:0!important;height:100%!important;overflow:hidden!important}"
+        ".folium-map{height:100vh!important;width:100vw!important;}"
+        ".leaflet-control-layers{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;}</style>"))
+    out = st_folium(m, key="map", height=900, use_container_width=True, returned_objects=["last_clicked", "last_active_drawing"])
     if out:
         click = out.get("last_clicked")
         if click and click != ss.last_click:
             ss.last_click = click
-            cp = {"lon": round(click["lng"], 6), "lat": round(click["lat"], 6)}
-            if click_mode == "segment":
-                r = bridge.call("network_segment", {"point": cp, "network_version": mstate.network_version})
-                if r.get("status") == "ok":
-                    res = r["results"]
-                    mstate.closed_segment = {"edge_uid": res["edge_uid"], "network": mstate.network_version, "click": cp,
-                                             "length_m": res["length_m"], "highway": res["highway"],
-                                             "geojson": r["geojson"]["features"][0]["geometry"]}
-                    ss.seg_msg = None
-                    log_turn("segment", {"click": cp, "edge_uid": res["edge_uid"], "length_m": res["length_m"]})
+            if map_mode in ("point", "segment"):
+                cp = {"lon": round(click["lng"], 6), "lat": round(click["lat"], 6)}
+                if map_mode == "segment":
+                    r = bridge.call("network_segment", {"point": cp, "network_version": mstate.network_version})
+                    if r.get("status") == "ok":
+                        res = r["results"]
+                        mstate.closed_segment = {"edge_uid": res["edge_uid"], "network": mstate.network_version, "click": cp,
+                                                 "length_m": res["length_m"], "highway": res["highway"],
+                                                 "geojson": r["geojson"]["features"][0]["geometry"]}
+                        ss.seg_msg = None
+                        log_turn("segment", {"click": cp, "edge_uid": res["edge_uid"], "length_m": res["length_m"]})
+                    else:
+                        ss.seg_msg = P.status_message("network_segment", r).replace("**", "")
+                        log_turn("segment", {"click": cp, "status": r.get("status")})
                 else:
-                    ss.seg_msg = P.status_message("network_segment", r).replace("**", "")
-                    log_turn("segment", {"click": cp, "status": r.get("status")})
-            elif click_mode == "point":
-                mstate.point = cp
-                mstate.origin, mstate.pending_location = {"source": "map"}, None
-                ss.geo_msg = None
-            else:
-                pass                      # drawing a polygon: vertex clicks must not rebuild the map (drawing would be lost)
-            if click_mode != "polygon":
+                    mstate.point = cp
+                    mstate.origin, mstate.pending_location = {"source": "map"}, None
+                    ss.geo_msg = None
                 st.rerun()
         drw = out.get("last_active_drawing")
         if drw and drw != ss.last_draw:
@@ -659,8 +722,8 @@ def render_call(c: dict, turn_idx: int = 0):
                  "model": s.get("model")}, expanded=False)
 
 
-with right:
-    with st.expander("🎛️ تحليل مباشر (بدون محادثة)", expanded=False):
+with direct_pop:
+    with st.container(key="direct_box"):
         kind = st.selectbox("نوع التحليل", ["count", "nearest", "reachable", "compare_routes", "closure", "straight", "service_area", "gaps"],
                             format_func={"count": "عدد المرافق ضمن مسافة من النقطة", "nearest": "أقرب مرفق من النقطة",
                                          "reachable": "كل المرافق ضمن زمن مشي من النقطة (مع المسارات)",
@@ -733,19 +796,35 @@ with right:
             pl = intents.Plan("tool", intent, calls=calls)
             needs_point = kind in ("count", "nearest", "reachable", "compare_routes", "closure", "straight")
             if needs_point and not mstate.point:
-                pl = intents.Plan("clarify", intent, message="لم يتم تحديد موقع. انقر على الخريطة لاختيار نقطة، أو اضغط «استخدم موقعي»، "
-                                                             "أو أدخل الإحداثيات يدوياً من الشريط الجانبي.")
+                pl = intents.Plan("clarify", intent, message="لم يتم تحديد موقع. انقر على الخريطة لاختيار نقطة (بعد اختيار وضع تحديد موقع الانطلاق)، أو اضغط «موقعي»، "
+                                                             "أو أدخل الإحداثيات يدوياً من الإعدادات.")
             elif kind == "closure" and not mstate.closed_segment:
-                pl = intents.Plan("clarify", intent, message="لم يُحدَّد مقطع طريق مغلق. اختر «🚧 اختيار مقطع طريق مغلق» في الشريط "
-                                                             "الجانبي ثم انقر على الطريق في الخريطة.")
+                pl = intents.Plan("clarify", intent, message="لم يُحدَّد مقطع طريق مغلق. اختر «🚧 اختيار مقطع طريق مغلق» من الإعدادات ثم انقر على الطريق في الخريطة.")
             tr = run_plan(pl, mstate, bridge, "🎛️ " + title, "direct control (same MCP tools, no LLM)")
             finish_turn(tr)
             st.rerun()
 
-    st.subheader("💬 المحادثة")
+with examples_pop:
+    st.markdown("**أسئلة مقترحة**")
+    st.caption("المتطلبات: 📍 نقطة على الخريطة · ⬠ مضلع مرسوم · 🔁 بحث سابق · 🚧 مقطع مغلق مختار. إن نقص شيء سيطلبه المساعد.")
+    for gi, (group, items) in enumerate(EXAMPLES):
+        with st.expander(group, expanded=gi == 0):
+            for i, (ex, req) in enumerate(items):
+                missing = [r for r in req if not {"📍": mstate.point, "⬠": mstate.polygon, "🚧": mstate.closed_segment,
+                                                  "🔁": mstate.last_radius_search}.get(r)]
+                lab = (" ".join(req) + " " if req else "") + ex
+                if st.button(lab, key=f"ex_{gi}_{i}", use_container_width=True,
+                             help=("ينقص: " + " ".join(missing) + " – سيطلب المساعد ذلك.") if missing else None):
+                    ss.pending = ex
+
+
+with msgs_slot:
     if not ss.turns:
-        st.info("اسأل عن أقرب مستشفى أو عيادة أو صيدلية ومسار المشي إليها، أو عدد الصيدليات ضمن مسافة معينة، أو مناطق الخدمة "
-                "والفجوات السكانية. أو استخدم «تحليل مباشر» أعلاه.")
+        st.markdown("<div class='chat-empty'><div class='ai-avatar'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' "
+                    "stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z'/>"
+                    "<path d='M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z'/></svg></div>"
+                    "<b>كيف أقدر أساعدك؟</b><p>ابحث عن مكان من الأعلى، أو صف موقعك في المحادثة، ثم اسأل عن أقرب مستشفى أو عيادة أو صيدلية "
+                    "ومسافة المشي إليها.</p></div>", unsafe_allow_html=True)
     for idx, tr in enumerate(ss.turns[::-1]):
         with st.chat_message("user"):
             st.write(tr.question)
@@ -781,7 +860,7 @@ with right:
 
 # ============================================================================= deferred answer (LLM writes after the map is shown)
 if ss.turns and ss.turns[-1].pending:
-    with right:
+    with msgs_slot:
         with st.spinner("✍️ نموذج اللغة يكتب الشرح بالعربية من نتائج الأداة المعروضة…"):
             ag.write_answer(ss.turns[-1])
     log_turn("turn_answer", {"question": ss.turns[-1].question, "answer": ss.turns[-1].answer[:400],
