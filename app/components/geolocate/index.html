@@ -1,37 +1,42 @@
 <!DOCTYPE html>
 <!-- Minimal Streamlit bidirectional component (no build step): asks the browser for the location ONLY after the user
-     clicks the button, and returns {ts, lat, lon, accuracy_m} or {ts, error}. -->
+     clicks the button, and returns {ts, lat, lon, accuracy_m} or {ts, error}. Compact top-bar pill style. -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <style>
-  body { margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; direction: rtl; }
-  button { width: 100%; padding: 7px 10px; border: 1px solid #c9d3df; border-radius: 8px; background: #fff; color: #1d2b3a;
-           font-size: 14px; cursor: pointer; font-family: inherit; }
-  button:hover { border-color: #257de0; color: #257de0; }
-  button:disabled { opacity: .6; cursor: wait; }
-  #msg { font-size: 12px; color: #5b6b7c; margin-top: 4px; min-height: 0; }
+  html, body { margin: 0; padding: 0; background: transparent; font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif; direction: rtl; overflow: hidden; }
+  button { width: 90px; height: 34px; padding: 0 10px; border: 1px solid #cfe9e1; border-radius: 999px; background: #eef8f5;
+           color: #0a6b57; font-size: 12.5px; font-weight: 500; cursor: pointer; font-family: inherit;
+           display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+  button:hover { border-color: #0f8a70; }
+  button:disabled { opacity: .65; cursor: wait; }
+  svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  #msg { display: none; }
 </style>
 </head>
 <body>
-<button id="geo" type="button">📍 استخدم موقعي</button>
+<button id="geo" type="button" title="استخدم موقعي الحالي">
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+  <span id="lbl">موقعي</span>
+</button>
 <div id="msg"></div>
 <script>
   function send(type, data) { window.parent.postMessage(Object.assign({isStreamlitMessage: true, type: type}, data), "*"); }
   function setValue(v) { send("streamlit:setComponentValue", {value: v, dataType: "json"}); }
-  function height() { send("streamlit:setFrameHeight", {height: document.body.scrollHeight + 4}); }
-  const btn = document.getElementById("geo"), msg = document.getElementById("msg");
+  function height() { send("streamlit:setFrameHeight", {height: 36}); }
+  const btn = document.getElementById("geo"), lbl = document.getElementById("lbl");
   btn.addEventListener("click", function () {
     const ts = Date.now();
     if (!("geolocation" in navigator)) { setValue({ts: ts, error: "unsupported"}); return; }
-    btn.disabled = true; msg.textContent = "جارٍ طلب الإذن وتحديد الموقع…"; height();
+    btn.disabled = true; lbl.textContent = "جارٍ…";
     navigator.geolocation.getCurrentPosition(function (p) {
-      btn.disabled = false; msg.textContent = "";
-      setValue({ts: ts, lat: p.coords.latitude, lon: p.coords.longitude, accuracy_m: p.coords.accuracy}); height();
+      btn.disabled = false; lbl.textContent = "موقعي";
+      setValue({ts: ts, lat: p.coords.latitude, lon: p.coords.longitude, accuracy_m: p.coords.accuracy});
     }, function (e) {
-      btn.disabled = false; msg.textContent = "";
+      btn.disabled = false; lbl.textContent = "موقعي";
       setValue({ts: ts, error: e.code === 1 ? "denied" : e.code === 2 ? "unavailable" : e.code === 3 ? "timeout" : "unknown",
-                detail: String(e.message || "")}); height();
+                detail: String(e.message || "")});
     }, {enableHighAccuracy: true, timeout: 12000, maximumAge: 0});
   });
   window.addEventListener("message", function (ev) { if (ev.data && ev.data.type === "streamlit:render") height(); });

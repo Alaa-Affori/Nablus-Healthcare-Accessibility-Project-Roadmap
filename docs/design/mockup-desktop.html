@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Mockup – Nablus healthcare navigation (desktop)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal:#0f8a70; --teal-700:#0a6b57; --teal-50:#eef8f5; --teal-100:#d9f0e8;
+    --ink:#13211f; --muted:#64766f; --line:#e4ece9; --soft:#f6faf9;
+    --red:#d1495b; --blue:#257de0; --orange:#e8772e;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;background:#fff;color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit;cursor:pointer}
+  svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+  .app{height:100vh;display:flex;flex-direction:column}
+  /* ---------- top bar ---------- */
+  .topbar{height:56px;flex:0 0 56px;display:flex;align-items:center;gap:16px;padding:0 16px;border-bottom:1px solid var(--line);background:#fff;z-index:20}
+  .brand{display:flex;align-items:center;gap:10px;flex:none}
+  .logo{width:34px;height:34px;border-radius:10px;background:var(--teal);display:grid;place-items:center;color:#fff;box-shadow:0 2px 6px rgba(15,138,112,.25)}
+  .brand b{display:block;font-size:15px;font-weight:700;line-height:1.1}
+  .brand span{display:block;font-size:10.5px;color:var(--muted);line-height:1.4}
+  .search{flex:0 1 400px;margin:0 auto;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:#7c8d88;font-size:12.5px}
+  .search svg{width:16px;height:16px}
+  .search kbd{margin-inline-start:auto;font-family:inherit;font-size:10px;border:1px solid var(--line);border-radius:5px;padding:1px 5px;background:#fff;color:#84948f}
+  .h-actions{display:flex;align-items:center;gap:8px;flex:none}
+  .hbtn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:12.5px;font-weight:500;color:#243a36}
+  .hbtn svg{width:15px;height:15px}
+  .hbtn.loc{background:var(--teal-50);border-color:#cfe9e1;color:var(--teal-700)}
+  .hbtn.icon{padding:0;width:34px;justify-content:center}
+  .status-dot{width:8px;height:8px;border-radius:50%;background:#18a37f;box-shadow:0 0 0 3px #d9f2ea;margin:0 4px}
+
+  /* ---------- main ---------- */
+  .main{flex:1;min-height:0;display:flex}
+
+  /* ---------- chat panel (right / start side) ---------- */
+  .chat{width:392px;flex:0 0 392px;display:flex;flex-direction:column;min-height:0;background:#fff;border-left:1px solid var(--line);z-index:10}
+  .chat-head{height:50px;flex:none;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line)}
+  .ai-avatar{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,#0f8a70,#14a88a);display:grid;place-items:center;color:#fff}
+  .ai-avatar svg{width:15px;height:15px}
+  .chat-head b{font-size:13.5px;font-weight:600}
+  .chat-head .sub{font-size:10.5px;color:var(--muted);display:flex;align-items:center;gap:4px}
+  .chat-head .sub i{width:6px;height:6px;border-radius:50%;background:#18a37f;display:inline-block}
+  .chat-head .sp{margin-inline-start:auto;display:flex;gap:2px}
+  .ico-btn{width:30px;height:30px;border-radius:8px;border:0;background:transparent;color:#5f736d;display:grid;place-items:center}
+  .ico-btn svg{width:17px;height:17px}
+
+  .msgs{flex:1;min-height:0;overflow:hidden;padding:14px 14px 8px;display:flex;flex-direction:column;gap:12px;position:relative}
+  .msgs:after{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:linear-gradient(#fff,transparent);pointer-events:none}
+  .bubble-user{align-self:flex-start;max-width:88%;background:var(--teal-50);border:1px solid #d8ece5;color:#173c35;font-size:12.5px;line-height:1.65;padding:8px 12px;border-radius:14px 14px 14px 4px}
+  .asst{display:flex;gap:8px;align-items:flex-start}
+  .asst .ai-avatar{width:24px;height:24px;border-radius:8px;flex:none;margin-top:2px}
+  .asst .ai-avatar svg{width:13px;height:13px}
+  .asst .body{flex:1;min-width:0}
+  .answer{font-size:13px;line-height:1.75;color:#1a2b28;margin:0 0 2px}
+  .answer b{font-weight:700;color:#0b3b33}
+  .answer .hint{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+
+  .card{border:1px solid var(--line);border-radius:12px;padding:10px 11px;background:#fff;margin-top:8px;box-shadow:0 1px 2px rgba(16,50,45,.03)}
+  .card.sel{border-color:#9fd6c7;box-shadow:0 0 0 1px #9fd6c7,0 2px 8px rgba(15,138,112,.08)}
+  .card-top{display:flex;align-items:center;gap:7px}
+  .dot{width:9px;height:9px;border-radius:50%;flex:none}
+  .dot.h{background:var(--red)} .dot.c{background:#0f9d7c} .dot.p{background:var(--blue)}
+  .card h4{margin:0;font-size:12.5px;font-weight:600;line-height:1.4;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tag{font-size:9.5px;font-weight:600;color:var(--teal-700);background:var(--teal-50);border:1px solid #cfe9e1;border-radius:999px;padding:1px 7px;white-space:nowrap}
+  .meta{font-size:10.5px;color:var(--muted);margin:2px 0 8px;padding-inline-start:16px}
+  .stats{display:flex;gap:14px;padding:7px 8px;background:var(--soft);border-radius:8px}
+  .stat{display:flex;flex-direction:column;gap:1px}
+  .stat b{font-size:13px;font-weight:700;color:#0d3f36;line-height:1.25}
+  .stat span{font-size:9.5px;color:var(--muted)}
+  .card-actions{display:flex;gap:6px;margin-top:8px}
+  .btn-sm{display:inline-flex;align-items:center;gap:5px;height:29px;padding:0 10px;border-radius:8px;font-size:11.5px;font-weight:500;border:1px solid var(--line);background:#fff;color:#26403a}
+  .btn-sm svg{width:13px;height:13px}
+  .btn-sm.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+  .tech{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;color:#83938e;font-size:10.5px;padding:2px 0;margin-top:2px}
+  .tech svg{width:12px;height:12px}
+  .followups{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+
+  /* ---------- compose ---------- */
+  .compose-wrap{flex:none;border-top:1px solid var(--line);padding:10px 12px 10px;background:#fff}
+  .chips{display:flex;gap:6px;overflow:hidden;padding:0 0 9px}
+  .chip{flex:none;border:1px solid var(--line);background:#fff;color:#28514a;font-size:11px;padding:5px 11px;border-radius:999px;white-space:nowrap}
+  .compose{display:flex;align-items:center;gap:8px;border:1px solid #d9e6e2;border-radius:16px;padding:6px 12px 6px 6px;box-shadow:0 1px 3px rgba(16,50,45,.05);background:#fff}
+  .compose .ph{flex:1;font-size:12px;color:#8b9b96;line-height:1.5}
+  .send{width:32px;height:32px;border-radius:50%;border:0;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 2px 5px rgba(15,138,112,.3)}
+  .send svg{width:16px;height:16px;stroke-width:2}
+
+  /* ---------- map ---------- */
+  .map{flex:1;position:relative;min-width:0;background:#edf2ef;overflow:hidden}
+  .map svg.base{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .map .lbl{font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;fill:#7f918c;font-size:13px;font-weight:500}
+  .map .lbl.road{fill:#93a39e;font-size:10.5px;font-weight:500}
+
+  .ov{position:absolute;z-index:5}
+  .mode-pill{top:14px;right:14px;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:500;color:#20352f;box-shadow:0 2px 8px rgba(17,45,40,.12)}
+  .mode-pill svg{width:15px;height:15px;color:var(--teal)}
+  .mode-pill .chev{width:13px;height:13px;color:#8b9a96}
+  .origin-chip{top:60px;right:14px;display:flex;align-items:center;gap:8px;height:34px;padding:0 6px 0 11px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:0 2px 8px rgba(17,45,40,.1);font-size:11.5px;max-width:330px}
+  .origin-chip .pin{width:22px;height:22px;border-radius:50%;background:var(--teal-50);color:var(--teal);display:grid;place-items:center;flex:none}
+  .origin-chip .pin svg{width:13px;height:13px}
+  .origin-chip b{font-weight:600;white-space:nowrap}
+  .origin-chip em{font-style:normal;color:var(--muted);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .origin-chip .lnk{border:0;background:transparent;color:var(--teal-700);font-size:11px;font-weight:500;padding:2px 4px;white-space:nowrap}
+  .origin-chip .clr{border:0;background:transparent;color:#8a9a95;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;padding:0}
+  .origin-chip .clr svg{width:12px;height:12px}
+
+  .ctrls{left:14px;top:14px;display:flex;flex-direction:column;gap:7px}
+  .ctrl{width:36px;height:36px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:#314741;box-shadow:0 2px 6px rgba(17,45,40,.1);padding:0}
+  .ctrl svg{width:17px;height:17px}
+  .ctrl.accent{color:var(--teal-700)}
+
+  .legend{left:14px;bottom:46px;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:0 2px 8px rgba(17,45,40,.1);font-size:11.5px;font-weight:500;color:#243b35}
+  .legend svg{width:14px;height:14px;color:#6e807b}
+  .scale{left:14px;bottom:12px;display:flex;flex-direction:column;gap:2px;font-size:10px;color:#5d6f6a}
+  .scale .bar{width:78px;height:5px;border:1.5px solid #5d6f6a;border-top:0}
+  .attr{right:14px;bottom:10px;font-size:10px;color:#5d6f6a;background:rgba(255,255,255,.82);padding:2px 7px;border-radius:5px}
+
+  .popup{left:676px;top:356px;width:262px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px;box-shadow:0 10px 28px rgba(17,45,40,.16);z-index:6}
+  .popup:before{content:"";position:absolute;top:-7px;right:62px;width:13px;height:13px;background:#fff;border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+  .popup h3{margin:0 0 1px;font-size:13px;font-weight:700;color:#0d2d27}
+  .popup .pm{font-size:10.5px;color:var(--muted);margin-bottom:9px}
+  .popup .prow{display:flex;gap:14px;padding:7px 9px;background:var(--soft);border-radius:9px;margin-bottom:9px}
+  .popup .prow b{font-size:13px;color:#0d3f36;font-weight:700}
+  .popup .prow span{font-size:9.5px;color:var(--muted);display:block}
+  .popup .pacts{display:flex;gap:6px}
+  .popup .pacts .btn-sm{flex:1;justify-content:center}
+  .popup .pclose{position:absolute;top:8px;left:8px;border:0;background:transparent;color:#8d9c97;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;padding:0}
+  .popup .pclose svg{width:12px;height:12px}
+
+  .route-pill{left:498px;top:306px;display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:600;color:#0b3b33;box-shadow:0 3px 10px rgba(17,45,40,.14);z-index:5}
+  .route-pill i{width:8px;height:8px;border-radius:50%;background:var(--orange);display:inline-block}
+  .route-pill em{font-style:normal;font-weight:400;color:var(--muted);font-size:10.5px}
+
+  .marker-label{left:352px;top:494px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:600;color:#0d3f36;box-shadow:0 2px 6px rgba(17,45,40,.12);z-index:4}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= top bar ================= -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">
+        <svg class="i" style="width:19px;height:19px" viewBox="0 0 24 24"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><path d="M9.5 11h5M12 8.5v5"/></svg>
+      </div>
+      <div>
+        <b>وصول · نابلس</b>
+        <span>الوصول مشياً إلى الرعاية الصحية</span>
+      </div>
+    </div>
+
+    <div class="search" role="search">
+      <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      <span>ابحث عن مكان… مثل «دوار التعاون»</span>
+      <kbd>⌘K</kbd>
+    </div>
+
+    <div class="h-actions">
+      <button class="hbtn loc">
+        <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+        موقعي
+      </button>
+      <button class="hbtn">
+        <svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        إحصائيات
+      </button>
+      <button class="hbtn icon" aria-label="الإعدادات">
+        <svg class="i" style="width:17px;height:17px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.4 1z"/></svg>
+      </button>
+      <span class="status-dot" title="متصل"></span>
+    </div>
+  </header>
+
+  <div class="main">
+
+    <!-- ================= chat panel ================= -->
+    <aside class="chat">
+      <div class="chat-head">
+        <div class="ai-avatar">
+          <svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>
+        </div>
+        <div>
+          <b>المساعد الصحي</b>
+          <div class="sub"><i></i> جاهز · إجابات من بيانات GIS</div>
+        </div>
+        <div class="sp">
+          <button class="ico-btn" aria-label="محادثة جديدة"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button class="ico-btn" aria-label="إغلاق اللوحة"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+
+      <div class="msgs">
+        <div class="bubble-user">أنا عند دوار التعاون، وين أقرب مستشفى؟ اعرض مسافة المشي والزمن.</div>
+
+        <div class="asst">
+          <div class="ai-avatar">
+            <svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+          </div>
+          <div class="body">
+            <p class="answer">
+              أقرب مستشفى هو <b>مستشفى النجاح الوطني الجامعي</b> على بُعد <b>1.2 كم</b> مشياً، أي نحو <b>18 دقيقة</b>.
+              <span class="hint">المسار الظاهر على الخريطة هو الأسرع مع الانحدار.</span>
+            </p>
+
+            <div class="card sel">
+              <div class="card-top">
+                <span class="dot h"></span>
+                <h4>مستشفى النجاح الوطني الجامعي</h4>
+                <span class="tag">الأقرب</span>
+              </div>
+              <div class="meta">مستشفى · رفيديا</div>
+              <div class="stats">
+                <div class="stat"><b>1.2 كم</b><span>مسافة المشي</span></div>
+                <div class="stat"><b>18 دقيقة</b><span>الزمن التقديري</span></div>
+              </div>
+              <div class="card-actions">
+                <button class="btn-sm primary">
+                  <svg class="i" viewBox="0 0 24 24"><path d="M4 19l6-2 8 2V5l-8-2-6 2v14z"/><path d="M10 17V3"/></svg>
+                  اعرض المسار
+                </button>
+                <button class="btn-sm">
+                  <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+                  قرّب على الخريطة
+                </button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-top">
+                <span class="dot h"></span>
+                <h4>مستشفى رفيديا الحكومي</h4>
+              </div>
+              <div class="meta">مستشفى · رفيديا</div>
+              <div class="stats">
+                <div class="stat"><b>2.4 كم</b><span>مسافة المشي</span></div>
+                <div class="stat"><b>34 دقيقة</b><span>الزمن التقديري</span></div>
+              </div>
+              <div class="card-actions">
+                <button class="btn-sm">
+                  <svg class="i" viewBox="0 0 24 24"><path d="M4 19l6-2 8 2V5l-8-2-6 2v14z"/><path d="M10 17V3"/></svg>
+                  اعرض المسار
+                </button>
+              </div>
+            </div>
+
+            <div class="followups">
+              <button class="chip">أقرب عيادة</button>
+              <button class="chip">قارن أسرع مسار</button>
+            </div>
+
+            <button class="tech">
+              <svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+              تفاصيل تقنية
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="compose-wrap">
+        <div class="chips">
+          <button class="chip">أقرب عيادة</button>
+          <button class="chip">صيدليات ضمن 15 دقيقة</button>
+          <button class="chip">أقصر مقابل أسرع مسار</button>
+          <button class="chip">منطقة خدمة 15 دقيقة</button>
+        </div>
+        <div class="compose">
+          <span class="ph">اسأل عن مرفق صحي أو صف موقعك…</span>
+          <button class="send" aria-label="إرسال">
+            <svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ================= map ================= -->
+    <section class="map">
+      <svg class="base" viewBox="0 0 1048 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <filter id="rsh" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#8ea39d" flood-opacity=".35"/>
+          </filter>
+        </defs>
+        <rect width="1048" height="844" fill="#eef3f0"/>
+        <!-- parks / green -->
+        <path d="M760 80 C860 60 980 110 1010 200 C1030 280 950 320 860 300 C780 285 720 190 760 80Z" fill="#d8ebda"/>
+        <path d="M40 640 C110 620 190 680 180 760 C170 820 70 830 30 780 C0 730 10 660 40 640Z" fill="#d8ebda"/>
+        <!-- blocks -->
+        <g fill="#e4ebe7">
+          <rect x="70" y="290" width="90" height="70" rx="5"/><rect x="190" y="300" width="70" height="90" rx="5"/>
+          <rect x="290" y="180" width="110" height="70" rx="5"/><rect x="440" y="210" width="80" height="100" rx="5"/>
+          <rect x="690" y="140" width="90" height="70" rx="5"/><rect x="820" y="360" width="100" height="80" rx="5"/>
+          <rect x="720" y="470" width="120" height="70" rx="5"/><rect x="500" y="460" width="110" height="80" rx="5"/>
+          <rect x="280" y="430" width="80" height="90" rx="5"/><rect x="60" y="420" width="100" height="80" rx="5"/>
+          <rect x="110" y="560" width="100" height="70" rx="5"/><rect x="560" y="620" width="120" height="80" rx="5"/>
+          <rect x="740" y="640" width="100" height="70" rx="5"/><rect x="880" y="520" width="90" height="100" rx="5"/>
+          <rect x="260" y="700" width="100" height="70" rx="5"/><rect x="420" y="710" width="90" height="70" rx="5"/>
+          <rect x="900" y="130" width="80" height="70" rx="5"/><rect x="160" y="150" width="90" height="70" rx="5"/>
+        </g>
+        <!-- minor roads -->
+        <g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" filter="url(#rsh)">
+          <path d="M0 160 C180 140 360 180 560 150 S860 120 1048 150"/>
+          <path d="M0 350 C160 330 300 380 470 360 S760 400 1048 380"/>
+          <path d="M0 760 C220 720 460 780 720 740 S940 740 1048 760"/>
+          <path d="M90 0 C120 200 80 480 110 844"/>
+          <path d="M260 0 C240 260 280 520 250 844"/>
+          <path d="M470 0 C490 180 450 400 480 640 S470 800 490 844"/>
+          <path d="M820 0 C800 200 850 420 820 620 S840 780 850 844"/>
+        </g>
+        <!-- main roads -->
+        <g fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" filter="url(#rsh)">
+          <path d="M0 570 C260 520 470 600 700 545 S960 520 1048 545"/>
+          <path d="M610 0 C650 220 580 460 650 660 S660 800 640 844"/>
+          <path d="M0 230 C240 250 500 290 760 330 S960 360 1048 350"/>
+        </g>
+        <g fill="none" stroke="#f6d7a8" stroke-width="3" opacity=".55">
+          <path d="M0 230 C240 250 500 290 760 330 S960 360 1048 350"/>
+        </g>
+        <!-- roundabouts -->
+        <circle cx="420" cy="470" r="19" fill="#fff" filter="url(#rsh)"/>
+        <circle cx="420" cy="470" r="9" fill="#eef3f0"/>
+        <circle cx="650" cy="660" r="15" fill="#fff"/>
+        <circle cx="650" cy="660" r="7" fill="#eef3f0"/>
+        <!-- labels -->
+        <text class="lbl" x="860" y="230">رفيديا</text>
+        <text class="lbl" x="270" y="650">وسط البلد</text>
+        <text class="lbl" x="120" y="470">المخفية</text>
+        <text class="lbl" x="770" y="470">جامعة النجاح</text>
+        <text class="lbl road" x="140" y="555">شارع فيصل</text>
+        <text class="lbl road" x="470" y="520">شارع الجامعة</text>
+        <text class="lbl" x="742" y="130">مستشفى النجاح</text>
+        <text class="lbl" x="352" y="548" style="font-size:11px">دوار التعاون</text>
+
+        <!-- base facilities -->
+        <g stroke="#fff" stroke-width="2.5">
+          <circle cx="660" cy="252" r="9" fill="#d1495b"/>
+          <circle cx="272" cy="238" r="9" fill="#d1495b"/>
+          <circle cx="890" cy="560" r="9" fill="#d1495b"/>
+          <circle cx="540" cy="310" r="7" fill="#0f9d7c"/>
+          <circle cx="596" cy="520" r="7" fill="#0f9d7c"/>
+          <circle cx="332" cy="620" r="7" fill="#0f9d7c"/>
+          <circle cx="866" cy="440" r="7" fill="#0f9d7c"/>
+          <circle cx="444" cy="196" r="7" fill="#0f9d7c"/>
+          <circle cx="540" cy="606" r="6" fill="#257de0"/>
+          <circle cx="712" cy="478" r="6" fill="#257de0"/>
+          <circle cx="384" cy="322" r="6" fill="#257de0"/>
+          <circle cx="930" cy="250" r="6" fill="#257de0"/>
+        </g>
+
+        <!-- route: fastest walking path -->
+        <path d="M420 470 C466 452 492 424 540 414 S628 372 676 350 S716 336 740 330"
+              fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".9"/>
+        <path d="M420 470 C466 452 492 424 540 414 S628 372 676 350 S716 336 740 330"
+              fill="none" stroke="#e8772e" stroke-width="5" stroke-linecap="round"/>
+
+        <!-- origin marker -->
+        <g transform="translate(420 470)">
+          <path d="M0 4 C-8 -8 -13 -15 -13 -23 A13 13 0 1 1 13 -23 C13 -15 8 -8 0 4Z" fill="#0f8a70" stroke="#fff" stroke-width="3"/>
+          <circle cx="0" cy="-23" r="4.6" fill="#fff"/>
+        </g>
+
+        <!-- selected hospital marker -->
+        <g transform="translate(740 330)">
+          <circle cx="0" cy="-26" r="26" fill="#d1495b" opacity=".14"/>
+          <path d="M0 6 C-10 -8 -17 -17 -17 -27 A17 17 0 1 1 17 -27 C17 -17 10 -8 0 6Z" fill="#d1495b" stroke="#fff" stroke-width="3.5"/>
+          <path d="M0 -35 v16 M-8 -27 h16" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
+        </g>
+      </svg>
+
+      <!-- mode pill -->
+      <button class="ov mode-pill">
+        <svg class="i" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z"/></svg>
+        استعراض الخريطة
+        <svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+
+      <!-- origin chip -->
+      <div class="ov origin-chip">
+        <span class="pin">
+          <svg class="i" viewBox="0 0 24 24"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/></svg>
+        </span>
+        <b>دوار التعاون</b>
+        <em>من وصفك في المحادثة</em>
+        <button class="lnk">تغيير</button>
+        <button class="clr" aria-label="مسح الموقع">
+          <svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <!-- map controls -->
+      <div class="ov ctrls">
+        <button class="ctrl" title="الطبقات">
+          <svg class="i" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+        </button>
+        <button class="ctrl" title="ملء الشاشة">
+          <svg class="i" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+        </button>
+        <button class="ctrl accent" title="العودة إلى موقع الانطلاق">
+          <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+        </button>
+        <button class="ctrl" title="ملاءمة النتائج">
+          <svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.5"/></svg>
+        </button>
+        <button class="ctrl" title="إعادة ضبط العرض">
+          <svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        </button>
+      </div>
+
+      <!-- route pill -->
+      <div class="ov route-pill"><i></i> 18 دقيقة <em>· 1.2 كم مشياً</em></div>
+
+      <!-- origin label -->
+      <div class="ov marker-label">موقع الانطلاق</div>
+
+      <!-- facility popup -->
+      <div class="ov popup">
+        <button class="pclose" aria-label="إغلاق"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <h3>مستشفى النجاح الوطني الجامعي</h3>
+        <div class="pm">مستشفى · رفيديا</div>
+        <div class="prow">
+          <div><b>1.2 كم</b><span>مسافة المشي</span></div>
+          <div><b>18 دقيقة</b><span>الزمن التقديري</span></div>
+        </div>
+        <div class="pacts">
+          <button class="btn-sm primary">اعرض المسار</button>
+          <button class="btn-sm">التفاصيل</button>
+        </div>
+      </div>
+
+      <!-- legend (collapsed) -->
+      <button class="ov legend">
+        <svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        دليل الرموز
+      </button>
+      <div class="ov scale"><span>200 م</span><div class="bar"></div></div>
+      <div class="ov attr">© مساهمو OpenStreetMap</div>
+    </section>
+
+  </div>
+</div>
+</body>
+</html>
