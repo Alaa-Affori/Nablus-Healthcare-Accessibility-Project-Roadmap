@@ -263,5 +263,17 @@ code, pre, .leaflet-container { direction: ltr; text-align: left; }
   .kpi .v { font-size: 1.05rem; } .kpi .l { font-size: 0.72rem; } .kpi .s { font-size: 0.64rem; }
   .kpi { padding: 6px 9px; }
 }
+
+/* ---- facility result cards ---- */
+.facility-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; margin: 6px 0;
+  direction: rtl; text-align: right; box-shadow: 0 1px 3px rgba(16,50,45,.04); }
+.facility-card .fc-head { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+.facility-card .fc-rank { background: var(--teal-50); color: var(--teal-700); border-radius: 6px; padding: 1px 6px;
+  font-size: 11px; font-weight: 700; }
+.facility-card .fc-name { font-size: 13px; font-weight: 600; color: var(--ink); flex: 1; }
+.facility-card .fc-new { font-size: 11px; }
+.facility-card .fc-cat { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.facility-card .fc-metrics { display: flex; gap: 10px; font-size: 11.5px; color: #243a36; }
+.facility-card .fc-metrics span { background: var(--soft); border-radius: 6px; padding: 1px 6px; }
 </style>
 """

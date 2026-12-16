@@ -464,6 +464,17 @@ with chat_col:
         notice_slot = st.container(key="notice")
         msgs_slot = st.container(key="msgs")
         with st.container(key="chatinput"):
+            chip_cols = st.columns(4, gap="small")
+            _chips = [
+                ("أقرب مستشفى", "ما أقرب مستشفى من النقطة التي اخترتها؟"),
+                ("عيادات 15 د", "اعرض أقرب ثلاث عيادات مرتّبة حسب زمن المشي."),
+                ("صيدليات 500م", "كم صيدلية ضمن 500 متر عبر طرق المشي؟"),
+                ("منطقة خدمة", "ما نسبة السكان ضمن 15 دقيقة من مستشفى؟"),
+            ]
+            for ci, (lab, qtxt) in enumerate(_chips):
+                with chip_cols[ci]:
+                    if st.button(lab, key=f"chip_{ci}", use_container_width=True):
+                        ss.pending = qtxt
             question = st.chat_input("اسأل عن مرفق صحي أو صف موقعك…")
 forced = None
 if question:
@@ -489,6 +500,10 @@ with notice_slot:
         (st.success if ss.geo_msg[0] == "ok" else st.warning)(ss.geo_msg[1])
     if ss.seg_msg:
         st.warning(ss.seg_msg)
+    if mstate.point:
+        og = mstate.origin or {}
+        st.caption(f"📍 موقع الانطلاق: {og.get('name_ar') or og.get('name_en') or 'نقطة على الخريطة'}"
+                   + (" · نقطة تقريبية" if og.get("approximate") else ""))
 
 # ============================================================================= map
 with map_slot:
@@ -753,8 +768,7 @@ def render_call(c: dict, turn_idx: int = 0):
     res = s.get("results") or {}
     stt = s.get("status")
     cls = "ok" if stt == "ok" else ("warn" if stt in ("no_results", "needs_input", "unsnapped_location", "no_reachable_facility") else "err")
-    st.markdown(f"🛠️ **{TOOL_AR.get(c['name'], c['name'])}** <span class='badge {cls}'>{P.STATUS_AR.get(stt, stt)}</span> "
-                f"<span class='note'>(تنفيذ GIS {c.get('seconds', 0)} ث · {c.get('selected_by', '')})</span>", unsafe_allow_html=True)
+    st.markdown(f"**{TOOL_AR.get(c['name'], c['name'])}** <span class='badge {cls}'>{P.STATUS_AR.get(stt, stt)}</span>", unsafe_allow_html=True)
     line = P.settings_line(c)
     if line and stt in ("ok", "no_results"):
         st.markdown(f"<div class='settings'>{line.replace('**', '')}</div>", unsafe_allow_html=True)
@@ -779,6 +793,10 @@ def render_call(c: dict, turn_idx: int = 0):
         a.metric("السكان المغطون", f"{P.fmt(res.get('population_covered_pct'), 2)}%")
         b.metric("عدد السكان المغطين", P.fmt(res.get("population_covered"), 0))
         cc.metric("طول الشبكة المغطاة", f"{P.fmt(res.get('network_length_km'), 1)} كم")
+        try:
+            st.progress(min(100, max(0, int(round(res.get('population_covered_pct') or 0)))) / 100.0)
+        except Exception:
+            pass
         if res.get("population_unreachable"):
             st.caption(f"غير متصلين في الشبكة المنمذجة: {P.fmt(res['population_unreachable'], 0)} نسمة")
     elif name == "reachable_facilities":
@@ -801,11 +819,17 @@ def render_call(c: dict, turn_idx: int = 0):
         rows = res.get("facilities")
     elif name == "pcbs_indicator" and res.get("value") is not None:
         st.metric(f"{res.get('locality')} – {res.get('year')}", P.fmt(res["value"]), help=res.get("value_type"))
-    if rows:
+    if rows and name in ("nearest_facility", "find_facilities", "reachable_facilities", "compare_straight_network"):
+        _render_facility_cards(name, rows, turn_idx)
+        with st.expander("عرض الجدول الكامل"):
+            cols, data = P.table_rows(name, rows)
+            st.dataframe(pd.DataFrame(data, columns=cols), hide_index=True, use_container_width=True,
+                         height=min(38 + 35 * len(data), 300))
+    elif rows:
         cols, data = P.table_rows(name, rows)
         st.dataframe(pd.DataFrame(data, columns=cols), hide_index=True, use_container_width=True,
                      height=min(38 + 35 * len(data), 300))
-    if name == "reachable_facilities" and rows and turn_idx == 0:
+    if name == "reachable_facilities" and rows:
         opts = {r["fac_id"]: f"{r['rank']}. {P._nm(r)} – {P.fmt(r['walk_terrain_min'])} د" for r in rows}
         cur = res.get("routes_drawn") or []
         pick = st.selectbox("اعرض مسار مرفق محدد", ["__top"] + list(opts), key=f"reach_pick_{len(ss.turns)}",
@@ -825,7 +849,7 @@ def render_call(c: dict, turn_idx: int = 0):
     if s.get("reference_dates"):
         st.caption("المراجع الزمنية: السكان " + str(s["reference_dates"].get("population")) + " · الشبكة والمرافق "
                    + str(s["reference_dates"].get("network")))
-    with st.expander("تفاصيل الاستدعاء (المدخلات والحدود)"):
+    with st.expander("تفاصيل تقنية"):
         st.json({"model_args": c.get("model_args"), "mcp_args": {k: v for k, v in (c.get("mcp_args") or {}).items() if k != "polygon"},
                  "settings_used": P.settings_used(c), "limitations": s.get("limitations"), "warnings": s.get("warnings"),
                  "model": s.get("model")}, expanded=False)
@@ -934,7 +958,7 @@ with msgs_slot:
                     "<path d='M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z'/></svg></div>"
                     "<b>كيف أقدر أساعدك؟</b><p>ابحث عن مكان من الأعلى، أو صف موقعك في المحادثة، ثم اسأل عن أقرب مستشفى أو عيادة أو صيدلية "
                     "ومسافة المشي إليها.</p></div>", unsafe_allow_html=True)
-    for idx, tr in enumerate(ss.turns[::-1]):
+    for idx, tr in enumerate(ss.turns):
         with st.chat_message("user"):
             st.write(tr.question)
         with st.chat_message("assistant"):
@@ -945,7 +969,7 @@ with msgs_slot:
             if getattr(tr, "unverified", False):
                 st.warning("لم تُستدعَ أي أداة: هذه الإجابة غير مُتحقق منها بالبيانات.")
             st.markdown(tr.answer or "_(لا توجد إجابة)_")
-            if idx == 0 and (tr.extra or {}).get("options"):
+            if idx == len(ss.turns) - 1 and (tr.extra or {}).get("options"):
                 st.markdown("**اختر المكان المقصود:**")
                 for oi, o in enumerate(tr.extra["options"][:8]):
                     kind = CAT_AR.get(o.get("category")) if o.get("kind") == "facility" else o.get("kind_ar")
@@ -960,12 +984,14 @@ with msgs_slot:
             st.caption(f"⏱️ المجموع {tr.total_seconds:.1f} ث · النتيجة على الخريطة بعد {tr.result_seconds:.1f} ث · اختيار الأداة "
                        f"{tr.selection_seconds:.1f} ث · تنفيذ GIS {tr.gis_seconds:.1f} ث · صياغة الإجابة {tr.answer_seconds:.1f} ث"
                        + (" (جارٍ…)" if tr.pending else ""))
-            if idx == 0:
+            if idx == len(ss.turns) - 1:
                 for c in tr.tool_calls:
                     render_call(c, idx)
             elif tr.tool_calls:
                 st.caption("الأدوات: " + " · ".join(f"{TOOL_AR.get(c['name'], c['name'])} ({P.STATUS_AR.get(c.get('status'), c.get('status'))})"
                                                     for c in tr.tool_calls))
+
+st.markdown("<script>const m=document.querySelector('.st-key-msgs'); if(m){m.scrollTop=m.scrollHeight;}</script>", unsafe_allow_html=True)
 
 # ============================================================================= deferred answer (LLM writes after the map is shown)
 if ss.turns and ss.turns[-1].pending:
