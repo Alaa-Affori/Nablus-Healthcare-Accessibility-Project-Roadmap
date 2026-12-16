@@ -158,12 +158,12 @@ code, pre, .leaflet-container { direction: ltr; text-align: left; }
   height: auto !important; scrollbar-width: thin; }
 .st-key-msgs > div { gap: 0.45rem !important; }
 .st-key-msgs [data-testid="stStatusWidget"] { margin-bottom: 4px; }
-.chat-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 34px 14px 18px;
+.chat-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 30px 16px 14px;
   direction: rtl; }
-.chat-empty .ai-avatar { width: 42px; height: 42px; border-radius: 13px; }
-.chat-empty .ai-avatar svg { width: 22px; height: 22px; }
-.chat-empty b { font-size: 15px; font-weight: 700; color: #0d2d27; }
-.chat-empty p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.7; max-width: 270px; }
+.chat-empty .ai-avatar { width: 46px; height: 46px; border-radius: 14px; }
+.chat-empty .ai-avatar svg { width: 24px; height: 24px; }
+.chat-empty b { font-size: 16px; font-weight: 700; color: #0d2d27; line-height: 1.3; }
+.chat-empty p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.75; max-width: 280px; }
 .st-key-chatinput { flex: 0 0 auto; border-top: 1px solid var(--line); padding: 8px 12px 10px; background: #fff; }
 .st-key-chatinput > div { gap: 0 !important; }
 .st-key-chatinput [data-testid="stChatInput"] { background: transparent; padding: 0; }
@@ -194,9 +194,9 @@ code, pre, .leaflet-container { direction: ltr; text-align: left; }
 .kpi .v { font-size: 1.15rem; font-weight: 700; color: #0b3b33; line-height: 1.3; }
 .kpi .l { font-size: 0.74rem; color: var(--ink); }
 .kpi .s { font-size: 0.66rem; color: var(--muted); margin-top: 1px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 0.1rem 0; }
-.chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 999px; font-size: 0.72rem;
-        background: #fff; border: 1px solid var(--line); color: var(--ink); white-space: normal; }
+.chips { display: inline-flex; flex-wrap: wrap; gap: 6px; margin: 0 0 0.1rem 0; }
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 12px; border-radius: 999px; font-size: 0.72rem;
+        background: #fff; border: 1px solid var(--line); color: var(--ink); white-space: normal; max-width: 100%; overflow-wrap: anywhere; }
 .chip.ok { background: #e7f5f0; border-color: #b7dfd3; color: #0a5c4b; }
 .chip.off { background: #fff6e6; border-color: #f0d7a8; color: #7a5200; }
 .chip.err { background: #fdecee; border-color: #f3c2c7; color: #8f1d2c; }
@@ -229,6 +229,12 @@ code, pre, .leaflet-container { direction: ltr; text-align: left; }
   [class*="st-key-ws-"] [data-testid="stColumn"]:has(.st-key-chatcol),
   [class*="st-key-ws-"] [data-testid="stColumn"]:has(.st-key-mapcol) {
     flex: 1 1 100% !important; width: 100% !important; max-width: 100% !important; border-left: 0 !important; }
+  .st-key-ws-chat .st-key-mapcol,
+  .st-key-ws-chat [data-testid="stColumn"]:has(.st-key-mapcol),
+  .st-key-ws-map .st-key-chatcol,
+  .st-key-ws-map [data-testid="stColumn"]:has(.st-key-chatcol) { display: none !important; }
+  /* floating map-control buttons sit above the map iframe; keep them crisp */
+  #nablus-map-controls button { font-size: 14px; }
   .st-key-topbar { flex: 0 0 auto; height: auto; padding: 6px 8px; }
   .st-key-topbar > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { flex-wrap: wrap !important; gap: 5px 6px; }
   .st-key-topbar > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
@@ -258,11 +264,20 @@ code, pre, .leaflet-container { direction: ltr; text-align: left; }
   .st-key-msgs { padding: 8px 10px 4px; }
   .st-key-chatinput { padding: 6px 10px 8px; }
   .st-key-topbar [data-testid="stPopoverBody"] { width: min(350px, 92vw) !important; max-width: min(350px, 92vw) !important; }
+  .st-key-ws-chat .st-key-chatcol,
+  .st-key-ws-chat [data-testid="stColumn"]:has(.st-key-chatcol) { display: flex !important; }
+  .st-key-ws-map .st-key-chatcol,
+  .st-key-ws-map [data-testid="stColumn"]:has(.st-key-chatcol) { display: none !important; }
 }
 @media (max-width: 640px) {
   .kpi .v { font-size: 1.05rem; } .kpi .l { font-size: 0.72rem; } .kpi .s { font-size: 0.64rem; }
   .kpi { padding: 6px 9px; }
 }
+
+/* ---- map controls floating panel injected by folium ---- */
+#nablus-map-controls { display: flex; gap: 8px; }
+#nablus-map-controls button:hover { transform: scale(1.05); border-color: #0f8a70; }
+#nablus-map-controls button:active { transform: scale(0.97); }
 
 /* ---- facility result cards ---- */
 .facility-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; margin: 6px 0;
