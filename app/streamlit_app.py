@@ -19,7 +19,7 @@ import pandas as pd
 import pyogrio
 import streamlit as st
 import streamlit.components.v1 as components
-from folium.plugins import Draw
+from folium.plugins import Draw, Fullscreen
 from pyproj.transformer import TransformerGroup
 from streamlit_folium import st_folium
 
@@ -238,12 +238,17 @@ if "agent" not in ss:
     ss.geo_ts = None
     ss.geo_msg = None
     ss.seg_msg = None
+    ss.map_center = None
+    ss.map_zoom = None
+    ss.auto_fit = True
+    ss.selected_facility = None
 ag: Agent = ss.agent
 mstate: MapState = ss.state
 
 # ============================================================================= top bar: brand, place search, settings, stats
 okL, msgL = ag.ollama_ok()
 locs, fac = base_layers()
+_FAC_LOOKUP = {r.fac_id: (float(r.lat), float(r.lon)) for r in fac.itertuples()}
 map_modes = {"browse": "🧭 استعراض الخريطة", "point": "📍 تحديد موقع الانطلاق",
              "polygon": "⬠ رسم مضلع", "segment": "🚧 اختيار مقطع طريق مغلق"}
 
@@ -392,6 +397,10 @@ if geo and geo.get("ts") != ss.geo_ts:
             ss.geo_msg = ("err", bad)
 
 ss.setdefault("mobile_view", "map")
+ss.setdefault("map_center", None)
+ss.setdefault("map_zoom", None)
+ss.setdefault("auto_fit", True)
+ss.setdefault("selected_facility", None)
 with st.container(key="mobile-switch"):
     st.segmented_control("عرض الهاتف", ["map", "chat"], key="mobile_view",
                          format_func=lambda v: "🗺️ الخريطة" if v == "map" else "💬 المحادثة", label_visibility="collapsed")
@@ -483,6 +492,35 @@ with notice_slot:
 
 # ============================================================================= map
 with map_slot:
+    mc1, mc2, mc3, mc4 = st.columns([1, 1, 1, 1], gap="small")
+    with mc1:
+        if st.button("🔍 قرّب على النتائج", use_container_width=True, key="fit_results_btn", help="تكبير الخريطة لتشمل نتائج التحليل"):
+            ss.auto_fit = True
+            ss.map_center = None
+            ss.map_zoom = None
+            st.rerun()
+    with mc2:
+        if st.button("🏠 موقع الانطلاق", use_container_width=True, key="go_origin_btn", help="العودة إلى موقع الانطلاق الحالي"):
+            if mstate.point:
+                ss.auto_fit = False
+                ss.map_center = (mstate.point["lat"], mstate.point["lon"])
+                ss.map_zoom = 15
+            else:
+                ss.auto_fit = False
+                ss.map_center = (32.2205, 35.262)
+                ss.map_zoom = 13
+            st.rerun()
+    with mc3:
+        if st.button("↺ إعادة تعيين", use_container_width=True, key="reset_view_btn", help="إعادة الخريطة إلى عرض نابلس الافتراضي"):
+            ss.auto_fit = False
+            ss.map_center = (32.2205, 35.262)
+            ss.map_zoom = 13
+            st.rerun()
+    with mc4:
+        if st.button("🧹 مسح التحليل", use_container_width=True, key="clear_layers_btn", help="إزالة طبقات التحليل (يبقى موقع الانطلاق)"):
+            ss.layers = []
+            ss.turns = ss.turns  # keep conversation
+            st.rerun()
     m = folium.Map(location=[32.2205, 35.262], zoom_start=13, tiles=None, control_scale=True)
     folium.TileLayer("OpenStreetMap", name="OpenStreetMap", attr="© OpenStreetMap contributors").add_to(m)
     folium.GeoJson(locs, name="التجمعات (PCBS)", style_function=lambda f: {"color": "#7a1f2b", "weight": 2, "fill": False},
@@ -492,7 +530,8 @@ with map_slot:
         for r in fac[fac.category == cat].itertuples():
             folium.CircleMarker([r.lat, r.lon], radius=5 if cat != "hospital" else 7, color="white", weight=1, fill=True,
                                 fill_color=CAT_COL[cat], fill_opacity=0.95,
-                                tooltip=f"{r.name_ar or r.name_en} – {CAT_AR[cat]}").add_to(fg)
+                                tooltip=f"{r.name_ar or r.name_en} – {CAT_AR[cat]}",
+                                popup=folium.Popup(f"<b>{r.name_ar or r.name_en}</b><br>{CAT_AR[cat]}", max_width=220)).add_to(fg)
         fg.add_to(m)
     bounds = []
     for L in ss.layers:
@@ -510,6 +549,12 @@ with map_slot:
                                tooltip=tip).add_to(grp)
                 if g["type"] == "LineString":
                     bounds += [[y, x] for x, y in g["coordinates"][::max(1, len(g["coordinates"]) // 3)]]
+                    if p.get("length_m"):
+                        mid = g["coordinates"][len(g["coordinates"]) // 2]
+                        folium.Marker([mid[1], mid[0]], icon=folium.DivIcon(
+                            html=f"<div style='background:#fff;border:1px solid #e4ece9;border-radius:999px;padding:2px 6px;font-size:10px;"
+                                 f"font-weight:600;color:#1d2b3a;box-shadow:0 1px 3px #0002;white-space:nowrap'>{p.get('length_m')} م</div>"),
+                            ).add_to(grp)
             elif role == "route":
                 first = p.get("rank") == 1
                 col = "#f47230" if first else "#9aa5b1"
@@ -531,7 +576,10 @@ with map_slot:
                     icon = folium.Icon(color="red" if p.get("rank") == 1 else "blue", icon="plus-sign")
                     tip = (f"#{p.get('rank')} {P._nm(p)} – مشي {p.get('network_distance_m')} م / مستقيم {p.get('straight_distance_m')} م"
                            + (f" / {p.get('walk_terrain_min')} د" if p.get("walk_terrain_min") is not None else ""))
-                    folium.Marker([lat_, lon_], icon=icon, tooltip=tip).add_to(grp)
+                    popup_html = (f"<b>#{p.get('rank')} {P._nm(p)}</b><br>{CAT_AR.get(p.get('category'), '')}<br>"
+                                  f"مشي: {p.get('network_distance_m')} م · {p.get('walk_terrain_min')} د<br>مستقيم: {p.get('straight_distance_m')} م")
+                    folium.Marker([lat_, lon_], icon=icon, tooltip=tip,
+                                  popup=folium.Popup(popup_html, max_width=240)).add_to(grp)
                 elif L["tool"] == "reachable_facilities":
                     folium.CircleMarker([lat_, lon_], radius=8 if p.get("route_drawn") else 6, color="#f47230" if p.get("route_drawn") else "#1d2b3a",
                                         weight=3 if p.get("route_drawn") else 1.5, fill=True, fill_color=CAT_COL.get(p.get("category"), "#257de0"),
@@ -563,9 +611,10 @@ with map_slot:
         grp.add_to(m)
     if mstate.point:
         og = mstate.origin or {}
-        folium.Marker([mstate.point["lat"], mstate.point["lon"]], icon=folium.Icon(color="green", icon="screenshot"),
+        folium.Marker([mstate.point["lat"], mstate.point["lon"]], icon=folium.Icon(color="green", icon="home"),
                       tooltip="📍 موقع الانطلاق: " + (og.get("name_ar") or og.get("name_en") or "النقطة المختارة")
-                              + (" (تقريبي)" if og.get("approximate") else "")).add_to(m)
+                              + (" (تقريبي)" if og.get("approximate") else ""),
+                      popup=folium.Popup("<b>📍 موقع الانطلاق</b><br>" + (og.get("name_ar") or og.get("name_en") or "النقطة المختارة"), max_width=220)).add_to(m)
         bounds.append([mstate.point["lat"], mstate.point["lon"]])
     if mstate.closed_segment and mstate.closed_segment.get("geojson"):
         folium.GeoJson(mstate.closed_segment["geojson"], name="🚧 المقطع المغلق المختار",
@@ -574,16 +623,20 @@ with map_slot:
     if mstate.polygon:
         folium.GeoJson(mstate.polygon, name="المضلع المرسوم", style_function=lambda _f: {"color": "#257de0", "weight": 2, "fillOpacity": 0.1},
                        tooltip="المضلع المرسوم").add_to(m)
-    if ss.layers and len(bounds) >= 2 and all(L["tool"] not in ("service_area", "coverage_gaps") for L in ss.layers):
+    if ss.get("auto_fit", True) and ss.layers and len(bounds) >= 2 and all(L["tool"] not in ("service_area", "coverage_gaps") for L in ss.layers):
         m.fit_bounds(bounds, padding=(40, 40), max_zoom=16)
-    Draw(export=False, draw_options={"polyline": False, "rectangle": True, "circle": False, "circlemarker": False,
-                                     "marker": True, "polygon": True}, edit_options={"edit": False}).add_to(m)
+    Fullscreen(position="topleft", title="ملء الشاشة", title_cancel="إغلاق", force_separate_button=True).add_to(m)
+    if map_mode == "polygon":
+        Draw(export=False, draw_options={"polyline": False, "rectangle": True, "circle": False, "circlemarker": False,
+                                         "marker": True, "polygon": True}, edit_options={"edit": False}).add_to(m)
     folium.LayerControl(collapsed=True).add_to(m)
     entries = [(f"<span style='color:{CAT_COL[c]};font-size:15px'>●</span>", CAT_AR[c]) for c in CAT_COL]
     entries += P.legend_entries(ss.layers)
-    legend = ("<div style='position:fixed;bottom:52px;left:18px;z-index:9999;background:white;padding:6px 10px;border-radius:6px;'"
-              "font-size:12px;direction:rtl;text-align:right;color:#1d2b3a;line-height:1.55;max-width:280px;box-shadow:0 1px 4px #0003'>"
-              + "".join(f"<div>{sym} {txt}</div>" for sym, txt in entries) + "</div>")
+    legend = ("<details style='position:fixed;bottom:52px;left:18px;z-index:9999;background:white;padding:4px 8px;"
+              "border-radius:8px;font-size:12px;direction:rtl;text-align:right;color:#1d2b3a;line-height:1.55;"
+              "max-width:280px;box-shadow:0 1px 4px #0003;font-family:IBM Plex Sans Arabic,Tahoma,sans-serif' open>"
+              "<summary style='cursor:pointer;font-weight:600;padding:2px 0'>دليل الرموز ▾</summary>"
+              + "".join(f"<div style='margin:2px 0'>{sym} {txt}</div>" for sym, txt in entries) + "</details>")
     m.get_root().html.add_child(folium.Element(legend))
     og_ = mstate.origin or {}
     origin_lab = (og_.get("name_ar") or og_.get("name_en") or "نقطة على الخريطة") if mstate.point else ""
@@ -602,7 +655,9 @@ with map_slot:
         "<style>html,body{margin:0!important;height:100%!important;overflow:hidden!important}"
         ".folium-map{height:100vh!important;width:100vw!important;}"
         ".leaflet-control-layers{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;}</style>"))
-    out = st_folium(m, key="map", height=900, use_container_width=True, returned_objects=["last_clicked", "last_active_drawing"])
+    out = st_folium(m, key="map", height=900, use_container_width=True,
+                    center=ss.get("map_center"), zoom=ss.get("map_zoom"),
+                    returned_objects=["last_clicked", "last_active_drawing", "last_object_clicked", "last_object_clicked_tooltip"])
     if out:
         click = out.get("last_clicked")
         if click and click != ss.last_click:
@@ -639,6 +694,60 @@ with map_slot:
 
 
 # ============================================================================= results rendering
+def _fac_coords(f: dict):
+    fid = f.get("fac_id")
+    if fid and fid in _FAC_LOOKUP:
+        return _FAC_LOOKUP[fid]
+    return None
+
+
+def _render_facility_cards(name: str, rows: list, turn_idx: int):
+    if not rows:
+        return
+    st.markdown(f"**{len(rows)} مرفقاً**", help=None)
+    for i, f in enumerate(rows[:12]):
+        nm = P._nm(f)
+        cat = CAT_AR.get(f.get("category"), "") if f.get("category") else ""
+        dist = f.get("network_distance_m")
+        if dist is None:
+            dist = f.get("straight_distance_m")
+        if dist is None:
+            dist = f.get("route_distance_m")
+        tmin = f.get("walk_terrain_min")
+        if tmin is None:
+            tmin = f.get("walk_constant_min")
+        rank = f.get("rank")
+        new = f.get("is_new")
+        card_html = (
+            f"<div class='facility-card'>"
+            f"<div class='fc-head'><span class='fc-rank'>#{rank if rank is not None else i + 1}</span>"
+            f"<span class='fc-name'>{nm}</span>"
+            + (" <span class='fc-new'>🆕</span>" if new else "")
+            + f"</div>"
+            + (f"<div class='fc-cat'>{cat}</div>" if cat else "")
+            + f"<div class='fc-metrics'>"
+            + (f"<span>📏 {P.fmt(dist, 0)} م</span>" if dist is not None else "")
+            + (f"<span>⏱ {P.fmt(tmin)} د</span>" if tmin is not None else "")
+            + f"</div></div>"
+        )
+        st.markdown(card_html, unsafe_allow_html=True)
+        b1, b2, b3 = st.columns(3)
+        coord = _fac_coords(f)
+        if b1.button("اعرض المسار", key=f"card_route_{name}_{turn_idx}_{i}", use_container_width=True):
+            st.caption("المسار معروض على الخريطة (طبقات التحليل).")
+        if b2.button("قرّب على الخريطة", key=f"card_zoom_{name}_{turn_idx}_{i}", use_container_width=True):
+            if coord:
+                ss.auto_fit = False
+                ss.map_center = coord
+                ss.map_zoom = 16
+                st.rerun()
+        if b3.button("عرض التفاصيل", key=f"card_details_{name}_{turn_idx}_{i}", use_container_width=True):
+            st.json({k: f.get(k) for k in ("fac_id", "name_ar", "name_en", "category", "network_distance_m",
+                                           "straight_distance_m", "walk_terrain_min", "walk_constant_min") if f.get(k) is not None})
+    if len(rows) > 12:
+        st.caption(f"… و{len(rows) - 12} مرفقاً آخر في الجدول الكامل.")
+
+
 def render_call(c: dict, turn_idx: int = 0):
     s = c.get("structured") or {}
     res = s.get("results") or {}
