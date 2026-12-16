@@ -86,29 +86,9 @@ GEO_ERR = {"denied": "رُفض إذن الوصول إلى الموقع في ال
            "timeout": "انتهت مهلة تحديد الموقع.", "unsupported": "هذا المتصفح لا يدعم تحديد الموقع.",
            "unknown": "تعذّر تحديد الموقع."}
 
-st.markdown("""
-<style>
-[data-testid="stMarkdownContainer"], [data-testid="stChatMessageContent"], [data-testid="stCaptionContainer"],
-[data-testid="stWidgetLabel"], [data-testid="stHeading"], h1, h2, h3, label, textarea, input, [data-testid="stAlert"],
-[data-testid="stExpander"] summary, [data-testid="stStatusWidget"], [data-testid="stRadio"], [data-testid="stCheckbox"],
-[data-testid="stSelectbox"], .stButton button, [data-testid="stNumberInput"], [data-testid="stTextInput"] {
-  direction: rtl; text-align: right; font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", Arial, sans-serif; }
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p, [data-testid="stSidebar"] label { white-space: normal; overflow-wrap: anywhere; }
-.origin-box { background:#eaf6ee; border:1px solid #9fd3ae; border-radius:6px; padding:6px 8px; margin:4px 0; font-size:14px; }
-[data-testid="stSidebar"] code { white-space: normal; word-break: break-all; font-size: .75rem; }
-[data-testid="stChatMessage"] { flex-direction: row-reverse; }
-[data-testid="stDataFrame"] { direction: rtl; }
-code, pre, .leaflet-container { direction: ltr; text-align: left; }
-.block-container { padding-top: 1.2rem; padding-left: 1.2rem; padding-right: 1.2rem; }
-.kpi { background:#f6f8fb; border:1px solid #e3e8ef; border-radius:10px; padding:10px 14px; direction: rtl; text-align: right; margin-bottom: 6px; }
-.kpi .v { font-size:1.45rem; font-weight:700; color:#1d2b3a; } .kpi .l { font-size:.85rem; color:#41505f; }
-.kpi .s { font-size:.72rem; color:#6b7785; }
-.badge { display:inline-block; padding:1px 8px; border-radius:9px; font-size:.75rem; margin-inline-start:6px; }
-.ok { background:#e3f6ee; color:#0b6b47; } .warn { background:#fff3dc; color:#8a5a00; } .err { background:#fde7e9; color:#9b1c2c; }
-.note { font-size:.78rem; color:#5b6b7c; direction: rtl; text-align: right; }
-.settings { font-size:.82rem; color:#1d4f7a; background:#eef5fc; border-radius:6px; padding:3px 8px; margin:4px 0; direction: rtl; }
-@media (max-width: 640px) { .kpi .v { font-size: 1.15rem; } h1 { font-size: 1.4rem !important; } }
-</style>""", unsafe_allow_html=True)
+from ui.theme import CSS  # noqa: E402
+
+st.markdown(CSS, unsafe_allow_html=True)
 
 
 # ============================================================================= resources (cached)
@@ -265,24 +245,18 @@ mstate: MapState = ss.state
 with st.sidebar:
     st.header("⚙️ الإعدادات")
     okL, msgL = ag.ollama_ok()
-    st.markdown(f"**نموذج اللغة:** <span class='badge {'ok' if okL else 'err'}'>{'متصل' if okL else 'غير متاح'}</span>"
-                f"<br><code>{CHAT_MODEL}</code>", unsafe_allow_html=True)
-    if not okL:
-        st.caption(msgL)
-    st.markdown(f"**خادم أدوات GIS (MCP):** <span class='badge {'ok' if bridge.ok else 'err'}'>"
-                f"{'متصل – ' + str(len(bridge.tools)) + ' أدوات' if bridge.ok else 'غير متاح'}</span>", unsafe_allow_html=True)
-    if not bridge.ok:
-        st.error(f"تعذّر تشغيل خادم MCP: {bridge.error}")
-    mode = st.radio("وضع المحادثة", ["llm", "fallback"], index=0 if okL else 1,
-                    format_func=lambda v: "نموذج اللغة (Qwen3)" if v == "llm" else "وضع احتياطي بالقواعد (ليس ذكاءً اصطناعياً)")
-    ag.fast_path = st.checkbox("مسار سريع للأسئلة الواضحة (بدون نموذج لغة)", value=True,
-                               help="عدّ المرافق، أقرب مرفق، مناطق الخدمة، الفجوات، الترتيب، وتعديل المسافة: تُختار الأداة بالقواعد "
-                                    "وتُصاغ الإجابة من نتيجة الأداة مباشرة.")
-    st.divider()
-    mstate.network_version = st.radio("شبكة المشي", ["inclusive", "strict"], format_func=lambda v: P.NET_AR[v])
-    mstate.speed_m_s = st.radio("سرعة المشي على أرض مستوية", [1.35, 0.94],
-                                format_func=lambda v: f"{v} م/ث" + (" (افتراضي)" if v == 1.35 else " (بطيئة)"))
-    st.caption("تُرسل الشبكة والسرعة إلى كل أداة تعتمد عليهما، وتظهر الإعدادات الفعلية تحت كل نتيجة.")
+    with st.expander("إعدادات المحادثة والمشي", expanded=False):
+        mode = st.radio("وضع المحادثة", ["llm", "fallback"], index=0 if okL else 1,
+                        format_func=lambda v: "نموذج اللغة (Qwen3)" if v == "llm" else "وضع احتياطي بالقواعد (ليس ذكاءً اصطناعياً)")
+        ag.fast_path = st.checkbox("مسار سريع للأسئلة الواضحة (بدون نموذج لغة)", value=True,
+                                   help="عدّ المرافق، أقرب مرفق، مناطق الخدمة، الفجوات، الترتيب، وتعديل المسافة: تُختار الأداة بالقواعد "
+                                        "وتُصاغ الإجابة من نتيجة الأداة مباشرة.")
+        mstate.network_version = st.radio("شبكة المشي", ["inclusive", "strict"], format_func=lambda v: P.NET_AR[v])
+        mstate.speed_m_s = st.radio("سرعة المشي على أرض مستوية", [1.35, 0.94],
+                                    format_func=lambda v: f"{v} م/ث" + (" (افتراضي)" if v == 1.35 else " (بطيئة)"))
+        st.caption("تُرسل الشبكة والسرعة إلى كل أداة تعتمد عليهما، وتظهر الإعدادات الفعلية تحت كل نتيجة.")
+        if not okL:
+            st.caption(msgL)
     st.divider()
     click_mode = st.radio("وضع النقر على الخريطة", ["point", "polygon", "segment"], horizontal=False, key="click_mode",
                           format_func={"point": "📍 اختيار نقطة (موقع الانطلاق)", "polygon": "⬠ رسم مضلع (النقر لا يغيّر النقطة)",
@@ -377,13 +351,23 @@ with st.sidebar:
     st.caption(f"Ollama: {OLLAMA_URL} · num_ctx {NUM_CTX}")
 
 # ============================================================================= header + KPIs
-st.title("🏥 الوصول مشياً إلى الرعاية الصحية – نابلس")
-st.caption("مسارات المشي والوصول مشياً إلى المستشفيات ومرافق الرعاية الأولية والصيدليات في نابلس – أدوات GIS الخاصة "
-           "بالمشروع (MCP) مع نموذج Qwen3 المحلي")
+st.markdown(
+    "<div class='app-head'><h1>🏥 الوصول مشياً إلى الرعاية الصحية – نابلس</h1>"
+    "<div class='app-sub'>مسارات المشي والوصول مشياً إلى المستشفيات ومرافق الرعاية الأولية والصيدليات في نابلس – "
+    "أدوات GIS الخاصة بالمشروع (MCP) مع نموذج Qwen3 المحلي</div>"
+    "<div class='chips'>"
+    + ("<span class='chip ok'><span class='dot'></span>نموذج اللغة Qwen3: متصل</span>" if okL else
+       "<span class='chip off'><span class='dot'></span>نموذج اللغة Qwen3: غير متاح</span>")
+    + (f"<span class='chip ok'><span class='dot'></span>أدوات GIS (MCP): متصل – {len(bridge.tools)} أدوات</span>" if bridge.ok else
+       "<span class='chip err'><span class='dot'></span>أدوات GIS (MCP): غير متاح</span>")
+    + f"<span class='chip'>شبكة {P.NET_AR[mstate.network_version]} · {mstate.speed_m_s} م/ث</span>"
+    + f"<span class='chip'>{'Qwen3' if mode == 'llm' else 'الوضع الاحتياطي'}</span></div></div>", unsafe_allow_html=True)
+if not bridge.ok:
+    st.error(f"تعذّر تشغيل خادم MCP: {bridge.error}")
 if bridge.ok:
     k = kpis(mstate.network_version, float(mstate.speed_m_s or 1.35))
     nv_used, sp_used = k["hospital_used"]
-    cols = st.columns(4)
+    cols = st.columns(4, gap="small")
     setting = f"مشي مع الانحدار · {P.NET_AR.get(nv_used, nv_used)} · {sp_used} م/ث"
     tiles = [(f"{k['pop']:,}", "سكان منطقة الدراسة", "PCBS – إسقاط 2020 (لا يتأثر بالإعدادات)"),
              (f"{k['fac_in']}", "مستشفيات وعيادات وصيدليات داخل التجمعات السبعة", "OSM 13/12/2026 (لا يتأثر بالإعدادات)"),
@@ -391,8 +375,6 @@ if bridge.ok:
              (f"{k['primary_care']:.1f}%", "السكان ضمن 15 دقيقة من رعاية أولية", setting)]
     for c, (v, l, s_) in zip(cols, tiles):
         c.markdown(f"<div class='kpi'><div class='v'>{v}</div><div class='l'>{l}</div><div class='s'>{s_}</div></div>", unsafe_allow_html=True)
-    st.markdown("<div class='note'>بطاقتا التغطية تُحسبان بإعدادات الشبكة والسرعة المختارة في الشريط الجانبي.</div>",
-                unsafe_allow_html=True)
 
 
 # ============================================================================= run a question / a direct analysis
@@ -449,7 +431,7 @@ if question:
 
 # ============================================================================= layout: map | chat
 locs, fac = base_layers()
-left, right = st.columns([11, 9], gap="medium")
+left, right = st.columns([63, 37], gap="medium")
 with left:
     m = folium.Map(location=[32.2205, 35.262], zoom_start=13, tiles=None, control_scale=True)
     folium.TileLayer("OpenStreetMap", name="OpenStreetMap", attr="© OpenStreetMap contributors").add_to(m)
