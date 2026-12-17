@@ -233,8 +233,6 @@ code, pre, .leaflet-container { direction: ltr; text-align: left; }
   .st-key-ws-chat [data-testid="stColumn"]:has(.st-key-mapcol),
   .st-key-ws-map .st-key-chatcol,
   .st-key-ws-map [data-testid="stColumn"]:has(.st-key-chatcol) { display: none !important; }
-  /* floating map-control buttons sit above the map iframe; keep them crisp */
-  #nablus-map-controls button { font-size: 14px; }
   .st-key-topbar { flex: 0 0 auto; height: auto; padding: 6px 8px; }
   .st-key-topbar > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { flex-wrap: wrap !important; gap: 5px 6px; }
   .st-key-topbar > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
@@ -274,11 +272,21 @@ code, pre, .leaflet-container { direction: ltr; text-align: left; }
   .kpi { padding: 6px 9px; }
 }
 
-/* ---- map controls floating panel injected by folium ---- */
-#nablus-map-controls { display: flex; gap: 8px; }
-#nablus-map-controls button:hover { transform: scale(1.05); border-color: #0f8a70; }
-#nablus-map-controls button:active { transform: scale(0.97); }
+/* ---- "clear results" button over the map (under the map controls) ---- */
+.st-key-mapcol, .st-key-mapcol > div { position: relative; }
+.st-key-mapcol [data-testid="stElementContainer"].st-key-map_clear, .st-key-map_clear { position: absolute !important; top: 54px; left: 54px;
+  z-index: 10; height: auto !important; width: auto !important; flex: none !important; }
+.st-key-map_clear button { background: #fff; border: 1px solid #c9d6d2; border-radius: 999px; color: #b3263a; height: 32px; min-height: 32px;
+  padding: 0 12px; box-shadow: 0 1px 4px #0003; white-space: nowrap; }
+.st-key-map_clear button p { font-size: 12px; font-weight: 600; }
+/* ---- quick-question chips: full text, never cut ---- */
+.st-key-chatinput .stButton button { padding: 4px 4px; height: auto; min-height: 36px; }
+.st-key-chatinput .stButton button p { font-size: 11.5px !important; white-space: normal !important; overflow: visible !important; line-height: 1.3; }
 
+/* ---- numbered lists in answers: keep the numbers inside the panel (RTL) ---- */
+.st-key-msgs [data-testid="stMarkdownContainer"] ol, .st-key-msgs [data-testid="stMarkdownContainer"] ul {
+  padding: 0 24px 0 0 !important; margin-right: 0 !important; margin-left: 0 !important; }
+.st-key-msgs [data-testid="stMarkdownContainer"] li { margin-right: 0 !important; padding-right: 2px !important; }
 /* ---- facility result cards ---- */
 .facility-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; margin: 6px 0;
   direction: rtl; text-align: right; box-shadow: 0 1px 3px rgba(16,50,45,.04); }

@@ -2494,7 +2494,7 @@ with st.container(key="topbar"):
 
 
                                            label_visibility="collapsed", key="place_query", help="")
-                search_go = sc_go.form_submit_button("Search", use_container_width=True)
+                search_go = sc_go.form_submit_button("🔍", use_container_width=True, help="بحث")
 
 
 
@@ -3700,6 +3700,7 @@ def finish_turn(tr: TurnResult):
 
 
 
+    ss.map_center, ss.map_zoom, ss.auto_fit = None, None, True      # a new result is shown in full, also after zooming to a card
     ss.layers = P.turn_layers(tr.tool_calls)      # [] -> previous analytical layers are cleared (base + selection stay)
 
 
@@ -5579,7 +5580,7 @@ with map_slot:
 
 
 
-    legend = ("<details style='position:fixed;bottom:18px;left:18px;z-index:9999;background:white;padding:4px 8px;"
+    legend = ("<details style='position:fixed;bottom:56px;left:10px;max-height:calc(100vh - 220px);overflow:auto;z-index:9999;background:white;padding:4px 8px;"
 
 
 
@@ -5768,7 +5769,8 @@ with map_slot:
 
 
 
-        ".folium-map{height:100vh!important;width:100vw!important;}"
+        "#map_div,.folium-map,.leaflet-container{height:100vh!important;width:100%!important;}"   # st_folium sets 600px inline
+        ".leaflet-bottom.leaflet-left{margin-bottom:0}"
 
 
 
@@ -5786,438 +5788,28 @@ with map_slot:
 
 
 
-    # floating map-control buttons (top-left), compact and icon-based, built once in JS
-
-
-
-
-
-
-
-
-    m.get_root().html.add_child(folium.Element("""
-
-
-
-
-
-
-
-
-      <div id='nablus-map-controls' style='position:fixed;top:14px;left:14px;z-index:9997;display:flex;gap:8px;direction:rtl'
-
-
-
-
-
-
-
-
-           aria-label='تحكم الخريطة'>
-
-
-
-
-
-
-
-
-        <button type='button' data-cmd='fit' style='background:#fff;border:1px solid #e4ece9;border-radius:8px;padding:7px 8px;cursor:pointer;color:#1d2b3a;box-shadow:0 1px 4px #0003;min-width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;transition:transform .08s, border-color .12s, box-shadow .12s; font-family:IBM Plex Sans Arabic,Tahoma,sans-serif;'
-
-
-
-
-
-
-
-
-                title='قرب على النتائج' aria-label='قرب على النتائج'>
-
-
-
-
-
-
-
-
-          <svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M15 3h6v6M9 21H3v-6M21 3l-7 7M17 21l-7-7'/></svg>
-
-
-
-
-
-
-
-
-        </button>
-
-
-
-
-
-
-
-
-        <button type='button' data-cmd='origin' style='background:#fff;border:1px solid #e4ece9;border-radius:8px;padding:7px 8px;cursor:pointer;color:#1d2b3a;box-shadow:0 1px 4px #0003;min-width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;transition:transform .08s, border-color .12s, box-shadow .12s; font-family:IBM Plex Sans Arabic,Tahoma,sans-serif;'
-
-
-
-
-
-
-
-
-                title='العودة إلى موقع الانطلاق' aria-label='العودة إلى موقع الانطلاق'>
-
-
-
-
-
-
-
-
-          <svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2a7 7 0 1 0 0 14 7 7 0 0 0 0-14z'/><path d='M12 9v4M12 17h.01'/><circle cx='12' cy='16' r='1' fill='currentColor' stroke='none'/></svg>
-
-
-
-
-
-
-
-
-        </button>
-
-
-
-
-
-
-
-
-        <button type='button' data-cmd='reset' style='background:#fff;border:1px solid #e4ece9;border-radius:8px;padding:7px 8px;cursor:pointer;color:#1d2b3a;box-shadow:0 1px 4px #0003;min-width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;transition:transform .08s, border-color .12s, box-shadow .12s; font-family:IBM Plex Sans Arabic,Tahoma,sans-serif;'
-
-
-
-
-
-
-
-
-                title='إعادة تعيين العرض' aria-label='إعادة تعيين العرض'>
-
-
-
-
-
-
-
-
-          <svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 12a9 9 0 1 0 9-9 9.5 9.5 0 0 0-6.5 3.5M3 3v6h6'/></svg>
-
-
-
-
-
-
-
-
-        </button>
-
-
-
-
-
-
-
-
-        <button type='button' data-cmd='clear' style='background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 8px;cursor:pointer;color:#d1495b;box-shadow:0 1px 4px #0003;min-width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;transition:transform .08s, border-color .12s, box-shadow .12s; font-family:IBM Plex Sans Arabic,Tahoma,sans-serif;'
-
-
-
-
-
-
-
-
-                title='مسح التحليل' aria-label='مسح التحليل'>
-
-
-
-
-
-
-
-
-          <svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 10h14a2 2 0 0 0 0-4H7l-3 3z'/><path d='M8 14l2 2 4-4'/></svg>
-
-
-
-
-
-
-
-
-        </button>
-
-
-
-
-
-
-
-
-      </div>
-
-
-
-
-
-
-
-
-      <script>
-
-
-
-
-
-
-
-
-        (function(){
-
-
-
-
-
-
-
-
-          var tp = window.parent || window;
-
-
-
-
-
-
-
-
-          var cmd = function(c){
-
-
-
-
-
-
-
-
-            var data = {isStreamlitMessage: true};
-
-
-
-
-
-
-
-
-            if(c === 'fit') data.payload = {auto_fit: true, map_center: null, map_zoom: null, rerun: true};
-
-
-
-
-
-
-
-
-            else if(c === 'origin'){
-
-
-
-
-
-
-
-
-              var o = tp.parentFrame ? tp.parentFrame.__nablus_point : null;
-
-
-
-
-
-
-
-
-              data.payload = {auto_fit: false, map_center: o ? [o.lat, o.lon] : [32.2205, 35.262], map_zoom: o ? 15 : 13, rerun: true};
-
-
-
-
-
-
-
-
-            }
-
-
-
-
-
-
-
-
-            else if(c === 'reset') data.payload = {auto_fit: false, map_center: [32.2205, 35.262], map_zoom: 13, rerun: true};
-
-
-
-
-
-
-
-
-            else if(c === 'clear') data.payload = {layers: [], rerun: true};
-
-
-
-
-
-
-
-
-            if(data.payload && data.payload.rerun){
-
-
-
-
-
-
-
-
-              tp.postMessage(Object.assign({type: 'streamlit:setComponentValue', name: 'map_cmd'}, data.payload), '*');
-
-
-
-
-
-
-
-
-            }
-
-
-
-
-
-
-
-
-          };
-
-
-
-
-
-
-
-
-          var btns = document.getElementById('nablus-map-controls');
-
-
-
-
-
-
-
-
-          if(btns){
-
-
-
-
-
-
-
-
-            btns.querySelectorAll('button').forEach(function(b){
-
-
-
-
-
-
-
-
-              b.addEventListener('mouseenter', function(){ b.style.transform = 'scale(1.05)'; b.style.borderColor = '#0f8a70'; });
-
-
-
-
-
-
-
-
-              b.addEventListener('mouseleave', function(){ b.style.transform = 'scale(1)'; b.style.borderColor = ''; });
-
-
-
-
-
-
-
-
-              b.addEventListener('click', function(){ cmd(b.getAttribute('data-cmd')); });
-
-
-
-
-
-
-
-
-            });
-
-
-
-
-
-
-
-
-          }
-
-
-
-
-
-
-
-
-        })();
-
-
-
-
-
-
-
-
-      </script>
-
-
-
-
-
-
-
-
-    """))
-
-
-
-
-
-
-
-
+    # map-control buttons beside the zoom buttons. They act on the Leaflet map itself (st_folium exposes it as window.map).
+    def _map_button(label, js, icon):
+        return (f"<button type='button' title='{label}' aria-label='{label}' onclick=\"{js}\" style='background:#fff;border:1px solid #c9d6d2;"
+                "border-radius:8px;cursor:pointer;color:#1d2b3a;box-shadow:0 1px 4px #0003;width:36px;height:36px;padding:0;display:inline-flex;"
+                "align-items:center;justify-content:center'><svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' "
+                f"stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>{icon}</svg></button>")
+
+    buttons = [_map_button("العرض الأصلي للمدينة", "window.map.setView([32.2205,35.262],14)",
+                           "<path d='M3 12a9 9 0 1 0 9-9 9.5 9.5 0 0 0-6.5 3.5M3 3v6h6'/>")]
+    if mstate.point:
+        buttons.append(_map_button("موقع الانطلاق", f"window.map.setView([{mstate.point['lat']:.6f},{mstate.point['lon']:.6f}],16)",
+                                   "<path d='M3 11l9-8 9 8M5 10v10h14V10'/>"))
+    if ss.layers and len(bounds) >= 2:
+        box = [[min(b[0] for b in bounds), min(b[1] for b in bounds)], [max(b[0] for b in bounds), max(b[1] for b in bounds)]]
+        buttons.append(_map_button("إظهار كل النتائج", f"window.map.fitBounds({json.dumps(box)},{{padding:[40,40],maxZoom:16}})",
+                                   "<path d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/>"))
+    m.get_root().html.add_child(folium.Element(
+        "<div id='nablus-map-controls' style='position:fixed;top:10px;left:54px;z-index:9997;display:flex;gap:6px' aria-label='تحكم الخريطة'>"
+        + "".join(buttons) + "</div>"))
+    if ss.layers and st.button("✕ مسح النتائج", key="map_clear", help="إزالة النتائج من الخريطة (تبقى المحادثة)"):
+        ss.layers, ss.map_center, ss.map_zoom, ss.auto_fit = [], None, None, True
+        st.rerun()
     out = st_folium(m, key="map", height=600, use_container_width=True,
 
 
