@@ -40,6 +40,8 @@ STATUS_EXPLAIN = {
     "internal_error": "حدث خطأ داخلي أثناء الحساب؛ لم تُعرض أي قيمة.",
     "unknown_facility": "الاسم المذكور لا يطابق أي مرفق مرسوم من هذه الفئة (OSM 13/12/2026).",
     "ambiguous_facility": "الاسم يطابق أكثر من مرفق؛ اكتب الاسم كاملاً.",
+    "year_not_available": "أرقام الجهاز المركزي المتوفرة لدينا للأعوام 2017–2021 فقط، ولا نقدّر أرقاماً لسنوات أخرى.",
+    "rejected_ungrounded_locality": "لم يُذكر اسم المكان بوضوح في السؤال. اكتب اسم التجمع، مثل: نابلس أو مخيم بلاطة أو زواتا.",
     "no_segment_near_click": "انقر مباشرة على طريق أو ممر مشي في الخريطة (ضمن 30 م).",
 }
 SCEN_AR = {"rerouted": "يوجد مسار بديل", "unaffected": "الإغلاق لا يؤثر على المسار الأصلي",
@@ -155,8 +157,8 @@ def status_message(name: str, s: dict) -> str:
     msg = STATUS_EXPLAIN.get(st, "")
     err = (s.get("error") or {}).get("message")
     head = f"⚠️ **{STATUS_AR.get(st, st)}**"
-    return head + (f" – {msg}" if msg else "") + (f"\n\nتفاصيل الأداة: {err}" if err and st != "needs_input" else
-                                                  (f" {err}" if err else ""))
+    return head + (f" – {msg}" if msg else "") + (f"\n\nتفاصيل الأداة: {err}" if err and st not in ("needs_input", "year_not_available", "rejected_ungrounded_locality") else
+                                                  (f" {err}" if err and st == "needs_input" else ""))
 
 
 def _where(a: dict) -> str:
@@ -337,7 +339,10 @@ def answer_for(name: str, s: dict, a: dict, intent: str | None = None) -> str:
             vt = {"projection (PCBS mid-year, based on 2017 census)": "إسقاط منتصف العام من الجهاز المركزي، مبني على تعداد 2017",
                   "ESTIMATE (not published by PCBS)": "تقدير (غير منشور من الجهاز المركزي)",
                   "derived from PCBS projections": "محسوب من إسقاطات الجهاز المركزي"}.get(res.get("value_type"), res.get("value_type", ""))
-            return (f"{res.get('locality_ar') or res.get('locality')} – {res.get('year')}: **{fmt(res['value'])}** نسمة "
+            ar = {"Nablus": "نابلس", "Balata Camp": "مخيم بلاطة", "A’skar Camp (al Qadeem)": "مخيم عسكر (القديم)",
+                  "A’skar Camp (al Jadeed)": "مخيم عسكر (الجديد)", "'Ein Beit el Ma Camp": "مخيم عين بيت الماء", "Zawata": "زواتا",
+                  "Beit Wazan": "بيت وزن"}.get(str(res.get("locality")))
+            return (f"{res.get('locality_ar') or ar or res.get('locality')} – {res.get('year')}: **{fmt(res['value'])}** نسمة "
                     f"({vt}؛ المصدر: الجهاز المركزي للإحصاء الفلسطيني).")
         return "نتيجة المؤشر: " + ", ".join(f"{k}: {v}" for k, v in res.items() if k != "method")
     return "اكتمل الاستدعاء."

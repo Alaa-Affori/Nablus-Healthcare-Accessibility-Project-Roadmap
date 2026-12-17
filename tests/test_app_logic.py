@@ -264,3 +264,25 @@ def test_clinic_service_area_on_both_networks(bridge, nv):
 def test_ministry_question_uses_only_the_document_search(bridge):
     t = A.fallback("ماذا تقول وزارة الصحة عن عدد المستشفيات والأسرّة؟", st_with(), bridge)
     assert [c["name"] for c in t.tool_calls] == ["search_documents"]
+
+
+# ------------------------------------------------------------------ population questions read the PCBS table without the language model
+@pytest.mark.parametrize("q,locality,year", [
+    ("ما عدد سكان مدينة نابلس عام 2020 حسب الجهاز المركزي للإحصاء؟", "نابلس", 2020), ("كم عدد سكان نابلس؟", "نابلس", None),
+    ("ما عدد سكان المدينة؟", "نابلس", None), ("كم كان عدد سكان مخيم بلاطة سنة 2021؟", "مخيم بلاطة", 2021),
+    ("ما عدد سكان مخيم عسكر الجديد؟", "مخيم عسكر الجديد", None), ("ما عدد سكان زواتا؟", "زواتا", None)])
+def test_population_plan(q, locality, year):
+    a = A.population_plan(q).calls[0][1]
+    assert a["locality"] == locality and a.get("year") == year
+
+
+@pytest.mark.parametrize("q", ["كم عدد السكان؟", "كم نسبة السكان ضمن 15 دقيقة؟", "ما عدد سكان مخيم عسكر؟"])
+def test_population_plan_asks_when_incomplete(q):
+    assert A.population_plan(q).kind == "clarify"
+
+
+@pytest.mark.parametrize("q", ["ما عدد سكان حي رفيديا؟", "ما نسبة النمو السكاني في مخيم عسكر الجديد بين 2017 و2021؟",
+                               "ما نسبة السكان ضمن 15 دقيقة من مستشفى؟", "ما عدد السكان الذين يبعدون أكثر من 1 كم عن أقرب صيدلية؟",
+                               "ما نسبة السكان الذين تبلغ أعمارهم 65 عاماً فأكثر في مخيم بلاطة؟", "ما أقرب مستشفى؟"])
+def test_population_plan_leaves_other_questions(q):
+    assert A.population_plan(q) is None

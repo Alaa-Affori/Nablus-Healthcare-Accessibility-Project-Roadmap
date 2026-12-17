@@ -413,6 +413,44 @@ def locality_mentioned(loc: str, question: str, st: "MapState") -> bool:
     return _n(loc) in text
 
 
+_POP_PLACES = [("نابلس", r"نابلس"), ("مخيم بلاطة", r"بلاطه"), ("مخيم عين بيت الماء", r"عين بيت الما"), ("زواتا", r"زواتا"), ("بيت وزن", r"بيت وزن")]
+
+
+def population_plan(question: str):
+    """Plain questions about the number of residents are read directly from the PCBS table (no language model).
+    Returns a plan, a clarification, or None when the question is about something else (growth, ages, neighbourhoods...)."""
+    q = intents.norm(question)
+    if "سكان" not in q or intents.parse_category(q)[0] or intents.parse_distance_m(q):
+        return None
+    if intents.parse_minutes(q):
+        return None if any(w in q for w in ("سياره", "باص", "مواصلات")) else intents.Plan(
+            "clarify", "population_access", message="من أي مرفق؟ اكتب نوعه في السؤال، مثل: «ما نسبة السكان ضمن 15 دقيقة من مستشفى؟»")
+    if not re.search(r"(عدد|كم|قديش|قداش)", q) or any(w in q for w in (
+            "نسبه", "نمو", "زياده", "تغير", "بين", "عمر", "اعمار", "اطفال", "كبار", "ذكور", "اناث", "حي ", "محافظ", "شارع", "ضاحيه",
+            "رفيديا", "لاجئ", "كثاف", "قارن", "اكثر", "اقل", "عياد", "صيدل", "مستشف", "طبيب")):
+        return None
+    years = re.findall(r"(?<!\d)(?:19|20)\d\d(?!\d)", q.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")))
+    if len(years) > 1:
+        return None
+    places = [ar for ar, pat in _POP_PLACES if re.search(pat, q)]
+    if "عسكر" in q:
+        if "جديد" in q or "قديم" in q:
+            places.append("مخيم عسكر الجديد" if "جديد" in q else "مخيم عسكر القديم")
+        else:
+            return intents.Plan("clarify", "population", message="أي مخيم عسكر تقصد: القديم أم الجديد؟")
+    if len(places) > 1 and "نابلس" in places:
+        places.remove("نابلس")                     # 'مخيم بلاطة في نابلس' asks about the camp
+    if not places and re.search(r"(سكان|في) المدينه", q):
+        places = ["نابلس"]
+    if not places and re.search(r"(سكان|السكان)( (عام|سنه|في|سنة) ?\d{4})?( حسب .*)?$", q.strip(" ؟?.")):
+        return intents.Plan("clarify", "population", message="اذكر اسم التجمع في السؤال: نابلس، مخيم بلاطة، مخيم عسكر القديم، مخيم عسكر "
+                            "الجديد، مخيم عين بيت الماء، زواتا أو بيت وزن. مثال: «ما عدد سكان مدينة نابلس عام 2020؟»")
+    if len(places) != 1:
+        return None
+    a = {"indicator": "population", "locality": places[0], **({"year": int(years[0])} if years else {})}
+    return intents.Plan("tool", "population", calls=[("pcbs_indicator", a, None)])
+
+
 def ground_args(name: str, margs: dict, question: str, st: "MapState"):
     """Reject or drop a locality the user never mentioned (prevents silent scope changes and place substitution);
     years written by the user override/fill the model's year arguments (prevents presenting 2020 data as another year)."""
@@ -691,6 +729,11 @@ class Agent:
         step = on_step or (lambda *_: None)
         if not forced and documents.needs_documents(question, intents.plan(question, st)):
             return self._ask_documents(question, st, step, defer_answer)
+        pop = population_plan(question) if self.fast_path and not forced else None
+        if pop is not None:
+            tr = run_plan(pop, st, self.bridge, question, "deterministic (rule-based tool selection, template answer; NOT an LLM)", step)
+            self.history += [{"role": "user", "content": question}, {"role": "assistant", "content": tr.answer[:600]}]
+            return tr
         # ---- natural-language locations first (deterministic, every mode): origin / destination / "where is"
         loc_tr, residual, linfo = None, None, {}
         if intents.plan_scope_ok(question):
@@ -736,7 +779,7 @@ class Agent:
             {"role": "system", "content": self._context_msg(st)}, {"role": "user", "content": question}]
         try:
             for rnd in range(MAX_ROUNDS):
-                if defer_answer and tr.tool_calls:
+                if defer_answer and tr.tool_calls and tr.tool_calls[-1]["status"] != "rejected_ungrounded_locality":
                     # show the map and key numbers now (grounded template); the LLM writes the text afterwards
                     c = tr.tool_calls[-1]
                     tr.answer = presenters.answer_for(c["name"], c.get("structured") or {}, c.get("mcp_args") or {})
