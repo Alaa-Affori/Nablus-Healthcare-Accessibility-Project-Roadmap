@@ -29,7 +29,7 @@ npx @modelcontextprotocol/inspector .venv\Scripts\python.exe -m mcp_server.serve
 .venv\Scripts\python.exe analysis\12_phase4_indicators.py
 ```
 
-**Client configuration.** `.mcp.json` in the project root registers the server for Claude Code and other MCP clients:
+**Client configuration.** `.mcp.json` in the project root registers the server for MCP clients:
 
 ```json
 {"mcpServers": {"nablus-health-access": {"command": ".venv\\Scripts\\python.exe",

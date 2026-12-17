@@ -1,6 +1,6 @@
 # Document answers: latest answer to each test question (2026-12-17)
 
-Real local model (Qwen3 4B). Verdicts are Claude's reading against the sources, not an independent review. Most answers were produced just before
+Real local model (Qwen3 4B). Verdicts were made with an AI tool against the sources, not by an independent reviewer. Most answers were produced just before
 the last small fixes (year matching, second look after 'not found', camp note); only R04, M03, M04, N02, H01, H05, H12, K04, K10, K13, K14 were rerun after them.
 H15 (football) was last run earlier: it was refused.
 

@@ -441,10 +441,10 @@ from them. The answering step must check this before it answers.
 summarises the passages. Its summary is hidden when it has no source number, a number that is not in its sources, or a clearly wrong source.
 
 **Translations:** the small model misread English (it turned "heavily impacted" into "closed"), so 12 key English passages were translated
-into Arabic with Claude: `docs/document_translations_ar.json`. They are **not official and need review by the team**. The website shows the
+into Arabic with an AI tool: `docs/document_translations_ar.json`. They are **not official and need review by the team**. The website shows the
 original under each one. `14b` stops if an original is not on its page or a translation adds a number.
 
-**Result** (`tests/results/rag_answers_2026-12-17.md`; read and judged by Claude, with fixes made along the way, so not an independent score):
+**Result** (`tests/results/rag_answers_2026-12-17.md`; judged with an AI tool against the sources, with fixes made along the way, so not an independent score):
 36 answerable questions: 32 good, 3 flawed, 1 missed. Unanswerable questions: 10 of 10 handled without inventing an answer.
 
 **Limitations:** wording errors can pass the automatic check, so the quoted source is the reference. A summary took about 10 to 100 seconds

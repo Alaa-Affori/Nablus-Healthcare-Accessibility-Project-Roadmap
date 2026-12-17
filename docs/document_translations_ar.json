@@ -1,5 +1,5 @@
 {
- "about": "Arabic translations of key English passages, made with Claude on 2026-12-17 because the small local language model misreads English. NOT official translations: the website shows the original text beside them. Please review. The index builder checks that every original is on its page and that a translation adds no number.",
+ "about": "Arabic translations of key English passages, made with an AI tool on 2026-12-17 because the small local language model misreads English. NOT official translations: the website shows the original text beside them. Please review. The index builder checks that every original is on its page and that a translation adds no number.",
  "passages": [
   {
    "doc_id": "arij_zawata_profile",
