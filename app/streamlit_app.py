@@ -936,6 +936,27 @@ def get_bridge():
 
 
 @st.cache_resource(show_spinner=False)
+def prepare_documents():
+    """Online hosting starts from the repository, which does not contain the documents or their index (copyright). When the index is
+    missing, download the documents and build it once in the background; map and population questions work meanwhile."""
+    import subprocess
+    import threading
+
+    index = ROOT / "data/processed/rag_index"
+    if all((index / f).exists() for f in ("index_manifest.json", "chunks.jsonl")):
+        return
+
+    def run():
+        for script in ("14a_download_nablus_documents.py", "14b_build_document_index.py"):
+            r = subprocess.run([sys.executable, str(ROOT / "analysis" / script)], cwd=ROOT, capture_output=True, text=True,
+                               encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+            print(f"[documents] {script}: exit {r.returncode}", (r.stdout + r.stderr)[-600:], flush=True)
+            if r.returncode:
+                return
+    threading.Thread(target=run, daemon=True).start()
+
+
+@st.cache_resource(show_spinner=False)
 
 
 
@@ -2062,6 +2083,15 @@ ss = st.session_state
 
 
 bridge = get_bridge()
+
+
+
+
+
+
+
+
+prepare_documents()
 
 
 

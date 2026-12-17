@@ -1,6 +1,6 @@
 # Nablus Healthcare Accessibility - project Python environment (.venv, Python 3.12)
 # Top-level packages for the road-network work (Step 5). Full, pinned dependency set: requirements.txt
-#   compile:  uv pip compile requirements.in --python-version 3.12 -o requirements.txt
+#   compile:  uv pip compile requirements.in --python-version 3.12 --universal -o requirements.txt
 #   install:  uv pip sync requirements.txt --python .venv\Scripts\python.exe
 osmnx==2.2.0
 geopandas==1.2.1

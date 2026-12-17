@@ -12,6 +12,7 @@ import json
 import os
 import re
 import threading
+import sys
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -79,7 +80,7 @@ class MCPBridge:
         self.loop.run_until_complete(self._main())
 
     async def _main(self):
-        params = StdioServerParameters(command=str(ROOT / ".venv/Scripts/python.exe"), args=["-m", "mcp_server.server"],
+        params = StdioServerParameters(command=sys.executable, args=["-m", "mcp_server.server"],
                                        cwd=str(ROOT), env={**os.environ, "PYTHONIOENCODING": "utf-8"})
         try:
             async with stdio_client(params) as (r, w):

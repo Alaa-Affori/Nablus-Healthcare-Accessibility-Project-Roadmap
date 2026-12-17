@@ -7,7 +7,6 @@ textColor = "#142624"
 font = "sans serif"
 
 [server]
-address = "127.0.0.1"
 headless = true
 enableStaticServing = true
 
