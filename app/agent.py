@@ -426,12 +426,15 @@ def population_plan(question: str):
     if intents.parse_minutes(q):
         return None if any(w in q for w in ("سياره", "باص", "مواصلات")) else intents.Plan(
             "clarify", "population_access", message="من أي مرفق؟ اكتب نوعه في السؤال، مثل: «ما نسبة السكان ضمن 15 دقيقة من مستشفى؟»")
-    if not re.search(r"(عدد|كم|قديش|قداش)", q) or any(w in q for w in (
+    growth = "نمو" in q
+    if growth:
+        q = re.sub(r"نسبه|معدل|نمو|بين", " ", q)      # "growth rate between two years" is a PCBS figure too
+    if not (growth or re.search(r"(عدد|كم|قديش|قداش)", q)) or any(w in q for w in (
             "نسبه", "نمو", "زياده", "تغير", "بين", "عمر", "اعمار", "اطفال", "كبار", "ذكور", "اناث", "حي ", "محافظ", "شارع", "ضاحيه",
             "رفيديا", "لاجئ", "كثاف", "قارن", "اكثر", "اقل", "عياد", "صيدل", "مستشف", "طبيب")):
         return None
     years = re.findall(r"(?<!\d)(?:19|20)\d\d(?!\d)", q.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")))
-    if len(years) > 1:
+    if len(years) not in ((0, 2) if growth else (0, 1)):
         return None
     places = [ar for ar, pat in _POP_PLACES if re.search(pat, q)]
     if "عسكر" in q:
@@ -448,6 +451,10 @@ def population_plan(question: str):
                             "الجديد، مخيم عين بيت الماء، زواتا أو بيت وزن. مثال: «ما عدد سكان مدينة نابلس عام 2020؟»")
     if len(places) != 1:
         return None
+    if growth:
+        y1, y2 = sorted(int(y) for y in years) if years else (2017, 2021)
+        return intents.Plan("tool", "population", calls=[("pcbs_indicator", {
+            "indicator": "population_growth_pct", "locality": places[0], "year_from": y1, "year_to": y2}, None)])
     a = {"indicator": "population", "locality": places[0], **({"year": int(years[0])} if years else {})}
     return intents.Plan("tool", "population", calls=[("pcbs_indicator", a, None)])
 
@@ -906,6 +913,8 @@ def route_rule(question: str, st: MapState):
     if any(w in q for w in ("عدد السكان", "سكان")) and not cat:
         if not place and "نابلس" not in q:
             return None
+        if any(w in q for w in ("عمر", "اعمار", "نسبه", "نمو", "اطفال", "كبار", "ذكور", "اناث", "حي ", "شارع", "كثاف", "لاجئ")):
+            return None                                  # not the total population: do not answer with it
         years = [int(x) for x in num if 1900 < x < 2100]
         name, a = "pcbs_indicator", {"indicator": "population", "locality": place or "Nablus", **({"year": years[0]} if years else {})}
     elif "لكل" in q and "10" in q.replace(",", ""):

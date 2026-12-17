@@ -13,7 +13,7 @@ The earlier Ministry of Health document search was removed on 2026-12-15; the ap
 
 ## Run it on a new computer (Windows)
 
-**You need:** Windows 10 or 11, 8 GB RAM or more, about 6 GB of free disk space, and internet for the setup. The repository is private, so your GitHub account must be invited first.
+**You need:** Windows 10 or 11, 8 GB RAM or more, about 6 GB of free disk space, and internet for the setup.
 
 **Step 1 – Install the three programs.** Open PowerShell and run:
 
@@ -73,6 +73,13 @@ The first command should end with `11 documents`, the second with `total passage
 | Map questions work, but free-form questions fail | Open Ollama from the Start menu and check step 4 |
 | `Port 8501 is already in use` | The website is already running: open http://localhost:8501 |
 | The website closes or is very slow | Close Chrome tabs and other heavy programs |
+
+## Put it online (Streamlit Community Cloud)
+
+You must be an **admin** of the repository: use your own, or a fork. At https://share.streamlit.io choose the repository, the branch, the main file `app/streamlit_app.py` and Python 3.12.
+
+- The online version has **no language model**, because Qwen3 needs more memory than the free plan gives. Map, route and population questions work. Document questions show the original passages without a summary. Free-form questions need the version on your own computer.
+- The first start downloads the 11 documents and builds the search index by itself.
 
 ## Using the website
 

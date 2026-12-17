@@ -7194,7 +7194,10 @@ def render_call(c: dict, turn_idx: int = 0):
 
 
 
-        st.metric(f"{res.get('locality')} – {res.get('year')}", P.fmt(res["value"]), help=res.get("value_type"))
+        growth = "year_from" in res
+        pct = growth and (c.get("mcp_args") or {}).get("indicator") == "population_growth_pct"
+        st.metric(f"{res.get('locality')} – " + (f"{res['year_from']}–{res['year_to']}" if growth else str(res.get("year"))),
+                  P.fmt(res["value"], 2) + ("%" if pct else ""), help=res.get("value_type"))
 
 
 

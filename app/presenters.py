@@ -23,7 +23,7 @@ def area_ar(a):
     return AREA_AR.get(a, a)
 STATUS_AR = {"ok": "نجاح", "no_results": "لا نتائج", "outside_coverage": "خارج نطاق التغطية",
              "unsnapped_location": "الموقع بعيد عن شبكة المشي", "no_reachable_facility": "غير متصل في الشبكة المنمذجة",
-             "year_not_available": "السنة غير متوفرة", "unsupported_indicator": "مؤشر غير متوفر",
+             "year_not_available": "السنة غير متوفرة", "document_index_missing": "الوثائق غير جاهزة بعد", "unsupported_indicator": "مؤشر غير متوفر",
              "unsupported_category": "فئة غير منمذجة", "unknown_locality": "تجمع غير معروف", "invalid_geometry": "مضلع غير صالح",
              "invalid_parameters": "مدخلات غير صالحة", "needs_input": "مطلوب مدخل إضافي", "mcp_unavailable": "خادم MCP غير متاح",
              "internal_error": "خطأ داخلي في الأداة", "unknown_facility": "مرفق غير معروف",
@@ -158,7 +158,7 @@ def status_message(name: str, s: dict) -> str:
     msg = STATUS_EXPLAIN.get(st, "")
     err = (s.get("error") or {}).get("message")
     head = f"⚠️ **{STATUS_AR.get(st, st)}**"
-    return head + (f" – {msg}" if msg else "") + (f"\n\nتفاصيل الأداة: {err}" if err and st not in ("needs_input", "year_not_available", "rejected_ungrounded_locality") else
+    return head + (f" – {msg}" if msg else "") + (f"\n\nتفاصيل الأداة: {err}" if err and st not in ("needs_input", "year_not_available", "rejected_ungrounded_locality", "document_index_missing") else
                                                   (f" {err}" if err and st == "needs_input" else ""))
 
 
@@ -343,7 +343,11 @@ def answer_for(name: str, s: dict, a: dict, intent: str | None = None) -> str:
             ar = {"Nablus": "نابلس", "Balata Camp": "مخيم بلاطة", "A’skar Camp (al Qadeem)": "مخيم عسكر (القديم)",
                   "A’skar Camp (al Jadeed)": "مخيم عسكر (الجديد)", "'Ein Beit el Ma Camp": "مخيم عين بيت الماء", "Zawata": "زواتا",
                   "Beit Wazan": "بيت وزن"}.get(str(res.get("locality")))
-            return (f"{res.get('locality_ar') or ar or res.get('locality')} – {res.get('year')}: **{fmt(res['value'])}** نسمة "
+            place = res.get("locality_ar") or ar or res.get("locality")
+            if a.get("indicator") == "population_growth_pct":
+                return (f"{place} – النمو السكاني بين {a.get('year_from')} و{a.get('year_to')}: **{fmt(res['value'], 2)}%** "
+                        f"({vt}؛ المصدر: الجهاز المركزي للإحصاء الفلسطيني).")
+            return (f"{place} – {res.get('year')}: **{fmt(res['value'])}** نسمة "
                     f"({vt}؛ المصدر: الجهاز المركزي للإحصاء الفلسطيني).")
         return "نتيجة المؤشر: " + ", ".join(f"{k}: {v}" for k, v in res.items() if k != "method")
     return "اكتمل الاستدعاء."

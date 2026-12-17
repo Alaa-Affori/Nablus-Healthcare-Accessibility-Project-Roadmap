@@ -281,8 +281,18 @@ def test_population_plan_asks_when_incomplete(q):
     assert A.population_plan(q).kind == "clarify"
 
 
-@pytest.mark.parametrize("q", ["ما عدد سكان حي رفيديا؟", "ما نسبة النمو السكاني في مخيم عسكر الجديد بين 2017 و2021؟",
+@pytest.mark.parametrize("q", ["ما عدد سكان حي رفيديا؟", "كم زاد عدد سكان نابلس بين 2017 و2021؟",
                                "ما نسبة السكان ضمن 15 دقيقة من مستشفى؟", "ما عدد السكان الذين يبعدون أكثر من 1 كم عن أقرب صيدلية؟",
                                "ما نسبة السكان الذين تبلغ أعمارهم 65 عاماً فأكثر في مخيم بلاطة؟", "ما أقرب مستشفى؟"])
 def test_population_plan_leaves_other_questions(q):
     assert A.population_plan(q) is None
+
+
+def test_population_growth_plan():
+    a = A.population_plan("ما نسبة النمو السكاني في مخيم عسكر الجديد بين 2017 و2021؟").calls[0][1]
+    assert a == {"indicator": "population_growth_pct", "locality": "مخيم عسكر الجديد", "year_from": 2017, "year_to": 2021}
+
+
+@pytest.mark.parametrize("q", ["ما نسبة السكان الذين تبلغ أعمارهم 65 عاماً فأكثر في مخيم بلاطة؟", "ما عدد سكان حي رفيديا في نابلس؟"])
+def test_fallback_never_gives_total_population_for_a_subgroup(q):
+    assert A.route_rule(q, A.MapState()) is None
