@@ -4,10 +4,12 @@ An intelligent, GIS-based system that analyzes how easily residents of **Nablus*
 
 A university GIS project about **walking routes and walking access to three facility types – hospitals, primary care clinics and pharmacies** – in the 7 PCBS localities of Nablus (Palestine). It includes:
 - a validated QGIS/Python analysis: Strict and Inclusive walking networks, M0–M3 accessibility models, service areas and coverage;
-- a read-only **MCP server** with 12 GIS/PCBS tools, including routes: shortest vs fastest, hypothetical road closures, facilities reachable within N minutes, and straight-line vs walking-network comparison;
+- a read-only **MCP server** with 15 tools (GIS, PCBS and document search), including routes: shortest vs fastest, hypothetical road closures, facilities reachable within N minutes, and straight-line vs walking-network comparison;
 - an **Arabic chat-and-map website** that runs fully locally (Ollama + Qwen3 4B), with a deterministic path for clear questions.
 
-The Ministry of Health document search (RAG) was removed on 2026-12-15. Its PDFs, scripts and test are archived in `archive/moh_document_search_2026-12-15/`; that folder is not loaded by the app and not packaged.
+**Document search (RAG), added 2026-12-17:** the website also answers questions from 11 documents about Nablus, with the source, page and original quote. The documents and the search index are not stored in the repository; build them once with steps 14a and 14b below. Without them, map and population questions still work.
+
+The earlier Ministry of Health document search was removed on 2026-12-15 and is archived in `archive/moh_document_search_2026-12-15/`; the app does not load it.
 
 ## Quick start (Windows)
 
@@ -42,6 +44,10 @@ ollama pull qwen3:4b-instruct-2507-q4_K_M   # chat + tool calling (non-thinking)
 # 3. Data products (already built; each script refuses to overwrite its outputs)
 .venv\Scripts\python.exe analysis\11_import_pcbs.py          # PCBS import + locality crosswalk
 .venv\Scripts\python.exe analysis\12_phase4_indicators.py    # A1/A4/A5 tables
+
+# Document search: download the 11 documents, then build the index (needed once on every computer)
+.venv\Scripts\python.exe analysis\14a_download_nablus_documents.py
+.venv\Scripts\python.exe analysis\14b_build_document_index.py
 
 # 4. Run
 .venv\Scripts\python.exe -m streamlit run app\streamlit_app.py --server.address 127.0.0.1
