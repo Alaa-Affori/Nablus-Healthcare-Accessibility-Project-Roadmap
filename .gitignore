@@ -245,3 +245,5 @@ archive/
 # RAG source documents: large and copyrighted. Get them with analysis/14a_download_nablus_documents.py (manifest is committed)
 data/raw/documents/**/*.pdf
 data/raw/documents/**/*.html
+# Document search index: contains the text of third-party documents. Rebuild: analysis/14b_build_document_index.py
+data/processed/rag_index/

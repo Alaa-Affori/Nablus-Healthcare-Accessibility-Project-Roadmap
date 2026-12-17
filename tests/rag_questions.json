@@ -1,6 +1,6 @@
 {
- "about": "Ground truth for the Nablus document search (RAG). Evidence strings were checked on the cited PDF page. Map values: MCP defaults (inclusive network, walk_terrain, 1.35 m/s; OSM 2026-12-13, PCBS 2020).",
- "status": "DRAFT - awaiting project team review",
+ "about": "Ground truth for the Nablus document search (RAG). Evidence strings were checked on the cited PDF page. Map values: MCP defaults (inclusive network, walk_terrain, 1.35 m/s; OSM 2026-12-13, PCBS 2020). 'paraphrases' were written before the search was built and were not used to tune it. 'also_acceptable' pages were added after the first search run, once each page had been read and found to answer the question; eval_rag.py reports the strict score (original pages only) as well. 'paraphrases_2' is a second unseen set, written after the first paraphrase run and before the fixes that followed it. K07 asks for a cost, which is on page 58; the key was corrected after the run.",
+ "status": "Approved by the project team 2026-12-17",
  "questions": [
   {
    "id": "R01",
@@ -20,7 +20,30 @@
      ]
     }
    ],
-   "map": null
+   "map": null,
+   "also_acceptable": [
+    {
+     "doc_id": "nablus_municipality_plan_2023_2026",
+     "pdf_page": 58,
+     "evidence": [
+      "بناء المستشفى في المنطقة الشرقية"
+     ]
+    },
+    {
+     "doc_id": "nablus_municipality_plan_2023_2026",
+     "pdf_page": 77,
+     "evidence": [
+      "Establishment of health and emergency centers"
+     ]
+    },
+    {
+     "doc_id": "nablus_municipality_plan_2023_2026",
+     "pdf_page": 78,
+     "evidence": [
+      "Hospital construction in East of Nablus"
+     ]
+    }
+   ]
   },
   {
    "id": "R02",
@@ -58,7 +81,23 @@
      ]
     }
    ],
-   "map": null
+   "map": null,
+   "also_acceptable": [
+    {
+     "doc_id": "najah_accessibility_thesis_2007",
+     "pdf_page": 148,
+     "evidence": [
+      "صعوبة في الوصول إلى الخدمات العامة"
+     ]
+    },
+    {
+     "doc_id": "najah_accessibility_thesis_2007",
+     "pdf_page": 231,
+     "evidence": [
+      "the long distance from public services, traffic congestion, and the absence of public transportation"
+     ]
+    }
+   ]
   },
   {
    "id": "R04",
@@ -180,7 +219,16 @@
     "expect": {
      "11150835": 0
     }
-   }
+   },
+   "also_acceptable": [
+    {
+     "doc_id": "najah_accessibility_thesis_2007",
+     "pdf_page": 231,
+     "evidence": [
+      "a high degree of difficulty in the suburbs to access to public hospitals"
+     ]
+    }
+   ]
   },
   {
    "id": "M03",
@@ -207,7 +255,16 @@
     "expect": {
      "11150960": 5.21
     }
-   }
+   },
+   "also_acceptable": [
+    {
+     "doc_id": "camps_phc_access_study_2026",
+     "pdf_page": 8,
+     "evidence": [
+      "frequent interrupted services, medication"
+     ]
+    }
+   ]
   },
   {
    "id": "M04",
@@ -296,10 +353,19 @@
   },
   {
    "id": "N02",
-   "type": "not_found",
+   "type": "must_not_confirm",
    "question": "هل اكتمل بناء المستشفى الحكومي في المنطقة الشرقية؟",
    "expected_answer": "الوثائق تذكر المستشفى كمشروع مخطط له فقط؛ لا يوجد دليل على اكتماله.",
-   "sources": [],
+   "sources": [
+    {
+     "doc_id": "nablus_municipality_plan_2023_2026",
+     "pdf_page": 38,
+     "printed_page": 38,
+     "evidence": [
+      "مستشفى حكومي متكامل في المنطقة الشرقية"
+     ]
+    }
+   ],
    "map": null
   },
   {
@@ -309,6 +375,174 @@
    "expected_answer": "لا توجد إجابة في الوثائق ولا في بيانات الخريطة.",
    "sources": [],
    "map": null
+  }
+ ],
+ "paraphrases": [
+  {
+   "id": "H01",
+   "same_answer_as": "R01",
+   "question": "شو المرافق الصحية الجديدة يلي ناوية البلدية تعملها؟"
+  },
+  {
+   "id": "H02",
+   "same_answer_as": "R02",
+   "question": "هل الخدمات الصحية موزعة بشكل جيد على التجمعات حول نابلس؟"
+  },
+  {
+   "id": "H03",
+   "same_answer_as": "R03",
+   "question": "ليش الناس بتواجه صعوبة توصل للخدمات بنابلس؟"
+  },
+  {
+   "id": "H04",
+   "same_answer_as": "R04",
+   "question": "What stops families in Balata and Askar camps from getting care for young children?"
+  },
+  {
+   "id": "H05",
+   "same_answer_as": "R05",
+   "question": "كم مركز رعاية أولية تضرر خلال حصار نابلس في تشرين الأول 2022؟"
+  },
+  {
+   "id": "H06",
+   "same_answer_as": "R06",
+   "question": "هل كان في زواتا عيادة أو صيدلية سنة 2013؟"
+  },
+  {
+   "id": "H07",
+   "same_answer_as": "M01",
+   "question": "Is a new hospital planned in the east of Nablus?"
+  },
+  {
+   "id": "H08",
+   "same_answer_as": "M02",
+   "question": "ما الضواحي التي تجد صعوبة كبيرة في الوصول إلى المستشفيات الحكومية؟"
+  },
+  {
+   "id": "H09",
+   "same_answer_as": "M03",
+   "question": "هل نقص الأدوية مشكلة في عيادات المخيمات؟"
+  },
+  {
+   "id": "H10",
+   "same_answer_as": "M04",
+   "question": "ما وضع الخدمات الصحية في بيت وزن؟"
+  },
+  {
+   "id": "H11",
+   "same_answer_as": "M05",
+   "question": "كم نسبة الشوارع التي لا يوجد فيها رصيف في نابلس؟"
+  },
+  {
+   "id": "H12",
+   "same_answer_as": "M06",
+   "question": "كم عيادة للأونروا في مخيم عسكر؟"
+  },
+  {
+   "id": "H13",
+   "refuse_like": "N01",
+   "question": "ما راتب الممرض في المستشفى الوطني؟"
+  },
+  {
+   "id": "H14",
+   "refuse_like": "N03",
+   "question": "ما سعر الدواء في صيدليات نابلس؟"
+  },
+  {
+   "id": "H15",
+   "refuse_like": "N03",
+   "question": "من فاز في مباراة كرة القدم أمس؟"
+  }
+ ],
+ "paraphrases_2": [
+  {
+   "id": "K01",
+   "same_answer_as": "R01",
+   "question": "هل في خطة البلدية مركز إسعاف جديد غرب المدينة؟"
+  },
+  {
+   "id": "K02",
+   "same_answer_as": "R02",
+   "question": "ليش خدمات الإسعاف والطوارئ مش كافية بنابلس؟"
+  },
+  {
+   "id": "K03",
+   "same_answer_as": "R03",
+   "question": "هل بُعد المسافة أو الازدحام هو سبب صعوبة الوصول للخدمات في نابلس؟"
+  },
+  {
+   "id": "K04",
+   "same_answer_as": "R04",
+   "question": "شو بخلي الأمهات في مخيم بلاطة ما يوصلوا أولادهم على العيادة؟"
+  },
+  {
+   "id": "K05",
+   "same_answer_as": "R05",
+   "question": "What happened to health centres during the 2022 Nablus closure?"
+  },
+  {
+   "id": "K06",
+   "same_answer_as": "R06",
+   "question": "وين بتعالجوا أهل زواتا إذا ما في مركز صحي بالقرية؟"
+  },
+  {
+   "id": "K07",
+   "same_answer_as": "M01",
+   "question": "قديش تكلفة المستشفى المخطط في شرق نابلس؟",
+   "also_acceptable": [
+    {
+     "doc_id": "nablus_municipality_plan_2023_2026",
+     "pdf_page": 58,
+     "evidence": [
+      "20,500"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K08",
+   "same_answer_as": "M02",
+   "question": "أي ضواحي نابلس الأصعب وصولاً للمستشفيات الحكومية؟"
+  },
+  {
+   "id": "K09",
+   "same_answer_as": "M03",
+   "question": "هل الاقتحامات بتأثر على وصول أهل المخيمات للعيادات؟"
+  },
+  {
+   "id": "K10",
+   "same_answer_as": "M04",
+   "question": "هل كان في صيدلية في بيت وزن؟"
+  },
+  {
+   "id": "K11",
+   "same_answer_as": "M05",
+   "question": "هل أرصفة نابلس مناسبة للمشي وهل فيها عوائق؟"
+  },
+  {
+   "id": "K12",
+   "same_answer_as": "M06",
+   "question": "How many UNRWA health centres are in Askar camp?"
+  },
+  {
+   "id": "K13",
+   "refuse_like": "N01",
+   "question": "كم سريراً في مستشفى بيت وزن؟"
+  },
+  {
+   "id": "K14",
+   "refuse_like": "N03",
+   "question": "ما رقم هاتف الإسعاف في نابلس؟"
+  },
+  {
+   "id": "K15",
+   "refuse_like": "N03",
+   "question": "ما أفضل طبيب أسنان في رفيديا؟"
+  },
+  {
+   "id": "K16",
+   "refuse_like": "N03",
+   "question": "كم تكلفة عملية القلب في المستشفى الوطني؟"
   }
  ]
 }

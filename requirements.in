@@ -16,7 +16,9 @@ requests==2.34.2
 # Phase 4.1 - project MCP server (official MCP Python SDK incl. FastMCP) and tests
 mcp==1.*
 pytest==8.*
-# Phase 4.3 - Arabic chat-and-map application (document search / PDF extraction removed 2026-12-15)
+# Phase 4.3 - Arabic chat-and-map application
 streamlit==1.*
 streamlit-folium==0.*
 folium==0.*
+# Document search: reads the PDFs when the index is built (analysis/14b). Not needed to run the app.
+pymupdf==1.*

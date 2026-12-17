@@ -417,3 +417,20 @@ documents used on 2026-12-14 (no mention of Nablus in their text layer).
 
 **Test questions:** `tests/rag_questions.json` (15 draft questions: 6 documents only, 6 map + documents, 3 that must be refused).
 The evidence text was checked on each cited page, and the fixed map values were checked against the MCP server on 2026-12-17.
+
+### Document search: method and test results (2026-12-17)
+
+`analysis/14b_build_document_index.py` cuts the relevant pages into 653 passages of about 900 characters; `mcp_server/rag.py` searches
+them by keywords (BM25 plus an Arabic–English glossary). No AI model is used. The index holds third-party text, so it is **not in git**:
+run `14a`, then `14b`. Test with `tests/eval_rag.py` and `tests/test_rag.py`.
+
+| Question set | Right page in first 5 | Unanswerable questions refused |
+|---|---|---|
+| 15 approved questions (used to tune the search) | 13/13 (10/13 counting only the pages first listed) | 2/2 |
+| 15 rewordings, first run, unseen | 8/12 | 1/3 |
+| 16 new rewordings, first run, unseen, after fixes | 10/12 (9/12 before one answer-key correction) | 1/4 |
+
+The unseen first runs are the realistic figures. After vocabulary fixes the last two sets score 12/12 and 11/12, but they are then no longer unseen.
+
+**Limitation:** the search finds passages on the topic. It cannot reliably tell that the specific fact (a phone number, a price) is missing
+from them. The answering step must check this before it answers.
