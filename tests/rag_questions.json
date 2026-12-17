@@ -1,5 +1,5 @@
 {
- "about": "Ground truth for the Nablus document search (RAG). Evidence strings were checked on the cited PDF page. Map values: MCP defaults (inclusive network, walk_terrain, 1.35 m/s; OSM 2026-12-13, PCBS 2020). 'paraphrases' were written before the search was built and were not used to tune it. 'also_acceptable' pages were added after the first search run, once each page had been read and found to answer the question; eval_rag.py reports the strict score (original pages only) as well. 'paraphrases_2' is a second unseen set, written after the first paraphrase run and before the fixes that followed it. K07 asks for a cost, which is on page 58; the key was corrected after the run.",
+ "about": "Ground truth for the Nablus document search (RAG). Evidence strings were checked on the cited PDF page. Map values: MCP defaults (inclusive network, walk_terrain, 1.35 m/s; OSM 2026-12-13, PCBS 2020). 'paraphrases' were written before the search was built and were not used to tune it. 'also_acceptable' pages were added after the first search run, once each page had been read and found to answer the question; eval_rag.py reports the strict score (original pages only) as well. 'paraphrases_2' is a second unseen set, written after the first paraphrase run and before the fixes that followed it. K07 asks for the hospital's cost: page 78 (20,000 thousand $). Page 58 gives 20,500 for the whole programme, so it is not accepted (checked on the page images).",
  "status": "Approved by the project team 2026-12-17",
  "questions": [
   {
@@ -492,9 +492,10 @@
    "also_acceptable": [
     {
      "doc_id": "nablus_municipality_plan_2023_2026",
-     "pdf_page": 58,
+     "pdf_page": 78,
      "evidence": [
-      "20,500"
+      "Hospital construction in East of Nablus",
+      "20,000"
      ]
     }
    ]

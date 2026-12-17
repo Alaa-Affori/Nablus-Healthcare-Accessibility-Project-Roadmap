@@ -88,6 +88,7 @@ from __future__ import annotations
 
 
 
+import html
 import json
 
 
@@ -106,6 +107,7 @@ import os
 
 
 
+import re
 import sys
 
 
@@ -385,7 +387,7 @@ TOOL_AR = {"find_facilities": "البحث عن المرافق", "nearest_facilit
 
 
 
-           "resolve_location": "تحديد المكان من النص", "route_to_facility": "مسار مشي إلى مرفق محدد"}
+           "resolve_location": "تحديد المكان من النص", "route_to_facility": "مسار مشي إلى مرفق محدد", "search_documents": "البحث في وثائق نابلس"}
 
 
 
@@ -511,6 +513,14 @@ EXAMPLES = [
 
 
 
+    ("📄 من الوثائق والدراسات", [
+        ("أين تخطط البلدية لإنشاء مستشفى جديد، وهل تدعم الخريطة هذا الاختيار؟", []),
+        ("ما أسباب صعوبة الوصول إلى الخدمات العامة في مدينة نابلس؟", []),
+        ("العيادات قريبة من مخيم بلاطة، فما الذي لا يزال يعيق الحصول على الرعاية؟", []),
+        ("هل زواتا بعيدة عن المستشفيات، وهل تتفق الدراسات مع الخريطة؟", []),
+        ("كيف أثّر إغلاق نابلس عام 2022 على الخدمات الصحية؟", []),
+        ("هل تغيّر توفر الصيدليات في بيت وزن منذ عام 2013؟", []),
+    ]),
     ("مقارنات", [
 
 
@@ -1762,6 +1772,7 @@ def turn_record(tr: TurnResult, layers: list) -> dict:
 
 
 
+            "documents": {k: v for k, v in ((tr.extra or {}).get("documents") or {}).items() if k in ("state", "reason")},
             "added": [f.get("fac_id") for f in (tr.extra or {}).get("added", [])], "deferred": bool(tr.pending),
 
 
@@ -7044,6 +7055,28 @@ def _render_facility_cards(name: str, rows: list, turn_idx: int):
 
 
 
+def render_sources(docs: dict):
+    """Source cards under a document answer: title, publisher, year, PDF page, link and the original quote (copied by code)."""
+    esc = lambda t: html.escape(str(t or "")).replace("$", "&#36;").replace("\n", " ")      # noqa: E731
+    cited = {int(n) for n in re.findall(r"\d+", " ".join(re.findall(r"\[[\d،,\s]+\]", docs.get("model_text") or "")))} if docs["state"] == "ok" else set()
+    for p in docs["passages"]:
+        used = p["rank"] in cited
+        ltr = p.get("language") == "en" and not p.get("original")
+        note = ("<div style='font-size:.8rem;margin-top:6px'>⚠️ " + esc(p["note"]) + "</div>") if p.get("note") else ""
+        if p.get("digits_unreliable"):
+            note += "<div style='font-size:.8rem;margin-top:6px'>⚠️ قد تظهر الأرقام مبدّلة في النص المنسوخ من هذه الوثيقة. راجع الصفحة الأصلية.</div>"
+        st.markdown(
+            f"<details {'open' if used else ''} style='border:1px solid rgba(15,118,110,.35);border-inline-start:4px solid "
+            f"{'#0f766e' if used else 'rgba(120,130,140,.5)'};border-radius:10px;padding:8px 12px;margin:6px 0'>"
+            f"<summary style='cursor:pointer'><b>[{p['rank']}]</b> <bdi>{esc(p['title'])}</bdi>{'' if str(p['year']).replace('-', ' - ') in p['title'] else ' · ' + esc(p['year'])} · صفحة {p['pdf_page']}"
+            f"{' · <b>استُخدم في الإجابة</b>' if used else ''}</summary>"
+            f"<blockquote dir='{'ltr' if ltr else 'rtl'}' style='margin:8px 0;font-size:.88rem;text-align:start'>…{esc(p['excerpt'])}…</blockquote>"
+            + (f"<div style='font-size:.8rem'>ترجمة غير رسمية. النص الأصلي:</div><blockquote dir='ltr' style='margin:6px 0;font-size:.82rem;"
+               f"text-align:left'>{esc(p['original'])}</blockquote>" if p.get("original") else "") +
+            f""            f"<div style='font-size:.8rem'><bdi>{esc(p['publisher'])}</bdi> · <a href='{html.escape(p['url'], quote=True)}' target='_blank' "
+            f"rel='noopener noreferrer'>فتح المصدر</a></div>{note}</details>", unsafe_allow_html=True)
+
+
 def render_call(c: dict, turn_idx: int = 0):
 
 
@@ -8921,6 +8954,9 @@ with msgs_slot:
 
 
 
+            docs = (tr.extra or {}).get("documents")
+            if docs and docs["state"] == "ok":
+                st.caption("🤖 لخّص نموذج لغة المقاطع المرقّمة، وفحص الموقع أرقام الملخص ومراجعه. النص الأصلي أدناه هو المرجع.")
             if getattr(tr, "unverified", False):
 
 
@@ -8939,7 +8975,13 @@ with msgs_slot:
 
 
 
-            st.markdown(tr.answer or "_(لا توجد إجابة)_")
+            st.markdown((tr.answer or "_(لا توجد إجابة)_").replace("$", "\\$") if docs else (tr.answer or "_(لا توجد إجابة)_"))
+            if docs and docs["passages"]:
+                if idx == len(ss.turns) - 1:
+                    render_sources(docs)
+                else:
+                    with st.expander("المصادر"):
+                        render_sources(docs)
 
 
 
@@ -9093,6 +9135,8 @@ with msgs_slot:
 
 
                 for c in tr.tool_calls:
+                    if docs and c["name"] == "search_documents":
+                        continue
 
 
 

@@ -131,14 +131,13 @@ def test_route_legend_distinguishes_fastest_and_shortest():
     assert any("وصلة مفترضة" in t for _, t in fast)
 
 
-@pytest.mark.parametrize("q", ["ماذا تقول وزارة الصحة عن عدد المستشفيات والأسرّة؟", "ما الأهداف الاستراتيجية لوزارة الصحة؟",
-                               "أين أقرب مركز غسيل كلى؟", "ما أقرب طبيب أسنان؟", "ابحث في التقرير الصحي السنوي"])
-def test_document_and_out_of_scope_questions_get_scope_message_no_tool(q):
+@pytest.mark.parametrize("q", ["أين أقرب مركز غسيل كلى؟", "ما أقرب طبيب أسنان؟"])
+def test_out_of_scope_questions_get_scope_message_no_tool(q):
     pl = I.plan(q, st_with())
     assert pl.kind == "clarify" and pl.intent == "out_of_scope" and "ثلاثة أنواع" in pl.message
 
 
-def test_chat_cannot_offer_search_documents_or_dentists():
+def test_language_model_tool_list_has_no_documents_or_dentists():      # documents are routed by rules (app/documents.py)
     names = [t["function"]["name"] for t in A.COMPACT_TOOLS]
     assert "search_documents" not in names and len(names) == 11          # 7 GIS + 4 route tools (2026-12-15)
     assert "dentist" not in str(A.COMPACT_TOOLS) and "search_documents" not in A.SYSTEM
@@ -237,9 +236,9 @@ def test_missing_point_makes_no_tool_call(bridge):
     assert t.tool_calls == [] and "الخريطة" in t.answer
 
 
-def test_server_has_no_search_documents_tool(bridge):
+def test_server_tool_count(bridge):
     names = [t.name for t in bridge.tools]
-    assert "search_documents" not in names and len(names) == 14          # 7 GIS + 5 route tools + 2 location tools (2026-12-15)
+    assert "search_documents" in names and len(names) == 15          # 7 GIS + 5 route + 2 location + documents (2026-12-17)
 
 
 @pytest.mark.parametrize("nv", ["strict", "inclusive"])
@@ -262,6 +261,6 @@ def test_clinic_service_area_on_both_networks(bridge, nv):
         assert s["results"]["population_covered_pct"] == pytest.approx(80.58, abs=0.01)     # validated Phase 2 reference
 
 
-def test_document_question_in_chat_makes_no_tool_call(bridge):
-    t = A.Agent(bridge).ask("ماذا تقول وزارة الصحة عن عدد المستشفيات والأسرّة؟", st_with())
-    assert t.tool_calls == [] and "ثلاثة أنواع" in t.answer
+def test_ministry_question_uses_only_the_document_search(bridge):
+    t = A.fallback("ماذا تقول وزارة الصحة عن عدد المستشفيات والأسرّة؟", st_with(), bridge)
+    assert [c["name"] for c in t.tool_calls] == ["search_documents"]

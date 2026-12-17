@@ -31,6 +31,7 @@ mcp = FastMCP(
         "compare_straight_network (straight-line vs walking nearest), network_segment (segment at a clicked location). "
         "Locations by name: resolve_location (Arabic/English place names -> verified index points; never guess coordinates), "
         "route_to_facility (walking route from a point to one named facility). "
+        "Documents: search_documents (plans and studies about Nablus, quoted with year and page). "
         "Population = PCBS 2020 projections; roads/facilities = OSM 2026-12-13. "
         "Always report the units, reference years and limitations returned. If status is not 'ok', explain the error and "
         "never substitute an invented value."),
@@ -320,6 +321,17 @@ def route_to_facility(
     return _run("route_to_facility", service.route_to_facility, point=_pt(point), facility=facility, category=category,
                 method=method, network_version=network_version, speed_m_s=speed_m_s, eligibility=eligibility,
                 origin_label=origin_label)
+
+
+@mcp.tool(annotations=RO)
+def search_documents(
+    question: Annotated[str, Field(min_length=1, max_length=500, description="Question or keywords, Arabic or English")],
+    k: Annotated[int, Field(ge=1, le=8, description="Maximum number of passages (default 5)")] = 5,
+) -> ToolResponse:
+    """Search municipal plans, studies and camp/village profiles about Nablus for WHY access is difficult, what is PLANNED and
+    what studies FOUND. Returns quoted passages with title, publisher, year, PDF page and URL; 'no_results' when the documents
+    do not cover the question. Not for distances, counts or routes: use the GIS tools."""
+    return _run("search_documents", service.search_documents, question=question, k=k)
 
 
 def main():

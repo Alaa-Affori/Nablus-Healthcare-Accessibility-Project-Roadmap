@@ -26,6 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "data/processed/rag_index"
 MIN_COVERAGE = 0.5          # share of the question the best passage must contain
+MAX_PER_DOC = 3
 K1, B = 1.4, 0.75
 NUMBER_WINDOW = 60          # characters between a number and the counted thing
 
@@ -35,7 +36,7 @@ _STOP_RAW = """في من على الى إلى عن مع هذا هذه ذلك ا�
 يكون توجد يوجد هناك اي أي كل بين بعد قبل عند حول خلال منذ حسب بحسب بشكل شو يلي اللي الي يزال تزال زال فما وما الناس وضع الآن حاليا حالي جدا أبرز
 ابرز أهم سنة عام نسبة عدد ناحية لديها لديه فيها فيه كانوا بدي ممكن لو سمحت منطقة مدينة عامة أخرى غير
 ناوي ناوية ناوين بدها بدهم رح راح عشان مش مو إذا هيك بس قديش تعمل تعملها يعمل تواجه بتواجه يواجه تجد يجد جيد جيدة الناس أهل
-الخريطة خريطة دراسة دراسات وثيقة وثائق ملف تقرير تتفق تدعم الاختيار يظهر تظهر واقعي مسار تخص
+بخلي بيخلي مناسب مناسبة الخريطة خريطة دراسة دراسات وثيقة وثائق ملف تقرير تتفق تدعم الاختيار يظهر تظهر واقعي مسار تخص
 the of and to in for on with by a an is are was were be as at or from that this these those it its than what which who where how many much does do did
 there any has have had can could getting get map study studies document documents city area now currently"""
 
@@ -58,7 +59,7 @@ GLOSSARY = """
 مشكلة, مشكلات, مشاكل, problem, obstacles and problems
 مخيم, مخيمات, camp
 لاجئ, لاجئين, refugee
-طفل, أطفال, child, children
+طفل, أطفال, أولاد, أولادهم, ولادهم, child, children
 بلاطة, balata
 عسكر, askar
 زواتا, zawata
@@ -83,7 +84,7 @@ GLOSSARY = """
 مشي, مشاة, walk, walking, walkability, pedestrian
 شارع, شوارع, street
 صعوبة, صعب, difficulty, difficult
-وصول, حصول, توصل, يصل, إيصالية, access, accessibility, reach
+وصول, حصول, توصل, يصل, يوصلوا, إيصالية, access, accessibility, reach
 مسافة, مسافات, قريب, قريبة, بعيد, بعيدة, distance, proximity
 نقص, ضعف, غياب, عدم توفر, عدم كفاية, shortage, lack
 توفر, متوفر, available, availability
@@ -168,12 +169,12 @@ def concepts(question: str) -> list[frozenset]:
 class Passage:
     def __init__(self, rec: dict, doc: dict):
         self.rec = rec
-        ws = words(rec["text"])
+        ws = words(rec["text"] + " " + rec.get("original", ""))
         # The document's title and publisher also count: a page of the municipality's plan rarely repeats "municipality".
         self.head = " " + " ".join(words(f"{doc['title']} {doc['publisher']} {doc['year']} {doc.get('data_year', '')}")) + " "
         self.n = len(ws)
         self.line = " " + " ".join(ws) + " "
-        self.squeezed = re.sub(r"\s+", "", norm(rec["text"]))     # finds words the PDF broke apart ("الخد م ات")
+        self.squeezed = re.sub(r"\s+", "", norm(rec["text"] + " " + rec.get("original", "")))     # finds words the PDF broke apart ("الخد م ات")
 
     def tf(self, concept: frozenset) -> int:
         hits = 0
@@ -208,7 +209,29 @@ def _number_near(text: str, concept: frozenset) -> bool:
     return any(w in firsts and any(abs(pos - n) <= NUMBER_WINDOW for n in nums) for pos, w in toks)
 
 
-def search(question: str, k: int = 5, doc_ids: list[str] | None = None) -> dict:
+def _page_excerpt(best, scored) -> str:
+    """The best passage of a page plus the next-best passage of the same page, in reading order: the sentence with the answer is
+    often in the part beside the one that matches the question's words."""
+    key = lambda p: (p.rec["doc_id"], p.rec["pdf_page"])                                                  # noqa: E731
+    other = next((p for _, _, p in scored if p is not best and key(p) == key(best)), None)
+    parts = sorted([best] + ([other] if other else []), key=lambda p: int(p.rec["id"].rsplit(":", 1)[1]))
+    if len(parts) == 1:
+        return best.rec["text"]
+    a, b = parts[0].rec["text"], parts[1].rec["text"]
+    for n in range(min(len(a), len(b), 250), 20, -1):                                                     # drop the overlap
+        if a.endswith(b[:n]):
+            return a + b[n:]
+    return a + " […] " + b
+
+
+def support(sentence: str, text: str) -> float:
+    """Share of a sentence's concepts (words, synonyms, translations) that a text contains. Used to check citations."""
+    cs = concepts(sentence)
+    p = Passage({"text": text}, {"title": "", "publisher": "", "year": ""})
+    return sum(1 for c in cs if p.tf(c)) / len(cs) if cs else 0.0
+
+
+def search(question: str, k: int = 5, doc_ids: list[str] | None = None, max_per_doc: int = MAX_PER_DOC) -> dict:
     """-> {'status': 'ok'|'no_results', 'reason', 'coverage', 'passages': [...]}"""
     man, ps, avg = load_index()
     cs = concepts(question)
@@ -228,6 +251,7 @@ def search(question: str, k: int = 5, doc_ids: list[str] | None = None) -> dict:
         bm = sum(w * f * (K1 + 1) / (f + K1 * (1 - B + B * p.n / avg)) for w, f in zip(idf, row))
         scored.append((bm * cov, cov, p))             # coverage rewards passages that match the WHOLE question
     scored.sort(key=lambda x: -x[0])
+    all_scored = scored
     best = max((c for _, c, _ in scored[:k]), default=0.0)
     if best < MIN_COVERAGE:
         return {"status": "no_results", "reason": "the documents do not cover enough of the question", "coverage": round(best, 3),
@@ -250,9 +274,13 @@ def search(question: str, k: int = 5, doc_ids: list[str] | None = None) -> dict:
             continue
         if len(out) == k:
             break
+        if sum(h["doc_id"] == page[0] for h in out) >= max_per_doc and not doc_ids:     # leave room for other documents
+            continue
         seen.add(page)
         d = man["documents"][p.rec["doc_id"]]
         out.append({"rank": len(out) + 1, "doc_id": p.rec["doc_id"], "title": d["title"], "publisher": d["publisher"], "year": d["year"],
                     "data_year": d.get("data_year"), "url": d["url"], "pdf_page": p.rec["pdf_page"], "coverage": round(cov, 3),
-                    "score": round(score, 3), "text": p.rec["text"], "warning": d.get("warning")})
+                    "score": round(score, 3), "text": p.rec["text"],
+                    "excerpt": _page_excerpt(p, all_scored) if len(out) < 2 else p.rec["text"], "note": p.rec.get("note"), "original": p.rec.get("original"), "language": d.get("language"),
+                    "digits_unreliable": bool(d.get("digits_unreliable"))})
     return {"status": "ok" if out else "no_results", "reason": None, "coverage": round(best, 3), "passages": out}

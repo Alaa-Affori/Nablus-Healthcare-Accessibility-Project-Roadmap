@@ -282,7 +282,7 @@ def bridge():
 def test_server_lists_the_new_tools(bridge):
     names = {t.name for t in bridge.tools}
     assert {"reachable_facilities", "compare_routes", "closure_reroute", "compare_straight_network", "network_segment"} <= names
-    assert "search_documents" not in names and len(names) == 14       # + resolve_location, route_to_facility
+    assert "search_documents" in names and len(names) == 15       # + documents, resolve_location, route_to_facility
 
 
 def test_walking_network_500_to_800_followup_lists_added(bridge):

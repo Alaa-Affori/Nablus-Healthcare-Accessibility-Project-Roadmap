@@ -48,6 +48,27 @@ def envelope(tool, query, results, *, status="ok", units=None, model=None, versi
             "geojson": geojson}
 
 
+def search_documents(question: str, k: int = 5):
+    """Keyword search in the Nablus document collection (mcp_server/rag.py): quoted passages with document, year and PDF page."""
+    from . import rag
+    if not (question or "").strip():
+        raise ToolError("invalid_parameters", "question must not be empty.")
+    if not rag.available():
+        raise ToolError("document_index_missing", "The document index is not built: run analysis/14a_download_nablus_documents.py, "
+                        "then analysis/14b_build_document_index.py.")
+    r = rag.search(question, k=k)
+    out = envelope("search_documents", {"question": question, "k": k},
+                   {"passages": r["passages"], "coverage": r["coverage"], "reason": r["reason"]}, status=r["status"],
+                   model="BM25 keyword search with an Arabic-English glossary (no AI model)", sources=())
+    seen = {p["doc_id"]: p for p in r["passages"]}
+    out["data_sources"] = [{k2: p[k2] for k2 in ("doc_id", "title", "publisher", "year", "url")} for p in seen.values()]
+    out["reference_dates"] = {}
+    out["limitations"] = ["'ok' means relevant passages were found, not that they contain the answer.",
+                          "Plans describe proposed projects, not completed ones. Each statement is as of its document's year.",
+                          "Digits can be scrambled in passages marked digits_unreliable: check the page."]
+    return out
+
+
 def _speed(v):
     if v is None:
         return V_PRIMARY

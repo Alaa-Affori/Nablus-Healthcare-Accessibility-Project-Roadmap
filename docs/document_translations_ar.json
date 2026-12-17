@@ -1,0 +1,112 @@
+{
+ "about": "Arabic translations of key English passages, made with Claude on 2026-12-17 because the small local language model misreads English. NOT official translations: the website shows the original text beside them. Please review. The index builder checks that every original is on its page and that a translation adds no number.",
+ "passages": [
+  {
+   "doc_id": "arij_zawata_profile",
+   "pdf_page": 9,
+   "original": [
+    "Zawata does not have any health centers. For necessary health services or in emergencies, patients are transferred to Rafidiya or the National Hospital, or Ar Rahmah (Mercy) health clinic or to private health clinics in Nablus city, which is 5km away (Zawata Village Council, 2013).",
+    "The lack of a health center in the village The lack of a residential doctor The lack of a pharmacy"
+   ],
+   "ar": "الوضع الصحي في قرية زواتا (2013): لا يوجد في زواتا أي مركز صحي. للحصول على الخدمات الصحية اللازمة أو في حالات الطوارئ، يُنقل المرضى إلى مستشفى رفيديا أو المستشفى الوطني، أو إلى عيادة الرحمة الصحية، أو إلى عيادات خاصة في مدينة نابلس، التي تبعد 5 كم. يواجه القطاع الصحي في القرية عدداً من العوائق والمشكلات، أهمها: عدم وجود مركز صحي في القرية، وعدم وجود طبيب مقيم، وعدم وجود صيدلية."
+  },
+  {
+   "doc_id": "arij_beit_wazan_profile",
+   "pdf_page": 9,
+   "original": [
+    "Beit Wazan only has one private dentist clinic. In the absence of required health services or in emergencies, patients are transferred to Rafidiya or the national hospitals in Nablus city (3km away), (Beit Wazan Village Council, 2013).",
+    "The lack of an ambulance service. The lack of any health centers. The lack of emergency center to treat emergency cases. The lack of a pharmacy."
+   ],
+   "ar": "الوضع الصحي في قرية بيت وزن (2013): لا يوجد في بيت وزن سوى عيادة أسنان خاصة واحدة. عند عدم توفر الخدمات الصحية المطلوبة أو في حالات الطوارئ، يُنقل المرضى إلى مستشفى رفيديا أو المستشفى الوطني في مدينة نابلس (على بعد 3 كم). يواجه القطاع الصحي في القرية عدداً من العوائق والمشكلات، منها: عدم وجود خدمة إسعاف، وعدم وجود أي مراكز صحية، وعدم وجود مركز طوارئ لعلاج الحالات الطارئة، وعدم وجود صيدلية."
+  },
+  {
+   "doc_id": "who_west_bank_access_2022",
+   "pdf_page": 1,
+   "original": [
+    "Nablus Closure 11 OCT to 3 NOV 200,000+ People Affected Health Workers and Patients Prevented Access 41/47 Primary Health Care Centres Heavily Impacted"
+   ],
+   "ar": "إغلاق نابلس عام 2022، من 11 تشرين الأول (أكتوبر) إلى 3 تشرين الثاني (نوفمبر): تأثّر أكثر من 200,000 شخص. مُنع عاملون صحيون ومرضى من الوصول. تأثّر بشدة 41 من أصل 47 مركزاً للرعاية الصحية الأولية."
+  },
+  {
+   "doc_id": "unrwa_balata_camp",
+   "pdf_page": 1,
+   "original": [
+    "There are 35,025* Palestine Refugees registered in the camp (2025).",
+    "1 health centre provides primary healthcare services."
+   ],
+   "ar": "مخيم بلاطة (الأونروا): عدد لاجئي فلسطين المسجلين في المخيم 35,025 (2025)، وهو عدد المسجلين لدى الأونروا وليس عدد السكان الفعلي. المركز الصحي: يوجد في المخيم مركز صحي 1 (واحد) للأونروا يقدم خدمات الرعاية الصحية الأولية."
+  },
+  {
+   "doc_id": "unrwa_askar_camp",
+   "pdf_page": 1,
+   "original": [
+    "There are 25,446* Palestine Refugees registered in the camp (2025).",
+    "2 health centres provide primary healthcare."
+   ],
+   "ar": "مخيم عسكر (الأونروا): عدد لاجئي فلسطين المسجلين في المخيم 25,446 (2025)، وهو عدد المسجلين لدى الأونروا وليس عدد السكان الفعلي. المراكز الصحية: يوجد في مخيم عسكر 2 مركز صحي (مركزان صحيان) للأونروا يقدمان الرعاية الصحية الأولية."
+  },
+  {
+   "doc_id": "camps_phc_access_study_2026",
+   "pdf_page": 1,
+   "original": [
+    "Semistructured interviews were conducted to explore the views of caregivers of children under the age of five in three refugee camps in the north of the Palestinian West Bank: Askar, Balata and Camp No. 1.",
+    "All of the 20 participants interviewed were female caregivers.",
+    "The main barriers were service and medication shortages, safety concerns from military incursions and inadequate communication of information. The main facilitators were short distance to health clinics, autonomous decision-making and trust in provider competence and service quality. Other, less frequently mentioned barriers were crowdedness, long waiting times and preferential treatment favouring staff’s personal acquaintances."
+   ],
+   "ar": "دراسة نوعية أُجريت عام 2025 عن حصول الأطفال اللاجئين دون سن الخامسة على الرعاية الصحية الأولية في ثلاثة مخيمات: عسكر وبلاطة ومخيم رقم 1. شملت 20 مقابلة مع أمهات وراعيات للأطفال. العوائق الرئيسية التي تعيق الحصول على الرعاية: نقص الخدمات والأدوية، ومخاوف السلامة بسبب الاقتحامات العسكرية، وضعف إيصال المعلومات. العوامل الرئيسية التي تسهّل الحصول على الرعاية: قصر المسافة إلى العيادات الصحية، والاستقلالية في اتخاذ القرار، والثقة بكفاءة مقدمي الخدمة وجودتها. عوائق أخرى ذُكرت بدرجة أقل: الازدحام، وطول الانتظار، وتفضيل معارف الموظفين."
+  },
+  {
+   "doc_id": "camps_phc_access_study_2026",
+   "pdf_page": 5,
+   "original": [
+    "All participants reported that clinics were geographically close and within walking distance. Yet, physical accessi- bility was often limited by frequent and unpredictable military incursions and associated lack of safety, pushing caregivers to postpone or cancel visits altogether.",
+    "Although health services are free at the point of use, many families reported medication shortages (n=16), leading them to purchase medications privately."
+   ],
+   "ar": "نتائج المقابلات في مخيمات عسكر وبلاطة ومخيم رقم 1: ذكرت جميع المشاركات أن العيادات قريبة ويمكن الوصول إليها مشياً. لكن الاقتحامات العسكرية المتكررة وغير المتوقعة وما يرافقها من غياب للأمان كثيراً ما حدّت من الوصول إلى العيادات، ودفعت الأمهات والراعيات إلى تأجيل الزيارات أو إلغائها. الخدمات الصحية مجانية، لكن كثيراً من الأسر أبلغت عن نقص الأدوية في العيادات (16 مشاركة)، مما اضطرها إلى شراء الأدوية على حسابها الخاص."
+  },
+  {
+   "doc_id": "camps_phc_access_study_2026",
+   "pdf_page": 8,
+   "original": [
+    "The study identified major interrelated barriers: frequent interrupted services, medication short- ages, lack of safety resulting from military incursions and unsatisfactory communication of health and healthcare information. On the other hand, geographical proximity, autonomy in seeking care, trust in provider competence and satisfaction with basic paediatric services were the most frequently reported facilitators.",
+    "participants reported that frequent military incursions further limited access by undermining safety and mobility, pushing caregivers to postpone or cancel visits."
+   ],
+   "ar": "خلاصة دراسة المخيمات: حددت الدراسة عوائق رئيسية مترابطة أمام الحصول على الرعاية: انقطاع الخدمات المتكرر، ونقص الأدوية، وغياب السلامة بسبب الاقتحامات العسكرية، وضعف إيصال المعلومات الصحية. في المقابل، كانت أكثر الميسّرات ذكراً: القرب الجغرافي من العيادات، والاستقلالية في طلب الرعاية، والثقة بكفاءة مقدمي الخدمة، والرضا عن خدمات الأطفال الأساسية. وذكرت المشاركات أن الاقتحامات المتكررة أضرّت بالسلامة والتنقل، ودفعت إلى تأجيل الزيارات أو إلغائها."
+  },
+  {
+   "doc_id": "nablus_sidewalks_gis_study",
+   "pdf_page": 1,
+   "original": [
+    "a field study of 1,418 randomly selected street segments",
+    "The results showed that 46% of the segments lack sidewalks at all, and that the vast majority of existing sidewalks are no more than 2 meters wide. It also revealed that 80% of surfaces are of average quality, and that 34% of the segments suffer from both permanent and temporary obstructions."
+   ],
+   "ar": "دراسة ميدانية لحالة الأرصفة في نابلس شملت 1,418 مقطع شارع اختيرت عشوائياً. النتائج: 46% من مقاطع الشوارع لا يوجد فيها رصيف إطلاقاً. الغالبية العظمى من الأرصفة الموجودة لا يزيد عرضها على 2 متر. 80% من الأسطح متوسطة الجودة. 34% من مقاطع الشوارع تعاني من عوائق دائمة ومؤقتة تحدّ من سلامة المشاة."
+  },
+  {
+   "doc_id": "nablus_municipality_plan_2023_2026",
+   "pdf_page": 77,
+   "original": [
+    "Establishment of health and emergency centers SO\\07.5 500 100 400"
+   ],
+   "ar": "خطة بلدية نابلس 2023-2026، برنامج إنشاء مرافق صحية جديدة: إنشاء مراكز صحية ومراكز طوارئ، بتكلفة تقديرية 500 ألف دولار (مشروع مخطط). ويشمل البرنامج إعداد دراسات لإنشاء مراكز طوارئ."
+  },
+  {
+   "doc_id": "nablus_municipality_plan_2023_2026",
+   "pdf_page": 78,
+   "original": [
+    "Hospital construction in East of Nablus SO\\07.2 20,000 - 10,000 10,000 -",
+    "Preparation of studies for the establishment of health centers (East of Nablus/ Old City)"
+   ],
+   "ar": "خطة بلدية نابلس 2023-2026، برنامج إنشاء مرافق صحية جديدة: بناء مستشفى في شرق نابلس، بتكلفة تقديرية 20,000 ألف دولار (مشروع مخطط). ويشمل البرنامج إعداد دراسات لإنشاء مراكز صحية في شرق نابلس والبلدة القديمة."
+  },
+  {
+   "doc_id": "najah_accessibility_thesis_2007",
+   "pdf_page": 231,
+   "original": [
+    "there is a medium degree of difficulty in most districts and a high degree of difficulty in the suburbs to access to public hospitals.",
+    "The results of the study have referred the difficulty in access to public services in Nablus City to certain factors, the most important being the long distance from public services, traffic congestion, and the absence of public transportation."
+   ],
+   "ar": "ملخص دراسة 2007: توجد صعوبة متوسطة في الوصول إلى المستشفيات الحكومية في معظم أحياء مدينة نابلس، وصعوبة كبيرة في الضواحي. وأرجعت الدراسة أسباب صعوبة الوصول إلى الخدمات العامة في مدينة نابلس إلى عدة عوامل، أهمها: بُعد الخدمات العامة، والازدحام المروري، وعدم وجود مواصلات عامة."
+  }
+ ]
+}

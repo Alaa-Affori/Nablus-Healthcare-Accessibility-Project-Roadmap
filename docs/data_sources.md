@@ -428,9 +428,24 @@ run `14a`, then `14b`. Test with `tests/eval_rag.py` and `tests/test_rag.py`.
 |---|---|---|
 | 15 approved questions (used to tune the search) | 13/13 (10/13 counting only the pages first listed) | 2/2 |
 | 15 rewordings, first run, unseen | 8/12 | 1/3 |
-| 16 new rewordings, first run, unseen, after fixes | 10/12 (9/12 before one answer-key correction) | 1/4 |
+| 16 new rewordings, first run, unseen, after fixes | 9/12 | 1/4 |
 
 The unseen first runs are the realistic figures. After vocabulary fixes the last two sets score 12/12 and 11/12, but they are then no longer unseen.
 
 **Limitation:** the search finds passages on the topic. It cannot reliably tell that the specific fact (a phone number, a price) is missing
 from them. The answering step must check this before it answers.
+
+### Document answers on the website (2026-12-17)
+
+`app/documents.py` decides when a question needs the documents, the map, or both. Map numbers are written by code. The local model only
+summarises the passages. Its summary is hidden when it has no source number, a number that is not in its sources, or a clearly wrong source.
+
+**Translations:** the small model misread English (it turned "heavily impacted" into "closed"), so 12 key English passages were translated
+into Arabic with Claude: `docs/document_translations_ar.json`. They are **not official and need review by the team**. The website shows the
+original under each one. `14b` stops if an original is not on its page or a translation adds a number.
+
+**Result** (`tests/results/rag_answers_2026-12-17.md`; read and judged by Claude, with fixes made along the way, so not an independent score):
+36 answerable questions: 32 good, 3 flawed, 1 missed. Unanswerable questions: 10 of 10 handled without inventing an answer.
+
+**Limitations:** wording errors can pass the automatic check, so the quoted source is the reference. A summary took about 10 to 100 seconds
+on the test laptop. Page hits measured above do not prove that the written answer is right.

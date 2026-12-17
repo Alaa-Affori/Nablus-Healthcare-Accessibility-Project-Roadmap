@@ -23,6 +23,11 @@ import pymupdf
 P = Path(__file__).resolve().parents[1]
 RAW = P / "data/raw/documents/2026-12-17"
 OUT = P / "data/processed/rag_index"
+# Checked by eye on the page images, 2026-12-17.
+NOTES = {("nablus_municipality_plan_2023_2026", p): "مبلغ 20,500 ألف دولار يخص برنامج المرافق الصحية الجديدة كله، وتقدير المستشفى وحده "
+         "20,000 ألف دولار (ص 78)." for p in (57, 58)}
+NOTES.update({("camps_phc_access_study_2026", p): "المخيمات الثلاثة (عسكر وبلاطة ومخيم رقم 1) تقع في مدينة نابلس (ص 3)." for p in (1, 5, 8)})
+DIGITS_UNRELIABLE = {"nablus_urban_area_jssip_annex_2022"}      # the PDF text layer scrambles digits (p. 140 prints 632 beds, reads 621)
 CHUNK, OVERLAP, MIN_TOPIC_HITS = 900, 150, 2
 TOPIC = re.compile(r"hospital|clinic|health|pharmac|ambulance|sidewalk|pedestrian|walkab|accessib|"
                    r"مستشف|مشف|عياد|صحي|صحة|صيدل|إسعاف|اسعاف|مشاة|المشاه|رصفة|سهولة الوصول|سهولة في الوصول|صعوبة", re.I)
@@ -70,9 +75,25 @@ def split(t):
         i = t.find(" ", max(j - OVERLAP, i + 1))
 
 
+def load_translations():
+    """docs/document_translations_ar.json -> {(doc_id, page): (arabic, original)}. A translated page is indexed as that passage."""
+    data = json.loads((P / "docs/document_translations_ar.json").read_text(encoding="utf-8"))
+    return {(t["doc_id"], t["pdf_page"]): (t["ar"], t["original"]) for t in data["passages"]}
+
+
+def check_translation(key, ar, original, page_text, year):
+    squeeze = lambda s: re.sub(r"\s+", "", s)                                                              # noqa: E731
+    for o in original:
+        if squeeze(o) not in squeeze(page_text):
+            sys.exit(f"STOP: {key}: this original text is not on the page: {o[:80]}")
+    nums = lambda s: {n.replace(",", "") for n in re.findall(r"\d[\d,]*", s)}                              # noqa: E731
+    if extra := nums(ar) - nums(page_text) - nums(year):
+        sys.exit(f"STOP: {key}: the translation adds numbers {sorted(extra)}")
+
+
 def main():
     man = json.loads((RAW / "download_manifest.json").read_text(encoding="utf-8"))
-    chunks, stats = [], {}
+    chunks, stats, translations = [], {}, load_translations()
     for f in man["files"]:
         if not (RAW / f["file"]).exists():
             sys.exit(f"STOP: {f['file']} is missing. Run analysis/14a_download_nablus_documents.py first")
@@ -81,17 +102,28 @@ def main():
         ps = pages(f)
         small = len(ps) == 1
         kept = [(n, t) for n, t in ps if small or (len(TOPIC.findall(t)) >= MIN_TOPIC_HITS and not is_list_page(t))]
+        for n, t in ps:
+            if (key := (f["doc_id"], n)) in translations:
+                ar, original = translations.pop(key)
+                check_translation(key, ar, original, t, f"{f['year']} {f.get('data_year', '')} {f['title']}")
+                kept = [x for x in kept if x[0] != n]
+                chunks.append({"id": f"{f['doc_id']}:p{n}:0", "doc_id": f["doc_id"], "pdf_page": n, "text": ar,
+                               "original": " […] ".join(original),
+                               **({"note": NOTES[key]} if key in NOTES else {})})
         for n, t in kept:
-            chunks += [{"id": f"{f['doc_id']}:p{n}:{j}", "doc_id": f["doc_id"], "pdf_page": n, "text": c}
+            chunks += [{"id": f"{f['doc_id']}:p{n}:{j}", "doc_id": f["doc_id"], "pdf_page": n, "text": c,
+                        **({"note": NOTES[f["doc_id"], n]} if (f["doc_id"], n) in NOTES else {})}
                        for j, c in enumerate(split(t)) if len(c) >= 40]
         stats[f["doc_id"]] = {"pages": len(ps), "pages_indexed": len(kept)}
+    if translations:
+        sys.exit(f"STOP: translations for unknown pages: {list(translations)}")
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "chunks.jsonl").write_text("".join(json.dumps(c, ensure_ascii=False) + "\n" for c in chunks), encoding="utf-8")
     keep = ("title", "publisher", "language", "year", "data_year", "url", "landing_page", "kind", "licence", "citation", "warning")
     (OUT / "index_manifest.json").write_text(json.dumps({
         "created_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "script": "analysis/14b_build_document_index.py",
         "chunk_chars": CHUNK, "overlap": OVERLAP, "n_chunks": len(chunks), "coverage": stats,
-        "documents": {f["doc_id"]: {k: f[k] for k in keep if k in f} for f in man["files"]}}, ensure_ascii=False, indent=1), encoding="utf-8")
+        "documents": {f["doc_id"]: {**{k: f[k] for k in keep if k in f}, "digits_unreliable": f["doc_id"] in DIGITS_UNRELIABLE} for f in man["files"]}}, ensure_ascii=False, indent=1), encoding="utf-8")
     per = Counter(c["doc_id"] for c in chunks)
     for d, s in stats.items():
         print(f"{d:40s} pages {s['pages_indexed']:3d}/{s['pages']:3d}  passages {per[d]}")

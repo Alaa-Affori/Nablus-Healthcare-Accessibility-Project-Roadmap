@@ -21,6 +21,7 @@ import requests
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
+import documents
 import intents
 import locations
 import presenters
@@ -598,19 +599,36 @@ class Agent:
         if not tr.pending:
             return tr
         t1 = time.perf_counter()
+        docs = tr.extra.get("documents")
         try:
             resp = self._chat(tr.pending, tools=False)
             txt = _clean(resp["message"].get("content", ""))
-            if txt:
+            if docs:
+                docs["state"], txt2 = documents.check_summary(txt, docs["passages"])
+                if docs["state"] == "not_found" and len(docs["passages"]) > 1 and docs["passages"][0]["coverage"] >= 0.6:
+                    # the small model overlooks an answer among several passages: ask once more with the best passage alone
+                    best = docs["passages"][:1]
+                    txt = _clean(self._chat(documents.messages(docs["question"], best), tools=False)["message"].get("content", ""))
+                    tr.llm_rounds += 1
+                    state, txt2 = documents.check_summary(txt, best)
+                    docs["state"] = state if state == "ok" else "not_found"
+                docs["model_text"], docs["reason"] = txt, (txt2 if docs["state"] == "rejected" else None)
+                tr.answer = documents.compose(docs["state"], txt2, docs["map_line"])
+            elif txt:
                 tr.answer = txt
             tr.llm_rounds += 1
         except requests.RequestException as e:
             tr.error = f"Ollama error while writing the answer: {type(e).__name__}"
+            if docs:
+                docs["state"] = "quotes_only"
+                tr.answer = documents.compose("quotes_only", "", docs["map_line"])
         dt = time.perf_counter() - t1
         tr.llm_seconds += dt
         tr.answer_seconds = round(tr.answer_seconds + dt, 2)
         tr.total_seconds = round(tr.total_seconds + dt, 2)
         tr.pending = None
+        if docs:
+            return tr                      # document answers stay out of the map model's history: it mixed their numbers into later answers
         self.history += [{"role": "user", "content": tr.question}, {"role": "assistant", "content": tr.answer[:600]}]
         return tr
 
@@ -622,10 +640,57 @@ class Agent:
                          + json.dumps(st.last_call, ensure_ascii=False))
         return " ".join(parts)
 
+    # ---------------------------------------------------------------- documents (RAG), with a map fact when the question needs both
+    can_write = True                         # the fallback agent has no language model: quotes only
+
+    def _ask_documents(self, question: str, st: MapState, step, defer_answer: bool, only_if_covered: bool = False) -> TurnResult | None:
+        t0 = time.perf_counter()
+        tr = TurnResult(question=question, answer="", mode="documents", intent="documents")
+
+        def run(name, model_args, mcp_args):
+            step("tool", name)
+            t = time.perf_counter()
+            res = self.bridge.call(name, mcp_args)
+            c = {"name": name, "model_args": model_args, "mcp_args": mcp_args, "status": res.get("status"),
+                 "seconds": round(time.perf_counter() - t, 2), "structured": res, "selected_by": "deterministic (documents)"}
+            tr.gis_seconds += c["seconds"]
+            tr.tool_calls.append(c)
+            step("result", c)
+            return res
+
+        doc_q = documents.document_question(question)
+        res = run("search_documents", {"question": doc_q}, {"question": doc_q, "k": 5})
+        passages = documents.same_year(doc_q, (res.get("results") or {}).get("passages") or [])
+        if only_if_covered and (not passages or (res["results"].get("coverage") or 0) < 0.6):
+            return None
+        map_line, req = "", documents.map_request(question, st)
+        if req and req[0] == "need_point":
+            map_line = "🗺️ لعرض المسار نفسه، حدّد نقطة انطلاقك على الخريطة ثم أعد السؤال."
+        elif req:
+            name, a, places = req
+            mcp_args, err = to_mcp_args(name, a, st)
+            if not err:
+                map_line = documents.map_text(name, run(name, a, mcp_args), a, places)
+        if res.get("status") not in OK_STATUSES:
+            tr.answer = presenters.status_message("search_documents", res) + ("\n\n" + map_line if map_line else "")
+        else:
+            state = "no_results" if not passages else "pending" if self.can_write else "quotes_only"
+            tr.extra["documents"] = {"question": doc_q, "passages": passages, "map_line": map_line, "state": state}
+            tr.answer = documents.compose(state, "", map_line)
+            if state == "pending":
+                tr.pending = documents.messages(doc_q, passages)
+        tr.gis_seconds = round(tr.gis_seconds, 2)
+        tr.result_seconds = tr.total_seconds = round(time.perf_counter() - t0, 2)
+        if tr.pending and not defer_answer:
+            self.write_answer(tr)
+        return tr
+
     # ---------------------------------------------------------------- main turn
     def ask(self, question: str, st: MapState, on_step=None, defer_answer: bool = False, forced: dict | None = None) -> TurnResult:
         t0 = time.perf_counter()
         step = on_step or (lambda *_: None)
+        if not forced and documents.needs_documents(question, intents.plan(question, st)):
+            return self._ask_documents(question, st, step, defer_answer)
         # ---- natural-language locations first (deterministic, every mode): origin / destination / "where is"
         loc_tr, residual, linfo = None, None, {}
         if intents.plan_scope_ok(question):
@@ -662,6 +727,10 @@ class Agent:
             tr = run_plan(pl, st, self.bridge, question, "deterministic (rule-based tool selection, template answer; NOT an LLM)", step)
             self.history += [{"role": "user", "content": question}, {"role": "assistant", "content": tr.answer[:600]}]
             return tr
+        if pl is None and documents.worth_trying(question):
+            tr = self._ask_documents(question, st, step, defer_answer, only_if_covered=True)
+            if tr is not None:
+                return tr
         tr = TurnResult(question=question, answer="", mode="llm")
         msgs = [{"role": "system", "content": SYSTEM}] + self.history[-4:] + [
             {"role": "system", "content": self._context_msg(st)}, {"role": "user", "content": question}]
@@ -810,6 +879,7 @@ def route_rule(question: str, st: MapState):
 
 class _FallbackAgent(Agent):
     """Same natural-language location step as the main agent, then the rule-based fallback instead of the LLM."""
+    can_write = False
 
     def _ask_core(self, question, st, step, defer_answer, t0):
         return _fallback_core(question, st, self.bridge)

@@ -43,8 +43,7 @@ def test_tool_inventory_read_only_and_typed(S):
     names = {t["name"] for t in S["tools"]}
     assert {"find_facilities", "nearest_facility", "service_area", "coverage_gaps", "pcbs_indicator", "list_layers",
             "summarize_by", "reachable_facilities", "compare_routes", "closure_reroute", "compare_straight_network",
-            "network_segment", "resolve_location", "route_to_facility"} == names   # 5 route tools + 2 location tools added 2026-12-15
-    assert "search_documents" not in names
+            "network_segment", "resolve_location", "route_to_facility", "search_documents"} == names   # 5 route tools + 2 location tools added 2026-12-15
     assert all(t["read_only"] and t["has_output_schema"] for t in S["tools"])
     assert S["server"]["name"] == "nablus-health-access"
 
