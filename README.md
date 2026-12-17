@@ -1,4 +1,4 @@
-# Nablus Healthcare Accessibility – walking routes and access (GIS + MCP + Arabic AI)
+# Nablus Healthcare Accessibility – walking routes and access (GIS + MCP + Arabic AI) 
 
 An intelligent, GIS-based system that analyzes how easily residents of **Nablus** can access healthcare services, and studies the spatial distribution of hospitals, clinics, and pharmacies across the city.
 
