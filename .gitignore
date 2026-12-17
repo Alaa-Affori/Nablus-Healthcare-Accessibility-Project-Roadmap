@@ -241,3 +241,7 @@ tests/results/e2e_partial.json
 
 # Retired material (not loaded by the app, not packaged)
 archive/
+
+# RAG source documents: large and copyrighted. Get them with analysis/14a_download_nablus_documents.py (manifest is committed)
+data/raw/documents/**/*.pdf
+data/raw/documents/**/*.html

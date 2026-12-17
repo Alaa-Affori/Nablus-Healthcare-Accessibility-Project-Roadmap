@@ -380,3 +380,40 @@ Downloaded 2026-12-14 by `analysis/13_acquire_documents.py` into `data/raw/docum
 - Names are as mapped in OSM on 2026-12-15. Some local names are not mapped (e.g. «دوار الشهداء»).
 - Objects tagged only with a Hebrew name keep that name.
 - Point features of extended objects are marked *approximate* when their extent is more than 150 m.
+
+## 10. Nablus document collection for document search (RAG) – 2026-12-17
+
+Downloaded 2026-12-17 by `analysis/14a_download_nablus_documents.py` into `data/raw/documents/2026-12-17/` (read-only).
+`download_manifest.json` records each file's URL, SHA-256, retrieval time and known problems. The files are **not in git**
+(48 MB, and the publishers hold the copyright): run the script to get them. It checks each file against the manifest.
+
+| doc_id | Document | Publisher, year | Used for |
+|---|---|---|---|
+| `nablus_municipality_plan_2023_2026` | Local development plan of Nablus city (AR) | Nablus Municipality, 2023–2026 | Planned health facilities, health priorities |
+| `nablus_urban_area_jssip_annex_2022` | Joint spatial and investment plan, Nablus urban area, Annex 1 (AR) | Ministry of Local Government, 2022 | Health-sector diagnosis (pp. 140–146) |
+| `najah_accessibility_thesis_2007` | Accessibility measures to public services: Nablus city (AR) | An-Najah National University, 2007 | Why access is hard, which areas |
+| `najah_rafidia_walkability_thesis` | Walkability, Rafidia Street (EN) | An-Najah National University, 2024 | Walking conditions |
+| `nablus_sidewalks_gis_study` | Sidewalk conditions in Nablus, GIS (EN) | An-Najah National University, 2025 (upload date) | Sidewalk availability |
+| `camps_phc_access_study_2026` | Access to primary care, Askar / Balata / Camp No. 1 (EN, CC BY-NC) | BMJ Global Health, 2026 | Barriers other than distance |
+| `arij_zawata_profile`, `arij_beit_wazan_profile` | Village profiles (EN) | ARIJ, 2014 (2013 data) | Health services in 2013 |
+| `who_west_bank_access_2022` | West Bank Access 2022 (EN) | WHO, 2022 | **Only** the "Nablus Closure" section |
+| `unrwa_balata_camp`, `unrwa_askar_camp` | Camp pages (EN) | UNRWA, 2025 data | Number of health centres |
+
+**Selection rule:** about Nablus, about health access or walking, published by a known institution, text readable, and answers a
+question the map cannot answer alone.
+
+**Rejected after reading:** MoH primary care report 2022 (Gaza only); Al-Balqa 2022 GIS paper (Tubas, not Nablus); EMHJ 2012 West Bank
+GIS study (names Nablus once); building regulation No. 1 of 2016 (only land outside master plans, no mention of Nablus); the two MoH
+documents used on 2026-12-14 (no mention of Nablus in their text layer).
+
+**Limitations:**
+- The plans describe **proposed** projects. They do not show that anything was built.
+- Sources have different dates (2007–2026). Every answer must state the year.
+- Digits are scrambled in parts of the JSSIP annex text layer (p. 140 prints 632 hospital beds; the text layer reads 621).
+  Numbers from it must be checked on the page image.
+- The camp study is qualitative: 20 female caregivers. It is not a statistical sample.
+- The 2007 thesis does not measure walking only, so its difficulty ratings are not directly comparable with the map's walking times.
+- No statutory land-use master plan of Nablus was found online.
+
+**Test questions:** `tests/rag_questions.json` (15 draft questions: 6 documents only, 6 map + documents, 3 that must be refused).
+The evidence text was checked on each cited page, and the fixed map values were checked against the MCP server on 2026-12-17.

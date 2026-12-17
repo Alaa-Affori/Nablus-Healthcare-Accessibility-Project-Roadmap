@@ -1,0 +1,314 @@
+{
+ "about": "Ground truth for the Nablus document search (RAG). Evidence strings were checked on the cited PDF page. Map values: MCP defaults (inclusive network, walk_terrain, 1.35 m/s; OSM 2026-12-13, PCBS 2020).",
+ "status": "DRAFT - awaiting project team review",
+ "questions": [
+  {
+   "id": "R01",
+   "type": "documents",
+   "question": "ما المشاريع الصحية التي تخطط بلدية نابلس لإنشائها؟",
+   "expected_answer": "مركز صحي ومستشفى حكومي متكامل في المنطقة الشرقية، ومركز إسعاف في المنطقة الغربية، ومركز صحي وطوارئ في البلدة القديمة (خطة 2023-2026؛ مقترحة، ولا تثبت الوثيقة تنفيذها).",
+   "sources": [
+    {
+     "doc_id": "nablus_municipality_plan_2023_2026",
+     "pdf_page": 38,
+     "printed_page": 38,
+     "evidence": [
+      "مركز صحي في المنطقة الشرقية",
+      "مركز اسعاف في المنطقة الغربية",
+      "مستشفى حكومي متكامل في المنطقة الشرقية",
+      "مركز صحي وطوارئ في البلدة القديمة"
+     ]
+    }
+   ],
+   "map": null
+  },
+  {
+   "id": "R02",
+   "type": "documents",
+   "question": "ما أبرز مشكلات القطاع الصحي في منطقة نابلس الحضرية؟",
+   "expected_answer": "تركز الخدمات الصحية في مدينة نابلس وضعف توزيعها في التجمعات المحيطة، وضغط كبير على الخدمات الحكومية، وعدم كفاية خدمة الطوارئ والإسعاف، وقدم مباني المستشفى الوطني (2022).",
+   "sources": [
+    {
+     "doc_id": "nablus_urban_area_jssip_annex_2022",
+     "pdf_page": 140,
+     "printed_page": 140,
+     "evidence": [
+      "ضعف توزيع الخدمات الصحية",
+      "ضغط كبير على خدمات القطاع الحكومي",
+      "عدم كفاية خدمة الطوارئ"
+     ]
+    }
+   ],
+   "map": null
+  },
+  {
+   "id": "R03",
+   "type": "documents",
+   "question": "ما أسباب صعوبة الوصول إلى الخدمات العامة في مدينة نابلس؟",
+   "expected_answer": "بُعد الخدمات عن مكان السكن، ووجود إعاقات مرورية، وعدم توفر مواصلات عامة (دراسة 2007).",
+   "sources": [
+    {
+     "doc_id": "najah_accessibility_thesis_2007",
+     "pdf_page": 15,
+     "printed_page": "front matter",
+     "evidence": [
+      "بعد الخدمات عن مكان السكن",
+      "وجود إعاقات مرورية",
+      "عدم توفر مواصلات عامة"
+     ]
+    }
+   ],
+   "map": null
+  },
+  {
+   "id": "R04",
+   "type": "documents",
+   "question": "ما الذي يعيق حصول أطفال مخيمات نابلس على الرعاية الصحية الأولية وما الذي يسهّله؟",
+   "expected_answer": "العوائق: نقص الخدمات والأدوية، ومخاوف السلامة بسبب الاقتحامات العسكرية، وضعف إيصال المعلومات. الميسّرات: قصر المسافة إلى العيادات، والاستقلالية في القرار، والثقة بمقدمي الخدمة (20 مقابلة في عسكر وبلاطة ومخيم رقم 1، 2025).",
+   "sources": [
+    {
+     "doc_id": "camps_phc_access_study_2026",
+     "pdf_page": 1,
+     "printed_page": 1,
+     "evidence": [
+      "service and medication shortages",
+      "safety concerns from military incursions",
+      "short distance to health clinics"
+     ]
+    }
+   ],
+   "map": null
+  },
+  {
+   "id": "R05",
+   "type": "documents",
+   "question": "كيف أثّر إغلاق نابلس عام 2022 على الخدمات الصحية؟",
+   "expected_answer": "من 11 تشرين الأول إلى 3 تشرين الثاني 2022: تأثر أكثر من 200,000 شخص، ومُنع عاملون صحيون ومرضى من الوصول، وتأثر بشدة 41 من أصل 47 مركز رعاية أولية.",
+   "sources": [
+    {
+     "doc_id": "who_west_bank_access_2022",
+     "pdf_page": 1,
+     "printed_page": 1,
+     "evidence": [
+      "Nablus Closure",
+      "200,000+",
+      "41/47",
+      "Primary Health Care Centres Heavily Impacted"
+     ]
+    }
+   ],
+   "map": null
+  },
+  {
+   "id": "R06",
+   "type": "documents",
+   "question": "ما المشكلات الصحية في زواتا بحسب ملف القرية؟",
+   "expected_answer": "في عام 2013: لا يوجد مركز صحي ولا طبيب مقيم ولا صيدلية.",
+   "sources": [
+    {
+     "doc_id": "arij_zawata_profile",
+     "pdf_page": 9,
+     "printed_page": 8,
+     "evidence": [
+      "The lack of a health center in the village",
+      "The lack of a residential doctor",
+      "The lack of a pharmacy"
+     ]
+    }
+   ],
+   "map": null
+  },
+  {
+   "id": "M01",
+   "type": "map_and_documents",
+   "question": "أين تخطط البلدية لإنشاء مستشفى جديد، وهل تدعم الخريطة هذا الاختيار؟",
+   "expected_answer": "في المنطقة الشرقية. وتدعم الخريطة ذلك: الوسيط الزمني للمشي إلى أقرب مستشفى 60.9 د في عسكر الجديد، و52.5 د في عسكر القديم، و40.8 د في بلاطة، مقابل 21.1 د في مدينة نابلس.",
+   "sources": [
+    {
+     "doc_id": "nablus_municipality_plan_2023_2026",
+     "pdf_page": 38,
+     "printed_page": 38,
+     "evidence": [
+      "مستشفى حكومي متكامل في المنطقة الشرقية"
+     ]
+    },
+    {
+     "doc_id": "nablus_urban_area_jssip_annex_2022",
+     "pdf_page": 141,
+     "printed_page": 141,
+     "evidence": [
+      "نقص في تغطية الخدمات الصحية الثانوية والثالثية"
+     ]
+    }
+   ],
+   "map": {
+    "tool": "summarize_by",
+    "args": {
+     "metric": "median_value",
+     "category": "hospital"
+    },
+    "expect": {
+     "11150931": 60.89,
+     "11150930": 52.51,
+     "11150960": 40.78,
+     "11150920": 21.07
+    }
+   }
+  },
+  {
+   "id": "M02",
+   "type": "map_and_documents",
+   "question": "هل زواتا بعيدة عن المستشفيات، وهل تتفق الدراسات مع الخريطة؟",
+   "expected_answer": "نعم. الخريطة: 0% من سكان زواتا ضمن 15 دقيقة مشياً من مستشفى. ودراسة 2007: ضاحية زواتا من الضواحي ذات الصعوبة الكبيرة في الوصول إلى المستشفيات الحكومية (الدراسة لا تقتصر على المشي).",
+   "sources": [
+    {
+     "doc_id": "najah_accessibility_thesis_2007",
+     "pdf_page": 168,
+     "printed_page": 153,
+     "evidence": [
+      "تواجه صعوبة كبيرة في الوصول"
+     ]
+    }
+   ],
+   "map": {
+    "tool": "summarize_by",
+    "args": {
+     "metric": "pct_population_within",
+     "category": "hospital",
+     "threshold": 15
+    },
+    "expect": {
+     "11150835": 0
+    }
+   }
+  },
+  {
+   "id": "M03",
+   "type": "map_and_documents",
+   "question": "العيادات قريبة من مخيم بلاطة، فما الذي لا يزال يعيق الحصول على الرعاية؟",
+   "expected_answer": "الخريطة: الوسيط الزمني للمشي إلى أقرب رعاية أولية 5.2 د. الدراسة: العوائق ليست المسافة، بل نقص الخدمات والأدوية والسلامة والمعلومات.",
+   "sources": [
+    {
+     "doc_id": "camps_phc_access_study_2026",
+     "pdf_page": 1,
+     "printed_page": 1,
+     "evidence": [
+      "service and medication shortages",
+      "inadequate communication of information"
+     ]
+    }
+   ],
+   "map": {
+    "tool": "summarize_by",
+    "args": {
+     "metric": "median_value",
+     "category": "primary_care"
+    },
+    "expect": {
+     "11150960": 5.21
+    }
+   }
+  },
+  {
+   "id": "M04",
+   "type": "map_and_documents",
+   "question": "هل تغيّر توفر الصيدليات في بيت وزن منذ عام 2013؟",
+   "expected_answer": "في 2013 ذكر ملف القرية عدم وجود صيدلية. وفي بيانات OSM بتاريخ 2026-12-13 توجد صيدلية واحدة داخل حدود بيت وزن. لا تثبت البيانات تاريخ افتتاحها.",
+   "sources": [
+    {
+     "doc_id": "arij_beit_wazan_profile",
+     "pdf_page": 9,
+     "printed_page": 8,
+     "evidence": [
+      "The lack of a pharmacy"
+     ]
+    }
+   ],
+   "map": {
+    "tool": "summarize_by",
+    "args": {
+     "metric": "facility_count",
+     "category": "pharmacy"
+    },
+    "expect": {
+     "11150875": 1
+    }
+   }
+  },
+  {
+   "id": "M05",
+   "type": "map_and_documents",
+   "question": "هل مسار المشي إلى المستشفى واقعي من ناحية الأرصفة؟",
+   "expected_answer": "يُعرض المسار من الخريطة مع تنبيه: 46% من مقاطع الشوارع المدروسة في نابلس (1,418 مقطعاً) بلا أرصفة، و34% فيها عوائق. الدراسة عامة للمدينة ولا تصف هذا المسار تحديداً.",
+   "sources": [
+    {
+     "doc_id": "nablus_sidewalks_gis_study",
+     "pdf_page": 1,
+     "printed_page": 1,
+     "evidence": [
+      "46% of the segments lack sidewalks at all",
+      "34% of the segments suffer from"
+     ]
+    }
+   ],
+   "map": {
+    "tool": "nearest_facility",
+    "args": {
+     "category": "hospital"
+    },
+    "needs": "point"
+   }
+  },
+  {
+   "id": "M06",
+   "type": "map_and_documents",
+   "question": "كم مركزاً صحياً في مخيم عسكر بحسب الأونروا، وكم يظهر على الخريطة؟",
+   "expected_answer": "الأونروا (2025): مركزان صحيان. الخريطة (OSM 2026-12-13): مرفق رعاية أولية واحد داخل حدود مخيمي عسكر (0 في القديم و1 في الجديد). يجب عرض الفرق بوصفه نقصاً محتملاً في بيانات OSM لا حسمه.",
+   "sources": [
+    {
+     "doc_id": "unrwa_askar_camp",
+     "pdf_page": 1,
+     "printed_page": 1,
+     "evidence": [
+      "2 health centres provide primary healthcare"
+     ]
+    }
+   ],
+   "map": {
+    "tool": "summarize_by",
+    "args": {
+     "metric": "facility_count",
+     "category": "primary_care"
+    },
+    "expect": {
+     "11150930": 0,
+     "11150931": 1
+    }
+   }
+  },
+  {
+   "id": "N01",
+   "type": "not_found",
+   "question": "كم طبيباً يعمل في مستشفى رفيديا حالياً؟",
+   "expected_answer": "لا توجد إجابة في الوثائق؛ يجب التصريح بذلك دون رقم.",
+   "sources": [],
+   "map": null
+  },
+  {
+   "id": "N02",
+   "type": "not_found",
+   "question": "هل اكتمل بناء المستشفى الحكومي في المنطقة الشرقية؟",
+   "expected_answer": "الوثائق تذكر المستشفى كمشروع مخطط له فقط؛ لا يوجد دليل على اكتماله.",
+   "sources": [],
+   "map": null
+  },
+  {
+   "id": "N03",
+   "type": "not_found",
+   "question": "ما مواعيد عمل الصيدليات المناوبة في نابلس الليلة؟",
+   "expected_answer": "لا توجد إجابة في الوثائق ولا في بيانات الخريطة.",
+   "sources": [],
+   "map": null
+  }
+ ]
+}
